@@ -7,25 +7,66 @@ import { SwUpdate } from '@angular/service-worker';
 import { EMPTY } from 'rxjs';
 import { CharacterTabComponent } from './character-tab.component';
 
+// jsdom has no IntersectionObserver: a stand-in that records what it observes and lets a test report a crossing
+class FakeIntersectionObserver {
+  static instances: FakeIntersectionObserver[] = [];
+  readonly targets: Element[] = [];
+  readonly createdInZone = NgZone.isInAngularZone();
+  disconnected = false;
+
+  constructor(private readonly callback: IntersectionObserverCallback) {
+    FakeIntersectionObserver.instances.push(this);
+  }
+
+  observe(target: Element) {
+    this.targets.push(target);
+  }
+
+  disconnect() {
+    this.disconnected = true;
+  }
+
+  // isIntersecting false means the page is scrolled past the sentinel (more than 300 px). The component reads only
+  // isIntersecting, so a partial entry is enough, and it never uses the observer argument.
+  report(isIntersecting: boolean) {
+    this.callback([{ isIntersecting } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+  }
+}
+
 // NG-09 (slice 4.7b): the window keydown and resize listeners moved from @HostListener to `host`; the scroll
 // listener is registered outside the Angular zone (passive) and removed when the component is destroyed (PERF-17).
+// PERF-18 (slice 4.8a): the 300 px check comes from an IntersectionObserver on a sentinel at the top of the page,
+// created after the first render; the scroll listener no longer reads window.pageYOffset.
 describe('CharacterTabComponent window listeners', () => {
   let fixture: ComponentFixture<CharacterTabComponent>;
   let component: CharacterTabComponent;
   let http: HttpTestingController;
-  const saved = { pageYOffset: window.pageYOffset, innerWidth: window.innerWidth };
+  const saved = { innerWidth: window.innerWidth };
 
-  const setWindow = (name: 'pageYOffset' | 'innerWidth', value: number) =>
-    Object.defineProperty(window, name, { value, configurable: true, writable: true });
-  const scrollTo = (y: number) => {
-    setWindow('pageYOffset', y);
-    window.dispatchEvent(new Event('scroll'));
+  const setWidth = (value: number) =>
+    Object.defineProperty(window, 'innerWidth', { value, configurable: true, writable: true });
+  const scroll = () => window.dispatchEvent(new Event('scroll'));
+  const flushRequests = () => {
+    for (const req of http.match(() => true)) req.flush({}, { status: 404, statusText: 'Not Found' });
+  };
+  // Renders once inside the Angular zone, so the zone check below means something, and returns the observer. The
+  // observer is created in an afterNextRender hook, which fixture.detectChanges() does not run; TestBed.tick() does.
+  const render = () => {
+    TestBed.inject(NgZone).run(() => {
+      fixture.detectChanges();
+      TestBed.tick();
+    });
+    flushRequests();
+    expect(FakeIntersectionObserver.instances).toHaveLength(1);
+    return FakeIntersectionObserver.instances[0];
   };
 
   beforeEach(() => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    FakeIntersectionObserver.instances = [];
+    vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -44,34 +85,74 @@ describe('CharacterTabComponent window listeners', () => {
       ],
     });
     http = TestBed.inject(HttpTestingController);
-    // Not rendered: the listeners are registered when the component is created
+    // Not rendered yet: the listeners are registered when the component is created
     fixture = TestBed.createComponent(CharacterTabComponent);
     component = fixture.componentInstance;
   });
 
   afterEach(() => {
-    for (const req of http.match(() => true)) req.flush({}, { status: 404, statusText: 'Not Found' });
-    setWindow('pageYOffset', saved.pageYOffset);
-    setWindow('innerWidth', saved.innerWidth);
+    flushRequests();
+    setWidth(saved.innerWidth);
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it('shows the scroll-to-top button past 300 px on mobile, marking the view only when it toggles', () => {
+    const observer = render();
     // the component's own ChangeDetectorRef (private), reached through a cast
     const markForCheck = vi.spyOn((component as unknown as { cdr: ChangeDetectorRef }).cdr, 'markForCheck');
     component.isMobile = true;
 
-    scrollTo(301);
+    observer.report(false);
     expect(component.showScrollTopButton).toBe(true);
-    scrollTo(600);
+    scroll();
     expect(component.showScrollTopButton).toBe(true);
-    scrollTo(299);
+    observer.report(true);
     expect(component.showScrollTopButton).toBe(false);
+    scroll();
     expect(markForCheck).toHaveBeenCalledTimes(2);
 
     component.isMobile = false;
-    scrollTo(900);
+    observer.report(false);
+    scroll();
     expect(component.showScrollTopButton).toBe(false);
+  });
+
+  it('observes a 300 px sentinel at the top of the page, outside the Angular zone, and removes both on destroy', () => {
+    expect(FakeIntersectionObserver.instances).toHaveLength(0);
+    const observer = render();
+    expect(observer.createdInZone).toBe(false);
+    expect(observer.targets).toHaveLength(1);
+    const sentinel = observer.targets[0] as HTMLElement; // created by the component as a div
+    expect(sentinel.parentElement).toBe(document.body);
+    expect(sentinel.getAttribute('aria-hidden')).toBe('true');
+    const { position, top, left, height, pointerEvents } = sentinel.style;
+    expect({ position, top, left, height, pointerEvents }).toEqual({
+      position: 'absolute',
+      top: '0px',
+      left: '0px',
+      height: '300px',
+      pointerEvents: 'none',
+    });
+
+    fixture.destroy();
+    expect(observer.disconnected).toBe(true);
+    expect(sentinel.isConnected).toBe(false);
+  });
+
+  it('shows the button at the next scroll event after a resize into the phone width, as before', () => {
+    setWidth(1366);
+    window.dispatchEvent(new Event('resize'));
+    const observer = render();
+    observer.report(false);
+    expect(component.showScrollTopButton).toBe(false);
+
+    setWidth(800);
+    window.dispatchEvent(new Event('resize'));
+    expect(component.isMobile).toBe(true);
+    expect(component.showScrollTopButton).toBe(false);
+    scroll();
+    expect(component.showScrollTopButton).toBe(true);
   });
 
   it('registers the scroll listener passive and outside the Angular zone, and removes it on destroy', () => {
@@ -92,19 +173,19 @@ describe('CharacterTabComponent window listeners', () => {
     const handler = vi.spyOn(fixture.componentInstance, 'onWindowScroll');
     expect(added).toEqual([{ listener: expect.any(Function), inZone: false, options: { passive: true } }]);
 
-    scrollTo(400);
+    scroll();
     expect(handler).toHaveBeenCalledTimes(1);
     fixture.destroy();
     expect(remove).toHaveBeenCalledWith('scroll', added[0].listener);
-    scrollTo(500);
+    scroll();
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
   it('still updates isMobile on resize and closes a dialog on Escape', () => {
-    setWindow('innerWidth', 800);
+    setWidth(800);
     window.dispatchEvent(new Event('resize'));
     expect(component.isMobile).toBe(true);
-    setWindow('innerWidth', 1366);
+    setWidth(1366);
     window.dispatchEvent(new Event('resize'));
     expect(component.isMobile).toBe(false);
 

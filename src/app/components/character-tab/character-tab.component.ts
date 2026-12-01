@@ -3,6 +3,7 @@ import {
   OnInit,
   OnDestroy,
   DestroyRef,
+  afterNextRender,
   ElementRef,
   NgZone,
   ChangeDetectionStrategy,
@@ -240,6 +241,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   readonly buildsGrid = viewChild('buildsGrid', { read: ElementRef });
   isMobile: boolean = false;
   showScrollTopButton: boolean = false;
+  // Whether the page is scrolled more than 300 px, as the observer in observeScrollThreshold() last reported it
+  private scrolledPastThreshold = false;
   private readonly selectedLoadoutForPreviewState = signal<DiscLoadout | null>(null);
   get selectedLoadoutForPreview(): DiscLoadout | null {
     return this.selectedLoadoutForPreviewState();
@@ -441,10 +444,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
   constructor() {
     // Scroll fires on every frame while the page scrolls; listen outside the zone (passive) so an event does not
-    // start an application tick. onWindowScroll() marks the view itself when the button toggles.
+    // start an application tick. onWindowScroll() marks the view itself when the button toggles. The observer that
+    // tells it the scroll offset is created after the first render; Angular runs render hooks outside the zone, so
+    // its reports do not start a tick either.
     const onScroll = () => this.onWindowScroll();
+    const destroyRef = inject(DestroyRef);
     inject(NgZone).runOutsideAngular(() => window.addEventListener('scroll', onScroll, { passive: true }));
-    inject(DestroyRef).onDestroy(() => window.removeEventListener('scroll', onScroll));
+    destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
+    afterNextRender(() => this.observeScrollThreshold(destroyRef));
 
     // Load mindscape data
     this.loadMindscapeData();
@@ -663,11 +670,33 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     // Only run change detection when the button actually toggles, not on every
     // scroll event - this component's template is large enough that a CD pass
     // per scroll frame is visible as jank on mobile.
-    const shouldShow = window.pageYOffset > 300;
-    if (shouldShow !== this.showScrollTopButton) {
-      this.showScrollTopButton = shouldShow;
+    // PERF-18: the offset comes from the observer below; reading window.pageYOffset here forced a style and layout
+    // update on every scroll event.
+    if (this.scrolledPastThreshold !== this.showScrollTopButton) {
+      this.showScrollTopButton = this.scrolledPastThreshold;
       this.cdr.markForCheck();
     }
+  }
+
+  // PERF-18: an empty sentinel (nothing to paint, no pointer events) covers the top 300 px of the document. It stops intersecting the viewport exactly
+  // when the page is scrolled more than 300 px (at 300 px it is edge-adjacent, which still counts as intersecting),
+  // the point where the former `window.pageYOffset > 300` check showed the button. The observer applies its result
+  // too, because the observer reports a crossing after the scroll event that caused it.
+  private observeScrollThreshold(destroyRef: DestroyRef) {
+    const sentinel = document.createElement('div');
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:300px;pointer-events:none';
+    document.body.appendChild(sentinel);
+    const observer = new IntersectionObserver((entries) => {
+      // entries holds every change since the last report, oldest first; the last one is the current state
+      this.scrolledPastThreshold = !entries[entries.length - 1].isIntersecting;
+      this.onWindowScroll();
+    });
+    observer.observe(sentinel);
+    destroyRef.onDestroy(() => {
+      observer.disconnect();
+      sentinel.remove();
+    });
   }
 
   scrollToTop() {

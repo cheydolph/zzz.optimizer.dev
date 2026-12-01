@@ -56,6 +56,14 @@ describe('component smoke tests', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    // jsdom has no IntersectionObserver; CharacterTabComponent observes a scroll sentinel after its first render
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
     // jsdom has no matchMedia; LoadingOverlayComponent reads the reduced-motion query when it is created
     vi.stubGlobal('matchMedia', (query: string) => ({
       matches: false,
