@@ -33,13 +33,7 @@
     "specialtyIcon": "assets/data/images/roles/IconStun.webp",
     "scoring": {
       "buffs": [],
-      "debuffs": [
-        {
-          "type": "StunDMGMult",
-          "value": "70",
-          "format": "%"
-        }
-      ],
+      "debuffs": [],
       "dazeBonus": 60
     }
   },

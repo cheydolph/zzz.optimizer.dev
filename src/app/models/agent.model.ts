@@ -83,7 +83,7 @@ export interface AgentBuff {
 
 // One enemy-side modifier in a `scoring.debuffs` list (agents.json, wengines.json).
 export interface AgentDebuff {
-  type: string; // e.g., 'DEFShred', 'RESShred', 'DamageTaken', 'StunDMGMult'
+  type: string; // e.g., 'DEFShred', 'RESShred', 'DamageTaken'
   value: string; // String number like '35'
   format: '%' | 'flat';
 }
