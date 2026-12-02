@@ -1056,6 +1056,21 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  /* The modals are native <dialog> elements (slice 4.8a step 4); these undo the browser's dialog defaults so they
+     look as the former div overlays did */
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+.modal-overlay::backdrop {
+  background: transparent;
 }
 .modal-overlay-high-z {
   z-index: 2000;

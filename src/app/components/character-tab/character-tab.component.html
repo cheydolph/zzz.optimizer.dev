@@ -1804,14 +1804,15 @@
 
                             <!-- Confirmation Dialog Modal -->
                             @if (showConfirmDialog) {
-                              <div
+                              <dialog
                                 class="modal-overlay"
+                                appModalDialog
+                                (dismissed)="closeConfirmDialog()"
                                 (click)="closeConfirmDialog()"
                                 animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
                                 role="alertdialog"
                                 aria-labelledby="confirm-dialog-title"
                                 aria-describedby="confirm-dialog-message"
-                                aria-modal="true"
                                 >
                                 <div
                                   class="modal-content confirm-dialog-modal"
@@ -1849,7 +1850,7 @@
                                     </button>
                                   </div>
                                 </div>
-                              </div>
+                              </dialog>
                             }
 
                             <!-- Enka UID Import Modal -->

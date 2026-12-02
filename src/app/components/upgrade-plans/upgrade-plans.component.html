@@ -276,10 +276,16 @@
 
 <!-- Duplicate Confirmation Modal -->
 @if (showDuplicateConfirm) {
-  <div class="modal-overlay" (click)="cancelDuplicate()">
+  <dialog
+    class="modal-overlay"
+    appModalDialog
+    (dismissed)="cancelDuplicate()"
+    (click)="cancelDuplicate()"
+    aria-labelledby="duplicate-plan-title"
+    >
     <div class="modal-content confirm-dialog" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h2>Duplicate Plan</h2>
+        <h2 id="duplicate-plan-title">Duplicate Plan</h2>
         <button class="close-btn" (click)="cancelDuplicate()">×</button>
       </div>
       <div class="modal-body">
@@ -292,15 +298,21 @@
         <button class="btn-primary" (click)="duplicatePlan()">Duplicate</button>
       </div>
     </div>
-  </div>
+  </dialog>
 }
 
 <!-- Delete Confirmation Modal -->
 @if (showDeleteConfirm) {
-  <div class="modal-overlay" (click)="cancelDelete()">
+  <dialog
+    class="modal-overlay"
+    appModalDialog
+    (dismissed)="cancelDelete()"
+    (click)="cancelDelete()"
+    aria-labelledby="delete-plan-title"
+    >
     <div class="modal-content confirm-dialog" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h2>Delete Plan</h2>
+        <h2 id="delete-plan-title">Delete Plan</h2>
         <button class="close-btn" (click)="cancelDelete()">×</button>
       </div>
       <div class="modal-body">
@@ -314,5 +326,5 @@
         <button class="btn-danger" (click)="deletePlan()">Delete</button>
       </div>
     </div>
-  </div>
+  </dialog>
 }

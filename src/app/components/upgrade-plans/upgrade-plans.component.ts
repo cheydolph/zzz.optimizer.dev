@@ -10,10 +10,11 @@ import { UpgradePlan } from '../../models/upgrade-plan.model';
 import { Agent } from '../../models/agent.model';
 import { DiscSet } from '../../services/disc-set.service';
 import { MAIN_STAT_BY_SLOT } from '../../constants/main-stat-possibilities';
+import { ModalDialogDirective } from '../../directives/modal-dialog.directive';
 
 @Component({
   selector: 'app-upgrade-plans',
-  imports: [FormsModule],
+  imports: [FormsModule, ModalDialogDirective],
   templateUrl: './upgrade-plans.component.html',
   styleUrls: ['./upgrade-plans.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

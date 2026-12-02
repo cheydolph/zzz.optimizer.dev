@@ -181,7 +181,7 @@ describe('CharacterTabComponent window listeners', () => {
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
-  it('still updates isMobile on resize and closes a dialog on Escape', () => {
+  it('still updates isMobile on resize and closes the W-Engine picker on Escape', () => {
     setWidth(800);
     window.dispatchEvent(new Event('resize'));
     expect(component.isMobile).toBe(true);
@@ -189,10 +189,11 @@ describe('CharacterTabComponent window listeners', () => {
     window.dispatchEvent(new Event('resize'));
     expect(component.isMobile).toBe(false);
 
-    component.showConfirmDialog = true;
+    // (the confirm dialog this test used is a native dialog since slice 4.8a step 4 and closes itself)
+    component.showWEnginePicker = true;
     const escapeKey = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
     window.dispatchEvent(escapeKey);
-    expect(component.showConfirmDialog).toBe(false);
+    expect(component.showWEnginePicker).toBe(false);
     expect(escapeKey.defaultPrevented).toBe(true);
   });
 });

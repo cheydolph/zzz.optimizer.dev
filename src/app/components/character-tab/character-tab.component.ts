@@ -55,6 +55,7 @@ import { getDiscFormSubstatError, getDiscValidationErrors, hasValidationErrors }
 import { OWNING_UID_STORAGE_KEY, UID_HISTORY_STORAGE_KEY } from '../../constants/storage-keys';
 import { ENKA_INVALID_UID_MESSAGE } from '../../constants/enka-messages';
 import { InfoDialogComponent } from '../info-dialog/info-dialog.component';
+import { ModalDialogDirective } from '../../directives/modal-dialog.directive';
 
 /** The disc form's state; replaced as a whole on every change (never written in place), so computed() values follow it. */
 interface DiscFormData {
@@ -78,6 +79,7 @@ interface ScoredDisc {
     OptimizerComponent,
     UpgradePlansComponent,
     InfoDialogComponent,
+    ModalDialogDirective,
     DatePipe,
     DecimalPipe,
   ],
@@ -2893,9 +2895,9 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   // Escape closes the first open entry of this list, so the order is the priority when several are open
-  // (CC-48: replaces an else-if chain; same order)
+  // (CC-48: replaces an else-if chain; same order). Modals that are native <dialog>s (slice 4.8a step 4: the
+  // confirm dialog) close themselves on Esc and are not in it.
   private readonly escapeClosers: readonly (readonly [isOpen: () => boolean, close: () => void])[] = [
-    [() => this.showConfirmDialog, () => this.closeConfirmDialog()],
     [() => this.showAddAgentModal, () => this.closeAddAgentModal()],
     [() => this.showCompareModal, () => this.closeCompareModal()],
     [() => this.showDiscPicker, () => this.closeDiscPicker()],
@@ -2908,14 +2910,21 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     ],
   ];
 
-  // Keyboard shortcuts handler
+  // Keyboard shortcuts handler. A key pressed inside a native modal <dialog> is left to the browser where the dialog
+  // acts on it itself: Esc closes the dialog, and Enter on a focused button, link, select or text area works that
+  // control (so Enter on Cancel cancels). Calling preventDefault on such an Esc would keep the dialog open.
   handleKeyboardEvent(event: KeyboardEvent) {
-    if (event.key === 'Escape') {
+    const fromDialog = event.target instanceof Element && event.target.closest('dialog') !== null;
+    if (event.key === 'Escape' && !fromDialog) {
       this.closeTopEntryOnEscape(event);
     }
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.key === 'Enter' && !event.shiftKey && !(fromDialog && CharacterTabComponent.actsOnEnter(event.target))) {
       this.confirmOnEnter(event);
     }
+  }
+
+  private static actsOnEnter(target: EventTarget | null): boolean {
+    return target instanceof Element && target.matches('button, a[href], select, textarea, summary');
   }
 
   private closeTopEntryOnEscape(event: KeyboardEvent) {
