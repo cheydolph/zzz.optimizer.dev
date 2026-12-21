@@ -4,33 +4,39 @@
   </div>
 
   <!-- Tab Navigation -->
-  <div class="tab-navigation" role="tablist" aria-label="Build management sections">
+  <div class="tab-navigation" role="tablist" aria-label="Build management sections" (keydown)="onTabListKeydown($event)">
     <button
+      id="builds-tab"
       class="tab-btn"
       role="tab"
       [class.active]="activeTab === 'builds'"
       [attr.aria-selected]="activeTab === 'builds'"
-      [attr.aria-controls]="'builds-panel'"
+      [attr.aria-controls]="activeTab === 'builds' ? 'builds-panel' : null"
+      [attr.tabindex]="activeTab === 'builds' ? 0 : -1"
       (click)="activeTab = 'builds'"
       >
       My Builds
     </button>
     <button
+      id="upgrade-plans-tab"
       class="tab-btn"
       role="tab"
       [class.active]="activeTab === 'upgrade-plans'"
       [attr.aria-selected]="activeTab === 'upgrade-plans'"
-      [attr.aria-controls]="'upgrade-plans-panel'"
+      [attr.aria-controls]="activeTab === 'upgrade-plans' ? 'upgrade-plans-panel' : null"
+      [attr.tabindex]="activeTab === 'upgrade-plans' ? 0 : -1"
       (click)="activeTab = 'upgrade-plans'"
       >
       Upgrade Plans
     </button>
     <button
+      id="optimizer-tab"
       class="tab-btn"
       role="tab"
       [class.active]="activeTab === 'optimizer'"
       [attr.aria-selected]="activeTab === 'optimizer'"
-      [attr.aria-controls]="'optimizer-panel'"
+      [attr.aria-controls]="activeTab === 'optimizer' ? 'optimizer-panel' : null"
+      [attr.tabindex]="activeTab === 'optimizer' ? 0 : -1"
       (click)="activeTab = 'optimizer'"
       >
       How Scoring Works
@@ -39,7 +45,7 @@
 
   <!-- Builds Tab -->
   @if (activeTab === 'builds') {
-    <div class="tab-content">
+    <div class="tab-content" id="builds-panel" role="tabpanel" aria-labelledby="builds-tab">
       <!-- Import Action Bar -->
       <div class="import-action-bar">
         <div class="import-uid-group">
@@ -72,12 +78,13 @@
                   </div>
                   <div class="uid-history-list">
                     @for (historyItem of uidHistory; track historyItem.uid) {
-                      <div
+                      <button
+                        type="button"
                         class="uid-history-item"
                         (click)="selectUidFromHistory(historyItem)"
                         >
                         [{{ historyItem.uid }}] - {{ historyItem.username }}
-                      </div>
+                      </button>
                     }
                   </div>
                 </div>
@@ -196,7 +203,7 @@
                       <span>☰</span>
                     </div>
                     <div class="info-content">
-                      <div class="agent-name-label" [style.font-size]="getAgentNameFontSize(build.name)">{{ build.name }}</div>
+                      <button type="button" class="agent-name-label card-hit" [style.font-size]="getAgentNameFontSize(build.name)">{{ build.name }}</button>
                       <div class="build-stats">
                         <div class="stat-badge">M{{ build.mindscapeLevel }}</div>
                       </div>
@@ -335,9 +342,9 @@
                           >
                           <div class="disc-header">
                             <div class="disc-header-left">
-                              <span class="disc-slot-number">{{
+                              <button type="button" class="disc-slot-number card-hit">{{
                                 formatDiscSlot(slot)
-                              }}</span>
+                              }}</button>
                               <button
                                 class="compare-btn-inline"
                                 (click)="openCompareModal(slot, $event)"
@@ -429,10 +436,10 @@
                           </button>
                         </div>
                       } @else {
-                        <div class="empty-disc-slot" (click)="openDiscPicker(slot)">
+                        <button type="button" class="empty-disc-slot" (click)="openDiscPicker(slot)">
                           <span class="slot-number">{{ formatDiscSlot(slot) }}</span>
                           <span class="slot-label">Empty</span>
-                        </div>
+                        </button>
                       }
                     </div>
                   }
@@ -495,13 +502,14 @@
                       </div>
                     </div>
                     <div class="wengine-list">
-                      <div class="wengine-list-item" (click)="onWEngineSelect('')">
+                      <button type="button" class="wengine-list-item" (click)="onWEngineSelect('')">
                         <span class="wengine-list-name">None</span>
-                      </div>
+                      </button>
                       @for (
                         engine of filteredWEngines(); track trackByWEngineId($index,
                         engine)) {
-                        <div
+                        <button
+                          type="button"
                           class="wengine-list-item"
                           [class.s-rank]="engine.rarity === 'S'"
                           [class.a-rank]="engine.rarity === 'A'"
@@ -536,7 +544,7 @@
                             [title]="engine.specialty"
                             loading="lazy"
                             />
-                        </div>
+                        </button>
                       }
                     </div>
                   </div>
@@ -1039,13 +1047,13 @@
 
                             <!-- Add Agent Modal -->
                             @if (showAddAgentModal) {
-                              <div
+                              <dialog
                                 class="modal-overlay"
+                                appModalDialog
+                                (dismissed)="closeAddAgentModal()"
                                 (click)="closeAddAgentModal()"
                                 animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
-                                role="dialog"
                                 aria-labelledby="add-agent-title"
-                                aria-modal="true"
                                 >
                                 <div class="modal-content" (click)="$event.stopPropagation()">
                                   <div class="modal-header">
@@ -1276,7 +1284,8 @@
                                     <!-- Agent Selection Grid -->
                                     <div class="agent-select-grid scrollable">
                                       @for (agent of filteredAgents(); track trackByAgentId($index, agent)) {
-                                        <div
+                                        <button
+                                          type="button"
                                           class="agent-select-card"
                                           [class.selected]="selectedAgentForAdd?.id === agent.id"
                                           [class.s-rank]="agent.rarity === 'S'"
@@ -1328,7 +1337,7 @@
                                               }
                                             </div>
                                           </div>
-                                        </div>
+                                        </button>
                                       }
                                     </div>
                                     <div class="modal-actions">
@@ -1345,19 +1354,19 @@
                                     </div>
                                   </div>
                                 </div>
-                              </div>
+                              </dialog>
                             }
 
                             <!-- Disc Picker Modal -->
                             @if (showDiscPicker) {
-                              <div
+                              <dialog
                                 class="modal-overlay"
                                 [class.modal-overlay-high-z]="showLoadoutsModal"
+                                appModalDialog
+                                (dismissed)="closeDiscPicker()"
                                 (click)="closeDiscPicker()"
                                 animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
-                                role="dialog"
                                 aria-labelledby="disc-picker-title"
-                                aria-modal="true"
                                 >
                                 <div
                                   class="modal-content disc-picker-modal"
@@ -1396,7 +1405,8 @@
                                       @for (
                                         discSet of filteredDiscSets(); track trackByDiscSetName($index,
                                         discSet)) {
-                                        <div
+                                        <button
+                                          type="button"
                                           class="disc-set-card"
                                           (click)="selectDiscSet(discSet)"
                                           >
@@ -1425,7 +1435,7 @@
                                               </div>
                                             }
                                           </div>
-                                        </div>
+                                        </button>
                                       }
                                     </div>
                                     @if (filteredDiscSets().length === 0) {
@@ -1436,21 +1446,26 @@
                                     }
                                   </div>
                                 </div>
-                              </div>
+                              </dialog>
                             }
 
                             <!-- Disc Stats Form Modal -->
                             @if (showDiscForm) {
-                              <div class="modal-overlay"
+                              <dialog
+                                class="modal-overlay"
                                 [class.modal-overlay-high-z]="showLoadoutsModal"
+                                appModalDialog
+                                (dismissed)="closeDiscForm()"
                                 (click)="closeDiscForm()"
-                                animate.enter="fx-fade-enter" animate.leave="fx-fade-leave">
+                                animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
+                                aria-labelledby="disc-form-title"
+                                >
                                 <div
                                   class="modal-content disc-form-modal"
                                   (click)="$event.stopPropagation()"
                                   >
                                   <div class="modal-header">
-                                    <h2>{{ isEditMode ? "Edit Disc Stats" : "Configure Disc Stats" }}</h2>
+                                    <h2 id="disc-form-title">{{ isEditMode ? "Edit Disc Stats" : "Configure Disc Stats" }}</h2>
                                     <button class="close-btn" (click)="closeDiscForm()">×</button>
                                   </div>
                                   <div class="modal-body">
@@ -1585,19 +1600,26 @@
                                     </div>
                                   </div>
                                 </div>
-                              </div>
+                              </dialog>
                             }
                             <!-- End Builds Tab -->
 
                             <!-- Compare Discs Modal -->
                             @if (showCompareModal) {
-                              <div class="modal-overlay" (click)="closeCompareModal()" animate.enter="fx-fade-enter" animate.leave="fx-fade-leave">
+                              <dialog
+                                class="modal-overlay"
+                                appModalDialog
+                                (dismissed)="closeCompareModal()"
+                                (click)="closeCompareModal()"
+                                animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
+                                aria-labelledby="compare-modal-title"
+                                >
                                 <div
                                   class="modal-content compare-modal-content"
                                   (click)="$event.stopPropagation()"
                                   >
                                   <div class="modal-header">
-                                    <h2>Compare Discs - {{ formatDiscSlot(compareDiscSlot!) }}</h2>
+                                    <h2 id="compare-modal-title">Compare Discs - {{ formatDiscSlot(compareDiscSlot!) }}</h2>
                                     <button class="close-btn" (click)="closeCompareModal()">×</button>
                                   </div>
                                   <div class="modal-body">
@@ -1799,7 +1821,7 @@
                                     </div>
                                   </div>
                                 </div>
-                              </div>
+                              </dialog>
                             }
 
                             <!-- Confirmation Dialog Modal -->
@@ -1862,10 +1884,13 @@
                               (closed)="closeInfoDialog()"
                             />
                             @if (showEnkaImportModal) {
-                              <div
+                              <dialog
                                 class="modal-overlay"
+                                appModalDialog
+                                (dismissed)="closeEnkaImportModal()"
                                 (click)="closeEnkaImportModal()"
                                 animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
+                                aria-labelledby="enka-import-title"
                                 >
                                 <div class="modal-content enka-import-modal" (click)="$event.stopPropagation()">
                                   <button
@@ -1875,7 +1900,7 @@
                                     >
                                     ×
                                   </button>
-                                  <h2>Import Agents from UID</h2>
+                                  <h2 id="enka-import-title">Import Agents from UID</h2>
                                   <div class="modal-body">
                                     <p class="modal-description">
                                       Enter your ZZZ UID to import your showcase agents.
@@ -1942,32 +1967,32 @@
                                       </button>
                                     </div>
                                   </div>
-                                </div>
+                                </dialog>
                               }
 
                               <!-- Upgrade Plans Tab -->
                               @if (activeTab === 'upgrade-plans') {
-                                <div class="tab-content">
+                                <div class="tab-content" id="upgrade-plans-panel" role="tabpanel" aria-labelledby="upgrade-plans-tab">
                                   <app-upgrade-plans></app-upgrade-plans>
                                 </div>
                               }
 
                               <!-- Optimizer Tab -->
                               @if (activeTab === 'optimizer') {
-                                <div class="tab-content optimizer-tab">
+                                <div class="tab-content optimizer-tab" id="optimizer-panel" role="tabpanel" aria-labelledby="optimizer-tab" tabindex="0">
                                   <app-optimizer></app-optimizer>
                                 </div>
                               }
 
                               <!-- Share Image Modal -->
                               @if (showShareModal) {
-                                <div
+                                <dialog
                                   class="modal-overlay"
+                                  appModalDialog
+                                  (dismissed)="closeShareModal()"
                                   (click)="closeShareModal()"
                                   animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
-                                  role="dialog"
                                   aria-labelledby="share-modal-title"
-                                  aria-modal="true"
                                   >
                                   <div class="modal-content share-modal-content" (click)="$event.stopPropagation()">
                                     <div class="modal-header">
@@ -2227,7 +2252,7 @@
                                       </div>
                                     </div>
                                   </div>
-                                </div>
+                                </dialog>
                               }
 
                               <!-- Disc Loadouts Modal -->
@@ -2324,7 +2349,7 @@
                                                   <div class="loadout-disc-preview">
                                                     <div class="disc-header">
                                                       <div class="disc-header-left">
-                                                        <span class="disc-slot-number">{{ formatDiscSlot(slot) }}</span>
+                                                        <button type="button" class="disc-slot-number card-hit">{{ formatDiscSlot(slot) }}</button>
                                                       </div>
                                                       <div class="disc-header-right">
                                                         @if (newLoadoutDiscScores()[slot]; as discScore) {
@@ -2376,7 +2401,7 @@
                                                   </div>
                                                 } @else {
                                                   <div class="empty-loadout-slot-content">
-                                                    <span class="slot-number">{{ formatDiscSlot(slot) }}</span>
+                                                    <button type="button" class="slot-number card-hit">{{ formatDiscSlot(slot) }}</button>
                                                     <span class="slot-action">Click to Select</span>
                                                   </div>
                                                 }
@@ -2420,7 +2445,7 @@
                                                 title="Click to preview loadout"
                                                 >
                                                 <div class="loadout-card-header">
-                                                  <h4 class="loadout-name">{{ loadout.name }}</h4>
+                                                  <h4 class="loadout-name"><button type="button" class="card-hit">{{ loadout.name }}</button></h4>
                                                   <div class="loadout-actions">
                                                     <button class="btn-delete-loadout" (click)="deleteLoadout(loadout); $event.stopPropagation()" title="Delete loadout">
                                                       ×

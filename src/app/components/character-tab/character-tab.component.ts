@@ -418,10 +418,9 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   private readonly MAX_UID_HISTORY = 10;
 
   private destroy$ = new Subject<void>();
-  private previouslyFocusedElement: HTMLElement | null = null;
   private artistCreditChange$ = new Subject<void>();
 
-  // Deferred callbacks (scroll-into-view, focus, share image, flag resets, modal
+  // Deferred callbacks (scroll-into-view, share image, flag resets, modal
   // closes). Tracked so they can be cancelled on destroy - they capture element
   // refs and state and would otherwise run against a torn-down view if the user
   // navigates away first.
@@ -718,26 +717,16 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // The dialog is a native modal <dialog>: showModal() moves focus to its first control and close() returns it to
+  // the opener (slice 4.8a step 4)
   openAddAgentModal() {
-    this.previouslyFocusedElement = document.activeElement as HTMLElement;
     this.showAddAgentModal = true;
     this.selectedAgentForAdd = null;
-    // Focus first interactive element after modal renders
-    // The selector only matches button, input and select elements; ?. below handles no match
-    this.deferDom(() => {
-      const firstFocusable = document.querySelector(
-        '.modal-content button, .modal-content input, .modal-content select',
-      ) as HTMLElement;
-      firstFocusable?.focus();
-    }, 100);
   }
 
   closeAddAgentModal() {
     this.showAddAgentModal = false;
     this.selectedAgentForAdd = null;
-    // Restore focus to previously focused element
-    this.previouslyFocusedElement?.focus();
-    this.previouslyFocusedElement = null;
   }
 
   acknowledgeAssumptions() {
@@ -2894,14 +2883,33 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.cdr.markForCheck();
   }
 
+  // The tab list follows the WAI-ARIA tabs pattern with manual activation (MOB-17, slice 4.8a step 7): arrow keys,
+  // Home and End move focus between the tabs without switching, because a switch renders the whole panel; Enter or
+  // Space switches through the button's own click. A key with a modifier is left to the browser (Alt+Left is Back).
+  onTabListKeydown(event: KeyboardEvent) {
+    if (!(event.currentTarget instanceof HTMLElement) || event.altKey || event.ctrlKey || event.metaKey) return;
+    const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
+    const current = tabs.findIndex((tab) => tab === event.target);
+    if (current < 0) return;
+    const last = tabs.length - 1;
+    const targets: Record<string, number> = {
+      ArrowRight: current === last ? 0 : current + 1,
+      ArrowLeft: current === 0 ? last : current - 1,
+      Home: 0,
+      End: last,
+    };
+    const next = targets[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].focus();
+  }
+
   // Escape closes the first open entry of this list, so the order is the priority when several are open
   // (CC-48: replaces an else-if chain; same order). Modals that are native <dialog>s (slice 4.8a step 4: the
-  // confirm dialog) close themselves on Esc and are not in it.
+  // confirm, Enka import, share, Add Agent, disc picker, disc form and Compare dialogs) close themselves on Esc and
+  // are not in it. Loadouts stays a div (its toasts would sit under a native dialog).
   private readonly escapeClosers: readonly (readonly [isOpen: () => boolean, close: () => void])[] = [
-    [() => this.showAddAgentModal, () => this.closeAddAgentModal()],
-    [() => this.showCompareModal, () => this.closeCompareModal()],
-    [() => this.showDiscPicker, () => this.closeDiscPicker()],
-    [() => this.showDiscForm, () => this.closeDiscForm()],
+    [() => this.showLoadoutsModal, () => this.closeLoadoutsModal()],
     [
       () => this.showWEnginePicker,
       () => {
@@ -2915,10 +2923,20 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   // control (so Enter on Cancel cancels). Calling preventDefault on such an Esc would keep the dialog open.
   handleKeyboardEvent(event: KeyboardEvent) {
     const fromDialog = event.target instanceof Element && event.target.closest('dialog') !== null;
-    if (event.key === 'Escape' && !fromDialog) {
+    // While a native dialog is open the browser's Esc closes that dialog alone, even when focus has fallen to the
+    // body; the list must not also close what lies under it (Loadouts, the W-Engine picker). A held Esc's repeats
+    // are ignored for the same reason: the first one may have closed a dialog, and the next must not close Loadouts.
+    if (event.key === 'Escape' && !event.repeat && !fromDialog && !document.querySelector('dialog[open]')) {
       this.closeTopEntryOnEscape(event);
     }
-    if (event.key === 'Enter' && !event.shiftKey && !(fromDialog && CharacterTabComponent.actsOnEnter(event.target))) {
+    // A held key repeats: the first Enter can click a button that opens the disc form, and a repeat must not then
+    // save it unseen (slice 4.8a step 5, where the disc set and disc cards became buttons)
+    if (
+      event.key === 'Enter' &&
+      !event.shiftKey &&
+      !event.repeat &&
+      !(fromDialog && CharacterTabComponent.actsOnEnter(event.target))
+    ) {
       this.confirmOnEnter(event);
     }
   }

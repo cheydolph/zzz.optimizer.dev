@@ -5285,3 +5285,72 @@
     display: none;
   }
 }
+
+/* MOB-01 (slice 4.8a step 5): clickable cards that are now native buttons. :where() keeps these selectors at zero
+   specificity (Angular puts its scoping attribute inside the :where()), so every class rule above still wins. They
+   only replace the UA button defaults that Tailwind preflight leaves with what the former div or span had: inherited
+   text properties, the inherited cursor, the div's stretch alignment, and block display at full width (a button's
+   auto width is fit-content). Font family, weight and letter-spacing need nothing: the base layer sets the same
+   values on * and on button. The card-hit buttons take the font of the element around them. */
+:where(button.uid-history-item),
+:where(button.empty-disc-slot),
+:where(button.wengine-list-item),
+:where(button.agent-select-card),
+:where(button.disc-set-card),
+:where(button.card-hit) {
+  cursor: inherit;
+  text-align: inherit;
+  text-indent: inherit;
+  text-shadow: inherit;
+  text-transform: inherit;
+  word-spacing: inherit;
+  align-items: normal;
+}
+:where(button.card-hit) {
+  font: inherit;
+  letter-spacing: inherit;
+}
+:where(button.uid-history-item),
+:where(button.disc-set-card) {
+  display: block;
+}
+:where(button.uid-history-item),
+:where(button.empty-disc-slot),
+:where(button.wengine-list-item),
+:where(button.agent-select-card),
+:where(button.disc-set-card),
+:where(button.agent-name-label),
+:where(button.slot-number) {
+  width: 100%;
+}
+
+/* Keyboard focus (slice 4.8a, MOB-19): these controls drop the outline in their :focus rules,
+   which outrank the global *:focus-visible ring, so the ring is restored here for keyboard focus. */
+.plan-select:focus-visible,
+.search-input:focus-visible,
+.filter-select:focus-visible,
+.substat-type-select:focus-visible,
+.substat-value-input:focus-visible,
+.filter-input:focus-visible,
+.agent-search-input:focus-visible,
+.form-control:focus-visible,
+.artist-credit-input:focus-visible,
+.hex-input:focus-visible,
+.loadout-name-input:focus-visible,
+.color-swatch:focus-visible {
+  outline: 2px solid #f4b942;
+  outline-offset: 2px;
+}
+
+/* Hover-only buttons stay reachable by keyboard (slice 4.8a, MOB-04): shown while focus is inside the card */
+.build-card:has(:focus-visible) .delete-btn,
+.disc-slot:has(:focus-visible) .unequip-btn {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  /* The delete button sits 2px below the top of a clipped card here */
+  .builds-grid .build-card .delete-btn:focus-visible {
+    outline-offset: 0;
+  }
+}

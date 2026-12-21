@@ -919,3 +919,38 @@ dialog.modal-overlay:not([open]) {
     font-size: 1.2em;
   }
 }
+
+/* MOB-01 (slice 4.8a step 5): clickable cards that are now native buttons. :where() keeps these selectors at zero
+   specificity (Angular puts its scoping attribute inside the :where()), so every class rule above still wins. They
+   only replace the UA button defaults that Tailwind preflight leaves (see character-tab.component.css). */
+:where(button.main-stat-item),
+:where(button.card-hit) {
+  cursor: inherit;
+  text-align: inherit;
+  text-indent: inherit;
+  text-shadow: inherit;
+  text-transform: inherit;
+  word-spacing: inherit;
+}
+:where(button.card-hit) {
+  font: inherit;
+  letter-spacing: inherit;
+}
+:where(button.plan-name) {
+  display: block;
+}
+:where(button.main-stat-item),
+:where(button.plan-name) {
+  width: 100%;
+}
+
+/* Keyboard focus (slice 4.8a, MOB-19): these controls drop the outline in their :focus rules,
+   which outrank the global *:focus-visible ring, so the ring is restored here for keyboard focus. */
+.form-input:focus-visible,
+.form-select:focus-visible,
+.form-textarea:focus-visible,
+.substat-select:focus-visible,
+.breakpoint-input:focus-visible {
+  outline: 2px solid #f4b942;
+  outline-offset: 2px;
+}
