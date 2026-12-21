@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { SPECIAL_ELEMENT_ICON_FILES } from '../constants/special-element-icons';
 import { Element, RawAgent, Specialty } from '../models/agent.model';
 
 /**
@@ -25,8 +26,8 @@ export class DataMappingService {
    * Map raw game type codes to Specialty types
    * 1 = Attack, 2 = Stun, 3 = Anomaly, 4 = Support, 5 = Defense, 6 = Rupture, 7 = Armorer
    *
-   * NOTE: 7 is an ASSUMED id for Armorer (Claret). The real game code is unknown
-   * until Claret releases - verify and correct if it differs.
+   * 7 = Armorer is confirmed: both released Armorers (Claret and Sunbringer)
+   * carry specialty id 7 in agents.json.
    */
   readonly specialtyMap: { [key: number]: Specialty } = {
     1: 'Attack',
@@ -109,19 +110,12 @@ export class DataMappingService {
 
   /**
    * Get element icon path
-   * Can accept a special element icon name (Frost, AuricInk, HonedEdge) or standard element
+   * Can accept a special element icon name (Frost, AuricInk, HonedEdge, GenesisFlare) or standard element
    */
   getElementIconPath(element: Element | string): string {
-    // Special element icons
-    const specialIconMap: { [key: string]: string } = {
-      Frost: 'IconFrost.webp',
-      AuricInk: 'IconAuricInk.webp',
-      HonedEdge: 'IconHonedEdge.webp',
-    };
-
     // Check if it's a special element
-    if (typeof element === 'string' && specialIconMap[element]) {
-      return `assets/data/images/elements/${specialIconMap[element]}`;
+    if (typeof element === 'string' && SPECIAL_ELEMENT_ICON_FILES[element]) {
+      return `assets/data/images/elements/${SPECIAL_ELEMENT_ICON_FILES[element]}`;
     }
 
     // Standard element icons

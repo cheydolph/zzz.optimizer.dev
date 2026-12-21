@@ -69,3 +69,6 @@ nul
 
 # Encode comparison samples (build-scripts/compress-wengine-videos.js)
 /src/assets/data/images/wengine-samples/
+
+# Cloudflare Wrangler local state (created by npx wrangler deploy)
+.wrangler/

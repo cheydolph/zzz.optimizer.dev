@@ -64,17 +64,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -496,7 +496,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -518,7 +518,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.6,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -578,7 +578,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -599,12 +599,12 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 99.9,
-          "damageScore": 65.3,
+          "statEfficiencyScore": 98.2,
+          "damageScore": 64.5,
           "damageEstimate": {
-            "directDamage": 9157,
-            "dazeContribution": 1.4,
-            "totalDamage": 9157,
+            "directDamage": 8689,
+            "dazeContribution": 1.68,
+            "totalDamage": 8689,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -652,17 +652,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -1084,7 +1084,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -1166,7 +1166,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -1188,11 +1188,11 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 68.1,
+          "damageScore": 67,
           "damageEstimate": {
-            "directDamage": 10873,
-            "dazeContribution": 1.4,
-            "totalDamage": 10873,
+            "directDamage": 10184,
+            "dazeContribution": 1.68,
+            "totalDamage": 10184,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -1242,17 +1242,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -1674,7 +1674,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -1756,7 +1756,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -1778,11 +1778,11 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 68.1,
+          "damageScore": 67,
           "damageEstimate": {
-            "directDamage": 10873,
-            "dazeContribution": 1.4,
-            "totalDamage": 10873,
+            "directDamage": 10184,
+            "dazeContribution": 1.68,
+            "totalDamage": 10184,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -1832,17 +1832,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -2264,7 +2264,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -2346,7 +2346,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -2368,11 +2368,11 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 68.1,
+          "damageScore": 67,
           "damageEstimate": {
-            "directDamage": 10873,
-            "dazeContribution": 1.4,
-            "totalDamage": 10873,
+            "directDamage": 10184,
+            "dazeContribution": 1.68,
+            "totalDamage": 10184,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -2422,17 +2422,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -2854,7 +2854,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -2936,7 +2936,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -2958,11 +2958,11 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 68.1,
+          "damageScore": 67,
           "damageEstimate": {
-            "directDamage": 10873,
-            "dazeContribution": 1.4,
-            "totalDamage": 10873,
+            "directDamage": 10184,
+            "dazeContribution": 1.68,
+            "totalDamage": 10184,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -3012,17 +3012,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -3444,7 +3444,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -3526,7 +3526,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -3548,11 +3548,11 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 68.1,
+          "damageScore": 67,
           "damageEstimate": {
-            "directDamage": 10873,
-            "dazeContribution": 1.4,
-            "totalDamage": 10873,
+            "directDamage": 10184,
+            "dazeContribution": 1.68,
+            "totalDamage": 10184,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -3602,17 +3602,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -4034,7 +4034,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -4116,7 +4116,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -4138,11 +4138,11 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 68.1,
+          "damageScore": 67,
           "damageEstimate": {
-            "directDamage": 10873,
-            "dazeContribution": 1.4,
-            "totalDamage": 10873,
+            "directDamage": 10184,
+            "dazeContribution": 1.68,
+            "totalDamage": 10184,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -4192,17 +4192,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -4624,7 +4624,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -4646,7 +4646,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.6,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -4706,7 +4706,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -4727,12 +4727,12 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 99.9,
-          "damageScore": 65.3,
+          "statEfficiencyScore": 98.2,
+          "damageScore": 64.5,
           "damageEstimate": {
-            "directDamage": 9157,
-            "dazeContribution": 1.4,
-            "totalDamage": 9157,
+            "directDamage": 8689,
+            "dazeContribution": 1.68,
+            "totalDamage": 8689,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -4780,17 +4780,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -5266,7 +5266,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -5293,7 +5293,7 @@
         }
       },
       "compositeScore": {
-        "score": 66,
+        "score": 65.9,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -5353,7 +5353,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -5380,11 +5380,11 @@
           },
           "discQualityScore": 61.7,
           "statEfficiencyScore": 87.2,
-          "damageScore": 65.3,
+          "damageScore": 64.5,
           "damageEstimate": {
-            "directDamage": 9157,
-            "dazeContribution": 1.4,
-            "totalDamage": 9157,
+            "directDamage": 8689,
+            "dazeContribution": 1.68,
+            "totalDamage": 8689,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -5440,17 +5440,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -5872,7 +5872,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -5894,7 +5894,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.6,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -5954,7 +5954,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -5975,12 +5975,12 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 99.9,
-          "damageScore": 65.3,
+          "statEfficiencyScore": 98.2,
+          "damageScore": 64.5,
           "damageEstimate": {
-            "directDamage": 9157,
-            "dazeContribution": 1.4,
-            "totalDamage": 9157,
+            "directDamage": 8689,
+            "dazeContribution": 1.68,
+            "totalDamage": 8689,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -6028,17 +6028,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -6460,7 +6460,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -6542,7 +6542,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -6564,11 +6564,11 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 68.1,
+          "damageScore": 67,
           "damageEstimate": {
-            "directDamage": 10873,
-            "dazeContribution": 1.4,
-            "totalDamage": 10873,
+            "directDamage": 10184,
+            "dazeContribution": 1.68,
+            "totalDamage": 10184,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -6618,17 +6618,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -7050,7 +7050,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -7132,7 +7132,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -7154,11 +7154,11 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 68.1,
+          "damageScore": 67,
           "damageEstimate": {
-            "directDamage": 10873,
-            "dazeContribution": 1.4,
-            "totalDamage": 10873,
+            "directDamage": 10184,
+            "dazeContribution": 1.68,
+            "totalDamage": 10184,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -7208,17 +7208,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -7640,7 +7640,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -7662,7 +7662,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.8,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -7722,7 +7722,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -7743,12 +7743,12 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 100,
-          "damageScore": 65.8,
+          "statEfficiencyScore": 99.4,
+          "damageScore": 65,
           "damageEstimate": {
-            "directDamage": 9500,
-            "dazeContribution": 1.4,
-            "totalDamage": 9500,
+            "directDamage": 8988,
+            "dazeContribution": 1.68,
+            "totalDamage": 8988,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -7798,17 +7798,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -8230,7 +8230,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -8252,7 +8252,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.8,
+        "score": 79.7,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -8312,7 +8312,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -8334,11 +8334,11 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 63.4,
+          "damageScore": 62.6,
           "damageEstimate": {
-            "directDamage": 8060,
-            "dazeContribution": 1.4,
-            "totalDamage": 8060,
+            "directDamage": 7550,
+            "dazeContribution": 1.68,
+            "totalDamage": 7550,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -8398,7 +8398,7 @@
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -8937,7 +8937,7 @@
           "damageScore": 65.5,
           "damageEstimate": {
             "directDamage": 9324,
-            "dazeContribution": 1.4,
+            "dazeContribution": 1.68,
             "totalDamage": 9324,
             "damageType": "daze"
           },
@@ -8996,17 +8996,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 73,
-        "critDmg": 104.4,
+        "critDmg": 88.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -9370,16 +9370,16 @@
         }
       },
       "buildScore": {
-        "score": 107.1,
+        "score": 0,
         "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+          "grade": "F",
+          "breakpointsMetPercentage": 0,
+          "color": "#6B1F00",
+          "description": "Unoptimized - Needs complete rework"
         },
         "breakdown": {
           "totalBreakpoints": 7,
-          "metBreakpoints": 7.5,
+          "metBreakpoints": 7.3500000000000005,
           "statDetails": [
             {
               "stat": "hp",
@@ -9428,11 +9428,11 @@
             },
             {
               "stat": "critDmg",
-              "current": 104.4,
+              "current": 88.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
-              "metOptimal": true,
+              "metOptimal": false,
               "isPriority": true
             },
             {
@@ -9445,23 +9445,28 @@
               "isPriority": false
             }
           ],
-          "penaltyMultiplier": 1,
-          "penalties": []
+          "penaltyMultiplier": 0,
+          "penalties": [
+            {
+              "stat": "critDmg",
+              "penalty": 100
+            }
+          ]
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 74.4,
         "rating": {
-          "grade": "SS",
-          "breakpointsMetPercentage": 79,
-          "color": "#FF8C42",
-          "description": "Excellent - Outstanding build with great discs"
+          "grade": "S",
+          "breakpointsMetPercentage": 73,
+          "color": "#FFD93D",
+          "description": "Very Good - Strong build with pretty good discs"
         },
         "breakdown": {
-          "breakpointScore": 107.1,
+          "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 7,
-            "metBreakpoints": 7.5,
+            "metBreakpoints": 7.3500000000000005,
             "statDetails": [
               {
                 "stat": "hp",
@@ -9510,11 +9515,11 @@
               },
               {
                 "stat": "critDmg",
-                "current": 104.4,
+                "current": 88.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
-                "metOptimal": true,
+                "metOptimal": false,
                 "isPriority": true
               },
               {
@@ -9527,16 +9532,21 @@
                 "isPriority": false
               }
             ],
-            "penaltyMultiplier": 1,
-            "penalties": []
+            "penaltyMultiplier": 0,
+            "penalties": [
+              {
+                "stat": "critDmg",
+                "penalty": 100
+              }
+            ]
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 100,
-          "damageScore": 66.7,
+          "statEfficiencyScore": 99.2,
+          "damageScore": 65.5,
           "damageEstimate": {
-            "directDamage": 10012,
-            "dazeContribution": 1.4,
-            "totalDamage": 10012,
+            "directDamage": 9324,
+            "dazeContribution": 1.68,
+            "totalDamage": 9324,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -9566,6 +9576,14 @@
           "message": "Upgrade Drive 4 (rated C) - Substat Suggestion: CRIT DMG"
         },
         {
+          "priority": "medium",
+          "category": "stat",
+          "message": "CRIT DMG is 88% (optimal: 90%) - 2% to go",
+          "stat": "critDmg",
+          "currentValue": 88.4,
+          "targetValue": 90
+        },
+        {
           "priority": "low",
           "category": "disc",
           "message": "Drive 2 needs improvement (rated B) - Substat Suggestion: CRIT DMG"
@@ -9586,17 +9604,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 49,
-        "critDmg": 104.4,
+        "critDmg": 88.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1690
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -9960,16 +9978,16 @@
         }
       },
       "buildScore": {
-        "score": 107.1,
+        "score": 0,
         "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+          "grade": "F",
+          "breakpointsMetPercentage": 0,
+          "color": "#6B1F00",
+          "description": "Unoptimized - Needs complete rework"
         },
         "breakdown": {
           "totalBreakpoints": 7,
-          "metBreakpoints": 7.5,
+          "metBreakpoints": 7.3500000000000005,
           "statDetails": [
             {
               "stat": "hp",
@@ -10018,11 +10036,11 @@
             },
             {
               "stat": "critDmg",
-              "current": 104.4,
+              "current": 88.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
-              "metOptimal": true,
+              "metOptimal": false,
               "isPriority": true
             },
             {
@@ -10035,23 +10053,28 @@
               "isPriority": false
             }
           ],
-          "penaltyMultiplier": 1,
-          "penalties": []
+          "penaltyMultiplier": 0,
+          "penalties": [
+            {
+              "stat": "critDmg",
+              "penalty": 100
+            }
+          ]
         }
       },
       "compositeScore": {
-        "score": 79.3,
+        "score": 73.3,
         "rating": {
-          "grade": "SS",
-          "breakpointsMetPercentage": 79,
-          "color": "#FF8C42",
-          "description": "Excellent - Outstanding build with great discs"
+          "grade": "S",
+          "breakpointsMetPercentage": 73,
+          "color": "#FFD93D",
+          "description": "Very Good - Strong build with pretty good discs"
         },
         "breakdown": {
-          "breakpointScore": 107.1,
+          "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 7,
-            "metBreakpoints": 7.5,
+            "metBreakpoints": 7.3500000000000005,
             "statDetails": [
               {
                 "stat": "hp",
@@ -10100,11 +10123,11 @@
               },
               {
                 "stat": "critDmg",
-                "current": 104.4,
+                "current": 88.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
-                "metOptimal": true,
+                "metOptimal": false,
                 "isPriority": true
               },
               {
@@ -10117,16 +10140,21 @@
                 "isPriority": false
               }
             ],
-            "penaltyMultiplier": 1,
-            "penalties": []
+            "penaltyMultiplier": 0,
+            "penalties": [
+              {
+                "stat": "critDmg",
+                "penalty": 100
+              }
+            ]
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 96.8,
-          "damageScore": 63.6,
+          "statEfficiencyScore": 92.6,
+          "damageScore": 62.8,
           "damageEstimate": {
-            "directDamage": 8155,
-            "dazeContribution": 1.4,
-            "totalDamage": 8155,
+            "directDamage": 7704,
+            "dazeContribution": 1.68,
+            "totalDamage": 7704,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -10156,6 +10184,14 @@
           "message": "Upgrade Drive 4 (rated C) - Substat Suggestion: CRIT DMG"
         },
         {
+          "priority": "medium",
+          "category": "stat",
+          "message": "CRIT DMG is 88% (optimal: 90%) - 2% to go",
+          "stat": "critDmg",
+          "currentValue": 88.4,
+          "targetValue": 90
+        },
+        {
           "priority": "low",
           "category": "disc",
           "message": "Drive 2 needs improvement (rated B) - Substat Suggestion: CRIT DMG"
@@ -10176,17 +10212,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1520
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -10608,7 +10644,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -10630,7 +10666,7 @@
         }
       },
       "compositeScore": {
-        "score": 78.2,
+        "score": 77.9,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -10690,7 +10726,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -10711,12 +10747,12 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 91.5,
-          "damageScore": 58.1,
+          "statEfficiencyScore": 89.7,
+          "damageScore": 57.7,
           "damageEstimate": {
-            "directDamage": 4852,
-            "dazeContribution": 1.37,
-            "totalDamage": 4852,
+            "directDamage": 4604,
+            "dazeContribution": 1.65,
+            "totalDamage": 4604,
             "damageType": "daze"
           },
           "wEngineContribution": {},
@@ -10766,17 +10802,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1758
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -11198,7 +11234,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -11220,7 +11256,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.8,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -11280,7 +11316,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -11301,12 +11337,12 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 100,
-          "damageScore": 66.5,
+          "statEfficiencyScore": 99.4,
+          "damageScore": 65.7,
           "damageEstimate": {
-            "directDamage": 9926,
-            "dazeContribution": 1.37,
-            "totalDamage": 9926,
+            "directDamage": 9419,
+            "dazeContribution": 1.65,
+            "totalDamage": 9419,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -11359,17 +11395,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 41,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 185,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.9,
-        "energyRegenPercent": 60,
+        "energyRegen": 2.2,
+        "energyRegenPercent": 80,
         "sheerForce": 1712
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -11785,7 +11821,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -11807,7 +11843,7 @@
         }
       },
       "compositeScore": {
-        "score": 66.8,
+        "score": 66.5,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -11867,7 +11903,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -11888,12 +11924,12 @@
             "penalties": []
           },
           "discQualityScore": 58.3,
-          "statEfficiencyScore": 92.5,
-          "damageScore": 62.4,
+          "statEfficiencyScore": 90.7,
+          "damageScore": 61.9,
           "damageEstimate": {
-            "directDamage": 7448,
-            "dazeContribution": 1.37,
-            "totalDamage": 7448,
+            "directDamage": 7125,
+            "dazeContribution": 1.65,
+            "totalDamage": 7125,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -11941,17 +11977,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 41,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1846
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -12373,7 +12409,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -12395,7 +12431,7 @@
         }
       },
       "compositeScore": {
-        "score": 68.3,
+        "score": 68,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -12455,7 +12491,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -12476,12 +12512,12 @@
             "penalties": []
           },
           "discQualityScore": 60,
-          "statEfficiencyScore": 98.4,
-          "damageScore": 64,
+          "statEfficiencyScore": 96.6,
+          "damageScore": 63.4,
           "damageEstimate": {
-            "directDamage": 8374,
-            "dazeContribution": 1.37,
-            "totalDamage": 8374,
+            "directDamage": 8010,
+            "dazeContribution": 1.65,
+            "totalDamage": 8010,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -12966,17 +13002,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 55.4,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1712
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -13398,7 +13434,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -13463,17 +13499,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 45,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1708
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -13889,7 +13925,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -13949,17 +13985,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
         "sheerForce": 1725
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -14393,7 +14429,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -14415,7 +14451,7 @@
         }
       },
       "compositeScore": {
-        "score": 80.7,
+        "score": 80.4,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -14475,7 +14511,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -14496,12 +14532,12 @@
             "penalties": []
           },
           "discQualityScore": 76.7,
-          "statEfficiencyScore": 97.5,
-          "damageScore": 65.3,
+          "statEfficiencyScore": 95.8,
+          "damageScore": 64.5,
           "damageEstimate": {
-            "directDamage": 9157,
-            "dazeContribution": 1.4,
-            "totalDamage": 9157,
+            "directDamage": 8689,
+            "dazeContribution": 1.68,
+            "totalDamage": 8689,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -14535,31 +14571,31 @@
         }
       ]
     },
-    "wengine-14114-r1": {
+    "wengine-12009-r1": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2657,
+        "atk": 2235,
         "atkpercent": 15,
         "def": 1180,
         "defpercent": 24,
-        "impact": 185,
-        "impactpercent": 36,
+        "impact": 173,
+        "impactpercent": 27,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1756
+        "energyRegen": 1.9,
+        "energyRegenPercent": 60,
+        "sheerForce": 1684
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -14945,7 +14981,7 @@
             },
             {
               "stat": "atk",
-              "current": 2657,
+              "current": 2235,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -14963,7 +14999,7 @@
             },
             {
               "stat": "impact",
-              "current": 185,
+              "current": 173,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -14981,7 +15017,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -15003,7 +15039,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.1,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -15027,7 +15063,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2828,
+                "current": 2353.75,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -15045,7 +15081,7 @@
               },
               {
                 "stat": "impact",
-                "current": 189.5,
+                "current": 173,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -15063,7 +15099,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -15084,17 +15120,17 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 100,
-          "damageScore": 66.4,
+          "statEfficiencyScore": 95.9,
+          "damageScore": 62.4,
           "damageEstimate": {
-            "directDamage": 9847,
-            "dazeContribution": 1.41,
-            "totalDamage": 9847,
+            "directDamage": 7455,
+            "dazeContribution": 1.67,
+            "totalDamage": 7455,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 171,
-            "impact": 4.5
+            "atk": 118.75,
+            "energyRegen": 10
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -15123,31 +15159,31 @@
         }
       ]
     },
-    "wengine-14114-r2": {
+    "wengine-12009-r2": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2657,
+        "atk": 2235,
         "atkpercent": 15,
         "def": 1180,
         "defpercent": 24,
-        "impact": 185,
-        "impactpercent": 36,
+        "impact": 174,
+        "impactpercent": 28,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1756
+        "energyRegen": 1.9,
+        "energyRegenPercent": 60,
+        "sheerForce": 1684
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -15533,7 +15569,7 @@
             },
             {
               "stat": "atk",
-              "current": 2657,
+              "current": 2235,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -15551,7 +15587,7 @@
             },
             {
               "stat": "impact",
-              "current": 185,
+              "current": 174,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -15569,7 +15605,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -15591,7 +15627,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.1,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -15615,7 +15651,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2828,
+                "current": 2353.75,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -15633,7 +15669,7 @@
               },
               {
                 "stat": "impact",
-                "current": 189.5,
+                "current": 174,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -15651,7 +15687,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -15672,17 +15708,17 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 100,
-          "damageScore": 66.4,
+          "statEfficiencyScore": 95.9,
+          "damageScore": 62.4,
           "damageEstimate": {
-            "directDamage": 9847,
-            "dazeContribution": 1.41,
-            "totalDamage": 9847,
+            "directDamage": 7455,
+            "dazeContribution": 1.67,
+            "totalDamage": 7455,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 171,
-            "impact": 4.5
+            "atk": 118.75,
+            "energyRegen": 10
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -15711,31 +15747,31 @@
         }
       ]
     },
-    "wengine-14114-r3": {
+    "wengine-12009-r3": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2657,
+        "atk": 2235,
         "atkpercent": 15,
         "def": 1180,
         "defpercent": 24,
-        "impact": 185,
-        "impactpercent": 36,
+        "impact": 175,
+        "impactpercent": 29,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1756
+        "energyRegen": 1.9,
+        "energyRegenPercent": 60,
+        "sheerForce": 1684
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -16121,7 +16157,7 @@
             },
             {
               "stat": "atk",
-              "current": 2657,
+              "current": 2235,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -16139,7 +16175,7 @@
             },
             {
               "stat": "impact",
-              "current": 185,
+              "current": 175,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -16157,7 +16193,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -16179,7 +16215,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.1,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -16203,7 +16239,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2828,
+                "current": 2353.75,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -16221,7 +16257,7 @@
               },
               {
                 "stat": "impact",
-                "current": 189.5,
+                "current": 175,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -16239,7 +16275,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -16260,17 +16296,17 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 100,
-          "damageScore": 66.4,
+          "statEfficiencyScore": 95.9,
+          "damageScore": 62.4,
           "damageEstimate": {
-            "directDamage": 9847,
-            "dazeContribution": 1.41,
-            "totalDamage": 9847,
+            "directDamage": 7455,
+            "dazeContribution": 1.67,
+            "totalDamage": 7455,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 171,
-            "impact": 4.5
+            "atk": 118.75,
+            "energyRegen": 10
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -16299,31 +16335,31 @@
         }
       ]
     },
-    "wengine-14114-r4": {
+    "wengine-12009-r4": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2657,
+        "atk": 2235,
         "atkpercent": 15,
         "def": 1180,
         "defpercent": 24,
-        "impact": 185,
-        "impactpercent": 36,
+        "impact": 177,
+        "impactpercent": 30,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1756
+        "energyRegen": 1.9,
+        "energyRegenPercent": 60,
+        "sheerForce": 1684
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -16709,7 +16745,7 @@
             },
             {
               "stat": "atk",
-              "current": 2657,
+              "current": 2235,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -16727,7 +16763,7 @@
             },
             {
               "stat": "impact",
-              "current": 185,
+              "current": 177,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -16745,7 +16781,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -16767,7 +16803,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.1,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -16791,7 +16827,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2828,
+                "current": 2353.75,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -16809,7 +16845,7 @@
               },
               {
                 "stat": "impact",
-                "current": 189.5,
+                "current": 177,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -16827,7 +16863,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -16848,17 +16884,17 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 100,
-          "damageScore": 66.4,
+          "statEfficiencyScore": 95.9,
+          "damageScore": 62.4,
           "damageEstimate": {
-            "directDamage": 9847,
-            "dazeContribution": 1.41,
-            "totalDamage": 9847,
+            "directDamage": 7455,
+            "dazeContribution": 1.67,
+            "totalDamage": 7455,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 171,
-            "impact": 4.5
+            "atk": 118.75,
+            "energyRegen": 10
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -16887,31 +16923,31 @@
         }
       ]
     },
-    "wengine-14114-r5": {
+    "wengine-12009-r5": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2657,
+        "atk": 2235,
         "atkpercent": 15,
         "def": 1180,
         "defpercent": 24,
-        "impact": 185,
-        "impactpercent": 36,
+        "impact": 178,
+        "impactpercent": 31,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 53,
-        "critDmg": 124.4,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1756
+        "energyRegen": 1.9,
+        "energyRegenPercent": 60,
+        "sheerForce": 1684
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -17297,7 +17333,7 @@
             },
             {
               "stat": "atk",
-              "current": 2657,
+              "current": 2235,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -17315,7 +17351,7 @@
             },
             {
               "stat": "impact",
-              "current": 185,
+              "current": 178,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -17333,7 +17369,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -17355,7 +17391,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.1,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -17379,7 +17415,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2828,
+                "current": 2353.75,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -17397,7 +17433,7 @@
               },
               {
                 "stat": "impact",
-                "current": 189.5,
+                "current": 178,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -17415,7 +17451,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -17436,17 +17472,17 @@
             "penalties": []
           },
           "discQualityScore": 75,
-          "statEfficiencyScore": 100,
-          "damageScore": 66.4,
+          "statEfficiencyScore": 95.9,
+          "damageScore": 62.4,
           "damageEstimate": {
-            "directDamage": 9847,
-            "dazeContribution": 1.41,
-            "totalDamage": 9847,
+            "directDamage": 7455,
+            "dazeContribution": 1.67,
+            "totalDamage": 7455,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 171,
-            "impact": 4.5
+            "atk": 118.75,
+            "energyRegen": 10
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -17475,31 +17511,31 @@
         }
       ]
     },
-    "wengine-14136-r1": {
+    "wengine-14139-r1": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2544,
-        "atkpercent": 15,
+        "atk": 3427,
+        "atkpercent": 45,
         "def": 1180,
         "defpercent": 24,
-        "impact": 188,
-        "impactpercent": 38,
+        "impact": 160,
+        "impactpercent": 18,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
-        "critRate": 77,
-        "critDmg": 124.4,
+        "critRate": 53,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1766
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
+        "sheerForce": 1898
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -17885,7 +17921,7 @@
             },
             {
               "stat": "atk",
-              "current": 2544,
+              "current": 3427,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -17903,7 +17939,7 @@
             },
             {
               "stat": "impact",
-              "current": 188,
+              "current": 160,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -17912,7 +17948,7 @@
             },
             {
               "stat": "critRate",
-              "current": 77,
+              "current": 53,
               "min": 41,
               "optimal": 41,
               "metMin": true,
@@ -17921,7 +17957,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -17967,7 +18003,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2722.25,
+                "current": 3605.25,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -17985,7 +18021,7 @@
               },
               {
                 "stat": "impact",
-                "current": 188,
+                "current": 160,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -17994,7 +18030,7 @@
               },
               {
                 "stat": "critRate",
-                "current": 83,
+                "current": 53,
                 "min": 41,
                 "optimal": 41,
                 "metMin": true,
@@ -18003,7 +18039,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -18025,16 +18061,16 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 69.2,
+          "damageScore": 70.8,
           "damageEstimate": {
-            "directDamage": 11514,
-            "dazeContribution": 1.41,
-            "totalDamage": 11514,
+            "directDamage": 12489,
+            "dazeContribution": 1.65,
+            "totalDamage": 12489,
             "damageType": "daze"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "critRate": 6
+            "atkpercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -18063,31 +18099,31 @@
         }
       ]
     },
-    "wengine-14136-r2": {
+    "wengine-14139-r2": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2544,
-        "atkpercent": 15,
+        "atk": 3427,
+        "atkpercent": 45,
         "def": 1180,
         "defpercent": 24,
-        "impact": 192,
-        "impactpercent": 41,
+        "impact": 160,
+        "impactpercent": 18,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
-        "critRate": 77,
-        "critDmg": 124.4,
+        "critRate": 53,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1766
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
+        "sheerForce": 1898
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -18473,7 +18509,7 @@
             },
             {
               "stat": "atk",
-              "current": 2544,
+              "current": 3427,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -18491,7 +18527,7 @@
             },
             {
               "stat": "impact",
-              "current": 192,
+              "current": 160,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -18500,7 +18536,7 @@
             },
             {
               "stat": "critRate",
-              "current": 77,
+              "current": 53,
               "min": 41,
               "optimal": 41,
               "metMin": true,
@@ -18509,7 +18545,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -18555,7 +18591,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2722.25,
+                "current": 3605.25,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -18573,7 +18609,7 @@
               },
               {
                 "stat": "impact",
-                "current": 192,
+                "current": 160,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -18582,7 +18618,7 @@
               },
               {
                 "stat": "critRate",
-                "current": 83,
+                "current": 53,
                 "min": 41,
                 "optimal": 41,
                 "metMin": true,
@@ -18591,7 +18627,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -18613,16 +18649,16 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 69.2,
+          "damageScore": 70.8,
           "damageEstimate": {
-            "directDamage": 11514,
-            "dazeContribution": 1.41,
-            "totalDamage": 11514,
+            "directDamage": 12489,
+            "dazeContribution": 1.65,
+            "totalDamage": 12489,
             "damageType": "daze"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "critRate": 6
+            "atkpercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -18651,31 +18687,31 @@
         }
       ]
     },
-    "wengine-14136-r3": {
+    "wengine-14139-r3": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2544,
-        "atkpercent": 15,
+        "atk": 3427,
+        "atkpercent": 45,
         "def": 1180,
         "defpercent": 24,
-        "impact": 196,
-        "impactpercent": 44,
+        "impact": 160,
+        "impactpercent": 18,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
-        "critRate": 77,
-        "critDmg": 124.4,
+        "critRate": 53,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1766
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
+        "sheerForce": 1898
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -19061,7 +19097,7 @@
             },
             {
               "stat": "atk",
-              "current": 2544,
+              "current": 3427,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -19079,7 +19115,7 @@
             },
             {
               "stat": "impact",
-              "current": 196,
+              "current": 160,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -19088,7 +19124,7 @@
             },
             {
               "stat": "critRate",
-              "current": 77,
+              "current": 53,
               "min": 41,
               "optimal": 41,
               "metMin": true,
@@ -19097,7 +19133,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -19143,7 +19179,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2722.25,
+                "current": 3605.25,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -19161,7 +19197,7 @@
               },
               {
                 "stat": "impact",
-                "current": 196,
+                "current": 160,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -19170,7 +19206,7 @@
               },
               {
                 "stat": "critRate",
-                "current": 83,
+                "current": 53,
                 "min": 41,
                 "optimal": 41,
                 "metMin": true,
@@ -19179,7 +19215,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -19201,16 +19237,16 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 69.2,
+          "damageScore": 70.8,
           "damageEstimate": {
-            "directDamage": 11514,
-            "dazeContribution": 1.42,
-            "totalDamage": 11514,
+            "directDamage": 12489,
+            "dazeContribution": 1.65,
+            "totalDamage": 12489,
             "damageType": "daze"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "critRate": 6
+            "atkpercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -19239,31 +19275,31 @@
         }
       ]
     },
-    "wengine-14136-r4": {
+    "wengine-14139-r4": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2544,
-        "atkpercent": 15,
+        "atk": 3427,
+        "atkpercent": 45,
         "def": 1180,
         "defpercent": 24,
-        "impact": 200,
-        "impactpercent": 47,
+        "impact": 160,
+        "impactpercent": 18,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
-        "critRate": 77,
-        "critDmg": 124.4,
+        "critRate": 53,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1766
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
+        "sheerForce": 1898
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -19649,7 +19685,7 @@
             },
             {
               "stat": "atk",
-              "current": 2544,
+              "current": 3427,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -19667,7 +19703,7 @@
             },
             {
               "stat": "impact",
-              "current": 200,
+              "current": 160,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -19676,7 +19712,7 @@
             },
             {
               "stat": "critRate",
-              "current": 77,
+              "current": 53,
               "min": 41,
               "optimal": 41,
               "metMin": true,
@@ -19685,7 +19721,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -19731,7 +19767,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2722.25,
+                "current": 3605.25,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -19749,7 +19785,7 @@
               },
               {
                 "stat": "impact",
-                "current": 200,
+                "current": 160,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -19758,7 +19794,7 @@
               },
               {
                 "stat": "critRate",
-                "current": 83,
+                "current": 53,
                 "min": 41,
                 "optimal": 41,
                 "metMin": true,
@@ -19767,7 +19803,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -19789,16 +19825,16 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 69.2,
+          "damageScore": 70.8,
           "damageEstimate": {
-            "directDamage": 11514,
-            "dazeContribution": 1.42,
-            "totalDamage": 11514,
+            "directDamage": 12489,
+            "dazeContribution": 1.65,
+            "totalDamage": 12489,
             "damageType": "daze"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "critRate": 6
+            "atkpercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -19827,31 +19863,31 @@
         }
       ]
     },
-    "wengine-14136-r5": {
+    "wengine-14139-r5": {
       "stats": {
         "hp": 12159,
         "hppercent": 9,
-        "atk": 2544,
-        "atkpercent": 15,
+        "atk": 3427,
+        "atkpercent": 45,
         "def": 1180,
         "defpercent": 24,
-        "impact": 204,
-        "impactpercent": 50,
+        "impact": 160,
+        "impactpercent": 18,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
-        "critRate": 77,
-        "critDmg": 124.4,
+        "critRate": 53,
+        "critDmg": 108.4,
         "anomalyProficiency": 93,
         "pen": 99,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1766
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
+        "sheerForce": 1898
       },
       "setBonuses": [
         "Chaotic Metal (2pc): Ether DMG +10%",
-        "Branch & Blade Song (2pc): CRIT DMG +16%"
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
       ],
       "fourPcBonuses": [
         "Chaotic Metal (4pc): CRIT DMG: +20%"
@@ -20237,7 +20273,7 @@
             },
             {
               "stat": "atk",
-              "current": 2544,
+              "current": 3427,
               "min": 1480,
               "optimal": 1500,
               "metMin": true,
@@ -20255,7 +20291,7 @@
             },
             {
               "stat": "impact",
-              "current": 204,
+              "current": 160,
               "min": 140,
               "optimal": 145,
               "metMin": true,
@@ -20264,7 +20300,7 @@
             },
             {
               "stat": "critRate",
-              "current": 77,
+              "current": 53,
               "min": 41,
               "optimal": 41,
               "metMin": true,
@@ -20273,7 +20309,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 124.4,
+              "current": 108.4,
               "min": 82,
               "optimal": 90,
               "metMin": true,
@@ -20319,7 +20355,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2722.25,
+                "current": 3605.25,
                 "min": 1480,
                 "optimal": 1500,
                 "metMin": true,
@@ -20337,7 +20373,7 @@
               },
               {
                 "stat": "impact",
-                "current": 204,
+                "current": 160,
                 "min": 140,
                 "optimal": 145,
                 "metMin": true,
@@ -20346,7 +20382,7 @@
               },
               {
                 "stat": "critRate",
-                "current": 83,
+                "current": 53,
                 "min": 41,
                 "optimal": 41,
                 "metMin": true,
@@ -20355,7 +20391,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 124.4,
+                "current": 108.4,
                 "min": 82,
                 "optimal": 90,
                 "metMin": true,
@@ -20377,16 +20413,16 @@
           },
           "discQualityScore": 75,
           "statEfficiencyScore": 100,
-          "damageScore": 69.2,
+          "damageScore": 70.8,
           "damageEstimate": {
-            "directDamage": 11514,
-            "dazeContribution": 1.42,
-            "totalDamage": 11514,
+            "directDamage": 12489,
+            "dazeContribution": 1.65,
+            "totalDamage": 12489,
             "damageType": "daze"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "critRate": 6
+            "atkpercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {

@@ -1,9 +1,18 @@
 import { TestBed } from '@angular/core/testing';
-import type { Agent } from '../models/agent.model';
-import type { Disc } from '../models/disc.model';
+import type { Mock } from 'vitest';
+import type { Agent, DiscSlot } from '../models/agent.model';
+import type { Disc, MainStatType, SubStatType } from '../models/disc.model';
 import type { WEngine } from '../models/wengine.model';
-import { type AgentBuild, BuildService, normalizeStoredBuild } from './build.service';
+import {
+  type AgentBuild,
+  BuildService,
+  equippedDiscUidsOf,
+  normalizeStoredBuild,
+  resolveBuildDiscs,
+  toStoredBuild,
+} from './build.service';
 import { DbService } from './db.service';
+import { DiscService } from './disc.service';
 import { NotificationService } from './notification.service';
 import { ScoringService } from './scoring.service';
 import { StatCalculatorService } from './stat-calculator.service';
@@ -75,6 +84,8 @@ describe('BuildService immutable updates (BUG-17)', () => {
         { provide: StatCalculatorService, useValue: stats },
         { provide: ScoringService, useValue: scoring },
         { provide: NotificationService, useValue: notifications },
+        // An empty inventory: ratings and saves use the discs stored with the builds
+        { provide: DiscService, useValue: { whenLoaded: async () => undefined, getDiscIndex: () => new Map() } },
       ],
     });
     const created = TestBed.inject(BuildService);
@@ -179,5 +190,328 @@ describe('BuildService immutable updates (BUG-17)', () => {
     await service.clearMissingPlanLinks(new Set(['plan-kept']));
     expect(service.getBuilds()).toBe(after);
     expect(localStorage.getItem('zzz-optimizer-builds')).toBeNull();
+  });
+});
+
+// Ported from trunk 7.1.22 (Jasmine) and adapted to the reworked disc-uid storage: builds link
+// discs by uid, the inventory disc is used wherever builds are, and storage keeps a disc copy
+// only for a slot whose disc is not in the inventory.
+const STORAGE_KEY = 'zzz-optimizer-builds';
+
+function invDisc(overrides: Partial<Disc> = {}): Disc {
+  return {
+    uid: 'disc-1',
+    slot: 'Drive1' as DiscSlot,
+    set: 'Woodpecker Electro',
+    rarity: 'S',
+    level: 15,
+    mainStat: { type: 'HP' as MainStatType, value: 2200 },
+    subStats: [{ type: 'CRIT_Rate' as SubStatType, value: 9.6 }],
+    lock: false,
+    ...overrides,
+  };
+}
+
+function storedBuild(overrides: Partial<AgentBuild> = {}): AgentBuild {
+  return {
+    id: 'build-1',
+    agentId: '1601',
+    name: 'Sunbringer',
+    element: 'Fire',
+    specialty: 'Armorer',
+    level: 60,
+    mindscapeLevel: 0,
+    wEngineRefinement: 1,
+    equippedDiscs: {},
+    calculatedStats: {},
+    score: 0,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    includeWEngineBonuses: true,
+    includeMindscapeBonuses: true,
+    includePassiveBonuses: true,
+    ...overrides,
+  } as AgentBuild; // calculatedStats is not read by these specs
+}
+
+describe('disc-uid helpers', () => {
+  const index = (...discs: Disc[]) => new Map(discs.map((d) => [d.uid, d]));
+
+  it('derives the uid map of a build saved before 7.1.22 from its disc copies', () => {
+    const build = storedBuild({ equippedDiscs: { Drive1: invDisc({ uid: 'legacy-1' }) } });
+    expect(equippedDiscUidsOf(build)).toEqual({ Drive1: 'legacy-1' });
+  });
+
+  it('resolves equipped discs from the inventory, not the stored copy', () => {
+    const stale = invDisc({ uid: 'abc', subStats: [] });
+    const current = invDisc({ uid: 'abc', subStats: [{ type: 'HP' as SubStatType, value: 112 }] });
+    const build = storedBuild({ equippedDiscUids: { Drive1: 'abc' }, equippedDiscs: { Drive1: stale } });
+
+    const resolved = resolveBuildDiscs(build, index(current));
+
+    expect(resolved.equippedDiscs['Drive1']).toBe(current);
+    expect(build.equippedDiscs['Drive1']).toBe(stale);
+  });
+
+  it('keeps the embedded disc when it is missing from the inventory', () => {
+    const orphan = invDisc({ uid: 'gone' });
+    const build = storedBuild({ equippedDiscUids: { Drive1: 'gone' }, equippedDiscs: { Drive1: orphan } });
+
+    expect(resolveBuildDiscs(build, index()).equippedDiscs['Drive1']).toBe(orphan);
+  });
+
+  it('fills a slot stored by uid only, and returns the same build when nothing changes', () => {
+    const disc = invDisc({ uid: 'abc' });
+    const uidOnly = storedBuild({ equippedDiscUids: { Drive1: 'abc' }, equippedDiscs: {} });
+
+    const resolved = resolveBuildDiscs(uidOnly, index(disc));
+
+    expect(resolved.equippedDiscs).toEqual({ Drive1: disc });
+    expect(resolveBuildDiscs(resolved, index(disc))).toBe(resolved);
+  });
+
+  it('stores a disc copy only for a slot whose disc is not in the inventory', () => {
+    const kept = invDisc({ uid: 'kept', slot: 'Drive1' as DiscSlot });
+    const gone = invDisc({ uid: 'gone', slot: 'Drive2' as DiscSlot });
+    const build = storedBuild({ equippedDiscs: { Drive1: kept, Drive2: gone } });
+
+    const stored = toStoredBuild(build, index(kept));
+
+    expect(stored.equippedDiscUids).toEqual({ Drive1: 'kept', Drive2: 'gone' });
+    expect(stored.equippedDiscs).toEqual({ Drive2: gone });
+  });
+
+  it('keeps every copy when the inventory is not known', () => {
+    const disc = invDisc({ uid: 'abc' });
+    const stored = toStoredBuild(storedBuild({ equippedDiscs: { Drive1: disc } }), undefined);
+
+    expect(stored.equippedDiscs).toEqual({ Drive1: disc });
+    expect(stored.equippedDiscUids).toEqual({ Drive1: 'abc' });
+  });
+
+  it('strips substats saved without a stat type, and leaves a clean build untouched', () => {
+    const corrupt = storedBuild({
+      equippedDiscs: {
+        Drive1: invDisc({
+          subStats: [
+            { type: 'CRIT_Rate' as SubStatType, value: 9.6 },
+            { type: '' as SubStatType, value: 112 },
+          ],
+        }),
+      },
+    });
+    normalizeStoredBuild(corrupt);
+    expect(corrupt.equippedDiscs['Drive1'].subStats).toEqual([{ type: 'CRIT_Rate', value: 9.6 }]);
+
+    const clean = deepFreeze(storedBuild({ enabledDiscs: { Drive1: true }, equippedDiscs: { Drive1: invDisc() } }));
+    expect(() => normalizeStoredBuild(clean)).not.toThrow();
+  });
+});
+
+describe('BuildService disc persistence', () => {
+  let inventory: Map<string, Disc>;
+  let ratedDiscs: Record<string, Disc>[];
+  let discStub: { whenLoaded: Mock; getDiscIndex: Mock };
+
+  function makeService(): BuildService {
+    const agent = { id: '1601', name: 'Sunbringer', element: 'Fire', specialty: 'Armorer', lvl60Stats: {} };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: DbService, useValue: { getAgent: async () => agent } },
+        {
+          provide: StatCalculatorService,
+          useValue: {
+            ensureDataLoaded: async () => undefined,
+            clearCache: () => undefined,
+            calculateFinalStats: (_a: unknown, _l: unknown, _w: unknown, discs: Record<string, Disc>) => {
+              ratedDiscs.push(discs);
+              return {};
+            },
+          },
+        },
+        {
+          provide: ScoringService,
+          useValue: { ensureDataLoaded: async () => undefined, calculateCompositeBuildScore: () => ({ score: 1 }) },
+        },
+        { provide: NotificationService, useValue: { error: () => undefined } },
+        { provide: DiscService, useValue: discStub },
+      ],
+    });
+    return TestBed.inject(BuildService);
+  }
+
+  const written = (): AgentBuild[] => JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+
+  beforeEach(() => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    localStorage.clear();
+    inventory = new Map();
+    ratedDiscs = [];
+    discStub = { whenLoaded: vi.fn(async () => undefined), getDiscIndex: vi.fn(() => inventory) };
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+  });
+
+  describe('reloading', () => {
+    it('reports success when builds load', async () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([storedBuild()]));
+      const service = makeService();
+
+      expect(await service.loadBuilds()).toBe(true);
+      expect(service.getBuilds().map((b) => b.id)).toEqual(['build-1']);
+    });
+
+    it('reports failure when stored builds cannot be read', async () => {
+      const service = makeService();
+      localStorage.setItem(STORAGE_KEY, '{ not json');
+
+      expect(await service.loadBuilds()).toBe(false);
+    });
+
+    it('keeps the builds on screen when a reload fails', async () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([storedBuild()]));
+      const service = makeService();
+      await service.loadBuilds();
+      let current: AgentBuild[] = [];
+      service.builds$.subscribe((b) => (current = b));
+
+      localStorage.setItem(STORAGE_KEY, '{ not json');
+      expect(await service.loadBuilds()).toBe(false);
+
+      expect(current.map((b) => b.id)).toEqual(['build-1']);
+    });
+
+    it('starts with no builds when storage cannot be read at startup', async () => {
+      localStorage.setItem(STORAGE_KEY, '{ not json');
+      const service = makeService();
+      await service.loadBuilds();
+
+      expect(service.getBuilds()).toEqual([]);
+    });
+  });
+
+  describe('loading', () => {
+    it('loads builds from 7.1.22 (uids and copies) and from dev (copies only) without a migration write', async () => {
+      const disc = invDisc({ uid: 'abc' });
+      const both = [
+        storedBuild({
+          id: 'trunk',
+          enabledDiscs: { Drive1: true },
+          equippedDiscUids: { Drive1: 'abc' },
+          equippedDiscs: { Drive1: disc },
+        }),
+        storedBuild({ id: 'dev', enabledDiscs: { Drive1: true }, equippedDiscs: { Drive1: disc } }),
+      ];
+      const text = JSON.stringify(both);
+      localStorage.setItem(STORAGE_KEY, text);
+
+      const service = makeService();
+      await service.loadBuilds();
+
+      expect(localStorage.getItem(STORAGE_KEY)).toBe(text);
+      expect(service.getBuilds().map((b) => Object.keys(b.equippedDiscs))).toEqual([['Drive1'], ['Drive1']]);
+    });
+
+    it('strips substats saved without a stat type and saves the repair', async () => {
+      const corrupt = invDisc({
+        uid: 'abc',
+        subStats: [
+          { type: 'CRIT_Rate' as SubStatType, value: 9.6 },
+          { type: '' as SubStatType, value: 112 },
+        ],
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([storedBuild({ equippedDiscs: { Drive1: corrupt } })]));
+
+      const service = makeService();
+      await service.loadBuilds();
+
+      expect(service.getBuildById('build-1')?.equippedDiscs['Drive1'].subStats.length).toBe(1);
+      expect(written()[0].equippedDiscs['Drive1'].subStats.length).toBe(1);
+    });
+
+    it('does not load the disc inventory', async () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([storedBuild()]));
+      const service = makeService();
+      await service.loadBuilds();
+
+      expect(discStub.whenLoaded).not.toHaveBeenCalled();
+      expect(discStub.getDiscIndex).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('saving and rating', () => {
+    it('rates the inventory disc, keeps the uid, and stores no copy of a disc the inventory has', async () => {
+      const stale = invDisc({ uid: 'abc', level: 9 });
+      const current = invDisc({ uid: 'abc', level: 15 });
+      inventory.set('abc', current);
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify([storedBuild({ enabledDiscs: { Drive1: true }, equippedDiscs: { Drive1: stale } })]),
+      );
+      const service = makeService();
+      await service.loadBuilds();
+
+      await service.updateBuild('build-1', { mindscapeLevel: 2 });
+
+      expect(ratedDiscs.at(-1)?.['Drive1']).toBe(current);
+      expect(written()[0].equippedDiscUids).toEqual({ Drive1: 'abc' });
+      expect(written()[0].equippedDiscs).toEqual({});
+    });
+
+    it('keeps a copy of a disc the inventory lacks', async () => {
+      const orphan = invDisc({ uid: 'gone' });
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify([storedBuild({ enabledDiscs: { Drive1: true }, equippedDiscs: { Drive1: orphan } })]),
+      );
+      const service = makeService();
+      await service.loadBuilds();
+
+      await service.updateBuild('build-1', { mindscapeLevel: 2 });
+
+      expect(written()[0].equippedDiscs['Drive1'].uid).toBe('gone');
+    });
+
+    it('links the new discs when equipped discs are replaced', async () => {
+      const service = makeService();
+      await service.loadBuilds();
+      const build = await service.createBuild({
+        id: '1601',
+        name: 'Sunbringer',
+        element: 'Fire',
+        specialty: 'Armorer',
+        lvl60Stats: {},
+      } as unknown as Agent);
+      const disc = invDisc({ uid: 'new' });
+      inventory.set('new', disc);
+
+      await service.equipDisc(build.id, disc);
+
+      expect(service.getBuildById(build.id)?.equippedDiscUids).toEqual({ Drive1: 'new' });
+      expect(written()[0].equippedDiscUids).toEqual({ Drive1: 'new' });
+    });
+
+    it('keeps uid-only slots when another disc is equipped or unequipped', async () => {
+      inventory.set('abc', invDisc({ uid: 'abc' }));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify([
+          storedBuild({ enabledDiscs: { Drive1: true }, equippedDiscs: {}, equippedDiscUids: { Drive1: 'abc' } }),
+        ]),
+      );
+      const service = makeService();
+      await service.loadBuilds();
+      const second = invDisc({ uid: 'two', slot: 'Drive2' as DiscSlot });
+      inventory.set('two', second);
+
+      await service.equipDisc('build-1', second);
+      expect(written()[0].equippedDiscUids).toEqual({ Drive1: 'abc', Drive2: 'two' });
+
+      await service.unequipDisc('build-1', 'Drive2');
+      expect(written()[0].equippedDiscUids).toEqual({ Drive1: 'abc' });
+    });
   });
 });

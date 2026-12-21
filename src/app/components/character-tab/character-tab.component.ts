@@ -1,3 +1,14 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import {
+  phosphorArrowUpBold,
+  phosphorCaretDownBold,
+  phosphorCaretRightBold,
+  phosphorCheckBold,
+  phosphorDotsSixVerticalBold,
+  phosphorPaletteBold,
+  phosphorWarningBold,
+  phosphorXBold,
+} from '@ng-icons/phosphor-icons/bold';
 import {
   Component,
   OnInit,
@@ -27,7 +38,13 @@ import { WEngineService } from '../../services/wengine.service';
 import { DiscService } from '../../services/disc.service';
 import { DbService } from '../../services/db.service';
 import { DiscSetService, DiscSet } from '../../services/disc-set.service';
-import { BuildService, AgentBuild } from '../../services/build.service';
+import {
+  BuildService,
+  AgentBuild,
+  type DiscIndex,
+  resolveBuildDiscs,
+  resolveBuildsDiscs,
+} from '../../services/build.service';
 import { DiscLoadoutService } from '../../services/disc-loadout.service';
 import { StatCalculatorService } from '../../services/stat-calculator.service';
 import { ScoringService } from '../../services/scoring.service';
@@ -53,7 +70,7 @@ import { UpgradePlansComponent } from '../upgrade-plans/upgrade-plans.component'
 import type { CanvasShareImageService, ShareImageData } from '../../services/canvas-share-image.service';
 import { getDiscFormSubstatError, getDiscValidationErrors, hasValidationErrors } from '../../utils/disc-validation';
 import { OWNING_UID_STORAGE_KEY, UID_HISTORY_STORAGE_KEY } from '../../constants/storage-keys';
-import { ENKA_INVALID_UID_MESSAGE } from '../../constants/enka-messages';
+import { describeUidImportError, UidImportError, UID_IMPORT_MESSAGES } from '../../utils/uid-import-errors';
 import { InfoDialogComponent } from '../info-dialog/info-dialog.component';
 import { ModalDialogDirective } from '../../directives/modal-dialog.directive';
 
@@ -62,6 +79,11 @@ interface DiscFormData {
   mainStatType: string; // Only used for slots 4-6
   mainStatValue: string | number; // Can be string for input, number for processing
   subStats: Array<{ type: string; value: string | number }>;
+}
+
+/** Whether a stored build names a disc by uid only (no embedded copy), so it renders only once the inventory is read. */
+function hasUidOnlySlot(build: AgentBuild): boolean {
+  return Object.keys(build.equippedDiscUids ?? {}).some((slot) => !build.equippedDiscs?.[slot]);
 }
 
 /** A disc's score as the rating badges show it; `ratingClass` feeds the badge's `[class]` binding. */
@@ -74,6 +96,7 @@ interface ScoredDisc {
 @Component({
   selector: 'app-character-tab',
   imports: [
+    NgIcon,
     FormsModule,
     DragDropModule,
     OptimizerComponent,
@@ -82,6 +105,18 @@ interface ScoredDisc {
     ModalDialogDirective,
     DatePipe,
     DecimalPipe,
+  ],
+  viewProviders: [
+    provideIcons({
+      phosphorArrowUpBold,
+      phosphorCaretDownBold,
+      phosphorCaretRightBold,
+      phosphorCheckBold,
+      phosphorDotsSixVerticalBold,
+      phosphorPaletteBold,
+      phosphorWarningBold,
+      phosphorXBold,
+    }),
   ],
   templateUrl: './character-tab.component.html',
   styleUrls: ['./character-tab.component.css'],
@@ -118,17 +153,28 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   // every existing read and write (and TypeScript's narrowing) as they were; a template or computed() that reads
   // one now tracks its signal.
 
-  // User builds (not reference data!)
+  // User builds (not reference data!). The states hold builds as BuildService stores them, where a slot saved by
+  // uid only has no disc object; the getters return them joined with the disc inventory (resolveBuildsDiscs), and
+  // everything shown, shared, saved as a loadout or passed to updateBuild uses the joined builds.
   private readonly buildsState = signal<AgentBuild[]>([]);
+  private readonly joinedBuilds = computed(() => resolveBuildsDiscs(this.buildsState(), this.discIndex()));
   get builds(): AgentBuild[] {
-    return this.buildsState();
+    return this.joinedBuilds();
   }
   set builds(value: AgentBuild[]) {
     this.buildsState.set(value);
   }
   private readonly selectedBuildState = signal<AgentBuild | null>(null);
+  // Null while a slot saved by uid only waits for the inventory, so it does not flash empty at startup
+  private readonly joinedSelectedBuild = computed((): AgentBuild | null => {
+    const build = this.selectedBuildState();
+    if (!build || (!this.discInventoryLoaded() && hasUidOnlySlot(build))) {
+      return null;
+    }
+    return resolveBuildDiscs(build, this.discIndex());
+  });
   get selectedBuild(): AgentBuild | null {
-    return this.selectedBuildState();
+    return this.joinedSelectedBuild();
   }
   set selectedBuild(value: AgentBuild | null) {
     this.selectedBuildState.set(value);
@@ -237,6 +283,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   set agentLoadouts(value: DiscLoadout[]) {
     this.agentLoadoutsState.set(value);
   }
+  // One list shared by every agent (7.1.18); the service owns the cap
+  readonly maxLoadouts = this.discLoadoutService.MAX_LOADOUTS;
 
   // Mobile responsiveness
   readonly buildHeader = viewChild('buildHeader', { read: ElementRef });
@@ -353,6 +401,10 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   set allDiscs(value: Disc[]) {
     this.allDiscsState.set(value);
   }
+  // The inventory by uid, for joining builds with their discs (a new Map per inventory change, so the joins follow)
+  private readonly discIndex = computed((): DiscIndex => new Map(this.allDiscs.map((d) => [d.uid, d])));
+  // Set once DiscService has read the inventory from the database
+  private readonly discInventoryLoaded = signal(false);
 
   // Disc picker filters
   discSearchTerm = '';
@@ -377,7 +429,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   wengineSearchTerm = '';
   protected readonly wengineSpecialtyFilter = signal('');
   protected readonly wengineRarityFilter = signal('');
-  protected readonly wengineSortBy = signal('name');
 
   // Agent picker filters (multi-select for desktop), feeding filteredAgents; the sets are replaced, never changed in place
   protected readonly agentElementFilters = signal<ReadonlySet<string>>(new Set());
@@ -395,7 +446,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
   // Confirmation dialog
   showConfirmDialog = false;
-  confirmDialogData = {
+  confirmDialogData: {
+    title: string;
+    message: string;
+    confirmText: string;
+    cancelText: string;
+    onConfirm: () => void;
+    danger?: boolean;
+  } = {
     title: '',
     message: '',
     confirmText: 'Confirm',
@@ -481,9 +539,9 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     // Subscribe to user builds
     this.buildService.builds$.pipe(takeUntil(this.destroy$)).subscribe((builds) => {
       this.builds = builds;
-      // Auto-select first build if none selected
-      if (builds.length > 0 && !this.selectedBuild) {
-        this.selectBuild(builds[0]);
+      // Auto-select first build if none selected (the stored state: the joined one is null while discs load)
+      if (builds.length > 0 && !this.selectedBuildState()) {
+        this.selectBuild(this.builds[0]);
       }
       this.cdr.markForCheck();
     });
@@ -562,6 +620,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       this.preloadDiscSetImages(discSets);
       this.cdr.markForCheck();
     });
+
+    // Builds show their uid-only slots once the inventory has been read
+    const showDiscs = () => {
+      this.discInventoryLoaded.set(true);
+      this.cdr.markForCheck();
+    };
+    // A failed read is reported by DiscService; the builds then show their embedded copies
+    void this.discService.whenLoaded().then(showDiscs, showDiscs);
 
     // Load user disc inventory
     this.discService.discs$.pipe(takeUntil(this.destroy$)).subscribe((discs) => {
@@ -855,7 +921,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.buildService.updateBuild(this.selectedBuild.id, {
         includeWEngineBonuses: this.includeWEngineBonuses,
       });
-      this.clearScoreCaches(); // OPTIMIZATION: Clear caches when stats change
+      this.clearScoreCaches();
     }
   }
 
@@ -865,7 +931,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.buildService.updateBuild(this.selectedBuild.id, {
         includeMindscapeBonuses: this.includeMindscapeBonuses,
       });
-      this.clearScoreCaches(); // OPTIMIZATION: Clear caches when stats change
+      this.clearScoreCaches();
     }
   }
 
@@ -875,7 +941,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.buildService.updateBuild(this.selectedBuild.id, {
         includePassiveBonuses: this.includePassiveBonuses,
       });
-      this.clearScoreCaches(); // OPTIMIZATION: Clear caches when stats change
+      this.clearScoreCaches();
     }
   }
 
@@ -885,7 +951,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.buildService.updateBuild(this.selectedBuild.id, {
         includeSetBonuses: this.includeSetBonuses,
       });
-      this.clearScoreCaches(); // OPTIMIZATION: Clear caches when stats change
+      this.clearScoreCaches();
     }
   }
 
@@ -952,7 +1018,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     await this.buildService.updateBuild(this.selectedBuild.id, {
       enabledDiscs: updatedEnabledDiscs,
     });
-    this.clearScoreCaches(); // OPTIMIZATION: Clear caches when disc is toggled
+    this.clearScoreCaches();
   }
 
   async equipWEngine(wEngine: WEngine | undefined) {
@@ -1196,29 +1262,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       return true;
     });
 
-    return this.sortWEngines(filtered);
+    return filtered.sort((a, b) => a.name.localeCompare(b.name));
   });
-
-  sortWEngines(wengines: WEngine[]): WEngine[] {
-    const sorted = [...wengines];
-
-    switch (this.wengineSortBy()) {
-      case 'name':
-        sorted.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-      case 'rarity':
-        sorted.sort((a, b) => {
-          const rarityOrder: { [key: string]: number } = { S: 2, A: 1, B: 0 };
-          return (rarityOrder[b.rarity] || 0) - (rarityOrder[a.rarity] || 0);
-        });
-        break;
-      case 'atk':
-        sorted.sort((a, b) => (b.baseAtk || 0) - (a.baseAtk || 0));
-        break;
-    }
-
-    return sorted;
-  }
 
   protected readonly isWEngineSpecialtyMatch = computed((): boolean => {
     if (!this.selectedBuild || !this.selectedBuild.equippedWEngine) {
@@ -1399,8 +1444,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     const stats = this.selectedBuild.calculatedStats;
 
     // Calculate stats WITHOUT passive bonuses AND without W-Engine refinement bonuses for display purposes
-    // This ensures the passive bonus display matches what the stat calculator actually uses
-    // (The stat calculator uses pre-refinement stats for passive conversions)
+    // so the passive bonus display matches the stat calculator, which uses
+    // pre-refinement stats for passive conversions
     const statsWithoutPassives = this.statCalculator.calculateFinalStats(
       agent,
       60,
@@ -1783,7 +1828,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
     try {
       await this.buildService.unequipDisc(this.selectedBuild.id, slot);
-      this.clearScoreCaches(); // OPTIMIZATION: Invalidate caches
+      this.clearScoreCaches();
     } catch (error) {
       console.error('Error unequipping disc:', error);
     }
@@ -1856,7 +1901,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     // Pre-compute lowercase search term outside the loop
     const searchLower = this.debouncedDiscSearch().toLowerCase();
 
-    // OPTIMIZATION: Use DiscService indexed lookups to reduce search space
+    // DiscService's indexes keep this search small
     let sourceDiscs: Disc[];
 
     // Start with the smallest possible set for maximum performance
@@ -1911,7 +1956,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
     try {
       await this.buildService.equipDisc(this.selectedBuild.id, disc);
-      this.clearScoreCaches(); // OPTIMIZATION: Invalidate caches
+      this.clearScoreCaches();
       this.closeDiscPicker();
     } catch (error) {
       console.error('Error equipping disc:', error);
@@ -2240,7 +2285,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   openDiscPickerWithoutClosingForm() {
     this.showDiscForm = false;
     this.showDiscPicker = true;
-    // NOTE: We don't clear discFormData here - it gets preserved
+    // We don't clear discFormData here - it gets preserved
     // When selectDiscSet() is called, it will check if form has data and preserve it
   }
 
@@ -2329,7 +2374,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           }
         }
 
-        // OPTIMIZATION: Clear caches after updating disc stats
+        // Disc stats changed, so cached scores are stale
         this.clearScoreCaches();
       } else {
         // CREATE MODE: Create new disc
@@ -2370,7 +2415,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           await this.buildService.equipDisc(this.selectedBuild.id, newDisc);
         }
 
-        // OPTIMIZATION: Clear caches after creating new disc
+        // New disc, so cached scores are stale
         this.clearScoreCaches();
       }
 
@@ -2506,8 +2551,11 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       agent?.specialty,
       agent?.element,
       60, // Default level 60, can be updated later
-      undefined, // agentScoring - not used here
-      undefined, // wengineScoring - not used here
+      // Agent passives (DEF Shred, LacerationBonus, ...) feed damage estimation.
+      // Passing them through keeps the rating consistent with the stat panel,
+      // which already applies these buffs via StatCalculatorService.
+      agent?.scoring,
+      undefined, // wengineScoring - W-Engine model carries no scoring data yet
       activePlan, // Pass upgrade plan to override default weights and breakpoints
       this.selectedBuild.preferredBuildType,
     );
@@ -2792,7 +2840,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }
 
     // Preload static W-Engine icons only
-    // Note: MP4 videos are NOT preloaded because:
+    // MP4 videos are NOT preloaded because:
     // 1. Image preloader doesn't support video formats (causes console warnings)
     // 2. Videos use lazy loading which is more efficient
     // 3. Videos load on-demand when displayed
@@ -2861,6 +2909,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     onConfirm: () => void,
     confirmText = 'Confirm',
     cancelText = 'Cancel',
+    // Red confirm button for destructive actions; pass false for routine ones
+    danger = true,
   ) {
     this.confirmDialogData = {
       title,
@@ -2868,6 +2918,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       confirmText,
       cancelText,
       onConfirm,
+      danger,
     };
     this.showConfirmDialog = true;
     this.cdr.markForCheck();
@@ -3015,9 +3066,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     return index;
   }
 
-  // =====================================
   // Share Build as Image
-  // =====================================
 
   /** Cached on first use; a failed import is dropped so the next attempt retries. */
   private canvasShareServicePromise?: Promise<CanvasShareImageService>;
@@ -3630,9 +3679,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }
   }
 
-  // =====================================
   // Enka Network UID Import
-  // =====================================
 
   loadUidHistory() {
     try {
@@ -3672,6 +3719,20 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.saveUidHistory();
   }
 
+  /**
+   * Reload builds after a UID import has saved them. Returns false if they
+   * could not be read back, so the caller can say "saved but not shown"
+   * instead of reporting a failed save.
+   */
+  private async reloadBuildsAfterImport(): Promise<boolean> {
+    try {
+      return await this.buildService.loadBuilds();
+    } catch (error) {
+      console.error('Builds were imported but could not be reloaded:', error);
+      return false;
+    }
+  }
+
   async selectUidFromHistory(historyItem: { uid: string; username: string }) {
     this.showUidHistoryDropdown = false;
 
@@ -3686,7 +3747,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       const enkaResult = await firstValueFrom(enka.api.fetchPlayerData(uid));
 
       if (!enkaResult) {
-        throw new Error('No data received from provided UID');
+        throw new UidImportError(UID_IMPORT_MESSAGES.unreadable);
       }
 
       // Compare with existing builds
@@ -3710,18 +3771,25 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
               const result = await enka.importer.importBuilds(comparison);
               this.setOwningUid(uid);
 
-              // Reload builds to show the imported data
-              await this.buildService.loadBuilds();
+              // Reload builds to show the imported data. Checked on its own:
+              // the builds are already saved, so a failure here must not be
+              // reported as a failed save.
+              if (!(await this.reloadBuildsAfterImport())) {
+                this.loadingService.hide();
+                this.showInfo('Builds imported', UID_IMPORT_MESSAGES.savedButNotShown);
+                return;
+              }
               this.loadingService.hide();
               this.warnAboutAffectedLoadouts(result.affectedLoadouts);
             } catch (error) {
               this.loadingService.hide();
               console.error('Import error:', error);
-              this.showInfo('Import failed', error instanceof Error ? error.message : 'Failed to import builds');
+              this.showInfo('Import failed', describeUidImportError(error, 'save'));
             }
           },
           confirm.confirmText,
           'Cancel',
+          confirm.danger,
         );
       } else {
         await this.handleUnknownAgents(enkaResult);
@@ -3730,7 +3798,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     } catch (error) {
       this.loadingService.hide();
       console.error('Enka API error:', error);
-      this.showInfo('Import failed', error instanceof Error ? error.message : 'Failed to fetch data from provided UID');
+      this.showInfo('Import failed', describeUidImportError(error, 'fetch'));
     }
   }
 
@@ -3744,7 +3812,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     enkaResult: EnkaImportResult,
     summary: string,
     comparison: ImportComparison,
-  ): { title: string; message: string; confirmText: string } {
+  ): { title: string; message: string; confirmText: string; danger: boolean } {
     const owningUid = this.getOwningUid();
     if (owningUid && owningUid !== uid && comparison.updatedBuilds.length > 0) {
       return {
@@ -3755,6 +3823,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           'Your own data for those agents cannot be recovered.\n\n' +
           `${summary}\n\nContinue?`,
         confirmText: 'Overwrite my builds',
+        danger: true,
       };
     }
     return {
@@ -3765,6 +3834,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
           Do you want to import these builds?`,
       confirmText: 'Import',
+      // Importing from your own UID (or the first import) is routine: no red button (7.1.21)
+      danger: false,
     };
   }
 
@@ -3934,7 +4005,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
   async importFromEnka() {
     if (!this.enkaUid.trim()) {
-      this.enkaImportError = ENKA_INVALID_UID_MESSAGE;
+      this.enkaImportError = UID_IMPORT_MESSAGES.badUid;
       this.cdr.markForCheck();
       return;
     }
@@ -3953,7 +4024,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       const enkaResult = await firstValueFrom(enka.api.fetchPlayerData(uid));
 
       if (!enkaResult) {
-        throw new Error('No data received from provided UID');
+        throw new UidImportError(UID_IMPORT_MESSAGES.unreadable);
       }
 
       // Add UID to history on successful fetch
@@ -3980,18 +4051,24 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
               const result = await enka.importer.importBuilds(comparison);
               this.setOwningUid(uid);
 
-              // Reload builds to show the imported data
-              await this.buildService.loadBuilds();
+              // Reload builds to show the imported data. Checked on its own:
+              // the builds are already saved, so a failure here must not be
+              // reported as a failed save.
+              if (!(await this.reloadBuildsAfterImport())) {
+                this.showInfo('Builds imported', UID_IMPORT_MESSAGES.savedButNotShown);
+                return;
+              }
               this.warnAboutAffectedLoadouts(result.affectedLoadouts);
             } catch (error) {
               console.error('Import error:', error);
               // Re-open the Enka modal to show error
-              this.enkaImportError = error instanceof Error ? error.message : 'Failed to import builds';
+              this.enkaImportError = describeUidImportError(error, 'save');
               this.openEnkaImportModal();
             }
           },
           confirm.confirmText,
           'Cancel',
+          confirm.danger,
         );
       } else {
         await this.handleUnknownAgents(enkaResult);
@@ -4014,7 +4091,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       }
     } catch (error) {
       console.error('Enka API error:', error);
-      this.enkaImportError = error instanceof Error ? error.message : 'Failed to fetch data from provided UID';
+      this.enkaImportError = describeUidImportError(error, 'fetch');
       this.cdr.markForCheck();
     } finally {
       this.isImportingFromEnka = false;
@@ -4022,9 +4099,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ============================================================================
-  // UPGRADE PLAN METHODS
-  // ============================================================================
+  // Upgrade plan methods
 
   /**
    * Get all upgrade plans for the selected build's agent
@@ -4054,15 +4129,13 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
         activeUpgradePlanId: planId,
       });
 
-      this.clearScoreCaches(); // OPTIMIZATION: Invalidate caches when upgrade plan changes
+      this.clearScoreCaches();
     } catch (error) {
       console.error('Error updating build with upgrade plan:', error);
     }
   }
 
-  // ============================================================================
-  // SHARE IMAGE HELPER METHODS
-  // ============================================================================
+  // Share image helper methods
 
   protected readonly isRuptureAgent = computed((): boolean => {
     if (!this.selectedBuild) return false;
@@ -4239,9 +4312,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     console.warn(`Failed to load W-Engine video: ${videoKey}, falling back to static image`);
   }
 
-  // ===========================
   // Disc Loadout Methods
-  // ===========================
 
   /**
    * Open the disc loadouts modal
@@ -4251,8 +4322,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // Load loadouts for current agent
-    this.agentLoadouts = this.discLoadoutService.getLoadoutsByAgentId(this.selectedBuild.agentId);
+    // Loadouts are shared across all agents; read fresh, as an import may have replaced the list
+    this.agentLoadouts = this.discLoadoutService.getAllLoadouts();
     this.selectedLoadoutForPreview = null;
     this.loadoutPreviewStats = null;
     this.loadoutValidation = null;
@@ -4317,10 +4388,10 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }
     this.errorFields.delete('newLoadoutName');
 
-    // Check if agent has reached max loadouts
-    if (!this.discLoadoutService.canAddLoadout(this.selectedBuild.agentId)) {
+    // Check if the shared loadout list is full
+    if (!this.discLoadoutService.canAddLoadout()) {
       this.notificationService.warning(
-        'Maximum of 5 loadouts per agent reached. Please delete an existing loadout first.',
+        `Maximum of ${this.discLoadoutService.MAX_LOADOUTS} loadouts reached. Please delete an existing loadout first.`,
       );
       return;
     }
@@ -4333,11 +4404,11 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }
 
     // Save the loadout
-    const loadout = this.discLoadoutService.saveLoadout(this.newLoadoutName, this.selectedBuild.agentId, equippedDiscs);
+    const loadout = this.discLoadoutService.saveLoadout(this.newLoadoutName, equippedDiscs);
 
     if (loadout) {
       // Refresh the loadout list
-      this.agentLoadouts = this.discLoadoutService.getLoadoutsByAgentId(this.selectedBuild.agentId);
+      this.agentLoadouts = this.discLoadoutService.getAllLoadouts();
       this.newLoadoutName = '';
       this.showSaveCurrentForm = false;
       this.notificationService.success(`Loadout "${loadout.name}" saved successfully!`);
@@ -4453,10 +4524,10 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }
     this.errorFields.delete('newLoadoutName');
 
-    // Check if agent has reached max loadouts
-    if (!this.discLoadoutService.canAddLoadout(this.selectedBuild.agentId)) {
+    // Check if the shared loadout list is full
+    if (!this.discLoadoutService.canAddLoadout()) {
       this.notificationService.warning(
-        'Maximum of 5 loadouts per agent reached. Please delete an existing loadout first.',
+        `Maximum of ${this.discLoadoutService.MAX_LOADOUTS} loadouts reached. Please delete an existing loadout first.`,
       );
       return;
     }
@@ -4468,15 +4539,11 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }
 
     // Save the loadout
-    const loadout = this.discLoadoutService.saveLoadout(
-      this.newLoadoutName,
-      this.selectedBuild.agentId,
-      this.newLoadoutDiscs,
-    );
+    const loadout = this.discLoadoutService.saveLoadout(this.newLoadoutName, this.newLoadoutDiscs);
 
     if (loadout) {
       // Refresh the loadout list
-      this.agentLoadouts = this.discLoadoutService.getLoadoutsByAgentId(this.selectedBuild.agentId);
+      this.agentLoadouts = this.discLoadoutService.getAllLoadouts();
       this.newLoadoutName = '';
       this.newLoadoutDiscs = {};
       this.showCreateEmptyForm = false;
@@ -4619,9 +4686,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
     if (success) {
       // Refresh the loadout list
-      if (this.selectedBuild) {
-        this.agentLoadouts = this.discLoadoutService.getLoadoutsByAgentId(this.selectedBuild.agentId);
-      }
+      this.agentLoadouts = this.discLoadoutService.getAllLoadouts();
 
       // Clear preview if this was the previewed loadout
       if (this.selectedLoadoutForPreview?.id === loadout.id) {
@@ -4679,8 +4744,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Whether the selected agent can take another loadout, and how many slots remain. The service owns the limit;
-   * `agentLoadouts` is read as a dependency because it is refreshed after every save and delete.
+   * Whether the shared loadout list can take another loadout, and how many slots remain. The service owns the
+   * limit; `agentLoadouts` is read as a dependency because it is refreshed after every save and delete.
    */
   protected readonly loadoutLimits = computed((): { canAdd: boolean; remaining: number } => {
     this.agentLoadoutsState(); // a dependency only
@@ -4688,8 +4753,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       return { canAdd: false, remaining: 0 };
     }
     return {
-      canAdd: this.discLoadoutService.canAddLoadout(this.selectedBuild.agentId),
-      remaining: this.discLoadoutService.getRemainingSlots(this.selectedBuild.agentId),
+      canAdd: this.discLoadoutService.canAddLoadout(),
+      remaining: this.discLoadoutService.getRemainingSlots(),
     };
   });
 }

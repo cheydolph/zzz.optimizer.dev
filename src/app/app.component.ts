@@ -11,7 +11,6 @@ import { UpdateNotificationComponent } from './components/update-notification/up
 import { AppInitService } from './services/app-init.service';
 import { LoadingService } from './services/loading.service';
 import { SwUpdateService } from './services/sw-update.service';
-import { SeoService } from './services/seo.service';
 import { AnniversaryService } from './services/anniversary.service';
 
 @Component({
@@ -32,7 +31,6 @@ export class AppComponent implements OnInit, OnDestroy {
   private readonly appInit = inject(AppInitService);
   private readonly loadingService = inject(LoadingService);
   private readonly swUpdate = inject(SwUpdateService);
-  private readonly seo = inject(SeoService);
   private readonly anniversary = inject(AnniversaryService);
 
   title = 'zzz.optimizer';
@@ -41,9 +39,6 @@ export class AppComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   async ngOnInit() {
-    // Initialize SEO structured data
-    this.seo.addStructuredData();
-
     // Initialize Service Worker update checking (clears caches on version change)
     await this.swUpdate.init();
 

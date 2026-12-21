@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Disc } from '../models/disc.model';
-import { BuildService, AgentBuild } from './build.service';
+import { BuildService, AgentBuild, equippedDiscUidsOf, resolveBuildsDiscs } from './build.service';
 import { DiscService } from './disc.service';
 import { EnkaBuildData } from './enka-api.service';
 import { DbService } from './db.service';
@@ -36,7 +36,9 @@ export class EnkaImportService {
    * Compare Enka builds with existing builds and determine what to import
    */
   async compareBuilds(enkaBuilds: EnkaBuildData[]): Promise<ImportComparison> {
-    const existingBuilds = this.buildService.getBuilds();
+    // Compared with the inventory's discs: a stored build may hold only the uid for a slot
+    await this.discService.whenLoaded();
+    const existingBuilds = resolveBuildsDiscs(this.buildService.getBuilds(), this.discService.getDiscIndex());
     const newBuilds: EnkaBuildData[] = [];
     const updatedBuilds: { old: AgentBuild; new: EnkaBuildData }[] = [];
     const unchangedBuilds: AgentBuild[] = [];
@@ -76,9 +78,7 @@ export class EnkaImportService {
       ...comparison.updatedBuilds.map((u) => u.new),
     ];
     const incomingDiscs = incomingBuilds.flatMap((b) => this.discsOf(b.discs));
-    const oldDiscUids = comparison.updatedBuilds.flatMap(({ old }) =>
-      this.discsOf(old.equippedDiscs).map((d) => d.uid),
-    );
+    const oldDiscUids = comparison.updatedBuilds.flatMap(({ old }) => Object.values(equippedDiscUidsOf(old)));
 
     // Restore points: the inventory copies of the discs about to be replaced, and the builds
     const removedDiscs = (await this.dbService.discs.bulkGet(oldDiscUids)).filter((d): d is Disc => d !== undefined);
@@ -350,21 +350,22 @@ export class EnkaImportService {
    * Generate a summary of import changes
    */
   generateImportSummary(comparison: ImportComparison): string {
+    const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
     const parts: string[] = [];
 
     if (comparison.newBuilds.length > 0) {
-      parts.push(`${comparison.newBuilds.length} new agent(s)`);
+      parts.push(plural(comparison.newBuilds.length, 'new agent'));
     }
 
     if (comparison.updatedBuilds.length > 0) {
-      parts.push(`${comparison.updatedBuilds.length} updated build(s)`);
+      parts.push(plural(comparison.updatedBuilds.length, 'updated build'));
     }
 
     if (comparison.unchangedBuilds.length > 0) {
       parts.push(`${comparison.unchangedBuilds.length} unchanged`);
     }
 
-    parts.push(`${comparison.newDiscs.length} disc(s)`);
+    parts.push(plural(comparison.newDiscs.length, 'disc'));
 
     return parts.join(', ');
   }

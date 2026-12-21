@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import Dexie from 'dexie';
-import { BuildService, AgentBuild } from './build.service';
+import { firstValueFrom } from 'rxjs';
+import { BuildService, AgentBuild, resolveBuildsDiscs } from './build.service';
 import { DiscService } from './disc.service';
 import { DiscLoadoutService } from './disc-loadout.service';
 import { UpgradePlanService } from './upgrade-plan.service';
@@ -16,8 +17,9 @@ export interface ExportData {
   builds: AgentBuild[];
   discs: Disc[];
   loadouts?: DiscLoadout[]; // Optional for backwards compatibility
-  upgradePlans?: UpgradePlan[]; // 3.1 and later; absent in older files
-  shareCustomizations?: ShareCustomization[]; // 3.1 and later; absent in older files
+  upgradePlans?: UpgradePlan[]; // 3.2 and later; absent in older files
+  shareCustomizations?: ShareCustomization[]; // 3.2 and later; absent in older files
+  checksum?: string; // 3.1 and later; absent in older exports
 }
 
 export interface ImportResult {
@@ -26,6 +28,8 @@ export interface ImportResult {
   buildsImported: number;
   discsImported: number;
   loadoutsImported: number;
+  /** Loadouts left out because the list reached its cap */
+  loadoutsSkipped: number;
   plansImported: number;
   shareCustomizationsImported: number;
 }
@@ -36,6 +40,13 @@ interface StoreSnapshot {
   builds: AgentBuild[];
   loadouts: DiscLoadout[];
   plans: UpgradePlan[];
+  /** Replacing the builds clears the selection, so it is put back too */
+  selectedBuildId: string | null;
+}
+
+interface LoadoutImportCounts {
+  imported: number;
+  skipped: number;
 }
 
 @Injectable({
@@ -48,27 +59,35 @@ export class BuildImportExportService {
   private readonly upgradePlanService = inject(UpgradePlanService);
   private readonly db = inject(DbService);
 
-  private readonly EXPORT_VERSION = '3.1';
+  private readonly EXPORT_VERSION = '3.2';
 
   // Version history:
   // 1.0 - Initial version (basic builds and discs)
   // 2.0 - Added W-Engine refinement properties, mindscape effects, icons
   // 3.0 - Added disc loadouts support
-  // 3.1 - Added upgrade plans (with their IDs, so builds keep their active plan) and share customizations
+  // 3.1 - Loadouts shared across agents; export carries a checksum so an
+  //       edited or damaged file is refused on import (trunk 7.1.20)
+  // 3.2 - Added upgrade plans (with their IDs, so builds keep their active plan) and share customizations
 
   /**
    * Export all builds, discs, loadouts, upgrade plans, and share customizations to JSON
    */
   async exportBuilds(): Promise<string> {
+    // Builds go out with every equipped disc in full, joined from the inventory, so the file
+    // stands on its own; on import they re-link to the file's discs by uid.
+    await this.discService.whenLoaded();
     const exportData: ExportData = {
       version: this.EXPORT_VERSION,
       exportDate: new Date().toISOString(),
-      builds: await this.buildService.getAllBuilds(),
+      builds: resolveBuildsDiscs(await this.buildService.getAllBuilds(), this.discService.getDiscIndex()),
       discs: await this.discService.getAllDiscs(),
       loadouts: this.discLoadoutService.getAllLoadouts(),
       upgradePlans: this.upgradePlanService.getPlans(),
       shareCustomizations: await this.db.getAllShareCustomizations(),
     };
+
+    // checksum goes last, so stripping it on import leaves the same key order
+    exportData.checksum = this.computeChecksum(exportData);
 
     return JSON.stringify(exportData, null, 2);
   }
@@ -98,6 +117,12 @@ export class BuildImportExportService {
     try {
       const data: ExportData = JSON.parse(jsonData);
 
+      // Files from 3.1 on carry a checksum: refuse one that was edited or damaged
+      const integrity = this.checkIntegrity(data);
+      if (!integrity.valid) {
+        return this.failure(`Invalid import file: ${integrity.message}`);
+      }
+
       // Validate data structure
       const validation = this.validateImportData(data);
       if (!validation.valid) {
@@ -113,7 +138,7 @@ export class BuildImportExportService {
 
       // Migrate data if from older version
       const migratedData = this.migrateData(data, fileVersion);
-      await this.writeImport(migratedData, replaceExisting);
+      const loadouts = await this.writeImport(migratedData, replaceExisting);
 
       // Recalculate every imported build against current reference data.
       // Imported builds carry the score they were exported with, which goes stale
@@ -129,17 +154,18 @@ export class BuildImportExportService {
         }
       }
 
-      return this.success(migratedData, fileVersion);
+      return this.success(migratedData, fileVersion, loadouts);
     } catch (error) {
       return this.failure(`Import failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
     }
   }
 
-  private success(data: ExportData, fileVersion: string): ImportResult {
+  private success(data: ExportData, fileVersion: string, loadouts: LoadoutImportCounts): ImportResult {
     const counts = {
       buildsImported: data.builds.length,
       discsImported: data.discs.length,
-      loadoutsImported: data.loadouts?.length ?? 0,
+      loadoutsImported: loadouts.imported,
+      loadoutsSkipped: loadouts.skipped,
       plansImported: data.upgradePlans?.length ?? 0,
       shareCustomizationsImported: data.shareCustomizations?.length ?? 0,
     };
@@ -149,10 +175,14 @@ export class BuildImportExportService {
       counts.shareCustomizationsImported > 0 ? `, ${counts.shareCustomizationsImported} share image settings` : '',
     ].join('');
     const versionWarning = fileVersion !== this.EXPORT_VERSION ? ` (migrated from version ${fileVersion})` : '';
+    const skippedMessage =
+      counts.loadoutsSkipped > 0
+        ? `. ${counts.loadoutsSkipped} loadout(s) skipped: the ${this.discLoadoutService.MAX_LOADOUTS}-loadout limit was reached`
+        : '';
 
     return {
       success: true,
-      message: `Successfully imported ${counts.buildsImported} builds, ${counts.discsImported} discs${optional}${versionWarning}`,
+      message: `Successfully imported ${counts.buildsImported} builds, ${counts.discsImported} discs${optional}${versionWarning}${skippedMessage}`,
       ...counts,
     };
   }
@@ -164,6 +194,7 @@ export class BuildImportExportService {
       buildsImported: 0,
       discsImported: 0,
       loadoutsImported: 0,
+      loadoutsSkipped: 0,
       plansImported: 0,
       shareCustomizationsImported: 0,
     };
@@ -173,18 +204,22 @@ export class BuildImportExportService {
    * Write every store. Discs and share customizations go in one Dexie transaction; builds,
    * loadouts, and plans live in localStorage, which a transaction cannot cover, so each is
    * written with one save and the snapshot taken first restores all stores if any save fails.
-   * Plans and share customizations are replaced only when the file carries them (3.1 and later).
+   * Plans and share customizations are replaced only when the file carries them (3.2 and later).
+   * Returns how many loadouts were imported and how many the loadout cap left out.
    */
-  private async writeImport(data: ExportData, replaceExisting: boolean): Promise<void> {
+  private async writeImport(data: ExportData, replaceExisting: boolean): Promise<LoadoutImportCounts> {
     const snapshot = await this.takeSnapshot();
     const replacePlans = replaceExisting && data.upgradePlans !== undefined;
     const replaceCustomizations = replaceExisting && data.shareCustomizations !== undefined;
 
     try {
       await this.writeDexieStores(data.discs, data.shareCustomizations ?? [], replaceExisting, replaceCustomizations);
+      // Builds are saved against the new inventory: a disc copy is kept only for a disc it lacks
+      await this.discService.loadDiscsFromDb();
       await this.buildService.importBuildList(data.builds, replaceExisting);
-      this.discLoadoutService.importLoadoutList(data.loadouts ?? [], replaceExisting);
+      const loadouts = this.discLoadoutService.importLoadoutList(data.loadouts ?? [], replaceExisting);
       this.upgradePlanService.importPlanList(data.upgradePlans ?? [], replacePlans);
+      return loadouts;
     } catch (error) {
       await this.restoreSnapshot(snapshot);
       throw error;
@@ -195,21 +230,30 @@ export class BuildImportExportService {
   }
 
   private async takeSnapshot(): Promise<StoreSnapshot> {
+    const selected = await firstValueFrom(this.buildService.selectedBuild$);
     return {
       discs: await this.db.getAllDiscs(),
       shareCustomizations: await this.db.getAllShareCustomizations(),
       builds: this.buildService.getBuilds(),
       loadouts: this.discLoadoutService.getAllLoadouts(),
       plans: this.upgradePlanService.getPlans(),
+      selectedBuildId: selected?.id ?? null,
     };
   }
 
   private async restoreSnapshot(snapshot: StoreSnapshot): Promise<void> {
     try {
       await this.writeDexieStores(snapshot.discs, snapshot.shareCustomizations, true, true);
+      await this.discService.loadDiscsFromDb();
       await this.buildService.importBuildList(snapshot.builds, true);
-      this.discLoadoutService.importLoadoutList(snapshot.loadouts, true);
+      // The exact earlier list, past the loadout cap if it was already over it
+      this.discLoadoutService.restoreLoadouts(snapshot.loadouts);
       this.upgradePlanService.importPlanList(snapshot.plans, true);
+      // Replacing the builds clears the selection; put it back (trunk 7.1.20)
+      const selected = snapshot.selectedBuildId ? this.buildService.getBuildById(snapshot.selectedBuildId) : undefined;
+      if (selected) {
+        this.buildService.selectBuild(selected);
+      }
     } catch (error) {
       console.error('Failed to restore data after a failed import:', error);
     }
@@ -261,7 +305,7 @@ export class BuildImportExportService {
    * Check if the import file version is compatible with the current app version
    */
   private checkVersionCompatibility(fileVersion: string): { compatible: boolean; message: string } {
-    const supportedVersions = ['1.0', '2.0', '3.0', '3.1']; // List of versions we can import
+    const supportedVersions = ['1.0', '2.0', '3.0', '3.1', '3.2']; // List of versions we can import
 
     // Parse version numbers for comparison
     const parseVersion = (version: string): number => {
@@ -306,6 +350,53 @@ export class BuildImportExportService {
   }
 
   /**
+   * Check the file's checksum. Exports from before 3.1 have none and are
+   * accepted so existing backups still import; from 3.1 on it is required.
+   * This catches hand edits and damaged files. It is not tamper-proof: the
+   * app's code is public, so a determined person could recompute it.
+   */
+  private checkIntegrity(data: ExportData): { valid: boolean; message: string } {
+    if (!data || typeof data !== 'object') {
+      return { valid: false, message: 'File is not an export' };
+    }
+
+    const [major, minor] = String(data.version || '1.0')
+      .split('.')
+      .map(Number);
+    const needsChecksum = major > 3 || (major === 3 && (minor || 0) >= 1);
+    if (!needsChecksum) {
+      return { valid: true, message: 'Older export, no checksum' };
+    }
+
+    const { checksum, ...payload } = data;
+    if (typeof checksum !== 'string' || checksum !== this.computeChecksum(payload)) {
+      return {
+        valid: false,
+        message: 'The file was changed after it was exported or is damaged. Export it again from ZZZ Optimizer.',
+      };
+    }
+    return { valid: true, message: 'Checksum matches' };
+  }
+
+  /**
+   * 53-bit hash (cyrb53) of the export without its checksum. Synchronous and
+   * works without a secure context, unlike crypto.subtle.
+   */
+  private computeChecksum(payload: Omit<ExportData, 'checksum'>): string {
+    const text = JSON.stringify(payload);
+    let h1 = 0xdeadbeef;
+    let h2 = 0x41c6ce57;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+  }
+
+  /**
    * Validate import data structure. Returns the first problem found.
    */
   private validateImportData(data: ExportData): { valid: boolean; message: string } {
@@ -313,7 +404,7 @@ export class BuildImportExportService {
       this.validateArrayFields(data) ??
       this.findMissingField('Build', data.builds, ['id', 'agentId', 'equippedDiscs']) ??
       this.findMissingField('Disc', data.discs, ['uid', 'slot', 'set']) ??
-      this.findMissingField('Loadout', data.loadouts ?? [], ['id', 'name', 'agentId', 'equippedDiscs']) ??
+      this.findInvalidLoadout(data.loadouts ?? []) ??
       this.findMissingField('Upgrade plan', data.upgradePlans ?? [], ['id', 'agentId']) ??
       this.findMissingField('Share customization', data.shareCustomizations ?? [], ['agentId']);
 
@@ -366,6 +457,40 @@ export class BuildImportExportService {
     return null;
   }
 
+  /** The message for the first loadout that cannot be used, or null. Loadouts are shared, so no agentId. */
+  private findInvalidLoadout(loadouts: readonly unknown[]): string | null {
+    for (let i = 0; i < loadouts.length; i++) {
+      const problem = this.loadoutProblem(loadouts[i]);
+      if (problem) {
+        return `Loadout at index ${i} ${problem}`;
+      }
+    }
+    return null;
+  }
+
+  private loadoutProblem(value: unknown): string | null {
+    if (!value || typeof value !== 'object') {
+      return 'is not a loadout';
+    }
+    const loadout = value as Partial<Record<keyof DiscLoadout, unknown>>; // Each field is checked below
+    if (!loadout.id || typeof loadout.id !== 'string') {
+      return 'missing required field: id';
+    }
+    if (typeof loadout.name !== 'string' || loadout.name.trim().length === 0) {
+      return 'missing required field: name';
+    }
+    const discs = loadout.equippedDiscs;
+    if (!discs || typeof discs !== 'object' || Array.isArray(discs)) {
+      return 'missing required field: equippedDiscs';
+    }
+    // Each slot must hold a disc; the loadout modal reads uid and set from every one
+    const isDisc = (disc: unknown) => {
+      const d = disc as Partial<Disc> | null; // Read by field name only
+      return !!d && typeof d === 'object' && !!d.uid && !!d.set;
+    };
+    return Object.values(discs).every(isDisc) ? null : 'has an invalid disc';
+  }
+
   /**
    * Migrate data from older versions to current format
    */
@@ -379,7 +504,7 @@ export class BuildImportExportService {
       migratedData.loadouts = migratedData.loadouts ?? [];
     }
 
-    // Version 3.1 added upgradePlans and shareCustomizations. They stay undefined for older
+    // Version 3.2 added upgradePlans and shareCustomizations. They stay undefined for older
     // files, so Replace mode keeps the current plans and share settings.
 
     // Update version to current

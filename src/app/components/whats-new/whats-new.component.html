@@ -32,7 +32,7 @@
             <!-- Features -->
             @if (version.features.length > 0) {
               <div class="changelog-category">
-                <h3 class="category-title features">✨ New Features</h3>
+                <h3 class="category-title features">New Features</h3>
                 <ul>
                   @for (feature of version.features; track feature) {
                     <li>{{ feature }}</li>
@@ -43,7 +43,7 @@
             <!-- Bug Fixes -->
             @if (version.fixes.length > 0) {
               <div class="changelog-category">
-                <h3 class="category-title fixes">🐛 Bug Fixes</h3>
+                <h3 class="category-title fixes">Bug Fixes</h3>
                 <ul>
                   @for (fix of version.fixes; track fix) {
                     <li>{{ fix }}</li>
@@ -54,7 +54,7 @@
             <!-- Improvements -->
             @if (version.improvements.length > 0) {
               <div class="changelog-category">
-                <h3 class="category-title improvements">🔧 Improvements</h3>
+                <h3 class="category-title improvements">Improvements</h3>
                 <ul>
                   @for (improvement of version.improvements; track improvement) {
                     <li>{{ improvement }}</li>

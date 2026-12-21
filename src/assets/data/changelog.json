@@ -9,12 +9,13 @@
         "Game data updates now refresh the stats and ratings of your saved builds",
         "Backups now include upgrade plans and share image settings, and keep each build's active upgrade plan",
         "Imports, game data updates, and Clear User Data no longer leave partial data behind, and unreadable saved data is backed up instead of overwritten",
-        "The disc editor no longer saves blank substats, and checks that substat rolls add up to a valid S-rank +15 disc",
+        "The disc editor checks that substat rolls add up to a valid S-rank +15 disc",
         "A build whose upgrade plan was deleted goes back to the default plan, and its plan list shows (Default) instead of a blank",
         "Saved upgrade plans can be opened again on phones and narrow windows",
         "Unsaved upgrade plan edits no longer change your ratings before you save them",
         "Fixed [Reverb] Mark I Impact%. It now adds 8% to 12% Impact, as its description says",
-        "Severian's W-Engine is now Incarcerating Grip with its correct stats, and his build rating uses updated stat targets"
+        "Severian's W-Engine is now Incarcerating Grip with its correct stats, and his build rating uses updated stat targets",
+        "Banyue's rating now counts his core passive correctly. Before, it overstated his damage."
       ],
       "improvements": [
         "Updated the app's framework and removed unused code",
@@ -25,7 +26,66 @@
         "Agent picker cards now fill evenly, and empty disc slots brighten when you hover over them",
         "The share window shows its progress right away, no longer jumps when the image appears, and has the image ready sooner",
         "Unsaved upgrade plan edits are kept when you switch plans or tabs, the plan you were editing reopens when you come back, and a dot marks plans with unsaved changes",
-        "Added automated checks so agent stats, disc scores, and build ratings don't change unexpectedly in future updates"
+        "Added automated checks so agent stats, disc scores, and build ratings don't change unexpectedly in future updates",
+        "Updated Claret's and Sunbringer's stat targets and disc weights to match current build guides."
+      ]
+    },
+    {
+      "version": "7.1.22",
+      "date": "2026-12-12",
+      "features": [
+        "Disc loadouts are no longer tied to one agent. Every loadout you save shows up on every agent, so you can try the same discs on anyone"
+      ],
+      "fixes": [
+        "On phones and tablets, the X for unequipping a disc is now always visible at the end of the disc's top row.",
+        "Removed the Sort By menu from the W-Engine picker",
+        "If an import with Replace existing turned on fails partway through, your previous builds, discs and loadouts are put back. Before, they could be lost",
+        "An import that only partly worked no longer says it was successful"
+      ],
+      "improvements": [
+        "You can now keep up to 50 loadouts in total, instead of 5 per agent. Loadouts you already have are all kept, even past 50",
+        "Importing a backup file now updates discs you already have with the version in the file, instead of skipping them",
+        "Importing a backup with Replace existing turned on is faster",
+        "Backup files that were edited or damaged after export are now refused instead of loading broken data. Older backup files still import as before",
+        "Profile imports are limited to 10 a minute, to keep the import service available for everyone",
+        "When importing from a UID fails, you now get a plain explanation of what went wrong and what to do, instead of an error code or technical message",
+        "Empty disc slots now show a warning icon instead of pulsing",
+        "Replaced icons, like the checkmarks in the W-Engine panel, the OK and Bad labels in Upgrade Plans, and the palette on the share card's custom color",
+        "Stat names and labels no longer end in colons",
+        "On phones, the buttons in the update notification are now stacked instead of squeezed side by side",
+        "Updated the site's framework with the latest security fixes"
+      ]
+    },
+    {
+      "version": "7.1.21",
+      "date": "2026-12-11",
+      "features": [],
+      "fixes": [
+        "The Recent UIDs list no longer runs off the edge of the screen on phones",
+        "The update notification no longer squeezes its text onto several short lines",
+        "Import summaries now say \"1 new agent\" and \"5 discs\" instead of \"agent(s)\" and \"disc(s)\"",
+        "Importing builds from your own UID no longer asks for confirmation with a red warning button. Red is now kept for actions that delete or overwrite your data"
+      ],
+      "improvements": [
+        "How Scoring Works is easier to read, especially on phones. The longer explanations now use a plainer font and the box has less padding",
+        "Buttons and headings use a consistent set of icons instead of emoji and text arrows",
+        "Removed animations that looped forever on headings, selected cards, popups and warning icons. Nothing was changing, so they were just using battery",
+        "The update notification now matches the rest of the site",
+        "Simplified the wording on the Data Manager page"
+      ]
+    },
+    {
+      "version": "7.1.20",
+      "date": "2026-12-06",
+      "features": [],
+      "fixes": [
+        "Build ratings no longer change on their own when you reload the page. Discs were stored in two places that could fall out of step, and whichever copy was read decided your rating",
+        "A substat typed in without picking a stat is no longer saved. It was being counted as a wasted stat and dragging your rating down. Discs already saved this way are repaired automatically",
+        "Agent passives now count toward the damage part of your rating. Bonuses like Sunbringer's Laceration buff and DEF Shred were being left out entirely",
+        "Armorer agents are now warned when CRIT Rate passes 200 percent. Their CRIT Rate keeps paying off past the usual 100 percent cap, but it stops helping at 200 and anything above that is wasted"
+      ],
+      "improvements": [
+        "Confirmed the Armorer scoring profile against Sunbringer. The weights were marked provisional when Claret was the only Armorer"
       ]
     },
     {

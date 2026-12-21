@@ -84,10 +84,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -100,7 +100,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -490,7 +490,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -499,7 +499,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -530,12 +530,12 @@
         }
       },
       "compositeScore": {
-        "score": 53.6,
+        "score": 55.2,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -554,7 +554,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4028,
+                "current": 4722,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -563,7 +563,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -594,15 +594,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 46.3,
+          "damageScore": 77.8,
           "damageEstimate": {
-            "directDamage": 9256,
-            "totalDamage": 9256,
+            "directDamage": 15556,
+            "totalDamage": 15556,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -640,10 +640,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -656,7 +656,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -1046,7 +1046,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -1055,7 +1055,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -1086,12 +1086,12 @@
         }
       },
       "compositeScore": {
-        "score": 53.6,
+        "score": 55.2,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -1110,7 +1110,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4028,
+                "current": 4722,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -1119,7 +1119,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -1150,15 +1150,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 46.3,
+          "damageScore": 77.8,
           "damageEstimate": {
-            "directDamage": 9256,
-            "totalDamage": 9256,
+            "directDamage": 15556,
+            "totalDamage": 15556,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -1196,10 +1196,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 4427,
-        "atkpercent": 62,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 5122,
+        "atkpercent": 87,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -1212,7 +1212,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -1602,7 +1602,7 @@
             },
             {
               "stat": "atk",
-              "current": 4427,
+              "current": 5122,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -1611,7 +1611,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -1642,12 +1642,12 @@
         }
       },
       "compositeScore": {
-        "score": 53.9,
+        "score": 55.7,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -1666,7 +1666,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4583,
+                "current": 5278,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -1675,7 +1675,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -1706,15 +1706,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 53.7,
+          "damageScore": 88.2,
           "damageEstimate": {
-            "directDamage": 10739,
-            "totalDamage": 10739,
+            "directDamage": 17647,
+            "totalDamage": 17647,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5
@@ -1754,10 +1754,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 4427,
-        "atkpercent": 62,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 5122,
+        "atkpercent": 87,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -1770,7 +1770,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -2160,7 +2160,7 @@
             },
             {
               "stat": "atk",
-              "current": 4427,
+              "current": 5122,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -2169,7 +2169,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -2200,12 +2200,12 @@
         }
       },
       "compositeScore": {
-        "score": 53.9,
+        "score": 55.7,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -2224,7 +2224,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4583,
+                "current": 5278,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -2233,7 +2233,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -2264,15 +2264,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 53.7,
+          "damageScore": 88.2,
           "damageEstimate": {
-            "directDamage": 10739,
-            "totalDamage": 10739,
+            "directDamage": 17647,
+            "totalDamage": 17647,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5
@@ -2312,10 +2312,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 4427,
-        "atkpercent": 62,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 5122,
+        "atkpercent": 87,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -2328,7 +2328,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -2718,7 +2718,7 @@
             },
             {
               "stat": "atk",
-              "current": 4427,
+              "current": 5122,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -2727,7 +2727,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -2758,12 +2758,12 @@
         }
       },
       "compositeScore": {
-        "score": 54.5,
+        "score": 56.3,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -2782,7 +2782,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4583,
+                "current": 5278,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -2791,7 +2791,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -2822,15 +2822,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 64.9,
+          "damageScore": 100,
           "damageEstimate": {
-            "directDamage": 12975,
-            "totalDamage": 12975,
+            "directDamage": 21322,
+            "totalDamage": 21322,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -2871,10 +2871,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 4427,
-        "atkpercent": 62,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 5122,
+        "atkpercent": 87,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -2887,7 +2887,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -3277,7 +3277,7 @@
             },
             {
               "stat": "atk",
-              "current": 4427,
+              "current": 5122,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -3286,7 +3286,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -3317,12 +3317,12 @@
         }
       },
       "compositeScore": {
-        "score": 54.5,
+        "score": 56.3,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -3341,7 +3341,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4583,
+                "current": 5278,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -3350,7 +3350,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -3381,15 +3381,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 64.9,
+          "damageScore": 100,
           "damageEstimate": {
-            "directDamage": 12975,
-            "totalDamage": 12975,
+            "directDamage": 21322,
+            "totalDamage": 21322,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -3430,10 +3430,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 4427,
-        "atkpercent": 62,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 5122,
+        "atkpercent": 87,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -3446,7 +3446,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -3836,7 +3836,7 @@
             },
             {
               "stat": "atk",
-              "current": 4427,
+              "current": 5122,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -3845,7 +3845,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -3876,12 +3876,12 @@
         }
       },
       "compositeScore": {
-        "score": 54.8,
+        "score": 56.3,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -3900,7 +3900,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4583,
+                "current": 5278,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -3909,7 +3909,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -3940,15 +3940,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 70.1,
+          "damageScore": 100,
           "damageEstimate": {
-            "directDamage": 14025,
-            "totalDamage": 14025,
+            "directDamage": 23046,
+            "totalDamage": 23046,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -3990,10 +3990,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -4006,7 +4006,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -4396,7 +4396,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -4405,7 +4405,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -4436,12 +4436,12 @@
         }
       },
       "compositeScore": {
-        "score": 53.6,
+        "score": 55.2,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -4460,7 +4460,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4028,
+                "current": 4722,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -4469,7 +4469,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -4500,15 +4500,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 46.3,
+          "damageScore": 77.8,
           "damageEstimate": {
-            "directDamage": 9256,
-            "totalDamage": 9256,
+            "directDamage": 15556,
+            "totalDamage": 15556,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -4546,10 +4546,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -4562,7 +4562,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -4952,7 +4952,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -4961,7 +4961,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -4992,12 +4992,12 @@
         }
       },
       "compositeScore": {
-        "score": 53.6,
+        "score": 55.2,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -5016,7 +5016,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4028,
+                "current": 4722,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -5025,7 +5025,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -5056,15 +5056,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 46.3,
+          "damageScore": 77.8,
           "damageEstimate": {
-            "directDamage": 9256,
-            "totalDamage": 9256,
+            "directDamage": 15556,
+            "totalDamage": 15556,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -5102,10 +5102,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 4427,
-        "atkpercent": 62,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 5122,
+        "atkpercent": 87,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -5118,7 +5118,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -5508,7 +5508,7 @@
             },
             {
               "stat": "atk",
-              "current": 4427,
+              "current": 5122,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -5517,7 +5517,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -5548,12 +5548,12 @@
         }
       },
       "compositeScore": {
-        "score": 54.8,
+        "score": 56.3,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -5572,7 +5572,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4583,
+                "current": 5278,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -5581,7 +5581,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -5612,15 +5612,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 70.1,
+          "damageScore": 100,
           "damageEstimate": {
-            "directDamage": 14025,
-            "totalDamage": 14025,
+            "directDamage": 23046,
+            "totalDamage": 23046,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -5662,10 +5662,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 4427,
-        "atkpercent": 62,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 5122,
+        "atkpercent": 87,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -5678,7 +5678,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -6068,7 +6068,7 @@
             },
             {
               "stat": "atk",
-              "current": 4427,
+              "current": 5122,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -6077,7 +6077,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -6108,12 +6108,12 @@
         }
       },
       "compositeScore": {
-        "score": 54.8,
+        "score": 56.3,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -6132,7 +6132,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4583,
+                "current": 5278,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -6141,7 +6141,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -6172,15 +6172,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 70.1,
+          "damageScore": 100,
           "damageEstimate": {
-            "directDamage": 14025,
-            "totalDamage": 14025,
+            "directDamage": 23046,
+            "totalDamage": 23046,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -6222,10 +6222,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -6238,7 +6238,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -6628,7 +6628,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -6637,7 +6637,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -6668,12 +6668,12 @@
         }
       },
       "compositeScore": {
-        "score": 53.7,
+        "score": 55.4,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -6692,7 +6692,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4028,
+                "current": 4722,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -6701,7 +6701,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -6732,15 +6732,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 48.8,
+          "damageScore": 82,
           "damageEstimate": {
-            "directDamage": 9756,
-            "totalDamage": 9756,
+            "directDamage": 16396,
+            "totalDamage": 16396,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -6782,10 +6782,10 @@
       "stats": {
         "hp": 14886,
         "hppercent": 15,
-        "atk": 2566,
-        "atkpercent": 62,
-        "def": 2411,
-        "defpercent": 198.4,
+        "atk": 2913,
+        "atkpercent": 87,
+        "def": 2130,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -6798,7 +6798,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -7188,7 +7188,7 @@
             },
             {
               "stat": "atk",
-              "current": 2566,
+              "current": 2913,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -7197,7 +7197,7 @@
             },
             {
               "stat": "def",
-              "current": 2411,
+              "current": 2130,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -7228,7 +7228,7 @@
         }
       },
       "compositeScore": {
-        "score": 52.6,
+        "score": 53.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -7252,7 +7252,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2722,
+                "current": 3069,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -7261,7 +7261,7 @@
               },
               {
                 "stat": "def",
-                "current": 2411,
+                "current": 2130,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -7292,15 +7292,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 86.6,
-          "damageScore": 33,
+          "damageScore": 53.4,
           "damageEstimate": {
-            "directDamage": 6593,
-            "totalDamage": 6593,
+            "directDamage": 10671,
+            "totalDamage": 10671,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -7342,10 +7342,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3677,
-        "atkpercent": 35,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4372,
+        "atkpercent": 60,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -7358,7 +7358,7 @@
         "penRatio": 0,
         "energyRegen": 1.2,
         "energyRegenPercent": 0,
-        "sheerForce": 2061
+        "sheerForce": 2166
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -7748,7 +7748,7 @@
             },
             {
               "stat": "atk",
-              "current": 3677,
+              "current": 4372,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -7757,7 +7757,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -7788,12 +7788,12 @@
         }
       },
       "compositeScore": {
-        "score": 54,
+        "score": 55.9,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -7812,7 +7812,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3833,
+                "current": 4528,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -7821,7 +7821,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -7852,15 +7852,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 54.2,
+          "damageScore": 91.9,
           "damageEstimate": {
-            "directDamage": 10835,
-            "totalDamage": 10835,
+            "directDamage": 18388,
+            "totalDamage": 18388,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -7902,10 +7902,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3677,
-        "atkpercent": 35,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4372,
+        "atkpercent": 60,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -7918,7 +7918,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2061
+        "sheerForce": 2166
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -8308,7 +8308,7 @@
             },
             {
               "stat": "atk",
-              "current": 3677,
+              "current": 4372,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -8317,7 +8317,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -8348,12 +8348,12 @@
         }
       },
       "compositeScore": {
-        "score": 54.1,
+        "score": 56.1,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -8372,7 +8372,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3833,
+                "current": 4528,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -8381,7 +8381,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -8412,15 +8412,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 57.1,
+          "damageScore": 96.8,
           "damageEstimate": {
-            "directDamage": 11411,
-            "totalDamage": 11411,
+            "directDamage": 19365,
+            "totalDamage": 19365,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -8462,10 +8462,10 @@
       "stats": {
         "hp": 15938,
         "hppercent": 17,
-        "atk": 3261,
-        "atkpercent": 20,
-        "def": 3114,
-        "defpercent": 150.4,
+        "atk": 3955,
+        "atkpercent": 45,
+        "def": 2553,
+        "defpercent": 110.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -8478,7 +8478,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 1949
+        "sheerForce": 2053
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -8868,7 +8868,7 @@
             },
             {
               "stat": "atk",
-              "current": 3261,
+              "current": 3955,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -8877,7 +8877,7 @@
             },
             {
               "stat": "def",
-              "current": 3114,
+              "current": 2553,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -8908,12 +8908,12 @@
         }
       },
       "compositeScore": {
-        "score": 53.6,
+        "score": 55.5,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -8932,7 +8932,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3417,
+                "current": 4111,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -8941,7 +8941,7 @@
               },
               {
                 "stat": "def",
-                "current": 3114,
+                "current": 2553,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -8972,15 +8972,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 87.7,
-          "damageScore": 49.6,
+          "damageScore": 86.3,
           "damageEstimate": {
-            "directDamage": 9926,
-            "totalDamage": 9926,
+            "directDamage": 17252,
+            "totalDamage": 17252,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {
             "atkpercent": 5,
@@ -9468,7 +9468,7 @@
         }
       },
       "compositeScore": {
-        "score": 52.7,
+        "score": 53.3,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -9532,10 +9532,10 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 29.1,
+          "damageScore": 40.7,
           "damageEstimate": {
-            "directDamage": 5816,
-            "totalDamage": 5816,
+            "directDamage": 8143,
+            "totalDamage": 8143,
             "damageType": "direct"
           },
           "wEngineContribution": {},
@@ -9580,8 +9580,8 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 4922,
-        "atkpercent": 72,
+        "atk": 4036,
+        "atkpercent": 42,
         "def": 3241,
         "defpercent": 158.4,
         "impact": 93,
@@ -9590,13 +9590,13 @@
         "anomalyMastery": 93,
         "anomalyMasteryPercent": 0,
         "critRate": 55.4,
-        "critDmg": 59.6,
+        "critDmg": 107.6,
         "anomalyProficiency": 132,
         "pen": 108,
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2345
+        "sheerForce": 2212
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -9986,7 +9986,7 @@
             },
             {
               "stat": "atk",
-              "current": 4922,
+              "current": 4036,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -10013,7 +10013,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 59.6,
+              "current": 107.6,
               "min": 41,
               "optimal": 41,
               "metMin": true,
@@ -10026,12 +10026,12 @@
         }
       },
       "compositeScore": {
-        "score": 54.3,
+        "score": 55.5,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -10050,7 +10050,7 @@
               },
               {
                 "stat": "atk",
-                "current": 5100.25,
+                "current": 4214.25,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -10077,7 +10077,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 59.6,
+                "current": 119.6,
                 "min": 41,
                 "optimal": 41,
                 "metMin": true,
@@ -10090,15 +10090,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 60.6,
+          "damageScore": 85.3,
           "damageEstimate": {
-            "directDamage": 12127,
-            "totalDamage": 12127,
+            "directDamage": 17066,
+            "totalDamage": 17066,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "atkpercent": 7.5
+            "critDmg": 12
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -10141,10 +10141,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -10157,7 +10157,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -10547,7 +10547,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -10556,7 +10556,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -10587,12 +10587,12 @@
         }
       },
       "compositeScore": {
-        "score": 53.6,
+        "score": 55.2,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
           "breakpointScore": 110,
@@ -10611,7 +10611,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4028,
+                "current": 4722,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -10620,7 +10620,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -10651,15 +10651,15 @@
           },
           "discQualityScore": 43.3,
           "statEfficiencyScore": 88.4,
-          "damageScore": 46.3,
+          "damageScore": 77.8,
           "damageEstimate": {
-            "directDamage": 9256,
-            "totalDamage": 9256,
+            "directDamage": 15556,
+            "totalDamage": 15556,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -10697,10 +10697,10 @@
       "stats": {
         "hp": 21968,
         "hppercent": 47,
-        "atk": 3455,
-        "atkpercent": 27,
-        "def": 2321,
-        "defpercent": 92.8,
+        "atk": 4150,
+        "atkpercent": 52,
+        "def": 1760,
+        "defpercent": 52.8,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -10713,7 +10713,7 @@
         "penRatio": 0,
         "energyRegen": 2.2,
         "energyRegenPercent": 80,
-        "sheerForce": 2392
+        "sheerForce": 2496
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -11103,7 +11103,7 @@
             },
             {
               "stat": "atk",
-              "current": 3455,
+              "current": 4150,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -11112,7 +11112,7 @@
             },
             {
               "stat": "def",
-              "current": 2321,
+              "current": 1760,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -11143,7 +11143,7 @@
         }
       },
       "compositeScore": {
-        "score": 60.3,
+        "score": 61.8,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -11167,7 +11167,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3611,
+                "current": 4306,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -11176,7 +11176,7 @@
               },
               {
                 "stat": "def",
-                "current": 2321,
+                "current": 1760,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -11207,15 +11207,15 @@
           },
           "discQualityScore": 51.7,
           "statEfficiencyScore": 93.5,
-          "damageScore": 40.7,
+          "damageScore": 70,
           "damageEstimate": {
-            "directDamage": 8139,
-            "totalDamage": 8139,
+            "directDamage": 13998,
+            "totalDamage": 13998,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -11248,10 +11248,10 @@
       "stats": {
         "hp": 15615,
         "hppercent": 14,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3084,
-        "defpercent": 150.4,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 2523,
+        "defpercent": 110.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -11264,7 +11264,7 @@
         "penRatio": 0,
         "energyRegen": 1.2,
         "energyRegenPercent": 0,
-        "sheerForce": 2119
+        "sheerForce": 2223
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%"
@@ -11595,7 +11595,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -11604,7 +11604,7 @@
             },
             {
               "stat": "def",
-              "current": 3084,
+              "current": 2523,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -11673,10 +11673,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3667,
-        "defpercent": 188.8,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 3106,
+        "defpercent": 148.8,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -11689,7 +11689,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -12085,7 +12085,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -12094,7 +12094,7 @@
             },
             {
               "stat": "def",
-              "current": 3667,
+              "current": 3106,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -12163,10 +12163,10 @@
       "stats": {
         "hp": 15826,
         "hppercent": 17,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -12179,7 +12179,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2113
+        "sheerForce": 2217
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -12557,7 +12557,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -12566,7 +12566,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -12640,10 +12640,10 @@
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3872,
-        "atkpercent": 42,
-        "def": 3802,
-        "defpercent": 198.4,
+        "atk": 4566,
+        "atkpercent": 67,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -12656,7 +12656,7 @@
         "penRatio": 0,
         "energyRegen": 1.4,
         "energyRegenPercent": 20,
-        "sheerForce": 2174
+        "sheerForce": 2278
       },
       "setBonuses": [
         "Woodpecker Electro (2pc): CRIT Rate +8%",
@@ -13070,7 +13070,7 @@
             },
             {
               "stat": "atk",
-              "current": 3872,
+              "current": 4566,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -13079,7 +13079,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -13110,7 +13110,7 @@
         }
       },
       "compositeScore": {
-        "score": 80.1,
+        "score": 81.6,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -13134,7 +13134,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4028,
+                "current": 4722,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -13143,7 +13143,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -13174,15 +13174,15 @@
           },
           "discQualityScore": 79.2,
           "statEfficiencyScore": 85.9,
-          "damageScore": 46.3,
+          "damageScore": 77.8,
           "damageEstimate": {
-            "directDamage": 9256,
-            "totalDamage": 9256,
+            "directDamage": 15556,
+            "totalDamage": 15556,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -13201,591 +13201,33 @@
         }
       ]
     },
-    "set-4pc-thorned-rose": {
+    "set-2pc-dawn-s-bloom": {
       "stats": {
         "hp": 16709,
         "hppercent": 20,
-        "atk": 3122,
-        "atkpercent": 15,
-        "def": 4026,
-        "defpercent": 214.4,
+        "atk": 3816,
+        "atkpercent": 40,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 93,
         "anomalyMasteryPercent": 0,
-        "critRate": 59.4,
-        "critDmg": 59.6,
-        "anomalyProficiency": 132,
-        "pen": 108,
-        "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 2061
-      },
-      "setBonuses": [
-        "Thorned Rose (2pc): DEF +16%",
-        "Shining Aria (2pc): Ether DMG +10%"
-      ],
-      "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
-      ],
-      "detectedBuildType": "CRIT",
-      "resolvedBuildType": "CRIT",
-      "discScores": {
-        "Drive1": {
-          "score": 43.7,
-          "rating": {
-            "grade": "D",
-            "minPoints": 34,
-            "color": "#9C00DE",
-            "description": "Poor - Consider replacing (D tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 5.07,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 9.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "DEF% (wasted)",
-                "value": 4.8,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF (wasted)",
-                "value": 15,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (×0.33)",
-                "value": 2.4,
-                "points": 1,
-                "rolls": 1
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 54,
-                "points": 3.1,
-                "rolls": 6
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 9.1,
-                "points": 43.7,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 48,
-          "rating": {
-            "grade": "C",
-            "minPoints": 48,
-            "color": "#1920E6",
-            "description": "Below Average - Needs upgrading (C tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 6.03,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 10,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×0.33)",
-                "value": 4.8,
-                "points": 2,
-                "rolls": 2
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 9.6,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "CRIT_DMG (×0.33)",
-                "value": 4.8,
-                "points": 1,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 10,
-                "points": 48,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 97.4,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 15.24,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 5,
-            "secondaryBonus": 0,
-            "normalized_score": 20.3,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×0.33)",
-                "value": 9.6,
-                "points": 4,
-                "rolls": 4
-              },
-              {
-                "stat": "HP% (×1.42)",
-                "value": 3,
-                "points": 4.3,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_DMG (×0.33)",
-                "value": 4.8,
-                "points": 1,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (×0.67)",
-                "value": 336,
-                "points": 6,
-                "rolls": 3
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 5,
-                "points": 5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 20.3,
-                "points": 97.4,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 26.9,
-          "rating": {
-            "grade": "F",
-            "minPoints": 0,
-            "color": "#6B1F00",
-            "description": "Unusable - Immediate fodder (F tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 0,
-            "subStatPoints": 4.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 5.6,
-            "detectedBuild": null,
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "HP% (wasted)",
-                "value": 3,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF (wasted)",
-                "value": 15,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK% (wasted)",
-                "value": 15,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 5.6,
-                "points": 26.9,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 26.9,
-          "rating": {
-            "grade": "F",
-            "minPoints": 0,
-            "color": "#6B1F00",
-            "description": "Unusable - Immediate fodder (F tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 0,
-            "subStatPoints": 4.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 5.6,
-            "detectedBuild": null,
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "DEF (wasted)",
-                "value": 60,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "PEN (wasted)",
-                "value": 27,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 3,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 5.6,
-                "points": 26.9,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 26.9,
-          "rating": {
-            "grade": "F",
-            "minPoints": 0,
-            "color": "#6B1F00",
-            "description": "Unusable - Immediate fodder (F tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 0,
-            "subStatPoints": 4.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 5.6,
-            "detectedBuild": null,
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "HP% (wasted)",
-                "value": 6,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "DEF (wasted)",
-                "value": 45,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "PEN (wasted)",
-                "value": 27,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 5.6,
-                "points": 26.9,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 110,
-        "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 5.5,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 16709,
-              "min": 8500,
-              "optimal": 10000,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "atk",
-              "current": 3122,
-              "min": 1570,
-              "optimal": 1570,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "def",
-              "current": 4026,
-              "min": 660,
-              "optimal": 660,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "critRate",
-              "current": 59.4,
-              "min": 25,
-              "optimal": 25,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "critDmg",
-              "current": 59.6,
-              "min": 41,
-              "optimal": 41,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            }
-          ],
-          "penaltyMultiplier": 1,
-          "penalties": []
-        }
-      },
-      "compositeScore": {
-        "score": 53.1,
-        "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
-        },
-        "breakdown": {
-          "breakpointScore": 110,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 5.5,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 16709,
-                "min": 8500,
-                "optimal": 10000,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "atk",
-                "current": 3278,
-                "min": 1570,
-                "optimal": 1570,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "def",
-                "current": 4026,
-                "min": 660,
-                "optimal": 660,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "critRate",
-                "current": 59.4,
-                "min": 25,
-                "optimal": 25,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "critDmg",
-                "current": 59.6,
-                "min": 41,
-                "optimal": 41,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              }
-            ],
-            "penaltyMultiplier": 1,
-            "penalties": []
-          },
-          "discQualityScore": 43.3,
-          "statEfficiencyScore": 88.4,
-          "damageScore": 37,
-          "damageEstimate": {
-            "directDamage": 7398,
-            "totalDamage": 7398,
-            "damageType": "direct"
-          },
-          "wEngineContribution": {
-            "atk": 156,
-            "defpercent": 10
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": [
-        {
-          "priority": "high",
-          "category": "disc",
-          "message": "Replace Drive 4 disc (rated F) - Low rolls on: HP%, HP"
-        },
-        {
-          "priority": "high",
-          "category": "disc",
-          "message": "Replace Drive 5 disc (rated F) - Substat Suggestion: HP"
-        },
-        {
-          "priority": "high",
-          "category": "disc",
-          "message": "Replace Drive 6 disc (rated F) - Substat Suggestion: HP"
-        },
-        {
-          "priority": "high",
-          "category": "disc",
-          "message": "Replace Drive 1 disc (rated D) - Poor substats overall"
-        }
-      ]
-    },
-    "set-4pc-thunder-metal": {
-      "stats": {
-        "hp": 16709,
-        "hppercent": 20,
-        "atk": 3900,
-        "atkpercent": 43,
-        "def": 3802,
-        "defpercent": 198.4,
-        "impact": 99,
-        "impactpercent": 6,
-        "flatImpact": 0,
-        "anomalyMastery": 93,
-        "anomalyMasteryPercent": 0,
         "critRate": 47.4,
         "critDmg": 59.6,
-        "anomalyProficiency": 132,
+        "anomalyProficiency": 162,
         "pen": 108,
         "penRatio": 0,
         "energyRegen": 1.2,
         "energyRegenPercent": 0,
-        "sheerForce": 2178
+        "sheerForce": 2166
       },
       "setBonuses": [
-        "Thunder Metal (2pc): Electric DMG +10%",
-        "Shockstar Disco (2pc): Impact +6%"
+        "Freedom Blues (2pc): Anomaly Proficiency +30",
+        "Dawn's Bloom (2pc): Increases Basic Attack DMG by 15%."
       ],
-      "fourPcBonuses": [
-        "Thunder Metal (4pc): ATK: +28%"
-      ],
+      "fourPcBonuses": [],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
       "discScores": {
@@ -14167,7 +13609,7 @@
             },
             {
               "stat": "atk",
-              "current": 3900,
+              "current": 3816,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -14176,7 +13618,7 @@
             },
             {
               "stat": "def",
-              "current": 3802,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -14207,7 +13649,7 @@
         }
       },
       "compositeScore": {
-        "score": 53.5,
+        "score": 54.3,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -14231,7 +13673,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4056,
+                "current": 3972,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -14240,7 +13682,7 @@
               },
               {
                 "stat": "def",
-                "current": 3802,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -14270,16 +13712,16 @@
             "penalties": []
           },
           "discQualityScore": 43.3,
-          "statEfficiencyScore": 88.4,
-          "damageScore": 45,
+          "statEfficiencyScore": 88.3,
+          "damageScore": 61.5,
           "damageEstimate": {
-            "directDamage": 8996,
-            "totalDamage": 8996,
+            "directDamage": 12293,
+            "totalDamage": 12293,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -14313,73 +13755,67 @@
         }
       ]
     },
-    "cond-thorned-rose-defense-max-def": {
+    "set-2pc-woodpecker-electro": {
       "stats": {
-        "hp": 16696,
-        "hppercent": 23,
-        "atk": 3038,
-        "atkpercent": 12,
-        "def": 5200,
-        "defpercent": 286.4,
+        "hp": 16709,
+        "hppercent": 20,
+        "atk": 3816,
+        "atkpercent": 40,
+        "def": 3241,
+        "defpercent": 158.4,
         "impact": 93,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 93,
         "anomalyMasteryPercent": 0,
-        "critRate": 51.8,
-        "critDmg": 50,
-        "anomalyProficiency": 96,
-        "pen": 0,
+        "critRate": 55.4,
+        "critDmg": 59.6,
+        "anomalyProficiency": 180,
+        "pen": 108,
         "penRatio": 0,
-        "energyRegen": 1.4,
-        "energyRegenPercent": 20,
-        "sheerForce": 2020
+        "energyRegen": 1.2,
+        "energyRegenPercent": 0,
+        "sheerForce": 2166
       },
       "setBonuses": [
-        "Thorned Rose (2pc): DEF +16%",
-        "Swing Jazz (2pc): Energy Regen +20%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
       "discScores": {
         "Drive1": {
-          "score": 61.4,
+          "score": 43.7,
           "rating": {
-            "grade": "C",
-            "minPoints": 48,
-            "color": "#1920E6",
-            "description": "Below Average - Needs upgrading (C tier)"
+            "grade": "D",
+            "minPoints": 34,
+            "color": "#9C00DE",
+            "description": "Poor - Consider replacing (D tier)"
           },
           "breakdown": {
             "mainStatPoints": 3,
-            "subStatPoints": 8.82,
+            "subStatPoints": 5.07,
             "rollBonusPoints": 1,
             "godRollBonus": 0,
             "allGoodBonus": 0,
             "secondaryBonus": 0,
-            "normalized_score": 12.8,
+            "normalized_score": 9.1,
             "detectedBuild": "CRIT",
             "totalRolls": 9,
             "details": [
               {
                 "stat": "DEF% (wasted)",
-                "value": 28.8,
-                "points": 3.1,
-                "rolls": 6
+                "value": 4.8,
+                "points": 0.5,
+                "rolls": 1
               },
               {
                 "stat": "DEF (wasted)",
                 "value": 15,
                 "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP% (×1.42)",
-                "value": 3,
-                "points": 4.3,
                 "rolls": 1
               },
               {
@@ -14389,6 +13825,12 @@
                 "rolls": 1
               },
               {
+                "stat": "PEN (×0.17)",
+                "value": 54,
+                "points": 3.1,
+                "rolls": 6
+              },
+              {
                 "stat": "Upgrade Rolls Bonus (5/5+)",
                 "value": 5,
                 "points": 1,
@@ -14396,15 +13838,15 @@
               },
               {
                 "stat": "Normalized Score (0-30 scale)",
-                "value": 12.8,
-                "points": 61.4,
+                "value": 9.1,
+                "points": 43.7,
                 "rolls": 9
               }
             ]
           }
         },
         "Drive2": {
-          "score": 61.4,
+          "score": 48,
           "rating": {
             "grade": "C",
             "minPoints": 48,
@@ -14413,36 +13855,36 @@
           },
           "breakdown": {
             "mainStatPoints": 3,
-            "subStatPoints": 8.82,
+            "subStatPoints": 6.03,
             "rollBonusPoints": 1,
             "godRollBonus": 0,
             "allGoodBonus": 0,
             "secondaryBonus": 0,
-            "normalized_score": 12.8,
+            "normalized_score": 10,
             "detectedBuild": "CRIT",
             "totalRolls": 9,
             "details": [
               {
-                "stat": "DEF% (wasted)",
-                "value": 28.8,
-                "points": 3.1,
-                "rolls": 6
-              },
-              {
-                "stat": "DEF (wasted)",
-                "value": 15,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP% (×1.42)",
-                "value": 3,
-                "points": 4.3,
-                "rolls": 1
-              },
-              {
                 "stat": "CRIT_Rate (×0.33)",
-                "value": 2.4,
+                "value": 4.8,
+                "points": 2,
+                "rolls": 2
+              },
+              {
+                "stat": "DEF% (wasted)",
+                "value": 9.6,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "Anomaly_Proficiency (wasted)",
+                "value": 36,
+                "points": 2,
+                "rolls": 4
+              },
+              {
+                "stat": "CRIT_DMG (×0.33)",
+                "value": 4.8,
                 "points": 1,
                 "rolls": 1
               },
@@ -14454,37 +13896,37 @@
               },
               {
                 "stat": "Normalized Score (0-30 scale)",
-                "value": 12.8,
-                "points": 61.4,
+                "value": 10,
+                "points": 48,
                 "rolls": 9
               }
             ]
           }
         },
         "Drive3": {
-          "score": 61.4,
+          "score": 97.4,
           "rating": {
-            "grade": "C",
-            "minPoints": 48,
-            "color": "#1920E6",
-            "description": "Below Average - Needs upgrading (C tier)"
+            "grade": "S",
+            "minPoints": 89,
+            "color": "#FFD93D",
+            "description": "Very Good - Above average disc (S tier)"
           },
           "breakdown": {
             "mainStatPoints": 3,
-            "subStatPoints": 8.82,
+            "subStatPoints": 15.24,
             "rollBonusPoints": 1,
             "godRollBonus": 0,
-            "allGoodBonus": 0,
+            "allGoodBonus": 5,
             "secondaryBonus": 0,
-            "normalized_score": 12.8,
+            "normalized_score": 20.3,
             "detectedBuild": "CRIT",
             "totalRolls": 9,
             "details": [
               {
-                "stat": "DEF% (wasted)",
-                "value": 28.8,
-                "points": 3.1,
-                "rolls": 6
+                "stat": "CRIT_Rate (×0.33)",
+                "value": 9.6,
+                "points": 4,
+                "rolls": 4
               },
               {
                 "stat": "HP% (×1.42)",
@@ -14493,16 +13935,22 @@
                 "rolls": 1
               },
               {
-                "stat": "CRIT_Rate (×0.33)",
-                "value": 2.4,
+                "stat": "CRIT_DMG (×0.33)",
+                "value": 4.8,
                 "points": 1,
                 "rolls": 1
               },
               {
-                "stat": "ATK% (wasted)",
-                "value": 3,
-                "points": 0.5,
-                "rolls": 1
+                "stat": "HP (×0.67)",
+                "value": 336,
+                "points": 6,
+                "rolls": 3
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 5,
+                "points": 5,
+                "rolls": 0
               },
               {
                 "stat": "Upgrade Rolls Bonus (5/5+)",
@@ -14512,8 +13960,8 @@
               },
               {
                 "stat": "Normalized Score (0-30 scale)",
-                "value": 12.8,
-                "points": 61.4,
+                "value": 20.3,
+                "points": 97.4,
                 "rolls": 9
               }
             ]
@@ -14539,28 +13987,28 @@
             "totalRolls": 9,
             "details": [
               {
-                "stat": "DEF (wasted)",
-                "value": 90,
-                "points": 3.1,
-                "rolls": 6
-              },
-              {
                 "stat": "HP% (wasted)",
                 "value": 3,
                 "points": 0.5,
                 "rolls": 1
               },
               {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
+                "stat": "DEF (wasted)",
+                "value": 15,
                 "points": 0.5,
                 "rolls": 1
               },
               {
+                "stat": "HP (wasted)",
+                "value": 224,
+                "points": 1,
+                "rolls": 2
+              },
+              {
                 "stat": "ATK% (wasted)",
-                "value": 3,
-                "points": 0.5,
-                "rolls": 1
+                "value": 15,
+                "points": 2.6,
+                "rolls": 5
               },
               {
                 "stat": "Upgrade Rolls Bonus (5/5+)",
@@ -14598,15 +14046,9 @@
             "details": [
               {
                 "stat": "DEF (wasted)",
-                "value": 90,
-                "points": 3.1,
-                "rolls": 6
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 3,
-                "points": 0.5,
-                "rolls": 1
+                "value": 60,
+                "points": 2,
+                "rolls": 4
               },
               {
                 "stat": "CRIT_Rate (wasted)",
@@ -14615,7 +14057,13 @@
                 "rolls": 1
               },
               {
-                "stat": "ATK% (wasted)",
+                "stat": "PEN (wasted)",
+                "value": 27,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "HP% (wasted)",
                 "value": 3,
                 "points": 0.5,
                 "rolls": 1
@@ -14655,26 +14103,26 @@
             "totalRolls": 9,
             "details": [
               {
-                "stat": "DEF (wasted)",
-                "value": 90,
-                "points": 3.1,
-                "rolls": 6
+                "stat": "HP% (wasted)",
+                "value": 6,
+                "points": 1,
+                "rolls": 2
               },
               {
-                "stat": "HP% (wasted)",
-                "value": 3,
-                "points": 0.5,
-                "rolls": 1
+                "stat": "DEF (wasted)",
+                "value": 45,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "PEN (wasted)",
+                "value": 27,
+                "points": 1.5,
+                "rolls": 3
               },
               {
                 "stat": "CRIT_Rate (wasted)",
                 "value": 2.4,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (wasted)",
-                "value": 3,
                 "points": 0.5,
                 "rolls": 1
               },
@@ -14708,7 +14156,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 16696,
+              "current": 16709,
               "min": 8500,
               "optimal": 10000,
               "metMin": true,
@@ -14717,7 +14165,7 @@
             },
             {
               "stat": "atk",
-              "current": 3038,
+              "current": 3816,
               "min": 1570,
               "optimal": 1570,
               "metMin": true,
@@ -14726,7 +14174,7 @@
             },
             {
               "stat": "def",
-              "current": 5200,
+              "current": 3241,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -14735,7 +14183,7 @@
             },
             {
               "stat": "critRate",
-              "current": 51.8,
+              "current": 55.4,
               "min": 25,
               "optimal": 25,
               "metMin": true,
@@ -14744,7 +14192,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 50,
+              "current": 59.6,
               "min": 41,
               "optimal": 41,
               "metMin": true,
@@ -14757,7 +14205,7 @@
         }
       },
       "compositeScore": {
-        "score": 50.4,
+        "score": 54.4,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -14772,7 +14220,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 16696,
+                "current": 16709,
                 "min": 8500,
                 "optimal": 10000,
                 "metMin": true,
@@ -14781,7 +14229,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3194,
+                "current": 3972,
                 "min": 1570,
                 "optimal": 1570,
                 "metMin": true,
@@ -14790,7 +14238,7 @@
               },
               {
                 "stat": "def",
-                "current": 5200,
+                "current": 3241,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -14799,7 +14247,7 @@
               },
               {
                 "stat": "critRate",
-                "current": 51.8,
+                "current": 55.4,
                 "min": 25,
                 "optimal": 25,
                 "metMin": true,
@@ -14808,7 +14256,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 50,
+                "current": 59.6,
                 "min": 41,
                 "optimal": 41,
                 "metMin": true,
@@ -14819,17 +14267,17 @@
             "penaltyMultiplier": 1,
             "penalties": []
           },
-          "discQualityScore": 40,
-          "statEfficiencyScore": 88.8,
-          "damageScore": 32.5,
+          "discQualityScore": 43.3,
+          "statEfficiencyScore": 88.3,
+          "damageScore": 63.7,
           "damageEstimate": {
-            "directDamage": 6492,
-            "totalDamage": 6492,
+            "directDamage": 12750,
+            "totalDamage": 12750,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 156,
-            "defpercent": 10
+            "atkpercent": 6.25
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -14844,7 +14292,7 @@
         {
           "priority": "high",
           "category": "disc",
-          "message": "Replace Drive 4 disc (rated F) - Substat Suggestion: HP"
+          "message": "Replace Drive 4 disc (rated F) - Low rolls on: HP%, HP"
         },
         {
           "priority": "high",
@@ -14855,6 +14303,565 @@
           "priority": "high",
           "category": "disc",
           "message": "Replace Drive 6 disc (rated F) - Substat Suggestion: HP"
+        },
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 1 disc (rated D) - Poor substats overall"
+        }
+      ]
+    },
+    "set-4pc-wuthering-salon": {
+      "stats": {
+        "hp": 16709,
+        "hppercent": 20,
+        "atk": 3816,
+        "atkpercent": 40,
+        "def": 3241,
+        "defpercent": 158.4,
+        "impact": 93,
+        "impactpercent": 0,
+        "flatImpact": 0,
+        "anomalyMastery": 93,
+        "anomalyMasteryPercent": 0,
+        "critRate": 47.4,
+        "critDmg": 59.6,
+        "anomalyProficiency": 132,
+        "pen": 108,
+        "penRatio": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
+        "sheerForce": 2166
+      },
+      "setBonuses": [
+        "Wuthering Salon (2pc): Wind DMG +10%",
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
+      ],
+      "fourPcBonuses": [],
+      "detectedBuildType": "CRIT",
+      "resolvedBuildType": "CRIT",
+      "discScores": {
+        "Drive1": {
+          "score": 43.7,
+          "rating": {
+            "grade": "D",
+            "minPoints": 34,
+            "color": "#9C00DE",
+            "description": "Poor - Consider replacing (D tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 5.07,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 9.1,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "DEF% (wasted)",
+                "value": 4.8,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 15,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_Rate (×0.33)",
+                "value": 2.4,
+                "points": 1,
+                "rolls": 1
+              },
+              {
+                "stat": "PEN (×0.17)",
+                "value": 54,
+                "points": 3.1,
+                "rolls": 6
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 9.1,
+                "points": 43.7,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive2": {
+          "score": 48,
+          "rating": {
+            "grade": "C",
+            "minPoints": 48,
+            "color": "#1920E6",
+            "description": "Below Average - Needs upgrading (C tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 6.03,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 10,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (×0.33)",
+                "value": 4.8,
+                "points": 2,
+                "rolls": 2
+              },
+              {
+                "stat": "DEF% (wasted)",
+                "value": 9.6,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "Anomaly_Proficiency (wasted)",
+                "value": 36,
+                "points": 2,
+                "rolls": 4
+              },
+              {
+                "stat": "CRIT_DMG (×0.33)",
+                "value": 4.8,
+                "points": 1,
+                "rolls": 1
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 10,
+                "points": 48,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive3": {
+          "score": 97.4,
+          "rating": {
+            "grade": "S",
+            "minPoints": 89,
+            "color": "#FFD93D",
+            "description": "Very Good - Above average disc (S tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 15.24,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 5,
+            "secondaryBonus": 0,
+            "normalized_score": 20.3,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (×0.33)",
+                "value": 9.6,
+                "points": 4,
+                "rolls": 4
+              },
+              {
+                "stat": "HP% (×1.42)",
+                "value": 3,
+                "points": 4.3,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_DMG (×0.33)",
+                "value": 4.8,
+                "points": 1,
+                "rolls": 1
+              },
+              {
+                "stat": "HP (×0.67)",
+                "value": 336,
+                "points": 6,
+                "rolls": 3
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 5,
+                "points": 5,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 20.3,
+                "points": 97.4,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive4": {
+          "score": 26.9,
+          "rating": {
+            "grade": "F",
+            "minPoints": 0,
+            "color": "#6B1F00",
+            "description": "Unusable - Immediate fodder (F tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 0,
+            "subStatPoints": 4.59,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 5.6,
+            "detectedBuild": null,
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "HP% (wasted)",
+                "value": 3,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 15,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "HP (wasted)",
+                "value": 224,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "ATK% (wasted)",
+                "value": 15,
+                "points": 2.6,
+                "rolls": 5
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 5.6,
+                "points": 26.9,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive5": {
+          "score": 26.9,
+          "rating": {
+            "grade": "F",
+            "minPoints": 0,
+            "color": "#6B1F00",
+            "description": "Unusable - Immediate fodder (F tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 0,
+            "subStatPoints": 4.59,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 5.6,
+            "detectedBuild": null,
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "DEF (wasted)",
+                "value": 60,
+                "points": 2,
+                "rolls": 4
+              },
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 2.4,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "PEN (wasted)",
+                "value": 27,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 3,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 5.6,
+                "points": 26.9,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive6": {
+          "score": 26.9,
+          "rating": {
+            "grade": "F",
+            "minPoints": 0,
+            "color": "#6B1F00",
+            "description": "Unusable - Immediate fodder (F tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 0,
+            "subStatPoints": 4.59,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 5.6,
+            "detectedBuild": null,
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "HP% (wasted)",
+                "value": 6,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 45,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "PEN (wasted)",
+                "value": 27,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 2.4,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 5.6,
+                "points": 26.9,
+                "rolls": 9
+              }
+            ]
+          }
+        }
+      },
+      "buildScore": {
+        "score": 110,
+        "rating": {
+          "grade": "VOID HUNTER",
+          "breakpointsMetPercentage": 91,
+          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+        },
+        "breakdown": {
+          "totalBreakpoints": 5,
+          "metBreakpoints": 5.5,
+          "statDetails": [
+            {
+              "stat": "hp",
+              "current": 16709,
+              "min": 8500,
+              "optimal": 10000,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": true
+            },
+            {
+              "stat": "atk",
+              "current": 3816,
+              "min": 1570,
+              "optimal": 1570,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "def",
+              "current": 3241,
+              "min": 660,
+              "optimal": 660,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "critRate",
+              "current": 47.4,
+              "min": 25,
+              "optimal": 25,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "critDmg",
+              "current": 59.6,
+              "min": 41,
+              "optimal": 41,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            }
+          ],
+          "penaltyMultiplier": 1,
+          "penalties": []
+        }
+      },
+      "compositeScore": {
+        "score": 54.3,
+        "rating": {
+          "grade": "C",
+          "breakpointsMetPercentage": 43,
+          "color": "#1920E6",
+          "description": "Below Average - Missing key stats"
+        },
+        "breakdown": {
+          "breakpointScore": 110,
+          "breakpointDetails": {
+            "totalBreakpoints": 5,
+            "metBreakpoints": 5.5,
+            "statDetails": [
+              {
+                "stat": "hp",
+                "current": 16709,
+                "min": 8500,
+                "optimal": 10000,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": true
+              },
+              {
+                "stat": "atk",
+                "current": 3972,
+                "min": 1570,
+                "optimal": 1570,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "def",
+                "current": 3241,
+                "min": 660,
+                "optimal": 660,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "critRate",
+                "current": 47.4,
+                "min": 25,
+                "optimal": 25,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "critDmg",
+                "current": 59.6,
+                "min": 41,
+                "optimal": 41,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              }
+            ],
+            "penaltyMultiplier": 1,
+            "penalties": []
+          },
+          "discQualityScore": 43.3,
+          "statEfficiencyScore": 88.4,
+          "damageScore": 61.5,
+          "damageEstimate": {
+            "directDamage": 12293,
+            "totalDamage": 12293,
+            "damageType": "direct"
+          },
+          "wEngineContribution": {
+            "atk": 156,
+            "atkpercent": 6.25
+          },
+          "mindscapeContribution": {},
+          "componentWeights": {
+            "BREAKPOINT": 0.05,
+            "DISC_QUALITY": 0.75,
+            "STAT_EFFICIENCY": 0.15,
+            "DAMAGE_OUTPUT": 0.05
+          }
+        }
+      },
+      "feedback": [
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 4 disc (rated F) - Substat Suggestion: CRIT Rate"
+        },
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 5 disc (rated F) - Substat Suggestion: HP"
+        },
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 6 disc (rated F) - Substat Suggestion: HP"
+        },
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 1 disc (rated D) - Poor substats overall"
         }
       ]
     }

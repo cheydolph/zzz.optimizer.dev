@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
-
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { phosphorArrowsClockwiseBold } from '@ng-icons/phosphor-icons/bold';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SwUpdateService } from '../../services/sw-update.service';
@@ -7,7 +8,8 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-update-notification',
-  imports: [],
+  imports: [NgIcon],
+  viewProviders: [provideIcons({ phosphorArrowsClockwiseBold })],
   templateUrl: './update-notification.component.html',
   styleUrl: './update-notification.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

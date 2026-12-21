@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Injector, inject } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { DbService } from './db.service';
 import { StatCalculatorService } from './stat-calculator.service';
@@ -8,6 +8,8 @@ import { Agent, BaseStats } from '../models/agent.model';
 import { WEngine } from '../models/wengine.model';
 import { Disc } from '../models/disc.model';
 import { backUpStoredValue, readStoredArray, storageReadNotice } from '../utils/stored-array';
+// Type only: DiscService is loaded on demand (attachDiscInventory), so it stays out of the initial bundle
+import type { DiscService } from './disc.service';
 
 const BUILDS_STORAGE_KEY = 'zzz-optimizer-builds';
 
@@ -24,7 +26,16 @@ export interface AgentBuild {
   mindscapeLevel: number; // 0-6
   equippedWEngine?: WEngine;
   wEngineRefinement: number; // 1-5 (number of copies: 1 copy = refinement 1, 5 copies = refinement 5)
+  /**
+   * Discs equipped in Drive1-6, as full objects. Not the source of truth: equippedDiscUids is,
+   * and DiscService owns the discs. resolveBuildDiscs fills this from the inventory; a slot whose
+   * disc is not in the inventory keeps the copy stored here. Storage keeps a copy only for such a
+   * slot (toStoredBuild). Builds saved before 7.1.22 (dev: copies only) have no uid map; it is
+   * derived from these copies (equippedDiscUidsOf).
+   */
   equippedDiscs: { [slot: string]: Disc }; // Drive1-6
+  /** Slot to disc uid: which disc each slot holds. Absent on builds saved before 7.1.22. */
+  equippedDiscUids?: { [slot: string]: string };
   enabledDiscs?: { [slot: string]: boolean }; // Track which discs are enabled (default true)
   calculatedStats: BaseStats; // Final calculated stats
   score: number; // Overall build rating
@@ -69,13 +80,87 @@ export function normalizeStoredBuild(build: AgentBuild): void {
       build.enabledDiscs[slot] = true;
     }
   }
-  // "Pen_Ratio" -> "PEN_Ratio": a casing mismatch introduced in earlier versions
   for (const disc of Object.values(build.equippedDiscs ?? {})) {
+    // "Pen_Ratio" -> "PEN_Ratio": a casing mismatch introduced in earlier versions.
     // Widened to string because the old name is no longer part of MainStatType.
     if ((disc?.mainStat?.type as string) === 'Pen_Ratio') {
       disc.mainStat.type = 'PEN_Ratio';
     }
+    // Drop substats saved without a stat type. The disc form pads to four rows, and older
+    // builds persisted those blanks as { type: '' }. They match no weight table entry, so
+    // scoring counted them as wasted stats and the rating came out lower than the gear deserved.
+    // Written only when there is one, so normalizing a build that is already clean changes nothing.
+    if (Array.isArray(disc?.subStats) && disc.subStats.some((s) => !s?.type)) {
+      disc.subStats = disc.subStats.filter((s) => !!s?.type);
+    }
   }
+}
+
+/** Discs by uid, as DiscService.getDiscIndex() returns them or a Map built from a disc list. */
+export type DiscIndex = ReadonlyMap<string, Disc>;
+
+/**
+ * Slot to disc uid for a build: its equippedDiscUids, plus the uid of any embedded disc in a slot
+ * the map does not name (builds saved before 7.1.22 have copies only).
+ */
+export function equippedDiscUidsOf(build: Pick<AgentBuild, 'equippedDiscs' | 'equippedDiscUids'>): {
+  [slot: string]: string;
+} {
+  const uids: { [slot: string]: string } = { ...build.equippedDiscUids };
+  for (const [slot, disc] of Object.entries(build.equippedDiscs ?? {})) {
+    if (uids[slot] === undefined && disc?.uid) {
+      uids[slot] = disc.uid;
+    }
+  }
+  return uids;
+}
+
+/**
+ * The build with each equipped disc taken from the inventory by uid. A slot whose disc is not in
+ * the inventory keeps the copy embedded in the build; a slot with neither is left out (the uid
+ * stays in equippedDiscUids). Pure: returns the same object when nothing changes, else a new one.
+ */
+export function resolveBuildDiscs(build: AgentBuild, discs: DiscIndex): AgentBuild {
+  const embedded = build.equippedDiscs ?? {};
+  const resolved: { [slot: string]: Disc } = {};
+  let changed = false;
+  for (const [slot, uid] of Object.entries(equippedDiscUidsOf(build))) {
+    const disc = discs.get(uid) ?? embedded[slot];
+    if (disc) {
+      resolved[slot] = disc;
+    }
+    changed ||= disc !== embedded[slot];
+  }
+  if (!changed && Object.keys(resolved).length === Object.keys(embedded).length) {
+    return build;
+  }
+  return { ...build, equippedDiscs: resolved };
+}
+
+/** resolveBuildDiscs for a list. Returns the same array when no build changes. */
+export function resolveBuildsDiscs(builds: readonly AgentBuild[], discs: DiscIndex): AgentBuild[] {
+  const resolved = builds.map((b) => resolveBuildDiscs(b, discs));
+  return resolved.every((b, i) => b === builds[i]) ? (builds as AgentBuild[]) : resolved;
+}
+
+/**
+ * The form a build is saved in: the uid of every slot, and a disc copy only for a slot whose disc
+ * is not in the inventory, so it still renders if the disc is gone. Without an inventory (not
+ * loaded yet) the copies are kept as they are. Pure: builds a new object.
+ */
+export function toStoredBuild(build: AgentBuild, discs: DiscIndex | undefined): AgentBuild {
+  const equippedDiscUids = equippedDiscUidsOf(build);
+  if (!discs) {
+    return { ...build, equippedDiscUids };
+  }
+  const copies: { [slot: string]: Disc } = {};
+  for (const [slot, uid] of Object.entries(equippedDiscUids)) {
+    const disc = build.equippedDiscs?.[slot];
+    if (disc && !discs.has(uid)) {
+      copies[slot] = disc;
+    }
+  }
+  return { ...build, equippedDiscs: copies, equippedDiscUids };
 }
 
 @Injectable({
@@ -86,6 +171,7 @@ export class BuildService {
   private readonly statCalculator = inject(StatCalculatorService);
   private readonly scoringService = inject(ScoringService);
   private readonly notificationService = inject(NotificationService);
+  private readonly injector = inject(Injector);
 
   private buildsSubject = new BehaviorSubject<AgentBuild[]>([]);
   public builds$: Observable<AgentBuild[]> = this.buildsSubject.asObservable();
@@ -101,14 +187,21 @@ export class BuildService {
   // Set when stored builds could not be read or backed up; saving would destroy them (BUG-15).
   private saveBlocked = false;
 
+  // The disc inventory by uid, once loadDiscIndex() has loaded it. Until then builds are saved with
+  // their embedded copies as they are.
+  private discIndex?: DiscIndex;
+  private inventoryAttached?: Promise<void>;
+
   constructor() {
     this.loadBuilds();
   }
 
   /**
-   * Load all user builds from localStorage
+   * Load all user builds from localStorage. Returns false when the stored builds could not be
+   * read; a failed reload then keeps the builds already in memory, so builds on screen are not
+   * blanked out (at startup there are none).
    */
-  async loadBuilds() {
+  async loadBuilds(): Promise<boolean> {
     const read = readStoredArray<AgentBuild>(BUILDS_STORAGE_KEY);
     let builds = read.items;
     try {
@@ -136,6 +229,11 @@ export class BuildService {
       this.notificationService.error(notice, 10000);
     }
 
+    const failed = read.saveBlocked || read.backupKey !== undefined;
+    if (failed && this.builds.length > 0) {
+      return false;
+    }
+
     this.builds = builds;
     this.buildsSubject.next(builds);
 
@@ -145,6 +243,29 @@ export class BuildService {
     if (refreshed) {
       this.selectedBuildSubject.next(refreshed);
     }
+    return !failed;
+  }
+
+  /**
+   * The disc inventory by uid, loading it on first use. DiscService is imported here, on demand, so
+   * startup neither downloads it nor reads the discs table for builds; only a recalculation (ratings
+   * use the inventory discs) needs it. Later saves then keep a disc copy only for slots whose disc
+   * is not in the inventory. Undefined when the inventory cannot be loaded; a later call retries.
+   */
+  private async loadDiscIndex(): Promise<DiscIndex | undefined> {
+    this.inventoryAttached ??= import('./disc.service').then(async ({ DiscService }) => {
+      const discService: DiscService = this.injector.get(DiscService);
+      await discService.whenLoaded();
+      // The live index: DiscService rebuilds it on every inventory change
+      this.discIndex = discService.getDiscIndex();
+    });
+    try {
+      await this.inventoryAttached;
+    } catch (error: unknown) {
+      this.inventoryAttached = undefined;
+      console.error('Disc inventory could not be loaded; ratings use the discs stored with the builds:', error);
+    }
+    return this.discIndex;
   }
 
   /**
@@ -160,7 +281,7 @@ export class BuildService {
     }
 
     try {
-      localStorage.setItem(BUILDS_STORAGE_KEY, JSON.stringify(builds));
+      localStorage.setItem(BUILDS_STORAGE_KEY, JSON.stringify(builds.map((b) => toStoredBuild(b, this.discIndex))));
       this.buildsSubject.next(builds);
     } catch (error) {
       console.error('Error saving builds:', error);
@@ -244,6 +365,10 @@ export class BuildService {
     if ('equippedWEngine' in updates && updates.equippedWEngine === undefined) {
       delete updated.equippedWEngine;
     }
+    // New discs replace the slot links too; the uid map is what the build is resolved by
+    if (updates.equippedDiscs !== undefined && updates.equippedDiscUids === undefined) {
+      updated.equippedDiscUids = equippedDiscUidsOf({ equippedDiscs: updates.equippedDiscs });
+    }
     this.builds = this.builds.map((b, i) => (i === index ? updated : b));
 
     // Recalculate stats if equipment, refinement, mindscape, or toggle flags changed
@@ -278,15 +403,19 @@ export class BuildService {
 
   /**
    * The build with its stats and score recalculated from its equipped gear (a new object; the argument is not
-   * changed). Returns the build itself when its agent is not in the database.
+   * changed). The discs rated are the inventory's (resolveBuildDiscs); the returned build keeps its own
+   * equippedDiscs. Returns the build itself when its agent is not in the database.
    */
-  private async recalculateStats(build: AgentBuild): Promise<AgentBuild> {
+  private async recalculateStats(stored: AgentBuild): Promise<AgentBuild> {
     // Get the agent reference data
-    const agent = await this.db.getAgent(build.agentId);
+    const agent = await this.db.getAgent(stored.agentId);
     if (!agent) {
-      console.warn(`Agent ${build.agentId} not found, using cached stats`);
-      return build;
+      console.warn(`Agent ${stored.agentId} not found, using cached stats`);
+      return stored;
     }
+
+    const discIndex = await this.loadDiscIndex();
+    const build = discIndex ? resolveBuildDiscs(stored, discIndex) : stored;
 
     // Ensure disc set equipment data is loaded for 4pc effects, and scoring data for the
     // score (a recalculation right after startup could otherwise store an INCOMPLETE rating)
@@ -322,13 +451,15 @@ export class BuildService {
       agent.specialty,
       agent.element,
       build.level,
-      undefined, // agentScoring
-      undefined, // wengineScoring
+      // Agent passives (DEF Shred, LacerationBonus, ...) feed damage estimation.
+      // Without them the damage component scores off un-buffed numbers.
+      agent.scoring,
+      undefined, // wengineScoring - W-Engine model carries no scoring data yet
       undefined, // upgradePlan
       build.preferredBuildType,
     );
     // Existing keys keep their place, so the stored JSON is unchanged
-    return { ...build, calculatedStats, score: scoreResult.score };
+    return { ...stored, calculatedStats, score: scoreResult.score };
   }
 
   /**
@@ -387,6 +518,9 @@ export class BuildService {
 
     const equippedDiscs = { ...build.equippedDiscs };
     equippedDiscs[disc.slot] = disc;
+    // The stored build can hold uid-only slots (no disc object), so the uid map is carried over
+    // from the build rather than rebuilt from equippedDiscs, which would drop those slots.
+    const equippedDiscUids = { ...equippedDiscUidsOf(build), [disc.slot]: disc.uid };
 
     // Initialize enabledDiscs if needed and set this disc to enabled
     const enabledDiscs = { ...(build.enabledDiscs || {}) };
@@ -394,6 +528,7 @@ export class BuildService {
 
     await this.updateBuild(buildId, {
       equippedDiscs: equippedDiscs,
+      equippedDiscUids: equippedDiscUids,
       enabledDiscs: enabledDiscs,
     });
   }
@@ -409,6 +544,9 @@ export class BuildService {
 
     const equippedDiscs = { ...build.equippedDiscs };
     delete equippedDiscs[slot];
+    // Carried over from the build for the same reason as in equipDisc: uid-only slots must survive
+    const equippedDiscUids = equippedDiscUidsOf(build);
+    delete equippedDiscUids[slot];
 
     // Also remove from enabledDiscs
     const enabledDiscs = { ...(build.enabledDiscs || {}) };
@@ -416,6 +554,7 @@ export class BuildService {
 
     await this.updateBuild(buildId, {
       equippedDiscs: equippedDiscs,
+      equippedDiscUids: equippedDiscUids,
       enabledDiscs: enabledDiscs,
     });
   }

@@ -1,8 +1,11 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import type { DiscSlot } from '../models/agent.model';
-import type { Disc, SubStat, SubStatType } from '../models/disc.model';
+import realBreakpoints from '../../assets/data/agent-breakpoints.json';
+import realStatWeights from '../../assets/data/agent-stat-weights.json';
+import type { AgentBuff, AgentDebuff, BaseStats, DiscSlot } from '../models/agent.model';
+import type { Disc, MainStatType, SubStat, SubStatType } from '../models/disc.model';
+import type { WEngine } from '../models/wengine.model';
 import { ScoringService } from './scoring.service';
 
 /**
@@ -341,6 +344,261 @@ describe('ScoringService', () => {
     it('tolerates detectBuildType with malformed weight data', () => {
       setStatWeights({ agent1: null });
       expect(() => service.detectBuildType(sixDiscs(), 'agent1')).not.toThrow();
+    });
+  });
+
+  describe('LacerationBonus buff', () => {
+    /**
+     * Armorers deal Sharp DMG, which substitutes Laceration for CRIT DMG.
+     * LacerationBonus raises that multiplier rather than adding a DMG% bonus,
+     * so it is applied inside estimateBuildDamage rather than via stats.
+     *
+     * The buff is gated on the Armorer ROLE, not on any particular agent, so
+     * these specs use a synthetic agent: they must hold for every Armorer.
+     */
+    const armorerStats = {
+      ATK: 2000,
+      DEF: 3000,
+      critRate: 80,
+      critDMG: 50,
+      lacerationDamage: 150,
+    };
+
+    function estimate(role: string, buffs: AgentBuff[], debuffs: AgentDebuff[] = []) {
+      return service.estimateBuildDamage(armorerStats, 'test-armorer', 'Test Armorer', role, 'Fire', 0, {
+        buffs,
+        debuffs,
+        dazeBonus: 0,
+      });
+    }
+
+    const laceration25: AgentBuff[] = [{ type: 'LacerationBonus', value: '25', format: '%' }];
+
+    /** Sharp DMG of an estimate; fails the spec when the Sharp path did not run. */
+    function sharp(result: { sharpDamage?: number }): number {
+      if (result.sharpDamage === undefined) throw new Error('estimate has no sharpDamage');
+      return result.sharpDamage;
+    }
+
+    it('increases Armorer Sharp DMG', () => {
+      const withoutBuff = estimate('Armorer', []);
+      const withBuff = estimate('Armorer', laceration25);
+
+      expect(sharp(withBuff)).toBeGreaterThan(sharp(withoutBuff));
+    });
+
+    it('reports Sharp DMG as the damage type for Armorers', () => {
+      expect(estimate('Armorer', laceration25).damageType).toBe('sharp');
+    });
+
+    it('is ignored for non-Armorer roles', () => {
+      const withoutBuff = estimate('Attack', []);
+      const withBuff = estimate('Attack', laceration25);
+
+      expect(withBuff.totalDamage).toBe(withoutBuff.totalDamage);
+    });
+
+    it('scales Sharp DMG with the size of the bonus', () => {
+      const small = estimate('Armorer', [{ type: 'LacerationBonus', value: '10', format: '%' }]);
+      const large = estimate('Armorer', [{ type: 'LacerationBonus', value: '50', format: '%' }]);
+
+      expect(sharp(large)).toBeGreaterThan(sharp(small));
+    });
+
+    it('accumulates multiple LacerationBonus buffs', () => {
+      const single = estimate('Armorer', laceration25);
+      const stacked = estimate('Armorer', [...laceration25, ...laceration25]);
+
+      expect(sharp(stacked)).toBeGreaterThan(sharp(single));
+    });
+
+    it('combines with a DEF Shred debuff on the Sharp DMG path', () => {
+      const withoutShred = estimate('Armorer', laceration25);
+      const withShred = estimate('Armorer', laceration25, [{ type: 'DEFShred', value: '20', format: '%' }]);
+
+      expect(sharp(withShred)).toBeGreaterThan(sharp(withoutShred));
+    });
+  });
+
+  /**
+   * A stronger W-Engine must never score worse than a weaker one. Refinement
+   * only raises the values in the engine's Overclock block, so the composite
+   * score has to be monotonic in refinement for every agent.
+   *
+   * Driven off the real weight and breakpoint tables and swept across every
+   * agent that has both, so an agent added later is covered without new specs.
+   * Agents whose Overclock stat is already saturated (or irrelevant to their
+   * kit) should hold steady - never regress.
+   */
+  describe('refinement monotonicity across all agents', () => {
+    beforeEach(() => {
+      // The tables are private; the cast seeds them directly instead of flushing HTTP.
+      const internals = service as unknown as {
+        agentStatWeights: unknown;
+        agentBreakpoints: unknown;
+        breakpointsLoaded: boolean;
+      };
+      internals.agentStatWeights = realStatWeights.agents;
+      internals.agentBreakpoints = realBreakpoints.agents;
+      internals.breakpointsLoaded = true;
+    });
+
+    /** Six discs with a spread of main stats, enough to grade a full build. */
+    function loadout(): Disc[] {
+      const mains: Array<[DiscSlot, MainStatType, number]> = [
+        ['Drive1', 'HP' as MainStatType, 2200],
+        ['Drive2', 'ATK' as MainStatType, 316],
+        ['Drive3', 'DEF' as MainStatType, 184],
+        ['Drive4', 'CRIT_DMG' as MainStatType, 48],
+        ['Drive5', 'Element_DMG' as MainStatType, 30],
+        ['Drive6', 'ATK%' as MainStatType, 30],
+      ];
+      return mains.map(([slot, type, value], i) =>
+        disc({
+          uid: `d${i + 1}`,
+          slot,
+          mainStat: { type, value },
+          subStats: [
+            sub('CRIT_Rate' as SubStatType, 9.6),
+            sub('CRIT_DMG' as SubStatType, 14.4),
+            sub('DEF%' as SubStatType, 9.6),
+            sub('ATK%' as SubStatType, 6),
+          ],
+        }),
+      );
+    }
+
+    /** Stats roughly representative of a finished build. */
+    function stats(critRate: number): BaseStats {
+      return {
+        hp: 8160,
+        hppercent: 0,
+        atk: 2400,
+        atkpercent: 0,
+        def: 1200,
+        defpercent: 0,
+        impact: 120,
+        impactpercent: 0,
+        flatImpact: 0,
+        anomalyMastery: 100,
+        anomalyMasteryPercent: 0,
+        critRate,
+        critDmg: 150,
+        anomalyProficiency: 100,
+        pen: 0,
+        penRatio: 0,
+        energyRegen: 1.2,
+        energyRegenPercent: 0,
+        sheerForce: 0,
+      } as BaseStats;
+    }
+
+    /** An engine whose Overclock block grants CRIT Rate, the common case. */
+    const engine: WEngine = {
+      id: 'engine-1',
+      name: 'Test Engine',
+      rarity: 'S',
+      specialty: 'Attack',
+      baseAtk: 600,
+      baseStatType: 'ATK',
+      subStat: { type: 'ATK%', value: 30 },
+      effect: { name: 'Effect', description: '' },
+    };
+
+    /**
+     * Agents carrying both a weight profile and breakpoints - the ones the
+     * composite path can actually grade.
+     */
+    const weightAgents: Record<string, { name?: string }> = realStatWeights.agents;
+    const breakpointAgents: Record<string, { name?: string; role?: string }> = realBreakpoints.agents;
+    const gradableAgents = Object.keys(weightAgents).filter((id) => breakpointAgents[id]);
+
+    it('covers a non-trivial number of agents', () => {
+      expect(gradableAgents.length).toBeGreaterThan(0);
+    });
+
+    it('never lowers the score for any agent when refinement rises', () => {
+      // W1 +8.0% vs W5 +12.8% CRIT Rate is the shape of a typical Overclock
+      // block; the delta is what matters, not the specific engine.
+      const regressions: string[] = [];
+
+      gradableAgents.forEach((agentId) => {
+        const role = breakpointAgents[agentId]?.role || 'Attack';
+        const name = weightAgents[agentId]?.name || agentId;
+
+        const r1 = service.calculateCompositeBuildScore(
+          agentId,
+          stats(70),
+          loadout(),
+          engine,
+          1,
+          0,
+          name,
+          role,
+          'Fire',
+          60,
+        );
+        const r5 = service.calculateCompositeBuildScore(
+          agentId,
+          stats(74.8),
+          loadout(),
+          engine,
+          5,
+          0,
+          name,
+          role,
+          'Fire',
+          60,
+        );
+
+        if (r5.score < r1.score) {
+          regressions.push(`${name} (${agentId}): R1=${r1.score} -> R5=${r5.score}`);
+        }
+      });
+
+      expect(regressions).toEqual([]);
+    });
+
+    it('never lowers the score for any agent at a saturated CRIT Rate', () => {
+      // Past the Armorer 200% double-check ceiling the extra CRIT Rate buys
+      // nothing, so the score must hold rather than regress.
+      const regressions: string[] = [];
+
+      gradableAgents.forEach((agentId) => {
+        const role = breakpointAgents[agentId]?.role || 'Attack';
+        const name = weightAgents[agentId]?.name || agentId;
+
+        const r1 = service.calculateCompositeBuildScore(
+          agentId,
+          stats(202.6),
+          loadout(),
+          engine,
+          1,
+          0,
+          name,
+          role,
+          'Fire',
+          60,
+        );
+        const r5 = service.calculateCompositeBuildScore(
+          agentId,
+          stats(207.4),
+          loadout(),
+          engine,
+          5,
+          0,
+          name,
+          role,
+          'Fire',
+          60,
+        );
+
+        if (r5.score < r1.score) {
+          regressions.push(`${name} (${agentId}): R1=${r1.score} -> R5=${r5.score}`);
+        }
+      });
+
+      expect(regressions).toEqual([]);
     });
   });
 });

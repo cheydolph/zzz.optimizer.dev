@@ -135,8 +135,8 @@ export function runCase(ctx, agent, build, plan) {
         agent.specialty,
         agent.element,
         build.level,
-        undefined,
-        undefined,
+        agent.scoring,
+        undefined, // wengineScoring: the W-Engine model carries no scoring data yet
         plan,
         build.preferredBuildType,
       ),
@@ -234,10 +234,32 @@ export function computeLocalOutputs(ctx, exportsDir, file, plansById) {
       continue;
     }
     const plan = build.activeUpgradePlanId ? plansById.get(build.activeUpgradePlanId) : undefined;
-    outputs[build.id] = withQuietConsole(() => runCase(ctx, structuredClone(agent), build, plan)).result;
+    outputs[build.id] = withQuietConsole(() =>
+      runCase(ctx, structuredClone(agent), withoutTypelessSubstats(build), plan),
+    ).result;
     buildCount++;
   }
   return { outputs, buildCount };
+}
+
+/**
+ * A copy of `build` whose equipped discs drop substat rows with no stat type, as the app does on load
+ * (DiscService.loadDiscsFromDb and BuildService.normalizeStoredBuild filter `!!s?.type`). Exports written
+ * before that repair can still hold such rows; reading them raw would score a disc the app shows repaired.
+ */
+function withoutTypelessSubstats(build) {
+  const discs = build.equippedDiscs ?? {};
+  let changed = false;
+  const equippedDiscs = {};
+  for (const [slot, disc] of Object.entries(discs)) {
+    if (disc && Array.isArray(disc.subStats) && disc.subStats.some((s) => !s?.type)) {
+      equippedDiscs[slot] = { ...disc, subStats: disc.subStats.filter((s) => !!s?.type) };
+      changed = true;
+    } else {
+      equippedDiscs[slot] = disc;
+    }
+  }
+  return changed ? { ...build, equippedDiscs } : build;
 }
 
 /** Upgrade plans from every plans-*.json among `exportFiles`, keyed by id. */

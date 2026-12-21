@@ -49,11 +49,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -61,11 +61,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -514,7 +514,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -523,7 +523,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -536,7 +536,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.1,
+        "score": 85.5,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -578,7 +578,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -587,7 +587,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -599,12 +599,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 94.3,
+          "statEfficiencyScore": 96.5,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -633,11 +633,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -645,11 +645,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -1098,7 +1098,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -1107,7 +1107,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -1120,7 +1120,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.1,
+        "score": 85.5,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -1162,7 +1162,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -1171,7 +1171,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -1183,12 +1183,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 94.3,
+          "statEfficiencyScore": 96.5,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -1217,11 +1217,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -1229,11 +1229,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -1682,7 +1682,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -1691,7 +1691,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -1704,7 +1704,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.1,
+        "score": 85.5,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -1746,7 +1746,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -1755,7 +1755,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -1767,12 +1767,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 94.3,
+          "statEfficiencyScore": 96.5,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -1801,11 +1801,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -1813,11 +1813,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -2266,7 +2266,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -2275,7 +2275,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -2288,7 +2288,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.1,
+        "score": 85.5,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -2330,7 +2330,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -2339,7 +2339,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -2351,12 +2351,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 94.3,
+          "statEfficiencyScore": 96.5,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -2385,11 +2385,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -2397,11 +2397,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -2850,7 +2850,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -2859,7 +2859,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -2872,7 +2872,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.1,
+        "score": 85.5,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -2914,7 +2914,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -2923,7 +2923,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -2935,12 +2935,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 94.3,
+          "statEfficiencyScore": 96.5,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -2969,11 +2969,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -2981,11 +2981,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -3434,7 +3434,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -3443,7 +3443,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -3456,7 +3456,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.1,
+        "score": 85.5,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -3498,7 +3498,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -3507,7 +3507,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -3519,12 +3519,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 94.3,
+          "statEfficiencyScore": 96.5,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -3553,11 +3553,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -3565,11 +3565,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -4018,7 +4018,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -4027,7 +4027,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -4040,7 +4040,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.1,
+        "score": 85.5,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -4082,7 +4082,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -4091,7 +4091,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -4103,12 +4103,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 94.3,
+          "statEfficiencyScore": 96.5,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -4137,11 +4137,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -4149,11 +4149,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -4602,7 +4602,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -4611,7 +4611,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -4624,7 +4624,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.1,
+        "score": 85.5,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -4666,7 +4666,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -4675,7 +4675,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -4687,12 +4687,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 94.3,
+          "statEfficiencyScore": 96.5,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -4721,11 +4721,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -4733,11 +4733,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -5186,7 +5186,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -5195,7 +5195,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -5208,7 +5208,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.1,
+        "score": 85.5,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -5250,7 +5250,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -5259,7 +5259,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -5271,12 +5271,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 94.3,
+          "statEfficiencyScore": 96.5,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -5305,11 +5305,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 379,
+        "anomalyProficiency": 427,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -5317,11 +5317,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -5770,7 +5770,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -5779,7 +5779,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 379,
+              "current": 427,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -5792,7 +5792,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.4,
+        "score": 85.7,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -5834,7 +5834,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -5843,7 +5843,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 379,
+                "current": 427,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -5855,12 +5855,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 96.1,
+          "statEfficiencyScore": 98.3,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 135088,
-            "totalDamage": 135088,
+            "statusDamage": 148625,
+            "totalDamage": 148625,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -5889,11 +5889,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 264,
+        "anomalyProficiency": 312,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -5901,11 +5901,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -6354,7 +6354,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -6363,7 +6363,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 264,
+              "current": 312,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -6376,7 +6376,7 @@
         }
       },
       "compositeScore": {
-        "score": 84.6,
+        "score": 85,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -6418,7 +6418,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -6427,7 +6427,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 264,
+                "current": 312,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -6439,12 +6439,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 90.9,
+          "statEfficiencyScore": 93.1,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 102656,
-            "totalDamage": 102656,
+            "statusDamage": 116193,
+            "totalDamage": 116193,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -6473,11 +6473,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 379,
+        "anomalyProficiency": 427,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -6485,11 +6485,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -6938,7 +6938,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -6947,7 +6947,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 379,
+              "current": 427,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -6960,7 +6960,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.4,
+        "score": 85.7,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -7002,7 +7002,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -7011,7 +7011,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 379,
+                "current": 427,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -7023,12 +7023,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 96.1,
+          "statEfficiencyScore": 98.3,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 135088,
-            "totalDamage": 135088,
+            "statusDamage": 148625,
+            "totalDamage": 148625,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -7057,11 +7057,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 379,
+        "anomalyProficiency": 427,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -7069,11 +7069,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -7522,7 +7522,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -7531,7 +7531,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 379,
+              "current": 427,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -7544,7 +7544,7 @@
         }
       },
       "compositeScore": {
-        "score": 85.4,
+        "score": 85.7,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -7586,7 +7586,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -7595,7 +7595,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 379,
+                "current": 427,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -7607,12 +7607,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 96.1,
+          "statEfficiencyScore": 98.3,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 135088,
-            "totalDamage": 135088,
+            "statusDamage": 148625,
+            "totalDamage": 148625,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -7653,11 +7653,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -8225,8 +8225,8 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
         "anomalyProficiency": 379,
@@ -8237,11 +8237,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -8690,7 +8690,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -8754,7 +8754,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -8809,8 +8809,8 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
         "anomalyProficiency": 287,
@@ -8821,11 +8821,11 @@
         "sheerForce": 1723
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -9274,7 +9274,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -9338,7 +9338,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -9393,11 +9393,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 264,
+        "anomalyProficiency": 312,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -9405,11 +9405,11 @@
         "sheerForce": 1351
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -9858,7 +9858,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -9867,7 +9867,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 264,
+              "current": 312,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -9885,7 +9885,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.5,
+        "score": 80.1,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -9927,7 +9927,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -9936,7 +9936,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 264,
+                "current": 312,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -9953,12 +9953,12 @@
             ]
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 75.8,
-          "damageScore": 95,
+          "statEfficiencyScore": 78.4,
+          "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 42736,
-            "totalDamage": 42736,
+            "statusDamage": 48371,
+            "totalDamage": 48371,
             "damageType": "status"
           },
           "wEngineContribution": {},
@@ -9998,11 +9998,11 @@
         "impact": 101,
         "impactpercent": 18,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 264,
+        "anomalyProficiency": 312,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -10010,11 +10010,11 @@
         "sheerForce": 1612
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -10463,7 +10463,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -10472,7 +10472,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 264,
+              "current": 312,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -10485,12 +10485,12 @@
         }
       },
       "compositeScore": {
-        "score": 83.9,
+        "score": 84.3,
         "rating": {
-          "grade": "SS",
-          "breakpointsMetPercentage": 79,
-          "color": "#FF8C42",
-          "description": "Excellent - Outstanding build with great discs"
+          "grade": "SSS",
+          "breakpointsMetPercentage": 84,
+          "color": "#FF6B9D",
+          "description": "Perfect - God-tier build with near-perfect discs"
         },
         "breakdown": {
           "breakpointScore": 120,
@@ -10527,7 +10527,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -10536,7 +10536,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 264,
+                "current": 312,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -10548,12 +10548,12 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 86.2,
+          "statEfficiencyScore": 88.4,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 76730,
-            "totalDamage": 76730,
+            "statusDamage": 86848,
+            "totalDamage": 86848,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -10588,11 +10588,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 135,
-        "anomalyMasteryPercent": 8,
+        "anomalyMastery": 116,
+        "anomalyMasteryPercent": 0,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 256,
+        "anomalyProficiency": 304,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -10600,11 +10600,11 @@
         "sheerForce": 1869
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -10995,7 +10995,7 @@
         }
       },
       "buildScore": {
-        "score": 120,
+        "score": 100,
         "rating": {
           "grade": "VOID HUNTER",
           "breakpointsMetPercentage": 91,
@@ -11004,7 +11004,7 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 6,
+          "metBreakpoints": 5,
           "statDetails": [
             {
               "stat": "hp",
@@ -11035,16 +11035,16 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 135,
+              "current": 116,
               "min": 125,
               "optimal": 125,
-              "metMin": true,
-              "metOptimal": true,
+              "metMin": false,
+              "metOptimal": false,
               "isPriority": false
             },
             {
               "stat": "anomalyProficiency",
-              "current": 256,
+              "current": 304,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -11057,7 +11057,7 @@
         }
       },
       "compositeScore": {
-        "score": 71.4,
+        "score": 70.7,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -11065,10 +11065,10 @@
           "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
-          "breakpointScore": 120,
+          "breakpointScore": 100,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 6,
+            "metBreakpoints": 5,
             "statDetails": [
               {
                 "stat": "hp",
@@ -11099,16 +11099,16 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 135,
+                "current": 116,
                 "min": 125,
                 "optimal": 125,
-                "metMin": true,
-                "metOptimal": true,
+                "metMin": false,
+                "metOptimal": false,
                 "isPriority": false
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 256,
+                "current": 304,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -11120,12 +11120,12 @@
             "penalties": []
           },
           "discQualityScore": 61.7,
-          "statEfficiencyScore": 94.1,
+          "statEfficiencyScore": 96.6,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 94204,
-            "totalDamage": 94204,
+            "statusDamage": 106905,
+            "totalDamage": 106905,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -11165,11 +11165,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 135,
-        "anomalyMasteryPercent": 8,
+        "anomalyMastery": 116,
+        "anomalyMasteryPercent": 0,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 24,
         "energyRegen": 2.5,
@@ -11177,11 +11177,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -11590,7 +11590,7 @@
         }
       },
       "buildScore": {
-        "score": 120,
+        "score": 100,
         "rating": {
           "grade": "VOID HUNTER",
           "breakpointsMetPercentage": 91,
@@ -11599,7 +11599,7 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 6,
+          "metBreakpoints": 5,
           "statDetails": [
             {
               "stat": "hp",
@@ -11630,16 +11630,16 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 135,
+              "current": 116,
               "min": 125,
               "optimal": 125,
-              "metMin": true,
-              "metOptimal": true,
+              "metMin": false,
+              "metOptimal": false,
               "isPriority": false
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -11652,7 +11652,7 @@
         }
       },
       "compositeScore": {
-        "score": 78.8,
+        "score": 78.2,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -11660,10 +11660,10 @@
           "description": "Very Good - Strong build with pretty good discs"
         },
         "breakdown": {
-          "breakpointScore": 120,
+          "breakpointScore": 100,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 6,
+            "metBreakpoints": 5,
             "statDetails": [
               {
                 "stat": "hp",
@@ -11694,16 +11694,16 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 135,
+                "current": 116,
                 "min": 125,
                 "optimal": 125,
-                "metMin": true,
-                "metOptimal": true,
+                "metMin": false,
+                "metOptimal": false,
                 "isPriority": false
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -11715,12 +11715,12 @@
             "penalties": []
           },
           "discQualityScore": 71.7,
-          "statEfficiencyScore": 94,
+          "statEfficiencyScore": 96.2,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 95237,
-            "totalDamage": 95237,
+            "statusDamage": 105650,
+            "totalDamage": 105650,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -11755,11 +11755,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 135,
-        "anomalyMasteryPercent": 8,
+        "anomalyMastery": 116,
+        "anomalyMasteryPercent": 0,
         "critRate": 9.8,
         "critDmg": 69.2,
-        "anomalyProficiency": 321,
+        "anomalyProficiency": 369,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -11767,10 +11767,10 @@
         "sheerForce": 1742
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%."
+        "Notes From the Chained (2pc): Ice DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -12121,7 +12121,7 @@
         }
       },
       "buildScore": {
-        "score": 120,
+        "score": 100,
         "rating": {
           "grade": "VOID HUNTER",
           "breakpointsMetPercentage": 91,
@@ -12130,7 +12130,7 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 6,
+          "metBreakpoints": 5,
           "statDetails": [
             {
               "stat": "hp",
@@ -12161,16 +12161,16 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 135,
+              "current": 116,
               "min": 125,
               "optimal": 125,
-              "metMin": true,
-              "metOptimal": true,
+              "metMin": false,
+              "metOptimal": false,
               "isPriority": false
             },
             {
               "stat": "anomalyProficiency",
-              "current": 321,
+              "current": 369,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -12213,11 +12213,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 330,
+        "anomalyProficiency": 378,
         "pen": 225,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -12225,11 +12225,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -12678,7 +12678,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -12687,7 +12687,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 330,
+              "current": 378,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -12724,11 +12724,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 153,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -12736,11 +12736,11 @@
         "sheerForce": 1691
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -13171,7 +13171,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -13180,7 +13180,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -13223,11 +13223,11 @@
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 387,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
@@ -13235,11 +13235,11 @@
         "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Notes From the Chained (2pc): Ice DMG +10%",
+        "Thunder Metal (2pc): Electric DMG +10%"
       ],
       "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+        "Notes From the Chained (4pc): Anomaly Proficiency: +48%"
       ],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
@@ -13682,7 +13682,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -13691,7 +13691,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 387,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -13704,7 +13704,7 @@
         }
       },
       "compositeScore": {
-        "score": 96.7,
+        "score": 97,
         "rating": {
           "grade": "VOID HUNTER",
           "breakpointsMetPercentage": 91,
@@ -13746,7 +13746,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -13755,7 +13755,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 339,
+                "current": 387,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -13767,12 +13767,12 @@
             "penalties": []
           },
           "discQualityScore": 95.8,
-          "statEfficiencyScore": 92.1,
+          "statEfficiencyScore": 94.3,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 123808,
-            "totalDamage": 123808,
+            "statusDamage": 137345,
+            "totalDamage": 137345,
             "damageType": "status"
           },
           "wEngineContribution": {
@@ -13790,35 +13790,33 @@
       },
       "feedback": []
     },
-    "wengine-13018-r1": {
+    "set-4pc-freedom-blues": {
       "stats": {
         "hp": 9512,
         "hppercent": 0,
-        "atk": 2455,
-        "atkpercent": 27,
-        "def": 915,
-        "defpercent": 9.6,
+        "atk": 3521,
+        "atkpercent": 57,
+        "def": 1111,
+        "defpercent": 25.6,
         "impact": 86,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
+        "anomalyMastery": 186,
+        "anomalyMasteryPercent": 30,
         "critRate": 12.2,
         "critDmg": 93.2,
-        "anomalyProficiency": 339,
+        "anomalyProficiency": 369,
         "pen": 171,
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 1578
+        "sheerForce": 1755
       },
       "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
+        "Freedom Blues (2pc): Anomaly Proficiency +30",
+        "Soul Rock (2pc): DEF +16%"
       ],
-      "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
-      ],
+      "fourPcBonuses": [],
       "detectedBuildType": "Anomaly",
       "resolvedBuildType": "Anomaly",
       "discScores": {
@@ -14248,7 +14246,7 @@
             },
             {
               "stat": "atk",
-              "current": 2455,
+              "current": 3521,
               "min": 2060,
               "optimal": 2100,
               "metMin": true,
@@ -14257,7 +14255,7 @@
             },
             {
               "stat": "def",
-              "current": 915,
+              "current": 1111,
               "min": 660,
               "optimal": 660,
               "metMin": true,
@@ -14266,7 +14264,7 @@
             },
             {
               "stat": "anomalyMastery",
-              "current": 204,
+              "current": 186,
               "min": 125,
               "optimal": 125,
               "metMin": true,
@@ -14275,7 +14273,7 @@
             },
             {
               "stat": "anomalyProficiency",
-              "current": 339,
+              "current": 369,
               "min": 180,
               "optimal": 220,
               "metMin": true,
@@ -14288,7 +14286,7 @@
         }
       },
       "compositeScore": {
-        "score": 84.5,
+        "score": 85.4,
         "rating": {
           "grade": "SSS",
           "breakpointsMetPercentage": 84,
@@ -14312,7 +14310,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2603.5,
+                "current": 3699.25,
                 "min": 2060,
                 "optimal": 2100,
                 "metMin": true,
@@ -14321,7 +14319,7 @@
               },
               {
                 "stat": "def",
-                "current": 915,
+                "current": 1111,
                 "min": 660,
                 "optimal": 660,
                 "metMin": true,
@@ -14330,7 +14328,7 @@
               },
               {
                 "stat": "anomalyMastery",
-                "current": 204,
+                "current": 186,
                 "min": 125,
                 "optimal": 125,
                 "metMin": true,
@@ -14339,7 +14337,7 @@
               },
               {
                 "stat": "anomalyProficiency",
-                "current": 357.75,
+                "current": 369,
                 "min": 180,
                 "optimal": 220,
                 "metMin": true,
@@ -14351,2353 +14349,17 @@
             "penalties": []
           },
           "discQualityScore": 80,
-          "statEfficiencyScore": 90,
+          "statEfficiencyScore": 95.7,
           "damageScore": 100,
           "damageEstimate": {
             "directDamage": 0,
-            "statusDamage": 90856,
-            "totalDamage": 90856,
+            "statusDamage": 132268,
+            "totalDamage": 132268,
             "damageType": "status"
           },
           "wEngineContribution": {
-            "atk": 148.5,
-            "anomalyProficiency": 18.75
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": []
-    },
-    "wengine-13018-r2": {
-      "stats": {
-        "hp": 9512,
-        "hppercent": 0,
-        "atk": 2455,
-        "atkpercent": 27,
-        "def": 915,
-        "defpercent": 9.6,
-        "impact": 86,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
-        "critRate": 12.2,
-        "critDmg": 93.2,
-        "anomalyProficiency": 339,
-        "pen": 171,
-        "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
-        "sheerForce": 1578
-      },
-      "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
-      ],
-      "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
-      ],
-      "detectedBuildType": "Anomaly",
-      "resolvedBuildType": "Anomaly",
-      "discScores": {
-        "Drive1": {
-          "score": 94.1,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 14.28,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0.7,
-            "normalized_score": 19.6,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 18,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_DMG (wasted)",
-                "value": 19.2,
-                "points": 2.7,
-                "rolls": 4
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 0.7,
-                "points": 0.7,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19.6,
-                "points": 94.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 79.2,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 8.97,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 3.5,
-            "normalized_score": 16.5,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 54,
-                "points": 3.1,
-                "rolls": 6
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 9,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 112,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 3.5,
-                "points": 3.5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.5,
-                "points": 79.2,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 111.8,
-          "rating": {
-            "grade": "SS",
-            "minPoints": 98,
-            "color": "#FF8C42",
-            "description": "Excellent - Great disc (SS tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 17.279999999999998,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 1.4,
-            "normalized_score": 23.3,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 12,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 38,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 1.4,
-                "points": 1.4,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 23.3,
-                "points": 111.8,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 93.6,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.78,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 2.1,
-            "normalized_score": 19.5,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.42)",
-                "value": 6,
-                "points": 8.5,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 19,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 9.6,
-                "points": 1.7,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 2.1,
-                "points": 2.1,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19.5,
-                "points": 93.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 89.8,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 11.280000000000001,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 2.8,
-            "normalized_score": 18.7,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 9,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1.7,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 2.8,
-                "points": 2.8,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.7,
-                "points": 89.8,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 91.2,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 14.969999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 19,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 18,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_DMG (wasted)",
-                "value": 24,
-                "points": 3.2,
-                "rolls": 5
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19,
-                "points": 91.2,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 120,
-        "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 6,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 9512,
-              "min": 7420,
-              "optimal": 7420,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 2455,
-              "min": 2060,
-              "optimal": 2100,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 915,
-              "min": 660,
-              "optimal": 660,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "anomalyMastery",
-              "current": 204,
-              "min": 125,
-              "optimal": 125,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "anomalyProficiency",
-              "current": 339,
-              "min": 180,
-              "optimal": 220,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 1,
-          "penalties": []
-        }
-      },
-      "compositeScore": {
-        "score": 84.5,
-        "rating": {
-          "grade": "SSS",
-          "breakpointsMetPercentage": 84,
-          "color": "#FF6B9D",
-          "description": "Perfect - God-tier build with near-perfect discs"
-        },
-        "breakdown": {
-          "breakpointScore": 120,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 6,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 9512,
-                "min": 7420,
-                "optimal": 7420,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 2603.5,
-                "min": 2060,
-                "optimal": 2100,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 915,
-                "min": 660,
-                "optimal": 660,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "anomalyMastery",
-                "current": 204,
-                "min": 125,
-                "optimal": 125,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "anomalyProficiency",
-                "current": 357.75,
-                "min": 180,
-                "optimal": 220,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 1,
-            "penalties": []
-          },
-          "discQualityScore": 80,
-          "statEfficiencyScore": 90,
-          "damageScore": 100,
-          "damageEstimate": {
-            "directDamage": 0,
-            "statusDamage": 90856,
-            "totalDamage": 90856,
-            "damageType": "status"
-          },
-          "wEngineContribution": {
-            "atk": 148.5,
-            "anomalyProficiency": 18.75
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": []
-    },
-    "wengine-13018-r3": {
-      "stats": {
-        "hp": 9512,
-        "hppercent": 0,
-        "atk": 2455,
-        "atkpercent": 27,
-        "def": 915,
-        "defpercent": 9.6,
-        "impact": 86,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
-        "critRate": 12.2,
-        "critDmg": 93.2,
-        "anomalyProficiency": 339,
-        "pen": 171,
-        "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
-        "sheerForce": 1578
-      },
-      "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
-      ],
-      "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
-      ],
-      "detectedBuildType": "Anomaly",
-      "resolvedBuildType": "Anomaly",
-      "discScores": {
-        "Drive1": {
-          "score": 94.1,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 14.28,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0.7,
-            "normalized_score": 19.6,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 18,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_DMG (wasted)",
-                "value": 19.2,
-                "points": 2.7,
-                "rolls": 4
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 0.7,
-                "points": 0.7,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19.6,
-                "points": 94.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 79.2,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 8.97,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 3.5,
-            "normalized_score": 16.5,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 54,
-                "points": 3.1,
-                "rolls": 6
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 9,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 112,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 3.5,
-                "points": 3.5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.5,
-                "points": 79.2,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 111.8,
-          "rating": {
-            "grade": "SS",
-            "minPoints": 98,
-            "color": "#FF8C42",
-            "description": "Excellent - Great disc (SS tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 17.279999999999998,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 1.4,
-            "normalized_score": 23.3,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 12,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 38,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 1.4,
-                "points": 1.4,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 23.3,
-                "points": 111.8,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 93.6,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.78,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 2.1,
-            "normalized_score": 19.5,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.42)",
-                "value": 6,
-                "points": 8.5,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 19,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 9.6,
-                "points": 1.7,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 2.1,
-                "points": 2.1,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19.5,
-                "points": 93.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 89.8,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 11.280000000000001,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 2.8,
-            "normalized_score": 18.7,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 9,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1.7,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 2.8,
-                "points": 2.8,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.7,
-                "points": 89.8,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 91.2,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 14.969999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 19,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 18,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_DMG (wasted)",
-                "value": 24,
-                "points": 3.2,
-                "rolls": 5
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19,
-                "points": 91.2,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 120,
-        "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 6,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 9512,
-              "min": 7420,
-              "optimal": 7420,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 2455,
-              "min": 2060,
-              "optimal": 2100,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 915,
-              "min": 660,
-              "optimal": 660,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "anomalyMastery",
-              "current": 204,
-              "min": 125,
-              "optimal": 125,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "anomalyProficiency",
-              "current": 339,
-              "min": 180,
-              "optimal": 220,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 1,
-          "penalties": []
-        }
-      },
-      "compositeScore": {
-        "score": 84.5,
-        "rating": {
-          "grade": "SSS",
-          "breakpointsMetPercentage": 84,
-          "color": "#FF6B9D",
-          "description": "Perfect - God-tier build with near-perfect discs"
-        },
-        "breakdown": {
-          "breakpointScore": 120,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 6,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 9512,
-                "min": 7420,
-                "optimal": 7420,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 2603.5,
-                "min": 2060,
-                "optimal": 2100,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 915,
-                "min": 660,
-                "optimal": 660,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "anomalyMastery",
-                "current": 204,
-                "min": 125,
-                "optimal": 125,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "anomalyProficiency",
-                "current": 357.75,
-                "min": 180,
-                "optimal": 220,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 1,
-            "penalties": []
-          },
-          "discQualityScore": 80,
-          "statEfficiencyScore": 90,
-          "damageScore": 100,
-          "damageEstimate": {
-            "directDamage": 0,
-            "statusDamage": 90856,
-            "totalDamage": 90856,
-            "damageType": "status"
-          },
-          "wEngineContribution": {
-            "atk": 148.5,
-            "anomalyProficiency": 18.75
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": []
-    },
-    "wengine-13018-r4": {
-      "stats": {
-        "hp": 9512,
-        "hppercent": 0,
-        "atk": 2455,
-        "atkpercent": 27,
-        "def": 915,
-        "defpercent": 9.6,
-        "impact": 86,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
-        "critRate": 12.2,
-        "critDmg": 93.2,
-        "anomalyProficiency": 339,
-        "pen": 171,
-        "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
-        "sheerForce": 1578
-      },
-      "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
-      ],
-      "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
-      ],
-      "detectedBuildType": "Anomaly",
-      "resolvedBuildType": "Anomaly",
-      "discScores": {
-        "Drive1": {
-          "score": 94.1,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 14.28,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0.7,
-            "normalized_score": 19.6,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 18,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_DMG (wasted)",
-                "value": 19.2,
-                "points": 2.7,
-                "rolls": 4
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 0.7,
-                "points": 0.7,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19.6,
-                "points": 94.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 79.2,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 8.97,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 3.5,
-            "normalized_score": 16.5,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 54,
-                "points": 3.1,
-                "rolls": 6
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 9,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 112,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 3.5,
-                "points": 3.5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.5,
-                "points": 79.2,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 111.8,
-          "rating": {
-            "grade": "SS",
-            "minPoints": 98,
-            "color": "#FF8C42",
-            "description": "Excellent - Great disc (SS tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 17.279999999999998,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 1.4,
-            "normalized_score": 23.3,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 12,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 38,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 1.4,
-                "points": 1.4,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 23.3,
-                "points": 111.8,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 93.6,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.78,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 2.1,
-            "normalized_score": 19.5,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.42)",
-                "value": 6,
-                "points": 8.5,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 19,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 9.6,
-                "points": 1.7,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 2.1,
-                "points": 2.1,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19.5,
-                "points": 93.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 89.8,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 11.280000000000001,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 2.8,
-            "normalized_score": 18.7,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 9,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1.7,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 2.8,
-                "points": 2.8,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.7,
-                "points": 89.8,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 91.2,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 14.969999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 19,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 18,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_DMG (wasted)",
-                "value": 24,
-                "points": 3.2,
-                "rolls": 5
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19,
-                "points": 91.2,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 120,
-        "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 6,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 9512,
-              "min": 7420,
-              "optimal": 7420,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 2455,
-              "min": 2060,
-              "optimal": 2100,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 915,
-              "min": 660,
-              "optimal": 660,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "anomalyMastery",
-              "current": 204,
-              "min": 125,
-              "optimal": 125,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "anomalyProficiency",
-              "current": 339,
-              "min": 180,
-              "optimal": 220,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 1,
-          "penalties": []
-        }
-      },
-      "compositeScore": {
-        "score": 84.5,
-        "rating": {
-          "grade": "SSS",
-          "breakpointsMetPercentage": 84,
-          "color": "#FF6B9D",
-          "description": "Perfect - God-tier build with near-perfect discs"
-        },
-        "breakdown": {
-          "breakpointScore": 120,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 6,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 9512,
-                "min": 7420,
-                "optimal": 7420,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 2603.5,
-                "min": 2060,
-                "optimal": 2100,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 915,
-                "min": 660,
-                "optimal": 660,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "anomalyMastery",
-                "current": 204,
-                "min": 125,
-                "optimal": 125,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "anomalyProficiency",
-                "current": 357.75,
-                "min": 180,
-                "optimal": 220,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 1,
-            "penalties": []
-          },
-          "discQualityScore": 80,
-          "statEfficiencyScore": 90,
-          "damageScore": 100,
-          "damageEstimate": {
-            "directDamage": 0,
-            "statusDamage": 90856,
-            "totalDamage": 90856,
-            "damageType": "status"
-          },
-          "wEngineContribution": {
-            "atk": 148.5,
-            "anomalyProficiency": 18.75
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": []
-    },
-    "wengine-13018-r5": {
-      "stats": {
-        "hp": 9512,
-        "hppercent": 0,
-        "atk": 2455,
-        "atkpercent": 27,
-        "def": 915,
-        "defpercent": 9.6,
-        "impact": 86,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 204,
-        "anomalyMasteryPercent": 38,
-        "critRate": 12.2,
-        "critDmg": 93.2,
-        "anomalyProficiency": 339,
-        "pen": 171,
-        "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
-        "sheerForce": 1578
-      },
-      "setBonuses": [
-        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
-        "White Water Ballad (2pc): Physical DMG +10%"
-      ],
-      "fourPcBonuses": [
-        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
-      ],
-      "detectedBuildType": "Anomaly",
-      "resolvedBuildType": "Anomaly",
-      "discScores": {
-        "Drive1": {
-          "score": 94.1,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 14.28,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0.7,
-            "normalized_score": 19.6,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 18,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_DMG (wasted)",
-                "value": 19.2,
-                "points": 2.7,
-                "rolls": 4
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 0.7,
-                "points": 0.7,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19.6,
-                "points": 94.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 79.2,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 8.97,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 3.5,
-            "normalized_score": 16.5,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 54,
-                "points": 3.1,
-                "rolls": 6
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 9,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 112,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 3.5,
-                "points": 3.5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.5,
-                "points": 79.2,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 111.8,
-          "rating": {
-            "grade": "SS",
-            "minPoints": 98,
-            "color": "#FF8C42",
-            "description": "Excellent - Great disc (SS tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 17.279999999999998,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 1.4,
-            "normalized_score": 23.3,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 12,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 38,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 1.4,
-                "points": 1.4,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 23.3,
-                "points": 111.8,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 93.6,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.78,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 2.1,
-            "normalized_score": 19.5,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.42)",
-                "value": 6,
-                "points": 8.5,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 19,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 9.6,
-                "points": 1.7,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 2.1,
-                "points": 2.1,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19.5,
-                "points": 93.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 89.8,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 11.280000000000001,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 2.8,
-            "normalized_score": 18.7,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 9,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1.7,
-                "rolls": 2
-              },
-              {
-                "stat": "Secondary Stat Investment (Anomaly build)",
-                "value": 2.8,
-                "points": 2.8,
-                "rolls": 0
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.7,
-                "points": 89.8,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 91.2,
-          "rating": {
-            "grade": "S",
-            "minPoints": 89,
-            "color": "#FFD93D",
-            "description": "Very Good - Above average disc (S tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 14.969999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 19,
-            "detectedBuild": "Anomaly",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (wasted)",
-                "value": 2.4,
-                "points": 1.2,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (×1.17)",
-                "value": 18,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 3,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_DMG (wasted)",
-                "value": 24,
-                "points": 3.2,
-                "rolls": 5
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 19,
-                "points": 91.2,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 120,
-        "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 6,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 9512,
-              "min": 7420,
-              "optimal": 7420,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 2455,
-              "min": 2060,
-              "optimal": 2100,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 915,
-              "min": 660,
-              "optimal": 660,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "anomalyMastery",
-              "current": 204,
-              "min": 125,
-              "optimal": 125,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "anomalyProficiency",
-              "current": 339,
-              "min": 180,
-              "optimal": 220,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 1,
-          "penalties": []
-        }
-      },
-      "compositeScore": {
-        "score": 84.5,
-        "rating": {
-          "grade": "SSS",
-          "breakpointsMetPercentage": 84,
-          "color": "#FF6B9D",
-          "description": "Perfect - God-tier build with near-perfect discs"
-        },
-        "breakdown": {
-          "breakpointScore": 120,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 6,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 9512,
-                "min": 7420,
-                "optimal": 7420,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 2603.5,
-                "min": 2060,
-                "optimal": 2100,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 915,
-                "min": 660,
-                "optimal": 660,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "anomalyMastery",
-                "current": 204,
-                "min": 125,
-                "optimal": 125,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "anomalyProficiency",
-                "current": 357.75,
-                "min": 180,
-                "optimal": 220,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 1,
-            "penalties": []
-          },
-          "discQualityScore": 80,
-          "statEfficiencyScore": 90,
-          "damageScore": 100,
-          "damageEstimate": {
-            "directDamage": 0,
-            "statusDamage": 90856,
-            "totalDamage": 90856,
-            "damageType": "status"
-          },
-          "wEngineContribution": {
-            "atk": 148.5,
-            "anomalyProficiency": 18.75
+            "atk": 178.25,
+            "atkpercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {

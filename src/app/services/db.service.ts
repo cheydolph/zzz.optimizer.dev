@@ -25,12 +25,12 @@ interface ShareCustomization {
 /**
  * Database Service
  *
- * IMPORTANT DATA ARCHITECTURE:
+ * What lives where:
  * - agents/wEngines tables = REFERENCE DATA (game database, loaded once from assets)
  * - discs table = USER DATA (user's disc inventory)
  * - builds table = USER DATA (user's character builds)
  *
- * Reference data is loaded from assets/data/*.json and should NOT be modified by users.
+ * Reference data is loaded from assets/data/*.json and users never modify it.
  * User data is created/modified by users and stored separately.
  */
 @Injectable({
@@ -162,6 +162,21 @@ export class DbService extends Dexie {
   // Disc operations
   async addDisc(disc: Disc): Promise<string> {
     return await this.discs.add(disc);
+  }
+
+  /** Delete every disc in one operation. */
+  async clearDiscs(): Promise<void> {
+    await this.discs.clear();
+  }
+
+  /**
+   * Add or overwrite many discs in one transaction: either all are saved or,
+   * if any write fails, none are.
+   */
+  async putDiscs(discs: Disc[]): Promise<void> {
+    await this.transaction('rw', this.discs, async () => {
+      await this.discs.bulkPut(discs);
+    });
   }
 
   async updateDisc(uid: string, changes: Partial<Disc>): Promise<number> {

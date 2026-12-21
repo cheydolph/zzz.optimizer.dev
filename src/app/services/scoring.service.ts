@@ -24,6 +24,7 @@ import {
   calculateSharpDamage,
   calculateDazeContribution,
   calculateAnomalyBuildup,
+  ARMORER_CRIT_RATE_CAP,
 } from '../constants/damage-formulas';
 import { ENEMY_PROFILES, ENEMY_WEIGHTS } from '../constants/enemy-profiles';
 import { getAgentSkillMultiplier, getStatusEffectType } from '../constants/agent-skills';
@@ -81,9 +82,9 @@ interface AgentDataFile<T> {
 
 // Buffs and debuffs from an agent's or W-Engine's `scoring` block, used by damage estimation.
 interface ScoringModifiers {
-  buffs: AgentBuff[];
-  debuffs: AgentDebuff[];
-  dazeBonus: number;
+  buffs?: AgentBuff[];
+  debuffs?: AgentDebuff[];
+  dazeBonus?: number;
 }
 
 interface DamageEstimate {
@@ -175,7 +176,7 @@ export class ScoringService {
   private mindscapeData: MindscapeData | null = null;
   private dataLoaded: Promise<void>;
 
-  // OPTIMIZATION: Use shared disc set data service
+  // Disc set data comes from the shared DiscSetDataService
   constructor(
     private dataFiles: DataFileService,
     private skillParserService: SkillParserService,
@@ -203,7 +204,7 @@ export class ScoringService {
     await Promise.all([
       this.loadAgentBreakpoints(),
       this.loadAgentStatWeights(),
-      this.discSetDataService.loadDiscSetData(), // OPTIMIZATION: Use shared service
+      this.discSetDataService.loadDiscSetData(),
       this.loadMindscapeData(),
       this.loadSkillMultipliers(),
     ]);
@@ -298,8 +299,6 @@ export class ScoringService {
       console.error('Failed to load agent stat weights:', error);
     }
   }
-
-  // OPTIMIZATION: Removed - now using shared DiscSetDataService
 
   /**
    * Load mindscape stat bonuses
@@ -456,7 +455,7 @@ export class ScoringService {
         } else if (substat.type === 'CRIT_Rate' || substat.type === 'CRIT_DMG') {
           critRolls += rolls;
         }
-        // Note: Anomaly_Mastery is no longer a valid substat (main stat only on Disc 6)
+        // Anomaly_Mastery is no longer a valid substat (main stat only on Disc 6)
       });
     });
 
@@ -674,7 +673,7 @@ export class ScoringService {
 
     // STEP 3: God Roll Concentration Bonus
     // Reward exceptionally high UPGRADE rolls (4-5) in a single priority stat
-    // Note: We count UPGRADE rolls only (not including initial roll)
+    // We count UPGRADE rolls only (not including initial roll)
     // Threshold raised to 4+ to make god-roll bonus more exclusive
     //
     // Special case: For Anomaly builds with only 1 Tier-S stat available (e.g., D4 with AP main),
@@ -1006,7 +1005,7 @@ export class ScoringService {
           const progress = range > 0 ? (adjustedValue - breakpoint.min) / range : 0;
 
           // Scale from 50% to 100% of full points based on progress
-          // This ensures meeting min gives you 50% credit, and you get more as you approach optimal
+          // Hitting the minimum gives 50% credit, rising to 100% at optimal
           const scaleFactor = 0.5 + progress * 0.5; // 0.5 to 1.0
           points = (isPriority ? 1.5 : 1.0) * scaleFactor;
         } else {
@@ -1128,6 +1127,7 @@ export class ScoringService {
     let damageTaken = 0;
     let dazeBonus = 0;
     let lacerationBonus = 0;
+    let flatSheerForce = 0;
 
     // Combine agent and w-engine scoring, tracking the source so that W-Engine
     // conditionals can be resolved at the equipped refinement level
@@ -1173,8 +1173,14 @@ export class ScoringService {
               }
               break;
             case 'SheerForceBonus':
+              // A flat bonus adds Sheer Force to the base (Banyue's core passive: +300);
+              // a % bonus stays a DMG% bonus.
               if (agentRole === 'Rupture') {
-                dmgBonuses.push(value);
+                if (buff.format === 'flat') {
+                  flatSheerForce += parseFloat(buff.value);
+                } else {
+                  dmgBonuses.push(value);
+                }
               }
               break;
             case 'LacerationBonus':
@@ -1262,7 +1268,7 @@ export class ScoringService {
           // Rupture agents use Sheer Force - ignores DEF entirely
           // Formula: (ATK × 0.30) + (HP × 0.10)
           damageType = 'sheer_force';
-          sheerForceDamage = calculateSheerForce(stats.ATK, stats.HP || 0, dmgBonuses);
+          sheerForceDamage = calculateSheerForce(stats.ATK, stats.HP || 0, dmgBonuses, 0, flatSheerForce);
           break;
 
         case 'Anomaly': {
@@ -1533,9 +1539,10 @@ export class ScoringService {
       Stun: 30000, // Moderate direct damage
       Support: 15000, // Lower expected damage (they contribute buffs instead)
       Defense: 20000, // Low-moderate damage
-      Armorer: 28000, // PROVISIONAL: Sharp DMG scales off DEF, a much smaller stat pool
-      // than ATK, so a built Armorer lands around 55% of an Attack
-      // agent's output. Recalibrate against real numbers on release.
+      Armorer: 28000, // Sharp DMG scales off DEF, a much smaller stat pool than ATK,
+      // so a built Armorer lands around 55% of an Attack agent's
+      // output. Still an estimate - worth recalibrating against
+      // measured Claret/Sunbringer numbers.
     };
 
     // For Stun agents, also factor in Daze contribution
@@ -1587,7 +1594,7 @@ export class ScoringService {
 
     // Detect build type based on total stats across all 6 discs
     // This determines which weight profile (CRIT, Anomaly, or Support) to use
-    // NOTE: If upgrade plan is provided, this detection is not used - a custom
+    // If upgrade plan is provided, this detection is not used - a custom
     // plan is the most explicit signal available and outranks a pinned build type
     const detectedBuildType = upgradePlan
       ? undefined
@@ -1615,8 +1622,8 @@ export class ScoringService {
     });
 
     // Return average score as percentage (0-100)
-    // IMPORTANT: Always divide by 6 (total disc slots), not by number of equipped discs
-    // This ensures missing discs properly penalize the score
+    // Always divide by 6 (every slot), not by the number equipped, so empty
+    // slots pull the score down
     return totalScore / 6;
   }
 
@@ -2243,13 +2250,19 @@ export class ScoringService {
     const feedback: FeedbackItem[] = [];
     const breakpoints = this.agentBreakpoints[agentId];
 
-    // Armorers "CRIT twice": CRIT Rate past 100% rolls a second Laceration check,
-    // so it keeps scaling instead of being wasted - they actively want to build
-    // well past 100%. The formula only flattens at 200%, which is not reachable
-    // in practice, so for feedback purposes an Armorer simply cannot overcap.
-    // None of the CRIT Rate overcap/wasted-stat rules below apply to them.
-    // See calculateLacerationModifier() in damage-formulas.ts.
+    // Armorers "CRIT twice": CRIT Rate past 100% rolls a second Laceration
+    // check, so it keeps scaling where it would be wasted on anyone else. That
+    // second check is itself capped at 100%, so the modifier flattens at 200%
+    // CRIT Rate and everything above it is dead - see
+    // calculateLacerationModifier() in damage-formulas.ts.
+    //
+    // 200% is reachable on a built Armorer (a 4pc Monument of the Star + 2pc
+    // Woodpecker Electro Sunbringer lands past it), so the overcap rules below
+    // are not skipped for Armorers outright - their ceiling is just raised from
+    // 100% to 200%.
     const isArmorer = agentRole === 'Armorer';
+    const critRateCeiling = isArmorer ? ARMORER_CRIT_RATE_CAP : 100;
+    const isCritRateOvercapped = stats.critRate >= critRateCeiling;
 
     // If no breakpoints defined, we can't give stat-specific feedback
     if (!breakpoints) {
@@ -2335,14 +2348,13 @@ export class ScoringService {
       energyRegen: { value: stats.energyRegen, label: 'Energy Regen', unit: '%', substatName: 'Energy Regen' },
     };
 
-    // Check for CRIT Rate overcap (warn if > 100%).
-    // Armorers are never warned: they want CRIT Rate well past 100%, and the
-    // formula only flattens at 200%, which is not reachable in practice.
-    if (!isArmorer && stats.critRate > 100) {
-      const overcap = stats.critRate - 100;
-      // Only show the specific overcap value if it's >= 1% (i.e., total critRate >= 101%)
+    // Check for CRIT Rate overcap. The ceiling is 100% for most agents and
+    // 200% for Armorers, whose excess rolls a second Laceration check.
+    if (stats.critRate > critRateCeiling) {
+      const overcap = stats.critRate - critRateCeiling;
+      // Only show the specific overcap value once it rounds to at least 1%.
       const message =
-        stats.critRate >= 101
+        stats.critRate >= critRateCeiling + 1
           ? `CRIT Rate overcapped by ${overcap.toFixed(1)}% (${stats.critRate.toFixed(1)}% total)`
           : `CRIT Rate is overcapped - watch out for rolling more crit rate substats`;
       feedback.push({
@@ -2355,8 +2367,8 @@ export class ScoringService {
       });
     }
 
-    // Get the build-aware stat weights for feedback FIRST
-    // This ensures we only suggest stats that are valuable for the detected build type
+    // Build-aware weights first, so feedback only suggests stats that matter
+    // for the detected build type
     const buildStatWeights: { [stat: string]: number } = {};
     if (detectedBuildType && this.agentStatWeights[agentId]) {
       const buildData = this.agentStatWeights[agentId].builds?.[detectedBuildType];
@@ -2478,9 +2490,9 @@ export class ScoringService {
           lowRollPriorityStats.push(displayName);
         }
 
-        // Skip CRIT Rate check if overcapped - it's now a wasted stat.
-        // Never applies to Armorers: CRIT Rate is never a wasted stat for them.
-        if (sub.type === 'CRIT_Rate' && !isArmorer && stats.critRate >= 100) {
+        // CRIT Rate past the agent's ceiling is a wasted stat. Armorers keep
+        // scaling to 200% rather than 100%, but they do have a ceiling.
+        if (sub.type === 'CRIT_Rate' && isCritRateOvercapped) {
           wastedStats.push('CRIT Rate');
         } else if (weight < 1.0) {
           // Only flag as wasted if weight < 1.0 (not highly valued in this build)
@@ -2513,14 +2525,14 @@ export class ScoringService {
           }
 
           // Second filter: Check if stat should be excluded.
-          // CRIT Rate never stops paying off for an Armorer, so it is never
-          // dropped from their suggestions - not at 100%, and not at their
-          // "optimal" breakpoint either.
+          // CRIT Rate keeps paying off for an Armorer up to 200%, so it is only
+          // dropped from their suggestions once that ceiling is reached. The
+          // breakpoint-based exclusion stays non-Armorer-only: for Armorers the
+          // 200% ceiling is the rule, whatever their breakpoint data says.
           const isCritRateOvercap =
             stat === 'CRIT_Rate' &&
-            !isArmorer &&
-            (stats.critRate >= 100 ||
-              (stats.critRate >= breakpoints.breakpoints.critRate.optimal && stats.critRate >= 50));
+            (isCritRateOvercapped ||
+              (!isArmorer && stats.critRate >= breakpoints.breakpoints.critRate.optimal && stats.critRate >= 50));
           const isMainStatConflict =
             stat === mainStatWeightKey ||
             (stat.includes('ATK') && disc.mainStat.type.includes('ATK')) ||
@@ -2660,8 +2672,8 @@ export class ScoringService {
           targetValue: optimal,
         });
       }
-      // Removed: Non-priority stats should NOT generate tips, regardless of breakpoints
-      // This ensures build-aware tips (e.g., no AP suggestions for CRIT builds)
+      // Non-priority stats never generate tips, even near a breakpoint, so a
+      // CRIT build doesn't get told to raise AP
     });
 
     // Sort by priority and category: disc feedback first (especially C-F rated discs), then stat feedback

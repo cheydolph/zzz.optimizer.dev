@@ -48,27 +48,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 80.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -466,7 +466,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -475,7 +475,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -493,7 +493,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -506,12 +506,12 @@
         }
       },
       "compositeScore": {
-        "score": 79.3,
+        "score": 78.8,
         "rating": {
-          "grade": "SS",
-          "breakpointsMetPercentage": 79,
-          "color": "#FF8C42",
-          "description": "Excellent - Outstanding build with great discs"
+          "grade": "S",
+          "breakpointsMetPercentage": 73,
+          "color": "#FFD93D",
+          "description": "Very Good - Strong build with pretty good discs"
         },
         "breakdown": {
           "breakpointScore": 130,
@@ -530,7 +530,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -539,7 +539,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -557,7 +557,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -569,15 +569,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 97.3,
-          "damageScore": 50.8,
+          "statEfficiencyScore": 95.4,
+          "damageScore": 47,
           "damageEstimate": {
-            "directDamage": 25396,
-            "totalDamage": 25396,
+            "directDamage": 23512,
+            "totalDamage": 23512,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {},
@@ -601,27 +601,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 88.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -1019,7 +1019,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -1028,7 +1028,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -1046,7 +1046,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -1059,7 +1059,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.7,
+        "score": 79.2,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -1083,7 +1083,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -1092,7 +1092,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -1110,7 +1110,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -1122,15 +1122,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 99,
-          "damageScore": 55,
+          "statEfficiencyScore": 97,
+          "damageScore": 50.8,
           "damageEstimate": {
-            "directDamage": 27518,
-            "totalDamage": 27518,
+            "directDamage": 25377,
+            "totalDamage": 25377,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -1156,27 +1156,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 88.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -1574,7 +1574,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -1583,7 +1583,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -1601,7 +1601,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -1614,7 +1614,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.7,
+        "score": 79.2,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -1638,7 +1638,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -1647,7 +1647,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -1665,7 +1665,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -1677,15 +1677,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 99,
-          "damageScore": 55,
+          "statEfficiencyScore": 97,
+          "damageScore": 50.8,
           "damageEstimate": {
-            "directDamage": 27518,
-            "totalDamage": 27518,
+            "directDamage": 25377,
+            "totalDamage": 25377,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -1711,27 +1711,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 88.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -2129,7 +2129,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -2138,7 +2138,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -2156,7 +2156,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -2169,7 +2169,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.7,
+        "score": 79.2,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -2193,7 +2193,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -2202,7 +2202,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -2220,7 +2220,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -2232,15 +2232,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 99,
-          "damageScore": 55,
+          "statEfficiencyScore": 97,
+          "damageScore": 50.8,
           "damageEstimate": {
-            "directDamage": 27518,
-            "totalDamage": 27518,
+            "directDamage": 25377,
+            "totalDamage": 25377,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -2266,27 +2266,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 88.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -2684,7 +2684,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -2693,7 +2693,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -2711,7 +2711,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -2724,7 +2724,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.7,
+        "score": 79.2,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -2748,7 +2748,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -2757,7 +2757,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -2775,7 +2775,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -2787,15 +2787,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 99,
-          "damageScore": 55,
+          "statEfficiencyScore": 97,
+          "damageScore": 50.8,
           "damageEstimate": {
-            "directDamage": 27518,
-            "totalDamage": 27518,
+            "directDamage": 25377,
+            "totalDamage": 25377,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -2821,27 +2821,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 88.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -3239,7 +3239,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -3248,7 +3248,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -3266,7 +3266,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -3279,7 +3279,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.7,
+        "score": 79.2,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -3303,7 +3303,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -3312,7 +3312,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -3330,7 +3330,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -3342,15 +3342,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 99,
-          "damageScore": 55,
+          "statEfficiencyScore": 97,
+          "damageScore": 50.8,
           "damageEstimate": {
-            "directDamage": 27518,
-            "totalDamage": 27518,
+            "directDamage": 25377,
+            "totalDamage": 25377,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -3376,27 +3376,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 88.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -3794,7 +3794,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -3803,7 +3803,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -3821,7 +3821,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -3834,7 +3834,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.7,
+        "score": 79.2,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -3858,7 +3858,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -3867,7 +3867,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -3885,7 +3885,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -3897,15 +3897,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 99,
-          "damageScore": 55,
+          "statEfficiencyScore": 97,
+          "damageScore": 50.8,
           "damageEstimate": {
-            "directDamage": 27518,
-            "totalDamage": 27518,
+            "directDamage": 25377,
+            "totalDamage": 25377,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -3931,27 +3931,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 80.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -4349,7 +4349,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -4358,7 +4358,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -4376,7 +4376,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -4389,12 +4389,12 @@
         }
       },
       "compositeScore": {
-        "score": 79.3,
+        "score": 78.8,
         "rating": {
-          "grade": "SS",
-          "breakpointsMetPercentage": 79,
-          "color": "#FF8C42",
-          "description": "Excellent - Outstanding build with great discs"
+          "grade": "S",
+          "breakpointsMetPercentage": 73,
+          "color": "#FFD93D",
+          "description": "Very Good - Strong build with pretty good discs"
         },
         "breakdown": {
           "breakpointScore": 130,
@@ -4413,7 +4413,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -4422,7 +4422,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -4440,7 +4440,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -4452,15 +4452,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 97.3,
-          "damageScore": 50.8,
+          "statEfficiencyScore": 95.4,
+          "damageScore": 47,
           "damageEstimate": {
-            "directDamage": 25396,
-            "totalDamage": 25396,
+            "directDamage": 23512,
+            "totalDamage": 23512,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {},
@@ -4484,27 +4484,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 80.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -4902,7 +4902,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -4911,7 +4911,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -4929,7 +4929,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -4942,12 +4942,12 @@
         }
       },
       "compositeScore": {
-        "score": 79.3,
+        "score": 78.8,
         "rating": {
-          "grade": "SS",
-          "breakpointsMetPercentage": 79,
-          "color": "#FF8C42",
-          "description": "Excellent - Outstanding build with great discs"
+          "grade": "S",
+          "breakpointsMetPercentage": 73,
+          "color": "#FFD93D",
+          "description": "Very Good - Strong build with pretty good discs"
         },
         "breakdown": {
           "breakpointScore": 130,
@@ -4966,7 +4966,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -4975,7 +4975,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -4993,7 +4993,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -5005,15 +5005,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 97.3,
-          "damageScore": 50.8,
+          "statEfficiencyScore": 95.4,
+          "damageScore": 47,
           "damageEstimate": {
-            "directDamage": 25396,
-            "totalDamage": 25396,
+            "directDamage": 23512,
+            "totalDamage": 23512,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {},
@@ -5037,27 +5037,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 88.2,
-        "critDmg": 277.2,
+        "critDmg": 221.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -5455,7 +5455,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -5464,7 +5464,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -5482,7 +5482,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 277.2,
+              "current": 221.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -5495,7 +5495,7 @@
         }
       },
       "compositeScore": {
-        "score": 80.1,
+        "score": 79.5,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -5519,7 +5519,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -5528,7 +5528,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -5546,7 +5546,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 289.2,
+                "current": 233.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -5558,15 +5558,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 100,
-          "damageScore": 60.5,
+          "statEfficiencyScore": 98,
+          "damageScore": 53.1,
           "damageEstimate": {
-            "directDamage": 30239,
-            "totalDamage": 30239,
+            "directDamage": 26534,
+            "totalDamage": 26534,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -5592,10 +5592,10 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -5606,13 +5606,13 @@
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -6010,7 +6010,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -6019,7 +6019,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -6050,7 +6050,7 @@
         }
       },
       "compositeScore": {
-        "score": 78.7,
+        "score": 78.8,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -6074,7 +6074,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -6083,7 +6083,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -6113,15 +6113,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 95.2,
-          "damageScore": 46,
+          "statEfficiencyScore": 95.5,
+          "damageScore": 46.9,
           "damageEstimate": {
-            "directDamage": 22982,
-            "totalDamage": 22982,
+            "directDamage": 23449,
+            "totalDamage": 23449,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -6147,27 +6147,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 80.2,
-        "critDmg": 277.2,
+        "critDmg": 221.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -6565,7 +6565,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -6574,7 +6574,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -6592,7 +6592,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 277.2,
+              "current": 221.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -6605,7 +6605,7 @@
         }
       },
       "compositeScore": {
-        "score": 79.9,
+        "score": 79.1,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -6629,7 +6629,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -6638,7 +6638,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -6656,7 +6656,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 289.2,
+                "current": 233.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -6668,15 +6668,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 99.9,
-          "damageScore": 56.6,
+          "statEfficiencyScore": 96.6,
+          "damageScore": 49.9,
           "damageEstimate": {
-            "directDamage": 28300,
-            "totalDamage": 28300,
+            "directDamage": 24939,
+            "totalDamage": 24939,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -6702,27 +6702,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 88.2,
-        "critDmg": 237.2,
+        "critDmg": 181.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -7120,7 +7120,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -7129,7 +7129,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -7147,7 +7147,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 237.2,
+              "current": 181.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -7160,12 +7160,12 @@
         }
       },
       "compositeScore": {
-        "score": 79.7,
+        "score": 78.8,
         "rating": {
-          "grade": "SS",
-          "breakpointsMetPercentage": 79,
-          "color": "#FF8C42",
-          "description": "Excellent - Outstanding build with great discs"
+          "grade": "S",
+          "breakpointsMetPercentage": 73,
+          "color": "#FFD93D",
+          "description": "Very Good - Strong build with pretty good discs"
         },
         "breakdown": {
           "breakpointScore": 130,
@@ -7184,7 +7184,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3765.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -7193,7 +7193,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -7211,7 +7211,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 249.2,
+                "current": 193.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -7223,15 +7223,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 98.7,
-          "damageScore": 54.4,
+          "statEfficiencyScore": 95.5,
+          "damageScore": 46.9,
           "damageEstimate": {
-            "directDamage": 27215,
-            "totalDamage": 27215,
+            "directDamage": 23449,
+            "totalDamage": 23449,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -7257,7 +7257,7 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3423,
+        "atk": 3478,
         "atkpercent": 42,
         "def": 1090,
         "defpercent": 24,
@@ -7267,17 +7267,17 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 68.2,
-        "critDmg": 277.2,
+        "critDmg": 221.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
         "energyRegen": 1,
         "energyRegenPercent": 0,
-        "sheerForce": 1944
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -7675,7 +7675,7 @@
             },
             {
               "stat": "atk",
-              "current": 3423,
+              "current": 3478,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -7702,7 +7702,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 277.2,
+              "current": 221.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -7715,12 +7715,12 @@
         }
       },
       "compositeScore": {
-        "score": 79.1,
+        "score": 78.3,
         "rating": {
-          "grade": "SS",
-          "breakpointsMetPercentage": 79,
-          "color": "#FF8C42",
-          "description": "Excellent - Outstanding build with great discs"
+          "grade": "S",
+          "breakpointsMetPercentage": 73,
+          "color": "#FFD93D",
+          "description": "Very Good - Strong build with pretty good discs"
         },
         "breakdown": {
           "breakpointScore": 130,
@@ -7739,7 +7739,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3601.25,
+                "current": 3663.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -7766,7 +7766,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 289.2,
+                "current": 233.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -7778,15 +7778,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 97,
-          "damageScore": 48.2,
+          "statEfficiencyScore": 93.7,
+          "damageScore": 42.8,
           "damageEstimate": {
-            "directDamage": 24103,
-            "totalDamage": 24103,
+            "directDamage": 21403,
+            "totalDamage": 21403,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -7812,27 +7812,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3423,
+        "atk": 3478,
         "atkpercent": 42,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 68.2,
-        "critDmg": 277.2,
+        "critDmg": 221.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -8230,7 +8230,7 @@
             },
             {
               "stat": "atk",
-              "current": 3423,
+              "current": 3478,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -8239,7 +8239,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -8257,7 +8257,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 277.2,
+              "current": 221.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -8270,12 +8270,12 @@
         }
       },
       "compositeScore": {
-        "score": 79.1,
+        "score": 78.3,
         "rating": {
-          "grade": "SS",
-          "breakpointsMetPercentage": 79,
-          "color": "#FF8C42",
-          "description": "Excellent - Outstanding build with great discs"
+          "grade": "S",
+          "breakpointsMetPercentage": 73,
+          "color": "#FFD93D",
+          "description": "Very Good - Strong build with pretty good discs"
         },
         "breakdown": {
           "breakpointScore": 130,
@@ -8294,7 +8294,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3601.25,
+                "current": 3663.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -8303,7 +8303,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -8321,7 +8321,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 289.2,
+                "current": 233.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -8333,15 +8333,15 @@
             "penalties": []
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 97,
-          "damageScore": 48.2,
+          "statEfficiencyScore": 93.7,
+          "damageScore": 42.8,
           "damageEstimate": {
-            "directDamage": 24103,
-            "totalDamage": 24103,
+            "directDamage": 21403,
+            "totalDamage": 21403,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -8367,27 +8367,27 @@
       "stats": {
         "hp": 11478,
         "hppercent": 9,
-        "atk": 3227,
+        "atk": 3278,
         "atkpercent": 36,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 44.2,
-        "critDmg": 258,
+        "critDmg": 202,
         "anomalyProficiency": 129,
         "pen": 108,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1869
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1881
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -8785,7 +8785,7 @@
             },
             {
               "stat": "atk",
-              "current": 3227,
+              "current": 3278,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -8794,7 +8794,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -8812,7 +8812,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 258,
+              "current": 202,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -8830,7 +8830,7 @@
         }
       },
       "compositeScore": {
-        "score": 74.7,
+        "score": 74,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -8854,7 +8854,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3405.25,
+                "current": 3463.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -8863,7 +8863,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -8881,7 +8881,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 270,
+                "current": 214,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -8898,15 +8898,15 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 90.8,
-          "damageScore": 33.4,
+          "statEfficiencyScore": 87.5,
+          "damageScore": 30.2,
           "damageEstimate": {
-            "directDamage": 16700,
-            "totalDamage": 16700,
+            "directDamage": 15078,
+            "totalDamage": 15078,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {
@@ -8942,8 +8942,8 @@
         "hppercent": 15,
         "atk": 2204,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -8954,13 +8954,13 @@
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
         "sheerForce": 1640
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -9367,7 +9367,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -9440,7 +9440,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -9529,10 +9529,10 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 4569,
-        "atkpercent": 82,
-        "def": 1090,
-        "defpercent": 24,
+        "atk": 3531,
+        "atkpercent": 52,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -9542,14 +9542,14 @@
         "critDmg": 133.2,
         "anomalyProficiency": 129,
         "pen": 117,
-        "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 2092
+        "penRatio": 24,
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1932
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -9947,7 +9947,7 @@
             },
             {
               "stat": "atk",
-              "current": 4569,
+              "current": 3531,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -9956,7 +9956,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -9992,7 +9992,7 @@
         }
       },
       "compositeScore": {
-        "score": 71.7,
+        "score": 70.6,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -10016,7 +10016,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4747.25,
+                "current": 3702,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -10025,7 +10025,7 @@
               },
               {
                 "stat": "def",
-                "current": 1090,
+                "current": 1286,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -10060,16 +10060,16 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 92,
-          "damageScore": 45.3,
+          "statEfficiencyScore": 88,
+          "damageScore": 36.1,
           "damageEstimate": {
-            "directDamage": 22634,
-            "totalDamage": 22634,
+            "directDamage": 18052,
+            "totalDamage": 18052,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
-            "atkpercent": 7.5
+            "atk": 171,
+            "penRatio": 6
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -10105,27 +10105,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3096,
+        "atk": 3145,
         "atkpercent": 37,
-        "def": 855,
-        "defpercent": 4.8,
+        "def": 1051,
+        "defpercent": 20.8,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 56.2,
-        "critDmg": 236.4,
+        "critDmg": 201.4,
         "anomalyProficiency": 221,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.8,
-        "energyRegenPercent": 80,
-        "sheerForce": 1871
+        "energyRegen": 1.6,
+        "energyRegenPercent": 60,
+        "sheerForce": 1882
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -10511,7 +10511,7 @@
             },
             {
               "stat": "atk",
-              "current": 3096,
+              "current": 3145,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -10520,7 +10520,7 @@
             },
             {
               "stat": "def",
-              "current": 855,
+              "current": 1051,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -10538,7 +10538,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 236.4,
+              "current": 201.4,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -10556,7 +10556,7 @@
         }
       },
       "compositeScore": {
-        "score": 56.1,
+        "score": 55.7,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -10580,7 +10580,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3274.25,
+                "current": 3330.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -10589,7 +10589,7 @@
               },
               {
                 "stat": "def",
-                "current": 855,
+                "current": 1051,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -10607,7 +10607,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 248.4,
+                "current": 213.4,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -10624,15 +10624,15 @@
             ]
           },
           "discQualityScore": 55,
-          "statEfficiencyScore": 87.7,
-          "damageScore": 34.1,
+          "statEfficiencyScore": 85.9,
+          "damageScore": 31.9,
           "damageEstimate": {
-            "directDamage": 17033,
-            "totalDamage": 17033,
+            "directDamage": 15955,
+            "totalDamage": 15955,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {},
@@ -10674,27 +10674,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 4078,
+        "atk": 4145,
         "atkpercent": 67,
-        "def": 1971,
-        "defpercent": 96,
+        "def": 2167,
+        "defpercent": 112,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 56.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 2018
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 2032
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -11086,7 +11086,7 @@
             },
             {
               "stat": "atk",
-              "current": 4078,
+              "current": 4145,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -11095,7 +11095,7 @@
             },
             {
               "stat": "def",
-              "current": 1971,
+              "current": 2167,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -11113,7 +11113,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -11131,7 +11131,7 @@
         }
       },
       "compositeScore": {
-        "score": 57,
+        "score": 56.6,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -11155,7 +11155,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4256.25,
+                "current": 4330.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -11164,7 +11164,7 @@
               },
               {
                 "stat": "def",
-                "current": 1971,
+                "current": 2167,
                 "min": 650,
                 "optimal": 700,
                 "metMin": true,
@@ -11182,7 +11182,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -11199,15 +11199,15 @@
             ]
           },
           "discQualityScore": 55,
-          "statEfficiencyScore": 92.7,
-          "damageScore": 36,
+          "statEfficiencyScore": 90.8,
+          "damageScore": 33.7,
           "damageEstimate": {
-            "directDamage": 18002,
-            "totalDamage": 18002,
+            "directDamage": 16874,
+            "totalDamage": 16874,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {},
@@ -11249,7 +11249,7 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 2605,
+        "atk": 2645,
         "atkpercent": 22,
         "def": 796,
         "defpercent": 0,
@@ -11259,13 +11259,13 @@
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 75.4,
-        "critDmg": 236.4,
+        "critDmg": 201.4,
         "anomalyProficiency": 129,
         "pen": 108,
         "penRatio": 0,
         "energyRegen": 1,
         "energyRegenPercent": 0,
-        "sheerForce": 1797
+        "sheerForce": 1807
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%"
@@ -11589,7 +11589,7 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.76875,
+          "metBreakpoints": 5.91875,
           "statDetails": [
             {
               "stat": "hp",
@@ -11602,7 +11602,7 @@
             },
             {
               "stat": "atk",
-              "current": 2605,
+              "current": 2645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -11629,7 +11629,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 236.4,
+              "current": 201.4,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -11667,9 +11667,9 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "ATK is 2605 (optimal: 2800) - 195 to go",
+          "message": "ATK is 2645 (optimal: 2800) - 155 to go",
           "stat": "atk",
-          "currentValue": 2605,
+          "currentValue": 2645,
           "targetValue": 2800
         },
         {
@@ -11683,27 +11683,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3390,
+        "atk": 3445,
         "atkpercent": 46,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 80.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 153,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1915
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1927
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -12101,7 +12101,7 @@
             },
             {
               "stat": "atk",
-              "current": 3390,
+              "current": 3445,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -12110,7 +12110,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -12128,7 +12128,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -12169,27 +12169,27 @@
       "stats": {
         "hp": 11018,
         "hppercent": 6,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 75.4,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 102,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1875
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1888
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -12581,7 +12581,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -12590,7 +12590,7 @@
             },
             {
               "stat": "def",
-              "current": 1090,
+              "current": 1286,
               "min": 650,
               "optimal": 700,
               "metMin": true,
@@ -12608,7 +12608,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -12649,27 +12649,27 @@
       "stats": {
         "hp": 12399,
         "hppercent": 15,
-        "atk": 3587,
+        "atk": 3645,
         "atkpercent": 52,
-        "def": 1090,
-        "defpercent": 24,
+        "def": 1286,
+        "defpercent": 40,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 94,
         "anomalyMasteryPercent": 0,
         "critRate": 80.2,
-        "critDmg": 241.2,
+        "critDmg": 206.2,
         "anomalyProficiency": 129,
         "pen": 117,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
+        "energyRegen": 1,
+        "energyRegenPercent": 0,
+        "sheerForce": 1957
       },
       "setBonuses": [
         "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
+        "Monument of the Star (2pc): DEF +16%"
       ],
       "fourPcBonuses": [
         "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
@@ -13067,3966 +13067,7 @@
             },
             {
               "stat": "atk",
-              "current": 3587,
-              "min": 2600,
-              "optimal": 2800,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 1090,
-              "min": 650,
-              "optimal": 700,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "critRate",
-              "current": 80.2,
-              "min": 50,
-              "optimal": 60,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "critDmg",
-              "current": 241.2,
-              "min": 120,
-              "optimal": 160,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 1,
-          "penalties": []
-        }
-      },
-      "compositeScore": {
-        "score": 93,
-        "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
-        },
-        "breakdown": {
-          "breakpointScore": 130,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 6.5,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 12399,
-                "min": 7500,
-                "optimal": 8500,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 3765.25,
-                "min": 2600,
-                "optimal": 2800,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 1090,
-                "min": 650,
-                "optimal": 700,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "critRate",
-                "current": 80.2,
-                "min": 50,
-                "optimal": 60,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "critDmg",
-                "current": 253.2,
-                "min": 120,
-                "optimal": 160,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 1,
-            "penalties": []
-          },
-          "discQualityScore": 92.5,
-          "statEfficiencyScore": 97.3,
-          "damageScore": 50.8,
-          "damageEstimate": {
-            "directDamage": 25396,
-            "totalDamage": 25396,
-            "damageType": "direct"
-          },
-          "wEngineContribution": {
-            "atk": 178.25,
-            "critDmg": 12
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": [
-        {
-          "priority": "low",
-          "category": "disc",
-          "message": "Drive 3 needs improvement (rated B) - Substat Suggestion: ATK%"
-        }
-      ]
-    },
-    "wengine-13108-r1": {
-      "stats": {
-        "hp": 12399,
-        "hppercent": 15,
-        "atk": 4188,
-        "atkpercent": 77,
-        "def": 1090,
-        "defpercent": 24,
-        "impact": 94,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 94,
-        "anomalyMasteryPercent": 0,
-        "critRate": 80.2,
-        "critDmg": 133.2,
-        "anomalyProficiency": 129,
-        "pen": 117,
-        "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 2022
-      },
-      "setBonuses": [
-        "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
-      ],
-      "fourPcBonuses": [
-        "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
-      ],
-      "detectedBuildType": "CRIT",
-      "resolvedBuildType": "CRIT",
-      "discScores": {
-        "Drive1": {
-          "score": 70.1,
-          "rating": {
-            "grade": "B",
-            "minPoints": 62,
-            "color": "#4D96FF",
-            "description": "Average - Usable disc (B tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 9.57,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 5,
-            "secondaryBonus": 0,
-            "normalized_score": 14.6,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 95,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "All Good Substats Bonus (CRIT build)",
-                "value": 5,
-                "points": 5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 14.6,
-                "points": 70.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.00)",
-                "value": 6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 4.8,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 9,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 27,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 130.6,
-          "rating": {
-            "grade": "PHT",
-            "minPoints": 118,
-            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
-            "description": "Phaethon - Exceptional disc with high-roll concentrations"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 22.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 27.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 6,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 19.2,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 6,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 27.2,
-                "points": 130.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.06,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 9.6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 87.4,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 13.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 18.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.17)",
-                "value": 4.8,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 24,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 4.8,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.2,
-                "points": 87.4,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 0,
-        "rating": {
-          "grade": "F",
-          "breakpointsMetPercentage": 0,
-          "color": "#6B1F00",
-          "description": "Unoptimized - Needs complete rework"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 5.9975,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 12399,
-              "min": 7500,
-              "optimal": 8500,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 4188,
-              "min": 2600,
-              "optimal": 2800,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 1090,
-              "min": 650,
-              "optimal": 700,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "critRate",
-              "current": 80.2,
-              "min": 50,
-              "optimal": 60,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "critDmg",
-              "current": 133.2,
-              "min": 120,
-              "optimal": 160,
-              "metMin": true,
-              "metOptimal": false,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 0,
-          "penalties": [
-            {
-              "stat": "critDmg",
-              "penalty": 100
-            }
-          ]
-        }
-      },
-      "compositeScore": {
-        "score": 71.3,
-        "rating": {
-          "grade": "A",
-          "breakpointsMetPercentage": 65,
-          "color": "#6BCF7F",
-          "description": "Good - Solid build with decent discs"
-        },
-        "breakdown": {
-          "breakpointScore": 0,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 5.9975,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 12399,
-                "min": 7500,
-                "optimal": 8500,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 4344,
-                "min": 2600,
-                "optimal": 2800,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 1090,
-                "min": 650,
-                "optimal": 700,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "critRate",
-                "current": 80.2,
-                "min": 50,
-                "optimal": 60,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "critDmg",
-                "current": 133.2,
-                "min": 120,
-                "optimal": 160,
-                "metMin": true,
-                "metOptimal": false,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "critDmg",
-                "penalty": 100
-              }
-            ]
-          },
-          "discQualityScore": 74.2,
-          "statEfficiencyScore": 90.6,
-          "damageScore": 40.9,
-          "damageEstimate": {
-            "directDamage": 20450,
-            "totalDamage": 20450,
-            "damageType": "direct"
-          },
-          "wEngineContribution": {
-            "atk": 156,
-            "atkpercent": 6.25
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": [
-        {
-          "priority": "medium",
-          "category": "stat",
-          "message": "CRIT DMG is 133% (optimal: 160%) - 27% to go",
-          "stat": "critDmg",
-          "currentValue": 133.2,
-          "targetValue": 160
-        },
-        {
-          "priority": "low",
-          "category": "disc",
-          "message": "Drive 1 needs improvement (rated B) - Substat Suggestion: ATK%"
-        }
-      ]
-    },
-    "wengine-13108-r2": {
-      "stats": {
-        "hp": 12399,
-        "hppercent": 15,
-        "atk": 4188,
-        "atkpercent": 77,
-        "def": 1090,
-        "defpercent": 24,
-        "impact": 94,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 94,
-        "anomalyMasteryPercent": 0,
-        "critRate": 80.2,
-        "critDmg": 133.2,
-        "anomalyProficiency": 129,
-        "pen": 117,
-        "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 2022
-      },
-      "setBonuses": [
-        "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
-      ],
-      "fourPcBonuses": [
-        "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
-      ],
-      "detectedBuildType": "CRIT",
-      "resolvedBuildType": "CRIT",
-      "discScores": {
-        "Drive1": {
-          "score": 70.1,
-          "rating": {
-            "grade": "B",
-            "minPoints": 62,
-            "color": "#4D96FF",
-            "description": "Average - Usable disc (B tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 9.57,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 5,
-            "secondaryBonus": 0,
-            "normalized_score": 14.6,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 95,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "All Good Substats Bonus (CRIT build)",
-                "value": 5,
-                "points": 5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 14.6,
-                "points": 70.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.00)",
-                "value": 6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 4.8,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 9,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 27,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 130.6,
-          "rating": {
-            "grade": "PHT",
-            "minPoints": 118,
-            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
-            "description": "Phaethon - Exceptional disc with high-roll concentrations"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 22.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 27.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 6,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 19.2,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 6,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 27.2,
-                "points": 130.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.06,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 9.6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 87.4,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 13.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 18.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.17)",
-                "value": 4.8,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 24,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 4.8,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.2,
-                "points": 87.4,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 0,
-        "rating": {
-          "grade": "F",
-          "breakpointsMetPercentage": 0,
-          "color": "#6B1F00",
-          "description": "Unoptimized - Needs complete rework"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 5.9975,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 12399,
-              "min": 7500,
-              "optimal": 8500,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 4188,
-              "min": 2600,
-              "optimal": 2800,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 1090,
-              "min": 650,
-              "optimal": 700,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "critRate",
-              "current": 80.2,
-              "min": 50,
-              "optimal": 60,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "critDmg",
-              "current": 133.2,
-              "min": 120,
-              "optimal": 160,
-              "metMin": true,
-              "metOptimal": false,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 0,
-          "penalties": [
-            {
-              "stat": "critDmg",
-              "penalty": 100
-            }
-          ]
-        }
-      },
-      "compositeScore": {
-        "score": 71.3,
-        "rating": {
-          "grade": "A",
-          "breakpointsMetPercentage": 65,
-          "color": "#6BCF7F",
-          "description": "Good - Solid build with decent discs"
-        },
-        "breakdown": {
-          "breakpointScore": 0,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 5.9975,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 12399,
-                "min": 7500,
-                "optimal": 8500,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 4344,
-                "min": 2600,
-                "optimal": 2800,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 1090,
-                "min": 650,
-                "optimal": 700,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "critRate",
-                "current": 80.2,
-                "min": 50,
-                "optimal": 60,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "critDmg",
-                "current": 133.2,
-                "min": 120,
-                "optimal": 160,
-                "metMin": true,
-                "metOptimal": false,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "critDmg",
-                "penalty": 100
-              }
-            ]
-          },
-          "discQualityScore": 74.2,
-          "statEfficiencyScore": 90.6,
-          "damageScore": 40.9,
-          "damageEstimate": {
-            "directDamage": 20450,
-            "totalDamage": 20450,
-            "damageType": "direct"
-          },
-          "wEngineContribution": {
-            "atk": 156,
-            "atkpercent": 6.25
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": [
-        {
-          "priority": "medium",
-          "category": "stat",
-          "message": "CRIT DMG is 133% (optimal: 160%) - 27% to go",
-          "stat": "critDmg",
-          "currentValue": 133.2,
-          "targetValue": 160
-        },
-        {
-          "priority": "low",
-          "category": "disc",
-          "message": "Drive 1 needs improvement (rated B) - Substat Suggestion: ATK%"
-        }
-      ]
-    },
-    "wengine-13108-r3": {
-      "stats": {
-        "hp": 12399,
-        "hppercent": 15,
-        "atk": 4188,
-        "atkpercent": 77,
-        "def": 1090,
-        "defpercent": 24,
-        "impact": 94,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 94,
-        "anomalyMasteryPercent": 0,
-        "critRate": 80.2,
-        "critDmg": 133.2,
-        "anomalyProficiency": 129,
-        "pen": 117,
-        "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 2022
-      },
-      "setBonuses": [
-        "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
-      ],
-      "fourPcBonuses": [
-        "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
-      ],
-      "detectedBuildType": "CRIT",
-      "resolvedBuildType": "CRIT",
-      "discScores": {
-        "Drive1": {
-          "score": 70.1,
-          "rating": {
-            "grade": "B",
-            "minPoints": 62,
-            "color": "#4D96FF",
-            "description": "Average - Usable disc (B tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 9.57,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 5,
-            "secondaryBonus": 0,
-            "normalized_score": 14.6,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 95,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "All Good Substats Bonus (CRIT build)",
-                "value": 5,
-                "points": 5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 14.6,
-                "points": 70.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.00)",
-                "value": 6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 4.8,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 9,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 27,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 130.6,
-          "rating": {
-            "grade": "PHT",
-            "minPoints": 118,
-            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
-            "description": "Phaethon - Exceptional disc with high-roll concentrations"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 22.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 27.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 6,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 19.2,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 6,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 27.2,
-                "points": 130.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.06,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 9.6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 87.4,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 13.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 18.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.17)",
-                "value": 4.8,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 24,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 4.8,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.2,
-                "points": 87.4,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 0,
-        "rating": {
-          "grade": "F",
-          "breakpointsMetPercentage": 0,
-          "color": "#6B1F00",
-          "description": "Unoptimized - Needs complete rework"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 5.9975,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 12399,
-              "min": 7500,
-              "optimal": 8500,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 4188,
-              "min": 2600,
-              "optimal": 2800,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 1090,
-              "min": 650,
-              "optimal": 700,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "critRate",
-              "current": 80.2,
-              "min": 50,
-              "optimal": 60,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "critDmg",
-              "current": 133.2,
-              "min": 120,
-              "optimal": 160,
-              "metMin": true,
-              "metOptimal": false,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 0,
-          "penalties": [
-            {
-              "stat": "critDmg",
-              "penalty": 100
-            }
-          ]
-        }
-      },
-      "compositeScore": {
-        "score": 71.3,
-        "rating": {
-          "grade": "A",
-          "breakpointsMetPercentage": 65,
-          "color": "#6BCF7F",
-          "description": "Good - Solid build with decent discs"
-        },
-        "breakdown": {
-          "breakpointScore": 0,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 5.9975,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 12399,
-                "min": 7500,
-                "optimal": 8500,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 4344,
-                "min": 2600,
-                "optimal": 2800,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 1090,
-                "min": 650,
-                "optimal": 700,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "critRate",
-                "current": 80.2,
-                "min": 50,
-                "optimal": 60,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "critDmg",
-                "current": 133.2,
-                "min": 120,
-                "optimal": 160,
-                "metMin": true,
-                "metOptimal": false,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "critDmg",
-                "penalty": 100
-              }
-            ]
-          },
-          "discQualityScore": 74.2,
-          "statEfficiencyScore": 90.6,
-          "damageScore": 40.9,
-          "damageEstimate": {
-            "directDamage": 20450,
-            "totalDamage": 20450,
-            "damageType": "direct"
-          },
-          "wEngineContribution": {
-            "atk": 156,
-            "atkpercent": 6.25
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": [
-        {
-          "priority": "medium",
-          "category": "stat",
-          "message": "CRIT DMG is 133% (optimal: 160%) - 27% to go",
-          "stat": "critDmg",
-          "currentValue": 133.2,
-          "targetValue": 160
-        },
-        {
-          "priority": "low",
-          "category": "disc",
-          "message": "Drive 1 needs improvement (rated B) - Substat Suggestion: ATK%"
-        }
-      ]
-    },
-    "wengine-13108-r4": {
-      "stats": {
-        "hp": 12399,
-        "hppercent": 15,
-        "atk": 4188,
-        "atkpercent": 77,
-        "def": 1090,
-        "defpercent": 24,
-        "impact": 94,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 94,
-        "anomalyMasteryPercent": 0,
-        "critRate": 80.2,
-        "critDmg": 133.2,
-        "anomalyProficiency": 129,
-        "pen": 117,
-        "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 2022
-      },
-      "setBonuses": [
-        "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
-      ],
-      "fourPcBonuses": [
-        "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
-      ],
-      "detectedBuildType": "CRIT",
-      "resolvedBuildType": "CRIT",
-      "discScores": {
-        "Drive1": {
-          "score": 70.1,
-          "rating": {
-            "grade": "B",
-            "minPoints": 62,
-            "color": "#4D96FF",
-            "description": "Average - Usable disc (B tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 9.57,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 5,
-            "secondaryBonus": 0,
-            "normalized_score": 14.6,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 95,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "All Good Substats Bonus (CRIT build)",
-                "value": 5,
-                "points": 5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 14.6,
-                "points": 70.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.00)",
-                "value": 6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 4.8,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 9,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 27,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 130.6,
-          "rating": {
-            "grade": "PHT",
-            "minPoints": 118,
-            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
-            "description": "Phaethon - Exceptional disc with high-roll concentrations"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 22.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 27.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 6,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 19.2,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 6,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 27.2,
-                "points": 130.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.06,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 9.6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 87.4,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 13.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 18.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.17)",
-                "value": 4.8,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 24,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 4.8,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.2,
-                "points": 87.4,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 0,
-        "rating": {
-          "grade": "F",
-          "breakpointsMetPercentage": 0,
-          "color": "#6B1F00",
-          "description": "Unoptimized - Needs complete rework"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 5.9975,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 12399,
-              "min": 7500,
-              "optimal": 8500,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 4188,
-              "min": 2600,
-              "optimal": 2800,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 1090,
-              "min": 650,
-              "optimal": 700,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "critRate",
-              "current": 80.2,
-              "min": 50,
-              "optimal": 60,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "critDmg",
-              "current": 133.2,
-              "min": 120,
-              "optimal": 160,
-              "metMin": true,
-              "metOptimal": false,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 0,
-          "penalties": [
-            {
-              "stat": "critDmg",
-              "penalty": 100
-            }
-          ]
-        }
-      },
-      "compositeScore": {
-        "score": 71.3,
-        "rating": {
-          "grade": "A",
-          "breakpointsMetPercentage": 65,
-          "color": "#6BCF7F",
-          "description": "Good - Solid build with decent discs"
-        },
-        "breakdown": {
-          "breakpointScore": 0,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 5.9975,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 12399,
-                "min": 7500,
-                "optimal": 8500,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 4344,
-                "min": 2600,
-                "optimal": 2800,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 1090,
-                "min": 650,
-                "optimal": 700,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "critRate",
-                "current": 80.2,
-                "min": 50,
-                "optimal": 60,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "critDmg",
-                "current": 133.2,
-                "min": 120,
-                "optimal": 160,
-                "metMin": true,
-                "metOptimal": false,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "critDmg",
-                "penalty": 100
-              }
-            ]
-          },
-          "discQualityScore": 74.2,
-          "statEfficiencyScore": 90.6,
-          "damageScore": 40.9,
-          "damageEstimate": {
-            "directDamage": 20450,
-            "totalDamage": 20450,
-            "damageType": "direct"
-          },
-          "wEngineContribution": {
-            "atk": 156,
-            "atkpercent": 6.25
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": [
-        {
-          "priority": "medium",
-          "category": "stat",
-          "message": "CRIT DMG is 133% (optimal: 160%) - 27% to go",
-          "stat": "critDmg",
-          "currentValue": 133.2,
-          "targetValue": 160
-        },
-        {
-          "priority": "low",
-          "category": "disc",
-          "message": "Drive 1 needs improvement (rated B) - Substat Suggestion: ATK%"
-        }
-      ]
-    },
-    "wengine-13108-r5": {
-      "stats": {
-        "hp": 12399,
-        "hppercent": 15,
-        "atk": 4188,
-        "atkpercent": 77,
-        "def": 1090,
-        "defpercent": 24,
-        "impact": 94,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 94,
-        "anomalyMasteryPercent": 0,
-        "critRate": 80.2,
-        "critDmg": 133.2,
-        "anomalyProficiency": 129,
-        "pen": 117,
-        "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 2022
-      },
-      "setBonuses": [
-        "White Water Ballad (2pc): Physical DMG +10%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
-      ],
-      "fourPcBonuses": [
-        "White Water Ballad (4pc): CRIT RATE: +20%, ATK%: +10%"
-      ],
-      "detectedBuildType": "CRIT",
-      "resolvedBuildType": "CRIT",
-      "discScores": {
-        "Drive1": {
-          "score": 70.1,
-          "rating": {
-            "grade": "B",
-            "minPoints": 62,
-            "color": "#4D96FF",
-            "description": "Average - Usable disc (B tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 9.57,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 5,
-            "secondaryBonus": 0,
-            "normalized_score": 14.6,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 95,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "All Good Substats Bonus (CRIT build)",
-                "value": 5,
-                "points": 5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 14.6,
-                "points": 70.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.00)",
-                "value": 6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 4.8,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 9,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 27,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 130.6,
-          "rating": {
-            "grade": "PHT",
-            "minPoints": 118,
-            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
-            "description": "Phaethon - Exceptional disc with high-roll concentrations"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 22.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 27.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 6,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 19.2,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 6,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 27.2,
-                "points": 130.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.06,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 9.6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 87.4,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 13.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 18.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.17)",
-                "value": 4.8,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 24,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 4.8,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.2,
-                "points": 87.4,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 0,
-        "rating": {
-          "grade": "F",
-          "breakpointsMetPercentage": 0,
-          "color": "#6B1F00",
-          "description": "Unoptimized - Needs complete rework"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 5.9975,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 12399,
-              "min": 7500,
-              "optimal": 8500,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 4188,
-              "min": 2600,
-              "optimal": 2800,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 1090,
-              "min": 650,
-              "optimal": 700,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "critRate",
-              "current": 80.2,
-              "min": 50,
-              "optimal": 60,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "critDmg",
-              "current": 133.2,
-              "min": 120,
-              "optimal": 160,
-              "metMin": true,
-              "metOptimal": false,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 0,
-          "penalties": [
-            {
-              "stat": "critDmg",
-              "penalty": 100
-            }
-          ]
-        }
-      },
-      "compositeScore": {
-        "score": 71.3,
-        "rating": {
-          "grade": "A",
-          "breakpointsMetPercentage": 65,
-          "color": "#6BCF7F",
-          "description": "Good - Solid build with decent discs"
-        },
-        "breakdown": {
-          "breakpointScore": 0,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 5.9975,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 12399,
-                "min": 7500,
-                "optimal": 8500,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 4344,
-                "min": 2600,
-                "optimal": 2800,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 1090,
-                "min": 650,
-                "optimal": 700,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "critRate",
-                "current": 80.2,
-                "min": 50,
-                "optimal": 60,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "critDmg",
-                "current": 133.2,
-                "min": 120,
-                "optimal": 160,
-                "metMin": true,
-                "metOptimal": false,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "critDmg",
-                "penalty": 100
-              }
-            ]
-          },
-          "discQualityScore": 74.2,
-          "statEfficiencyScore": 90.6,
-          "damageScore": 40.9,
-          "damageEstimate": {
-            "directDamage": 20450,
-            "totalDamage": 20450,
-            "damageType": "direct"
-          },
-          "wEngineContribution": {
-            "atk": 156,
-            "atkpercent": 6.25
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": [
-        {
-          "priority": "medium",
-          "category": "stat",
-          "message": "CRIT DMG is 133% (optimal: 160%) - 27% to go",
-          "stat": "critDmg",
-          "currentValue": 133.2,
-          "targetValue": 160
-        },
-        {
-          "priority": "low",
-          "category": "disc",
-          "message": "Drive 1 needs improvement (rated B) - Substat Suggestion: ATK%"
-        }
-      ]
-    },
-    "set-2pc-yunkui-tales": {
-      "stats": {
-        "hp": 13934,
-        "hppercent": 25,
-        "atk": 3423,
-        "atkpercent": 42,
-        "def": 1090,
-        "defpercent": 24,
-        "impact": 94,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 94,
-        "anomalyMasteryPercent": 0,
-        "critRate": 60.2,
-        "critDmg": 241.2,
-        "anomalyProficiency": 209,
-        "pen": 117,
-        "penRatio": 0,
-        "energyRegen": 1,
-        "energyRegenPercent": 0,
-        "sheerForce": 2021
-      },
-      "setBonuses": [
-        "Feathered Fate (2pc): Anomaly Proficiency +30",
-        "Yunkui Tales (2pc): HP +10%"
-      ],
-      "fourPcBonuses": [
-        "Feathered Fate (4pc): Anomaly Proficiency: +50%"
-      ],
-      "detectedBuildType": "CRIT",
-      "resolvedBuildType": "CRIT",
-      "discScores": {
-        "Drive1": {
-          "score": 70.1,
-          "rating": {
-            "grade": "B",
-            "minPoints": 62,
-            "color": "#4D96FF",
-            "description": "Average - Usable disc (B tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 9.57,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 5,
-            "secondaryBonus": 0,
-            "normalized_score": 14.6,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 95,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "All Good Substats Bonus (CRIT build)",
-                "value": 5,
-                "points": 5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 14.6,
-                "points": 70.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.00)",
-                "value": 6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 4.8,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 9,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 27,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 130.6,
-          "rating": {
-            "grade": "PHT",
-            "minPoints": 118,
-            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
-            "description": "Phaethon - Exceptional disc with high-roll concentrations"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 22.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 27.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 6,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 19.2,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 6,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 27.2,
-                "points": 130.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.06,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 9.6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 87.4,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 13.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 18.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.17)",
-                "value": 4.8,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 24,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 4.8,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.2,
-                "points": 87.4,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 130,
-        "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 6.5,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 13934,
-              "min": 7500,
-              "optimal": 8500,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 3423,
-              "min": 2600,
-              "optimal": 2800,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "def",
-              "current": 1090,
-              "min": 650,
-              "optimal": 700,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "critRate",
-              "current": 60.2,
-              "min": 50,
-              "optimal": 60,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            },
-            {
-              "stat": "critDmg",
-              "current": 241.2,
-              "min": 120,
-              "optimal": 160,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": true
-            }
-          ],
-          "penaltyMultiplier": 1,
-          "penalties": []
-        }
-      },
-      "compositeScore": {
-        "score": 77.6,
-        "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
-        },
-        "breakdown": {
-          "breakpointScore": 130,
-          "breakpointDetails": {
-            "totalBreakpoints": 5,
-            "metBreakpoints": 6.5,
-            "statDetails": [
-              {
-                "stat": "hp",
-                "current": 13934,
-                "min": 7500,
-                "optimal": 8500,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "atk",
-                "current": 3601.25,
-                "min": 2600,
-                "optimal": 2800,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "def",
-                "current": 1090,
-                "min": 650,
-                "optimal": 700,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": false
-              },
-              {
-                "stat": "critRate",
-                "current": 60.2,
-                "min": 50,
-                "optimal": 60,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              },
-              {
-                "stat": "critDmg",
-                "current": 253.2,
-                "min": 120,
-                "optimal": 160,
-                "metMin": true,
-                "metOptimal": true,
-                "isPriority": true
-              }
-            ],
-            "penaltyMultiplier": 1,
-            "penalties": []
-          },
-          "discQualityScore": 74.2,
-          "statEfficiencyScore": 89.7,
-          "damageScore": 40.2,
-          "damageEstimate": {
-            "directDamage": 20078,
-            "totalDamage": 20078,
-            "damageType": "direct"
-          },
-          "wEngineContribution": {
-            "atk": 178.25,
-            "critDmg": 12
-          },
-          "mindscapeContribution": {},
-          "componentWeights": {
-            "BREAKPOINT": 0.05,
-            "DISC_QUALITY": 0.75,
-            "STAT_EFFICIENCY": 0.15,
-            "DAMAGE_OUTPUT": 0.05
-          }
-        }
-      },
-      "feedback": [
-        {
-          "priority": "low",
-          "category": "disc",
-          "message": "Drive 1 needs improvement (rated B) - Substat Suggestion: ATK%"
-        }
-      ]
-    },
-    "cond-thorned-rose-attack": {
-      "stats": {
-        "hp": 12399,
-        "hppercent": 15,
-        "atk": 3423,
-        "atkpercent": 42,
-        "def": 1286,
-        "defpercent": 40,
-        "impact": 94,
-        "impactpercent": 0,
-        "flatImpact": 0,
-        "anomalyMastery": 94,
-        "anomalyMasteryPercent": 0,
-        "critRate": 60.2,
-        "critDmg": 241.2,
-        "anomalyProficiency": 129,
-        "pen": 117,
-        "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 20,
-        "sheerForce": 1944
-      },
-      "setBonuses": [
-        "Thorned Rose (2pc): DEF +16%",
-        "Moonlight Lullaby (2pc): Energy Regen +20%"
-      ],
-      "fourPcBonuses": [],
-      "detectedBuildType": "CRIT",
-      "resolvedBuildType": "CRIT",
-      "discScores": {
-        "Drive1": {
-          "score": 70.1,
-          "rating": {
-            "grade": "B",
-            "minPoints": 62,
-            "color": "#4D96FF",
-            "description": "Average - Usable disc (B tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 9.57,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 5,
-            "secondaryBonus": 0,
-            "normalized_score": 14.6,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 18,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK (×0.17)",
-                "value": 95,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "All Good Substats Bonus (CRIT build)",
-                "value": 5,
-                "points": 5,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 14.6,
-                "points": 70.1,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive2": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 36,
-                "points": 2,
-                "rolls": 4
-              },
-              {
-                "stat": "ATK% (×1.00)",
-                "value": 6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "HP (wasted)",
-                "value": 224,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive3": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.059999999999999,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 4.8,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 4.8,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 9,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 27,
-                "points": 1.5,
-                "rolls": 3
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive4": {
-          "score": 130.6,
-          "rating": {
-            "grade": "PHT",
-            "minPoints": 118,
-            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
-            "description": "Phaethon - Exceptional disc with high-roll concentrations"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 22.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 27.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "ATK% (×1.17)",
-                "value": 6,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 19.2,
-                "points": 14,
-                "rolls": 4
-              },
-              {
-                "stat": "HP% (wasted)",
-                "value": 6,
-                "points": 1,
-                "rolls": 2
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 27.2,
-                "points": 130.6,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive5": {
-          "score": 77.3,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 12.06,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 0,
-            "secondaryBonus": 0,
-            "normalized_score": 16.1,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "PEN (×0.17)",
-                "value": 45,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.00)",
-                "value": 9.6,
-                "points": 6,
-                "rolls": 2
-              },
-              {
-                "stat": "CRIT_Rate (×1.00)",
-                "value": 2.4,
-                "points": 3,
-                "rolls": 1
-              },
-              {
-                "stat": "Anomaly_Proficiency (wasted)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 16.1,
-                "points": 77.3,
-                "rolls": 9
-              }
-            ]
-          }
-        },
-        "Drive6": {
-          "score": 87.4,
-          "rating": {
-            "grade": "A",
-            "minPoints": 77,
-            "color": "#6BCF7F",
-            "description": "Good - Decent disc (A tier)"
-          },
-          "breakdown": {
-            "mainStatPoints": 3,
-            "subStatPoints": 13.59,
-            "rollBonusPoints": 1,
-            "godRollBonus": 0,
-            "allGoodBonus": 3,
-            "secondaryBonus": 0,
-            "normalized_score": 18.2,
-            "detectedBuild": "CRIT",
-            "totalRolls": 9,
-            "details": [
-              {
-                "stat": "CRIT_Rate (×1.17)",
-                "value": 4.8,
-                "points": 7,
-                "rolls": 2
-              },
-              {
-                "stat": "PEN (×0.17)",
-                "value": 9,
-                "points": 0.5,
-                "rolls": 1
-              },
-              {
-                "stat": "DEF% (wasted)",
-                "value": 24,
-                "points": 2.6,
-                "rolls": 5
-              },
-              {
-                "stat": "CRIT_DMG (×1.17)",
-                "value": 4.8,
-                "points": 3.5,
-                "rolls": 1
-              },
-              {
-                "stat": "All Good Substats Bonus (Anomaly build)",
-                "value": 3,
-                "points": 3,
-                "rolls": 0
-              },
-              {
-                "stat": "Upgrade Rolls Bonus (5/5+)",
-                "value": 5,
-                "points": 1,
-                "rolls": 9
-              },
-              {
-                "stat": "Normalized Score (0-30 scale)",
-                "value": 18.2,
-                "points": 87.4,
-                "rolls": 9
-              }
-            ]
-          }
-        }
-      },
-      "buildScore": {
-        "score": 130,
-        "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
-        },
-        "breakdown": {
-          "totalBreakpoints": 5,
-          "metBreakpoints": 6.5,
-          "statDetails": [
-            {
-              "stat": "hp",
-              "current": 12399,
-              "min": 7500,
-              "optimal": 8500,
-              "metMin": true,
-              "metOptimal": true,
-              "isPriority": false
-            },
-            {
-              "stat": "atk",
-              "current": 3423,
+              "current": 3645,
               "min": 2600,
               "optimal": 2800,
               "metMin": true,
@@ -17044,7 +13085,7 @@
             },
             {
               "stat": "critRate",
-              "current": 60.2,
+              "current": 80.2,
               "min": 50,
               "optimal": 60,
               "metMin": true,
@@ -17053,7 +13094,7 @@
             },
             {
               "stat": "critDmg",
-              "current": 241.2,
+              "current": 206.2,
               "min": 120,
               "optimal": 160,
               "metMin": true,
@@ -17066,12 +13107,12 @@
         }
       },
       "compositeScore": {
-        "score": 77.7,
+        "score": 92.5,
         "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
+          "grade": "VOID HUNTER",
+          "breakpointsMetPercentage": 91,
+          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
         },
         "breakdown": {
           "breakpointScore": 130,
@@ -17090,7 +13131,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3601.25,
+                "current": 3830.75,
                 "min": 2600,
                 "optimal": 2800,
                 "metMin": true,
@@ -17108,7 +13149,7 @@
               },
               {
                 "stat": "critRate",
-                "current": 60.2,
+                "current": 80.2,
                 "min": 50,
                 "optimal": 60,
                 "metMin": true,
@@ -17117,7 +13158,7 @@
               },
               {
                 "stat": "critDmg",
-                "current": 253.2,
+                "current": 218.2,
                 "min": 120,
                 "optimal": 160,
                 "metMin": true,
@@ -17128,16 +13169,16 @@
             "penaltyMultiplier": 1,
             "penalties": []
           },
-          "discQualityScore": 74.2,
-          "statEfficiencyScore": 90.5,
-          "damageScore": 40.2,
+          "discQualityScore": 92.5,
+          "statEfficiencyScore": 95.4,
+          "damageScore": 47,
           "damageEstimate": {
-            "directDamage": 20078,
-            "totalDamage": 20078,
+            "directDamage": 23512,
+            "totalDamage": 23512,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 178.25,
+            "atk": 185.75,
             "critDmg": 12
           },
           "mindscapeContribution": {},
@@ -17153,7 +13194,7 @@
         {
           "priority": "low",
           "category": "disc",
-          "message": "Drive 1 needs improvement (rated B) - Substat Suggestion: ATK%"
+          "message": "Drive 3 needs improvement (rated B) - Substat Suggestion: ATK%"
         }
       ]
     }

@@ -19,6 +19,7 @@ import {
 import type { RawDiscSet } from '../models/disc.model';
 import type { DiscSet, DiscSetBonus } from './disc-set.service';
 import { DataMappingService } from './data-mapping.service';
+import { getSpecialElementIcon } from '../constants/special-element-icons';
 
 /**
  * Service to transform raw game data JSON into app-compatible format
@@ -139,18 +140,7 @@ export class DataTransformerService {
     const elementIcon = `assets/data/images/elements/Icon${mappedElement}.webp`;
 
     // Check for special element icons for specific agents
-    let specialElementIcon: string | undefined;
-    const agentIdStr = id.toString();
-    if (agentIdStr === '1091') {
-      // Miyabi - Frost (Ice variant)
-      specialElementIcon = 'Frost';
-    } else if (agentIdStr === '1371') {
-      // Yi Xuan - AuricInk (Ether variant)
-      specialElementIcon = 'AuricInk';
-    } else if (agentIdStr === '1431') {
-      // Ye Shunguang - HonedEdge (Physical variant)
-      specialElementIcon = 'HonedEdge';
-    }
+    const specialElementIcon = getSpecialElementIcon(id);
 
     // Map specialty icon
     const specialtyIcon = `assets/data/images/roles/Icon${mappedSpecialty === 'Attack' ? 'AttackType' : mappedSpecialty}.webp`;
@@ -698,18 +688,7 @@ export class DataTransformerService {
     const elementIcon = `assets/data/images/elements/Icon${element}.webp`;
 
     // Check for special element icons for specific agents
-    let specialElementIcon: string | undefined;
-    const agentIdStr = id.toString();
-    if (agentIdStr === '1091') {
-      // Miyabi - Frost (Ice variant)
-      specialElementIcon = 'Frost';
-    } else if (agentIdStr === '1371') {
-      // Yi Xuan - AuricInk (Ether variant)
-      specialElementIcon = 'AuricInk';
-    } else if (agentIdStr === '1431') {
-      // Ye Shunguang - HonedEdge (Physical variant)
-      specialElementIcon = 'HonedEdge';
-    }
+    const specialElementIcon = getSpecialElementIcon(id);
 
     // Map specialty icon
     const specialtyIcon = `assets/data/images/roles/Icon${specialty === 'Attack' ? 'AttackType' : specialty}.webp`;
@@ -933,7 +912,7 @@ export class DataTransformerService {
 
   /**
    * Extract refinement properties from weapon/{id}.json Talents object
-   * Note: Talents in weapon files don't have stat bonuses, they only have effect descriptions
+   * Talents in weapon files don't have stat bonuses, they only have effect descriptions
    * The actual stat bonuses are in Effect.Properties from wengines.json
    * So this method returns empty array for weapon files
    */

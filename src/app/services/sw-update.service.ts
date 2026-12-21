@@ -88,7 +88,7 @@ export class SwUpdateService implements OnDestroy {
         next: (updateFound) => {
           const timestamp = new Date().toLocaleTimeString();
           if (updateFound) {
-            console.log(`[SW Update] ${timestamp} - ✅ New version available`);
+            console.log(`[SW Update] ${timestamp} - New version available`);
           } else {
             console.log(`[SW Update] ${timestamp} - ℹ️ App is up to date`);
           }
@@ -300,7 +300,7 @@ export class SwUpdateService implements OnDestroy {
 
       // Compare versions (newer timestamp = new version)
       if (serverTimestamp > installedTimestamp) {
-        console.log('[SW Update] 🎉 NEW VERSION DETECTED! Triggering download...');
+        console.log('[SW Update] New version detected, downloading');
         console.log('[SW Update] Server is newer:', serverTimestamp, 'vs', installedTimestamp);
 
         // Set localStorage flag so VERSION_READY knows this is from a background check
@@ -317,7 +317,7 @@ export class SwUpdateService implements OnDestroy {
           console.log(`[SW Update] Starting ${this.BROKEN_SW_TIMEOUT_MS}ms timeout for VERSION_READY`);
           this.versionReadyTimeout = setTimeout(async () => {
             if (this.waitingForVersionReady) {
-              console.error('[SW Update] ⚠️ VERSION_READY never fired - SW is broken and cannot update itself');
+              console.error('[SW Update] VERSION_READY never fired; the SW is broken and cannot update itself');
               console.log('[SW Update] Forcing nuclear SW replacement...');
               // Clear the flag since update failed
               localStorage.removeItem(this.EXPECTING_UPDATE_KEY);
@@ -332,7 +332,7 @@ export class SwUpdateService implements OnDestroy {
         await this.swUpdate.checkForUpdate();
 
         // Return true to indicate update was found
-        // Note: updateAvailable$ will be set by VERSION_READY listener when SW is ready
+        // updateAvailable$ will be set by VERSION_READY listener when SW is ready
         return true;
       } else {
         console.log('[SW Update] Already on latest version');
@@ -557,7 +557,7 @@ export class SwUpdateService implements OnDestroy {
    */
   private async forceNuclearSwReplacement(): Promise<void> {
     try {
-      console.log('[SW Update] 💥 NUCLEAR OPTION: Unregistering all SWs and clearing all caches');
+      console.log('[SW Update] Full reset: unregistering all SWs and clearing all caches');
 
       // Clear timeout and flag
       if (this.versionReadyTimeout) {
@@ -570,23 +570,23 @@ export class SwUpdateService implements OnDestroy {
       const registrations = await navigator.serviceWorker.getRegistrations();
       for (const registration of registrations) {
         await registration.unregister();
-        console.log('[SW Update] ✓ Unregistered service worker');
+        console.log('[SW Update] Unregistered service worker');
       }
 
       // Clear ALL caches (including broken SW caches)
       const cacheNames = await caches.keys();
       await Promise.all(cacheNames.map((name) => caches.delete(name)));
-      console.log('[SW Update] ✓ Cleared all caches');
+      console.log('[SW Update] Cleared all caches');
 
       // Clear the installed timestamp so we start fresh
       localStorage.removeItem(this.INSTALLED_TIMESTAMP_KEY);
 
       // Reload - page will load WITHOUT a service worker
       // Then Angular will install the NEW service worker on this fresh load
-      console.log('[SW Update] ✓ Reloading to get fresh service worker...');
+      console.log('[SW Update] Reloading to get a fresh service worker');
       window.location.reload();
     } catch (err) {
-      console.error('[SW Update] ❌ Error during nuclear SW replacement:', err);
+      console.error('[SW Update] Full SW reset failed:', err);
       // Still try to reload even if something failed
       window.location.reload();
     }
@@ -607,7 +607,7 @@ export class SwUpdateService implements OnDestroy {
       console.log('[SW Update] Clearing localStorage flag: sw_expecting_update');
       localStorage.removeItem(this.EXPECTING_UPDATE_KEY);
 
-      // NOTE: We don't unregister the service worker here because we already
+      // We don't unregister the service worker here because we already
       // activated the new one when we detected the update. We just need to reload
       // to start using it.
 

@@ -79,6 +79,17 @@
           "type": "ImpactBonus",
           "value": "25",
           "format": "flat"
+        },
+        {
+          "type": "ImpactBonus",
+          "value": "0",
+          "format": "flat",
+          "condition": {
+            "sourceStat": "atk",
+            "threshold": 2800,
+            "ratio": 0.034,
+            "cap": 20
+          }
         }
       ],
       "debuffs": [],
@@ -92,8 +103,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -110,7 +121,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -547,7 +558,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -611,7 +622,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -676,8 +687,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -694,7 +705,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -1131,7 +1142,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -1195,7 +1206,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -1262,8 +1273,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -1280,7 +1291,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -1717,7 +1728,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -1781,7 +1792,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -1849,8 +1860,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -1867,7 +1878,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -2304,7 +2315,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -2368,7 +2379,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -2436,8 +2447,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -2454,7 +2465,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -2891,7 +2902,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -2955,7 +2966,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -3023,8 +3034,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -3041,7 +3052,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -3478,7 +3489,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -3542,7 +3553,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -3610,8 +3621,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -3628,7 +3639,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -4065,7 +4076,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -4129,7 +4140,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -4197,8 +4208,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -4215,7 +4226,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -4652,7 +4663,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -4716,7 +4727,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -4781,8 +4792,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -4799,7 +4810,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -5236,7 +5247,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -5300,7 +5311,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -5365,8 +5376,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 233,
         "impactpercent": 76,
         "flatImpact": 25,
@@ -5383,7 +5394,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -5820,7 +5831,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -5884,7 +5895,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -5952,8 +5963,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 185,
         "impactpercent": 36,
         "flatImpact": 25,
@@ -5970,7 +5981,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -6407,7 +6418,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -6471,7 +6482,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -6539,8 +6550,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 233,
         "impactpercent": 76,
         "flatImpact": 25,
@@ -6557,7 +6568,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -6994,7 +7005,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -7058,7 +7069,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -7126,8 +7137,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 208,
         "impactpercent": 76,
         "flatImpact": 0,
@@ -7144,7 +7155,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -7581,7 +7592,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -7645,7 +7656,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -7731,7 +7742,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -8300,8 +8311,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 233,
         "impactpercent": 76,
         "flatImpact": 25,
@@ -8318,7 +8329,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -8755,7 +8766,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -8819,7 +8830,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -8887,8 +8898,8 @@
         "hppercent": 0,
         "atk": 2598,
         "atkpercent": 24,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 233,
         "impactpercent": 76,
         "flatImpact": 25,
@@ -8905,7 +8916,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -9342,7 +9353,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -9406,7 +9417,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -9474,8 +9485,8 @@
         "hppercent": 0,
         "atk": 1665,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 164,
         "impactpercent": 18,
         "flatImpact": 25,
@@ -9492,7 +9503,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -9929,7 +9940,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -9998,7 +10009,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -10076,10 +10087,10 @@
       "stats": {
         "hp": 10450,
         "hppercent": 0,
-        "atk": 2763,
+        "atk": 1665,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 2674,
+        "defpercent": 67.2,
         "impact": 164,
         "impactpercent": 18,
         "flatImpact": 25,
@@ -10090,13 +10101,13 @@
         "anomalyProficiency": 114,
         "pen": 36,
         "penRatio": 0,
-        "energyRegen": 1.9,
-        "energyRegenPercent": 60,
-        "sheerForce": 1754
+        "energyRegen": 1.2,
+        "energyRegenPercent": 0,
+        "sheerForce": 1482
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -10502,16 +10513,16 @@
         }
       },
       "buildScore": {
-        "score": 120,
+        "score": 67.6,
         "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 6,
+          "metBreakpoints": 4.8286184210526315,
           "statDetails": [
             {
               "stat": "hp",
@@ -10524,16 +10535,16 @@
             },
             {
               "stat": "atk",
-              "current": 2763,
+              "current": 1665,
               "min": 1900,
               "optimal": 2200,
-              "metMin": true,
-              "metOptimal": true,
+              "metMin": false,
+              "metOptimal": false,
               "isPriority": true
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 2674,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -10559,23 +10570,28 @@
               "isPriority": true
             }
           ],
-          "penaltyMultiplier": 1,
-          "penalties": []
+          "penaltyMultiplier": 0.7,
+          "penalties": [
+            {
+              "stat": "atk",
+              "penalty": 30.000000000000004
+            }
+          ]
         }
       },
       "compositeScore": {
-        "score": 95.1,
+        "score": 90.3,
         "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+          "grade": "PHAETHON",
+          "breakpointsMetPercentage": 88,
+          "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
+          "description": "Phaethon - Nearly perfect build with exceptional discs"
         },
         "breakdown": {
-          "breakpointScore": 120,
+          "breakpointScore": 67.6,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 6,
+            "metBreakpoints": 4.8286184210526315,
             "statDetails": [
               {
                 "stat": "hp",
@@ -10588,16 +10604,16 @@
               },
               {
                 "stat": "atk",
-                "current": 2941.25,
+                "current": 1665,
                 "min": 1900,
                 "optimal": 2200,
-                "metMin": true,
-                "metOptimal": true,
+                "metMin": false,
+                "metOptimal": false,
                 "isPriority": true
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 2785.5,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -10623,21 +10639,26 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 1,
-            "penalties": []
+            "penaltyMultiplier": 0.7,
+            "penalties": [
+              {
+                "stat": "atk",
+                "penalty": 30.000000000000004
+              }
+            ]
           },
           "discQualityScore": 95,
-          "statEfficiencyScore": 95.3,
-          "damageScore": 70.6,
+          "statEfficiencyScore": 84.7,
+          "damageScore": 60,
           "damageEstimate": {
-            "directDamage": 12358,
+            "directDamage": 5983,
             "dazeContribution": 1.38,
-            "totalDamage": 12358,
+            "totalDamage": 5983,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 178.25,
-            "energyRegen": 15
+            "def": 111.5,
+            "defpercent": 12
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -10649,6 +10670,14 @@
         }
       },
       "feedback": [
+        {
+          "priority": "high",
+          "category": "stat",
+          "message": "ATK is 1665 (need 1900) - 235 below minimum",
+          "stat": "atk",
+          "currentValue": 1665,
+          "targetValue": 1900
+        },
         {
           "priority": "medium",
           "category": "wengine",
@@ -10667,11 +10696,11 @@
         "hppercent": 0,
         "atk": 4290,
         "atkpercent": 78,
-        "def": 1934,
-        "defpercent": 92.8,
-        "impact": 194,
+        "def": 1743,
+        "defpercent": 76.8,
+        "impact": 205,
         "impactpercent": 43,
-        "flatImpact": 25,
+        "flatImpact": 36,
         "anomalyMastery": 93,
         "anomalyMasteryPercent": 0,
         "critRate": 50.6,
@@ -10685,7 +10714,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -11104,7 +11133,7 @@
             },
             {
               "stat": "def",
-              "current": 1934,
+              "current": 1743,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -11113,7 +11142,7 @@
             },
             {
               "stat": "impact",
-              "current": 194,
+              "current": 205,
               "min": 115,
               "optimal": 120,
               "metMin": true,
@@ -11168,7 +11197,7 @@
               },
               {
                 "stat": "def",
-                "current": 1934,
+                "current": 1743,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -11177,7 +11206,7 @@
               },
               {
                 "stat": "impact",
-                "current": 198.5,
+                "current": 209.5,
                 "min": 115,
                 "optimal": 120,
                 "metMin": true,
@@ -11202,7 +11231,7 @@
           "damageScore": 74.3,
           "damageEstimate": {
             "directDamage": 14594,
-            "dazeContribution": 1.42,
+            "dazeContribution": 1.43,
             "totalDamage": 14594,
             "damageType": "daze"
           },
@@ -11243,8 +11272,8 @@
         "hppercent": 30,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -11261,7 +11290,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -11686,7 +11715,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -11750,7 +11779,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -12271,8 +12300,8 @@
         "hppercent": 0,
         "atk": 3029,
         "atkpercent": 36,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -12289,7 +12318,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -12726,7 +12755,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -12782,8 +12811,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -12800,7 +12829,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -13219,7 +13248,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -13280,8 +13309,8 @@
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
@@ -13298,7 +13327,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -13717,7 +13746,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -13781,7 +13810,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -13834,14 +13863,14 @@
       },
       "feedback": []
     },
-    "wengine-13006-r1": {
+    "wengine-13101-r1": {
       "stats": {
         "hp": 10450,
         "hppercent": 0,
-        "atk": 2580,
+        "atk": 2626,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -13852,13 +13881,13 @@
         "anomalyProficiency": 114,
         "pen": 36,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1708
+        "energyRegen": 1.4,
+        "energyRegenPercent": 18,
+        "sheerForce": 1720
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -14286,7 +14315,7 @@
             },
             {
               "stat": "atk",
-              "current": 2580,
+              "current": 2626,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -14295,7 +14324,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -14350,7 +14379,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2728.5,
+                "current": 2782,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -14359,7 +14388,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -14389,16 +14418,16 @@
             "penalties": []
           },
           "discQualityScore": 95,
-          "statEfficiencyScore": 94.5,
-          "damageScore": 68.8,
+          "statEfficiencyScore": 94.7,
+          "damageScore": 69.2,
           "damageEstimate": {
-            "directDamage": 11270,
+            "directDamage": 11543,
             "dazeContribution": 1.4,
-            "totalDamage": 11270,
+            "totalDamage": 11543,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 148.5,
+            "atk": 156,
             "impact": 3.75
           },
           "mindscapeContribution": {},
@@ -14418,14 +14447,14 @@
         }
       ]
     },
-    "wengine-13006-r2": {
+    "wengine-13101-r2": {
       "stats": {
         "hp": 10450,
         "hppercent": 0,
-        "atk": 2580,
+        "atk": 2626,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -14436,13 +14465,13 @@
         "anomalyProficiency": 114,
         "pen": 36,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1708
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20.5,
+        "sheerForce": 1720
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -14870,7 +14899,7 @@
             },
             {
               "stat": "atk",
-              "current": 2580,
+              "current": 2626,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -14879,7 +14908,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -14934,7 +14963,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2728.5,
+                "current": 2782,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -14943,7 +14972,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -14973,16 +15002,16 @@
             "penalties": []
           },
           "discQualityScore": 95,
-          "statEfficiencyScore": 94.5,
-          "damageScore": 68.8,
+          "statEfficiencyScore": 94.7,
+          "damageScore": 69.2,
           "damageEstimate": {
-            "directDamage": 11270,
+            "directDamage": 11543,
             "dazeContribution": 1.4,
-            "totalDamage": 11270,
+            "totalDamage": 11543,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 148.5,
+            "atk": 156,
             "impact": 3.75
           },
           "mindscapeContribution": {},
@@ -15002,14 +15031,14 @@
         }
       ]
     },
-    "wengine-13006-r3": {
+    "wengine-13101-r3": {
       "stats": {
         "hp": 10450,
         "hppercent": 0,
-        "atk": 2580,
+        "atk": 2626,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -15020,13 +15049,13 @@
         "anomalyProficiency": 114,
         "pen": 36,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1708
+        "energyRegen": 1.5,
+        "energyRegenPercent": 23,
+        "sheerForce": 1720
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -15454,7 +15483,7 @@
             },
             {
               "stat": "atk",
-              "current": 2580,
+              "current": 2626,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -15463,7 +15492,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -15518,7 +15547,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2728.5,
+                "current": 2782,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -15527,7 +15556,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -15557,16 +15586,16 @@
             "penalties": []
           },
           "discQualityScore": 95,
-          "statEfficiencyScore": 94.5,
-          "damageScore": 68.8,
+          "statEfficiencyScore": 94.7,
+          "damageScore": 69.2,
           "damageEstimate": {
-            "directDamage": 11270,
+            "directDamage": 11543,
             "dazeContribution": 1.4,
-            "totalDamage": 11270,
+            "totalDamage": 11543,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 148.5,
+            "atk": 156,
             "impact": 3.75
           },
           "mindscapeContribution": {},
@@ -15586,14 +15615,14 @@
         }
       ]
     },
-    "wengine-13006-r4": {
+    "wengine-13101-r4": {
       "stats": {
         "hp": 10450,
         "hppercent": 0,
-        "atk": 2580,
+        "atk": 2626,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -15604,13 +15633,13 @@
         "anomalyProficiency": 114,
         "pen": 36,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1708
+        "energyRegen": 1.5,
+        "energyRegenPercent": 25,
+        "sheerForce": 1720
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -16038,7 +16067,7 @@
             },
             {
               "stat": "atk",
-              "current": 2580,
+              "current": 2626,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -16047,7 +16076,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -16102,7 +16131,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2728.5,
+                "current": 2782,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -16111,7 +16140,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -16141,16 +16170,16 @@
             "penalties": []
           },
           "discQualityScore": 95,
-          "statEfficiencyScore": 94.5,
-          "damageScore": 68.8,
+          "statEfficiencyScore": 94.7,
+          "damageScore": 69.2,
           "damageEstimate": {
-            "directDamage": 11270,
+            "directDamage": 11543,
             "dazeContribution": 1.4,
-            "totalDamage": 11270,
+            "totalDamage": 11543,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 148.5,
+            "atk": 156,
             "impact": 3.75
           },
           "mindscapeContribution": {},
@@ -16170,14 +16199,14 @@
         }
       ]
     },
-    "wengine-13006-r5": {
+    "wengine-13101-r5": {
       "stats": {
         "hp": 10450,
         "hppercent": 0,
-        "atk": 2580,
+        "atk": 2626,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -16188,13 +16217,13 @@
         "anomalyProficiency": 114,
         "pen": 36,
         "penRatio": 0,
-        "energyRegen": 1.2,
-        "energyRegenPercent": 0,
-        "sheerForce": 1708
+        "energyRegen": 1.5,
+        "energyRegenPercent": 27.5,
+        "sheerForce": 1720
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -16622,7 +16651,7 @@
             },
             {
               "stat": "atk",
-              "current": 2580,
+              "current": 2626,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -16631,7 +16660,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -16686,7 +16715,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2728.5,
+                "current": 2782,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -16695,7 +16724,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -16725,16 +16754,16 @@
             "penalties": []
           },
           "discQualityScore": 95,
-          "statEfficiencyScore": 94.5,
-          "damageScore": 68.8,
+          "statEfficiencyScore": 94.7,
+          "damageScore": 69.2,
           "damageEstimate": {
-            "directDamage": 11270,
+            "directDamage": 11543,
             "dazeContribution": 1.4,
-            "totalDamage": 11270,
+            "totalDamage": 11543,
             "damageType": "daze"
           },
           "wEngineContribution": {
-            "atk": 148.5,
+            "atk": 156,
             "impact": 3.75
           },
           "mindscapeContribution": {},
@@ -16760,8 +16789,8 @@
         "hppercent": 0,
         "atk": 2580,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -16778,7 +16807,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -17215,7 +17244,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -17279,7 +17308,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -17344,8 +17373,8 @@
         "hppercent": 0,
         "atk": 2580,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -17362,7 +17391,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -17799,7 +17828,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -17863,7 +17892,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -17928,8 +17957,8 @@
         "hppercent": 0,
         "atk": 2580,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -17946,7 +17975,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -18383,7 +18412,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -18447,7 +18476,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -18512,8 +18541,8 @@
         "hppercent": 0,
         "atk": 2580,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -18530,7 +18559,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -18967,7 +18996,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -19031,7 +19060,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -19096,8 +19125,8 @@
         "hppercent": 0,
         "atk": 2580,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 182,
         "impactpercent": 33,
         "flatImpact": 25,
@@ -19114,7 +19143,7 @@
       },
       "setBonuses": [
         "King of the Summit (2pc): Increases Daze of attacks by 6%",
-        "Thorned Rose (2pc): DEF +16%"
+        "The Sky Ablaze (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
         "King of the Summit (4pc): CRIT DMG: +30%"
@@ -19551,7 +19580,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -19615,7 +19644,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -19674,21 +19703,21 @@
         }
       ]
     },
-    "cond-white-water-ballad-stun": {
+    "set-4pc-king-of-the-summit": {
       "stats": {
         "hp": 10450,
         "hppercent": 0,
         "atk": 2763,
         "atkpercent": 27,
-        "def": 1246,
-        "defpercent": 35.2,
+        "def": 1055,
+        "defpercent": 19.2,
         "impact": 215,
         "impactpercent": 61,
         "flatImpact": 25,
         "anomalyMastery": 93,
         "anomalyMasteryPercent": 0,
-        "critRate": 89.4,
-        "critDmg": 128.4,
+        "critRate": 79.4,
+        "critDmg": 158.4,
         "anomalyProficiency": 114,
         "pen": 36,
         "penRatio": 0,
@@ -19697,11 +19726,11 @@
         "sheerForce": 1754
       },
       "setBonuses": [
-        "White Water Ballad (2pc): Physical DMG +10%",
-        "Thorned Rose (2pc): DEF +16%"
+        "King of the Summit (2pc): Increases Daze of attacks by 6%",
+        "Chaotic Metal (2pc): Ether DMG +10%"
       ],
       "fourPcBonuses": [
-        "White Water Ballad (4pc): CRIT RATE: +10%"
+        "King of the Summit (4pc): CRIT DMG: +30%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -20135,7 +20164,7 @@
             },
             {
               "stat": "def",
-              "current": 1246,
+              "current": 1055,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -20153,7 +20182,7 @@
             },
             {
               "stat": "critRate",
-              "current": 89.4,
+              "current": 79.4,
               "min": 41,
               "optimal": 41,
               "metMin": true,
@@ -20166,7 +20195,7 @@
         }
       },
       "compositeScore": {
-        "score": 95.5,
+        "score": 95.2,
         "rating": {
           "grade": "VOID HUNTER",
           "breakpointsMetPercentage": 91,
@@ -20199,7 +20228,7 @@
               },
               {
                 "stat": "def",
-                "current": 1246,
+                "current": 1055,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -20217,7 +20246,7 @@
               },
               {
                 "stat": "critRate",
-                "current": 89.4,
+                "current": 79.4,
                 "min": 41,
                 "optimal": 41,
                 "metMin": true,
@@ -20229,12 +20258,1180 @@
             "penalties": []
           },
           "discQualityScore": 95,
-          "statEfficiencyScore": 97.9,
-          "damageScore": 71.9,
+          "statEfficiencyScore": 95.5,
+          "damageScore": 73,
           "damageEstimate": {
-            "directDamage": 13144,
+            "directDamage": 13815,
             "dazeContribution": 1.44,
-            "totalDamage": 13144,
+            "totalDamage": 13815,
+            "damageType": "daze"
+          },
+          "wEngineContribution": {
+            "atk": 178.25,
+            "impact": 4.5
+          },
+          "mindscapeContribution": {},
+          "componentWeights": {
+            "BREAKPOINT": 0.05,
+            "DISC_QUALITY": 0.75,
+            "STAT_EFFICIENCY": 0.15,
+            "DAMAGE_OUTPUT": 0.05
+          }
+        }
+      },
+      "feedback": [
+        {
+          "priority": "low",
+          "category": "disc",
+          "message": "Drive 1 needs improvement (rated B) - Low rolls on: CRIT DMG, ATK%"
+        }
+      ]
+    },
+    "set-4pc-phaethon-s-melody": {
+      "stats": {
+        "hp": 10450,
+        "hppercent": 0,
+        "atk": 2763,
+        "atkpercent": 27,
+        "def": 1055,
+        "defpercent": 19.2,
+        "impact": 215,
+        "impactpercent": 61,
+        "flatImpact": 25,
+        "anomalyMastery": 108,
+        "anomalyMasteryPercent": 8,
+        "critRate": 79.4,
+        "critDmg": 128.4,
+        "anomalyProficiency": 114,
+        "pen": 36,
+        "penRatio": 0,
+        "energyRegen": 1.4,
+        "energyRegenPercent": 20,
+        "sheerForce": 1754
+      },
+      "setBonuses": [
+        "Phaethon's Melody (2pc): Anomaly Mastery +8%.",
+        "Bloodwing Nocturne (2pc): Energy Regen +20%"
+      ],
+      "fourPcBonuses": [
+        "Phaethon's Melody (4pc): Anomaly Proficiency: +0.45%"
+      ],
+      "detectedBuildType": "CRIT",
+      "resolvedBuildType": "CRIT",
+      "discScores": {
+        "Drive1": {
+          "score": 75.8,
+          "rating": {
+            "grade": "B",
+            "minPoints": 62,
+            "color": "#4D96FF",
+            "description": "Average - Usable disc (B tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 11.219999999999999,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 15.8,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "ATK (×0.33)",
+                "value": 76,
+                "points": 4,
+                "rolls": 4
+              },
+              {
+                "stat": "CRIT_DMG (×0.83)",
+                "value": 4.8,
+                "points": 2.5,
+                "rolls": 1
+              },
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 3,
+                "points": 3.2,
+                "rolls": 1
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 45,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 15.8,
+                "points": 75.8,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive2": {
+          "score": 125.3,
+          "rating": {
+            "grade": "PHT",
+            "minPoints": 118,
+            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
+            "description": "Phaethon - Exceptional disc with high-roll concentrations"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 21.45,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 26.1,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 9,
+                "points": 9.7,
+                "rolls": 3
+              },
+              {
+                "stat": "CRIT_Rate (×1.08)",
+                "value": 2.4,
+                "points": 3.2,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_DMG (×0.83)",
+                "value": 14.4,
+                "points": 7.5,
+                "rolls": 3
+              },
+              {
+                "stat": "DEF% (wasted)",
+                "value": 9.6,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 26.1,
+                "points": 125.3,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive3": {
+          "score": 154.1,
+          "rating": {
+            "grade": "VH",
+            "minPoints": 134,
+            "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+            "description": "Void Hunter - Absolute perfection with god-roll stats or perfect balance"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 24.93,
+            "rollBonusPoints": 1,
+            "godRollBonus": 12,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 32.1,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 3,
+                "points": 3.2,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_DMG (×0.83)",
+                "value": 9.6,
+                "points": 5,
+                "rolls": 2
+              },
+              {
+                "stat": "PEN (wasted)",
+                "value": 9,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_Rate (×1.08)",
+                "value": 12,
+                "points": 16.2,
+                "rolls": 5
+              },
+              {
+                "stat": "God Roll Bonus (CRIT_Rate)",
+                "value": 12,
+                "points": 12,
+                "rolls": 0
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 32.1,
+                "points": 154.1,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive4": {
+          "score": 89.8,
+          "rating": {
+            "grade": "S",
+            "minPoints": 89,
+            "color": "#FFD93D",
+            "description": "Very Good - Above average disc (S tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 14.04,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 18.7,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_DMG (×1.00)",
+                "value": 4.8,
+                "points": 3,
+                "rolls": 1
+              },
+              {
+                "stat": "ATK% (×1.17)",
+                "value": 3,
+                "points": 3.5,
+                "rolls": 1
+              },
+              {
+                "stat": "ATK (×0.50)",
+                "value": 76,
+                "points": 6,
+                "rolls": 4
+              },
+              {
+                "stat": "PEN (wasted)",
+                "value": 27,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 18.7,
+                "points": 89.8,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive5": {
+          "score": 144.5,
+          "rating": {
+            "grade": "VH",
+            "minPoints": 134,
+            "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+            "description": "Void Hunter - Absolute perfection with god-roll stats or perfect balance"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 22.95,
+            "rollBonusPoints": 1,
+            "godRollBonus": 12,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 30.1,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_DMG (×0.83)",
+                "value": 4.8,
+                "points": 2.5,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_Rate (×1.08)",
+                "value": 12,
+                "points": 16.2,
+                "rolls": 5
+              },
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 3,
+                "points": 3.2,
+                "rolls": 1
+              },
+              {
+                "stat": "Anomaly_Proficiency (wasted)",
+                "value": 18,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "God Roll Bonus (CRIT_Rate)",
+                "value": 12,
+                "points": 12,
+                "rolls": 0
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 30.1,
+                "points": 144.5,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive6": {
+          "score": 125.3,
+          "rating": {
+            "grade": "PHT",
+            "minPoints": 118,
+            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
+            "description": "Phaethon - Exceptional disc with high-roll concentrations"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 21.45,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 26.1,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 6,
+                "points": 6.5,
+                "rolls": 2
+              },
+              {
+                "stat": "ATK (×0.33)",
+                "value": 19,
+                "points": 1,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_Rate (×1.08)",
+                "value": 9.6,
+                "points": 13,
+                "rolls": 4
+              },
+              {
+                "stat": "DEF% (wasted)",
+                "value": 9.6,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 26.1,
+                "points": 125.3,
+                "rolls": 9
+              }
+            ]
+          }
+        }
+      },
+      "buildScore": {
+        "score": 120,
+        "rating": {
+          "grade": "VOID HUNTER",
+          "breakpointsMetPercentage": 91,
+          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+        },
+        "breakdown": {
+          "totalBreakpoints": 5,
+          "metBreakpoints": 6,
+          "statDetails": [
+            {
+              "stat": "hp",
+              "current": 10450,
+              "min": 9080,
+              "optimal": 9080,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "atk",
+              "current": 2763,
+              "min": 1900,
+              "optimal": 2200,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": true
+            },
+            {
+              "stat": "def",
+              "current": 1055,
+              "min": 700,
+              "optimal": 700,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "impact",
+              "current": 215,
+              "min": 115,
+              "optimal": 120,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "critRate",
+              "current": 79.4,
+              "min": 41,
+              "optimal": 41,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": true
+            }
+          ],
+          "penaltyMultiplier": 1,
+          "penalties": []
+        }
+      },
+      "compositeScore": {
+        "score": 95.1,
+        "rating": {
+          "grade": "VOID HUNTER",
+          "breakpointsMetPercentage": 91,
+          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+        },
+        "breakdown": {
+          "breakpointScore": 120,
+          "breakpointDetails": {
+            "totalBreakpoints": 5,
+            "metBreakpoints": 6,
+            "statDetails": [
+              {
+                "stat": "hp",
+                "current": 10450,
+                "min": 9080,
+                "optimal": 9080,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "atk",
+                "current": 2941.25,
+                "min": 1900,
+                "optimal": 2200,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": true
+              },
+              {
+                "stat": "def",
+                "current": 1055,
+                "min": 700,
+                "optimal": 700,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "impact",
+                "current": 219.5,
+                "min": 115,
+                "optimal": 120,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "critRate",
+                "current": 79.4,
+                "min": 41,
+                "optimal": 41,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": true
+              }
+            ],
+            "penaltyMultiplier": 1,
+            "penalties": []
+          },
+          "discQualityScore": 95,
+          "statEfficiencyScore": 95.3,
+          "damageScore": 70.6,
+          "damageEstimate": {
+            "directDamage": 12358,
+            "dazeContribution": 1.44,
+            "totalDamage": 12358,
+            "damageType": "daze"
+          },
+          "wEngineContribution": {
+            "atk": 178.25,
+            "impact": 4.5
+          },
+          "mindscapeContribution": {},
+          "componentWeights": {
+            "BREAKPOINT": 0.05,
+            "DISC_QUALITY": 0.75,
+            "STAT_EFFICIENCY": 0.15,
+            "DAMAGE_OUTPUT": 0.05
+          }
+        }
+      },
+      "feedback": [
+        {
+          "priority": "low",
+          "category": "disc",
+          "message": "Drive 1 needs improvement (rated B) - Low rolls on: CRIT DMG, ATK%"
+        }
+      ]
+    },
+    "set-2pc-wuthering-salon": {
+      "stats": {
+        "hp": 10450,
+        "hppercent": 0,
+        "atk": 2763,
+        "atkpercent": 27,
+        "def": 1055,
+        "defpercent": 19.2,
+        "impact": 215,
+        "impactpercent": 61,
+        "flatImpact": 25,
+        "anomalyMastery": 93,
+        "anomalyMasteryPercent": 0,
+        "critRate": 91.4,
+        "critDmg": 144.4,
+        "anomalyProficiency": 114,
+        "pen": 36,
+        "penRatio": 0,
+        "energyRegen": 1.2,
+        "energyRegenPercent": 0,
+        "sheerForce": 1754
+      },
+      "setBonuses": [
+        "Branch & Blade Song (2pc): CRIT DMG +16%",
+        "Wuthering Salon (2pc): Wind DMG +10%"
+      ],
+      "fourPcBonuses": [
+        "Branch & Blade Song (4pc): CRIT RATE: +12%"
+      ],
+      "detectedBuildType": "CRIT",
+      "resolvedBuildType": "CRIT",
+      "discScores": {
+        "Drive1": {
+          "score": 75.8,
+          "rating": {
+            "grade": "B",
+            "minPoints": 62,
+            "color": "#4D96FF",
+            "description": "Average - Usable disc (B tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 11.219999999999999,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 15.8,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "ATK (×0.33)",
+                "value": 76,
+                "points": 4,
+                "rolls": 4
+              },
+              {
+                "stat": "CRIT_DMG (×0.83)",
+                "value": 4.8,
+                "points": 2.5,
+                "rolls": 1
+              },
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 3,
+                "points": 3.2,
+                "rolls": 1
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 45,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 15.8,
+                "points": 75.8,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive2": {
+          "score": 125.3,
+          "rating": {
+            "grade": "PHT",
+            "minPoints": 118,
+            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
+            "description": "Phaethon - Exceptional disc with high-roll concentrations"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 21.45,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 26.1,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 9,
+                "points": 9.7,
+                "rolls": 3
+              },
+              {
+                "stat": "CRIT_Rate (×1.08)",
+                "value": 2.4,
+                "points": 3.2,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_DMG (×0.83)",
+                "value": 14.4,
+                "points": 7.5,
+                "rolls": 3
+              },
+              {
+                "stat": "DEF% (wasted)",
+                "value": 9.6,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 26.1,
+                "points": 125.3,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive3": {
+          "score": 154.1,
+          "rating": {
+            "grade": "VH",
+            "minPoints": 134,
+            "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+            "description": "Void Hunter - Absolute perfection with god-roll stats or perfect balance"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 24.93,
+            "rollBonusPoints": 1,
+            "godRollBonus": 12,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 32.1,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 3,
+                "points": 3.2,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_DMG (×0.83)",
+                "value": 9.6,
+                "points": 5,
+                "rolls": 2
+              },
+              {
+                "stat": "PEN (wasted)",
+                "value": 9,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_Rate (×1.08)",
+                "value": 12,
+                "points": 16.2,
+                "rolls": 5
+              },
+              {
+                "stat": "God Roll Bonus (CRIT_Rate)",
+                "value": 12,
+                "points": 12,
+                "rolls": 0
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 32.1,
+                "points": 154.1,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive4": {
+          "score": 89.8,
+          "rating": {
+            "grade": "S",
+            "minPoints": 89,
+            "color": "#FFD93D",
+            "description": "Very Good - Above average disc (S tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 14.04,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 18.7,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_DMG (×1.00)",
+                "value": 4.8,
+                "points": 3,
+                "rolls": 1
+              },
+              {
+                "stat": "ATK% (×1.17)",
+                "value": 3,
+                "points": 3.5,
+                "rolls": 1
+              },
+              {
+                "stat": "ATK (×0.50)",
+                "value": 76,
+                "points": 6,
+                "rolls": 4
+              },
+              {
+                "stat": "PEN (wasted)",
+                "value": 27,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 18.7,
+                "points": 89.8,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive5": {
+          "score": 144.5,
+          "rating": {
+            "grade": "VH",
+            "minPoints": 134,
+            "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+            "description": "Void Hunter - Absolute perfection with god-roll stats or perfect balance"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 22.95,
+            "rollBonusPoints": 1,
+            "godRollBonus": 12,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 30.1,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_DMG (×0.83)",
+                "value": 4.8,
+                "points": 2.5,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_Rate (×1.08)",
+                "value": 12,
+                "points": 16.2,
+                "rolls": 5
+              },
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 3,
+                "points": 3.2,
+                "rolls": 1
+              },
+              {
+                "stat": "Anomaly_Proficiency (wasted)",
+                "value": 18,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "God Roll Bonus (CRIT_Rate)",
+                "value": 12,
+                "points": 12,
+                "rolls": 0
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 30.1,
+                "points": 144.5,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive6": {
+          "score": 125.3,
+          "rating": {
+            "grade": "PHT",
+            "minPoints": 118,
+            "color": "linear-gradient(135deg, #FFD700 0%, #E5E4E2 33%, #B9F2FF 66%, #FFD700 100%)",
+            "description": "Phaethon - Exceptional disc with high-roll concentrations"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 21.45,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 3,
+            "secondaryBonus": 0,
+            "normalized_score": 26.1,
+            "detectedBuild": "CRIT",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "ATK% (×1.08)",
+                "value": 6,
+                "points": 6.5,
+                "rolls": 2
+              },
+              {
+                "stat": "ATK (×0.33)",
+                "value": 19,
+                "points": 1,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_Rate (×1.08)",
+                "value": 9.6,
+                "points": 13,
+                "rolls": 4
+              },
+              {
+                "stat": "DEF% (wasted)",
+                "value": 9.6,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "All Good Substats Bonus (Anomaly build)",
+                "value": 3,
+                "points": 3,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 26.1,
+                "points": 125.3,
+                "rolls": 9
+              }
+            ]
+          }
+        }
+      },
+      "buildScore": {
+        "score": 120,
+        "rating": {
+          "grade": "VOID HUNTER",
+          "breakpointsMetPercentage": 91,
+          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+        },
+        "breakdown": {
+          "totalBreakpoints": 5,
+          "metBreakpoints": 6,
+          "statDetails": [
+            {
+              "stat": "hp",
+              "current": 10450,
+              "min": 9080,
+              "optimal": 9080,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "atk",
+              "current": 2763,
+              "min": 1900,
+              "optimal": 2200,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": true
+            },
+            {
+              "stat": "def",
+              "current": 1055,
+              "min": 700,
+              "optimal": 700,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "impact",
+              "current": 215,
+              "min": 115,
+              "optimal": 120,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "critRate",
+              "current": 91.4,
+              "min": 41,
+              "optimal": 41,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": true
+            }
+          ],
+          "penaltyMultiplier": 1,
+          "penalties": []
+        }
+      },
+      "compositeScore": {
+        "score": 95.7,
+        "rating": {
+          "grade": "VOID HUNTER",
+          "breakpointsMetPercentage": 91,
+          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+        },
+        "breakdown": {
+          "breakpointScore": 120,
+          "breakpointDetails": {
+            "totalBreakpoints": 5,
+            "metBreakpoints": 6,
+            "statDetails": [
+              {
+                "stat": "hp",
+                "current": 10450,
+                "min": 9080,
+                "optimal": 9080,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "atk",
+                "current": 2941.25,
+                "min": 1900,
+                "optimal": 2200,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": true
+              },
+              {
+                "stat": "def",
+                "current": 1055,
+                "min": 700,
+                "optimal": 700,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "impact",
+                "current": 219.5,
+                "min": 115,
+                "optimal": 120,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "critRate",
+                "current": 91.4,
+                "min": 41,
+                "optimal": 41,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": true
+              }
+            ],
+            "penaltyMultiplier": 1,
+            "penalties": []
+          },
+          "discQualityScore": 95,
+          "statEfficiencyScore": 98.4,
+          "damageScore": 73.7,
+          "damageEstimate": {
+            "directDamage": 14196,
+            "dazeContribution": 1.44,
+            "totalDamage": 14196,
             "damageType": "daze"
           },
           "wEngineContribution": {

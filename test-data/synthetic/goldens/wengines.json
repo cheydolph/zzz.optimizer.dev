@@ -2656,6 +2656,36 @@
       "icon": "assets/data/images/wengines/Weapon_S_1591.webp"
     },
     {
+      "id": "14160",
+      "name": "Dragonfire Mirage",
+      "rarity": "S",
+      "specialty": "Armorer",
+      "baseAtk": 446,
+      "baseStatType": "DEF",
+      "subStat": {
+        "type": "DEF%",
+        "value": 48
+      },
+      "effect": {
+        "name": "Effect",
+        "description": "CRIT Rate increases by %. When the equipper activates an EX Special Attack or enters combat, their Fire DMG increases by % and their Fire Sharp DMG increases by % for 25s. Repeated triggers reset the duration.",
+        "properties": [
+          {
+            "name": "CRIT Rate",
+            "type": "CRIT_Rate",
+            "values": {
+              "W1": 20,
+              "W2": 22,
+              "W3": 24,
+              "W4": 26,
+              "W5": 28
+            }
+          }
+        ]
+      },
+      "icon": "assets/data/images/wengines/Weapon_S_1601.webp"
+    },
+    {
       "id": "14161",
       "name": "Crimson Thirst",
       "rarity": "S",
@@ -2785,6 +2815,23 @@
         ]
       },
       "icon": "assets/data/images/wengines/Weapon_S_1641.webp"
+    },
+    {
+      "id": "14166",
+      "name": "Iridescent Starsong",
+      "rarity": "S",
+      "specialty": "Defense",
+      "baseAtk": 713,
+      "baseStatType": "ATK",
+      "subStat": {
+        "type": "HP%",
+        "value": 30
+      },
+      "effect": {
+        "name": "Effect",
+        "description": "Shield granted by the equipper is increased by %. When the equipper grants Shield, the whole squad's Laceration DMG increases by % for 20s. Repeated triggers extend the duration, up to a maximum of 30s. Only one instance of this effect can exist in the same squad. When the equipper launches an Aftershock, the whole squad's DMG increases by % for 20s, stacking up to 2 times. Repeated triggers refresh the duration. Only one instance of this effect can exist in the same squad."
+      },
+      "icon": "assets/data/images/wengines/Weapon_S_1661.webp"
     }
   ]
 }

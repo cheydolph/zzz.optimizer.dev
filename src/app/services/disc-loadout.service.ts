@@ -7,7 +7,7 @@ import { NotificationService } from './notification.service';
 
 /**
  * Service for managing disc loadouts
- * Allows users to save and load disc configurations per agent
+ * Loadouts are one shared list that can be applied to any agent
  */
 @Injectable({
   providedIn: 'root',
@@ -19,11 +19,7 @@ export class DiscLoadoutService {
   public loadouts$: Observable<DiscLoadout[]> = this.loadoutsSubject.asObservable();
 
   private readonly STORAGE_KEY = 'zzz-optimizer-disc-loadouts';
-  private readonly MAX_LOADOUTS_PER_AGENT = 5;
-
-  // OPTIMIZATION: Cache for per-agent loadout lookups. Cleared on every emit (setLoadouts),
-  // so no path can leave a stale entry (BUG-18).
-  private loadoutsByAgentCache = new Map<string, DiscLoadout[]>();
+  readonly MAX_LOADOUTS = 50;
 
   // Set when stored loadouts could not be read or backed up; saving would destroy them (BUG-15).
   private saveBlocked = false;
@@ -33,12 +29,12 @@ export class DiscLoadoutService {
   }
 
   private setLoadouts(loadouts: DiscLoadout[]): void {
-    this.loadoutsByAgentCache.clear();
     this.loadoutsSubject.next(loadouts);
   }
 
   /**
-   * Load all disc loadouts from localStorage
+   * Load all disc loadouts from localStorage. Lists saved before the cap may hold more than
+   * MAX_LOADOUTS; they are kept as they are.
    */
   private loadLoadouts(): void {
     const read = readStoredArray<DiscLoadout>(this.STORAGE_KEY);
@@ -48,29 +44,26 @@ export class DiscLoadoutService {
       this.notificationService.error(notice, 10000);
     }
 
-    // Convert date strings back to Date objects
-    for (const loadout of read.items) {
-      loadout.createdAt = new Date(loadout.createdAt);
-      loadout.updatedAt = new Date(loadout.updatedAt);
-    }
-
-    this.setLoadouts(read.items);
+    this.setLoadouts(read.items.map((loadout) => this.reviveDates(loadout)));
   }
 
   /**
-   * Save loadouts to localStorage
+   * Save loadouts to localStorage. Returns false if nothing was written: saving is blocked, or
+   * the browser refused the write (storage full, or blocked in some private modes).
    */
-  private saveLoadouts(): void {
+  private saveLoadouts(): boolean {
     if (this.saveBlocked) {
       console.error('[DiscLoadoutService] Loadouts were not saved: the stored loadouts could not be read or backed up');
-      return;
+      return false;
     }
 
     try {
       const loadouts = this.loadoutsSubject.value;
       localStorage.setItem(this.STORAGE_KEY, JSON.stringify(loadouts));
+      return true;
     } catch (error) {
       console.error('[DiscLoadoutService] Error saving loadouts:', error);
+      return false;
     }
   }
 
@@ -82,52 +75,27 @@ export class DiscLoadoutService {
   }
 
   /**
-   * Get loadouts for a specific agent
-   * OPTIMIZED: Uses per-agent caching to avoid repeated filtering
+   * Check if the shared loadout list has room for another loadout.
+   * Loadouts saved before the cap may push the count over it; those are
+   * kept, only new saves are blocked.
    */
-  getLoadoutsByAgentId(agentId: string): DiscLoadout[] {
-    // Check cache first
-    if (this.loadoutsByAgentCache.has(agentId)) {
-      // has() was checked on the line above
-      return this.loadoutsByAgentCache.get(agentId)!;
-    }
-
-    // Filter and cache result
-    const loadouts = this.loadoutsSubject.value.filter((l) => l.agentId === agentId);
-    this.loadoutsByAgentCache.set(agentId, loadouts);
-    return loadouts;
+  canAddLoadout(): boolean {
+    return this.loadoutsSubject.value.length < this.MAX_LOADOUTS;
   }
 
   /**
-   * Get a specific loadout by ID
+   * Get remaining loadout slots
    */
-  getLoadoutById(id: string): DiscLoadout | undefined {
-    return this.loadoutsSubject.value.find((l) => l.id === id);
+  getRemainingSlots(): number {
+    return Math.max(0, this.MAX_LOADOUTS - this.loadoutsSubject.value.length);
   }
 
   /**
-   * Check if agent has reached max loadout limit
+   * Save a new loadout. Loadouts are shared across all agents.
    */
-  canAddLoadout(agentId: string): boolean {
-    const agentLoadouts = this.getLoadoutsByAgentId(agentId);
-    return agentLoadouts.length < this.MAX_LOADOUTS_PER_AGENT;
-  }
-
-  /**
-   * Get remaining loadout slots for agent
-   */
-  getRemainingSlots(agentId: string): number {
-    const agentLoadouts = this.getLoadoutsByAgentId(agentId);
-    return Math.max(0, this.MAX_LOADOUTS_PER_AGENT - agentLoadouts.length);
-  }
-
-  /**
-   * Save a new loadout
-   */
-  saveLoadout(name: string, agentId: string, equippedDiscs: { [slot: string]: Disc }): DiscLoadout | null {
-    // Check if agent has reached max loadouts
-    if (!this.canAddLoadout(agentId)) {
-      console.warn('[DiscLoadoutService] Max loadouts reached for agent:', agentId);
+  saveLoadout(name: string, equippedDiscs: { [slot: string]: Disc }): DiscLoadout | null {
+    if (!this.canAddLoadout()) {
+      console.warn('[DiscLoadoutService] Max loadouts reached');
       return null;
     }
 
@@ -137,53 +105,20 @@ export class DiscLoadoutService {
       return null;
     }
 
-    // Create new loadout
     const newLoadout: DiscLoadout = {
       id: this.generateId(),
       name: name.trim(),
-      agentId: agentId,
-      equippedDiscs: { ...equippedDiscs }, // Deep copy
+      equippedDiscs: { ...equippedDiscs },
       createdAt: new Date(),
       updatedAt: new Date(),
     };
 
-    // Add to loadouts array
     const loadouts = [...this.loadoutsSubject.value, newLoadout];
     this.setLoadouts(loadouts);
     this.saveLoadouts();
 
-    console.log('[DiscLoadoutService] Saved loadout:', newLoadout.name, 'for agent:', agentId);
+    console.log('[DiscLoadoutService] Saved loadout:', newLoadout.name);
     return newLoadout;
-  }
-
-  /**
-   * Update an existing loadout
-   */
-  updateLoadout(id: string, updates: Partial<DiscLoadout>): DiscLoadout | null {
-    const loadouts = this.loadoutsSubject.value;
-    const index = loadouts.findIndex((l) => l.id === id);
-
-    if (index === -1) {
-      console.warn('[DiscLoadoutService] Loadout not found:', id);
-      return null;
-    }
-
-    // Apply updates
-    const updatedLoadout = {
-      ...loadouts[index],
-      ...updates,
-      updatedAt: new Date(),
-    };
-
-    // Update array
-    const newLoadouts = [...loadouts];
-    newLoadouts[index] = updatedLoadout;
-
-    this.setLoadouts(newLoadouts);
-    this.saveLoadouts();
-
-    console.log('[DiscLoadoutService] Updated loadout:', id);
-    return updatedLoadout;
   }
 
   /**
@@ -242,88 +177,46 @@ export class DiscLoadoutService {
   }
 
   /**
-   * Export all loadouts as JSON string
-   */
-  exportLoadouts(): string {
-    return JSON.stringify(this.loadoutsSubject.value, null, 2);
-  }
-
-  /**
-   * Import loadouts from JSON string
-   */
-  importLoadouts(json: string): boolean {
-    try {
-      const loadouts = JSON.parse(json);
-
-      if (!Array.isArray(loadouts)) {
-        console.error('[DiscLoadoutService] Invalid loadouts data - not an array');
-        return false;
-      }
-
-      // Validate loadout structure
-      const validLoadouts = loadouts.filter((loadout) => {
-        return loadout.id && loadout.name && loadout.agentId && loadout.equippedDiscs;
-      });
-
-      if (validLoadouts.length !== loadouts.length) {
-        console.warn('[DiscLoadoutService] Some loadouts were invalid and skipped');
-      }
-
-      // Convert date strings to Date objects
-      validLoadouts.forEach((loadout: DiscLoadout) => {
-        loadout.createdAt = new Date(loadout.createdAt);
-        loadout.updatedAt = new Date(loadout.updatedAt);
-      });
-
-      // Merge with existing loadouts (avoid duplicates)
-      const existingLoadouts = this.loadoutsSubject.value;
-      const existingIds = new Set(existingLoadouts.map((l) => l.id));
-      const newLoadouts = validLoadouts.filter((l: DiscLoadout) => !existingIds.has(l.id));
-
-      if (newLoadouts.length === 0) {
-        console.log('[DiscLoadoutService] No new loadouts to import');
-        return true;
-      }
-
-      const mergedLoadouts = [...existingLoadouts, ...newLoadouts];
-      this.setLoadouts(mergedLoadouts);
-      this.saveLoadouts();
-
-      console.log('[DiscLoadoutService] Imported', newLoadouts.length, 'new loadouts');
-      return true;
-    } catch (error) {
-      console.error('[DiscLoadoutService] Error importing loadouts:', error);
-      return false;
-    }
-  }
-
-  /**
    * Import loadouts from a Data Manager backup with one save. A loadout whose ID already exists
-   * replaces it; with `replaceExisting` the current loadouts are dropped first. Throws if the
-   * save fails, so the caller can roll back.
+   * replaces it and does not count toward the cap; with `replaceExisting` the current loadouts
+   * are dropped first. New loadouts are added only while the list is under MAX_LOADOUTS; the rest
+   * are skipped. Throws if the save fails, leaving the list unchanged, so the caller can roll back.
    */
-  importLoadoutList(imported: DiscLoadout[], replaceExisting: boolean): void {
-    if (this.saveBlocked) {
-      throw new Error('Loadouts cannot be saved: the stored loadouts could not be read or backed up');
-    }
-
+  importLoadoutList(incoming: readonly DiscLoadout[], replaceExisting: boolean): { imported: number; skipped: number } {
     const loadouts = replaceExisting ? [] : [...this.loadoutsSubject.value];
-    for (const loadout of imported) {
-      const restored: DiscLoadout = {
-        ...loadout,
-        createdAt: new Date(loadout.createdAt),
-        updatedAt: new Date(loadout.updatedAt),
-      };
-      const existingIndex = loadouts.findIndex((l) => l.id === loadout.id);
-      if (existingIndex >= 0) {
-        loadouts[existingIndex] = restored;
-      } else {
-        loadouts.push(restored);
+    const indexById = new Map(loadouts.map((l, i) => [l.id, i]));
+    let imported = 0;
+    let skipped = 0;
+
+    for (const loadout of incoming) {
+      const existingIndex = indexById.get(loadout.id);
+      if (existingIndex === undefined && loadouts.length >= this.MAX_LOADOUTS) {
+        skipped++;
+        continue;
       }
+
+      const restored = this.reviveDates(loadout);
+      if (existingIndex === undefined) {
+        indexById.set(loadout.id, loadouts.length);
+        loadouts.push(restored);
+      } else {
+        loadouts[existingIndex] = restored;
+      }
+      imported++;
     }
 
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(loadouts));
-    this.setLoadouts(loadouts);
+    if (imported > 0 || replaceExisting) {
+      this.writeLoadouts(loadouts);
+    }
+    return { imported, skipped };
+  }
+
+  /**
+   * Put back an exact earlier list, ignoring the cap: used to undo a failed import, and a list
+   * from before the cap may hold more than MAX_LOADOUTS. Throws if the save fails.
+   */
+  restoreLoadouts(loadouts: readonly DiscLoadout[]): void {
+    this.writeLoadouts([...loadouts]);
   }
 
   /**
@@ -335,22 +228,26 @@ export class DiscLoadoutService {
     console.log('[DiscLoadoutService] All loadouts cleared');
   }
 
-  /**
-   * Delete all loadouts for a specific agent
-   */
-  deleteAllLoadoutsByAgentId(agentId: string): number {
-    const loadouts = this.loadoutsSubject.value;
-    const filtered = loadouts.filter((l) => l.agentId !== agentId);
-    const deletedCount = loadouts.length - filtered.length;
-
-    if (deletedCount > 0) {
-      this.setLoadouts(filtered);
-      this.saveLoadouts();
-
-      console.log('[DiscLoadoutService] Deleted', deletedCount, 'loadouts for agent:', agentId);
+  /** Save `loadouts` and then emit them. Throws, emitting nothing, if they cannot be saved. */
+  private writeLoadouts(loadouts: DiscLoadout[]): void {
+    if (this.saveBlocked) {
+      throw new Error('Loadouts cannot be saved: the stored loadouts could not be read or backed up');
     }
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(loadouts));
+    this.setLoadouts(loadouts);
+  }
 
-    return deletedCount;
+  /**
+   * The loadout with its stored date strings turned back into Dates (a new object). A missing
+   * or unreadable date falls back to now, because the date pipe in the modal throws on an
+   * invalid Date.
+   */
+  private reviveDates(loadout: DiscLoadout): DiscLoadout {
+    const toDate = (value: unknown): Date => {
+      const date = new Date(value as string);
+      return Number.isNaN(date.getTime()) ? new Date() : date;
+    };
+    return { ...loadout, createdAt: toDate(loadout.createdAt), updatedAt: toDate(loadout.updatedAt) };
   }
 
   /**

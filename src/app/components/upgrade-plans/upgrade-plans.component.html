@@ -4,8 +4,8 @@
     <div class="sidebar-header">
       <h2>Upgrade Plans</h2>
       <div class="sidebar-actions">
-        <button class="btn-export" (click)="exportPlans()" title="Export All Plans">📤 Export</button>
-        <label class="btn-import" title="Import Plans">📥 Import<input type="file" accept=".json" (change)="importPlans($event)" style="display: none;">
+        <button class="btn-export" (click)="exportPlans()" title="Export All Plans">Export</button>
+        <label class="btn-import" title="Import Plans">Import<input type="file" accept=".json" (change)="importPlans($event)" style="display: none;">
         </label>
       </div>
     </div>
@@ -41,7 +41,7 @@
         rows="2"
       ></textarea>
       <button class="btn-create" (click)="createNewPlan()">
-        ✨ Create Plan
+        Create Plan
       </button>
     </div>
 
@@ -49,7 +49,7 @@
     <div class="plans-list">
       @if (plans.length === 0) {
         <div class="empty-message">
-          No upgrade plans yet. Create one above!
+          No plans yet.
         </div>
       }
 
@@ -74,11 +74,11 @@
                 }
               </div>
               <div class="plan-card-actions">
-                <button class="btn-icon" (click)="confirmDuplicatePlan(plan); $event.stopPropagation()" title="Duplicate this plan">
-                  📋
+                <button class="btn-icon" (click)="confirmDuplicatePlan(plan); $event.stopPropagation()" title="Duplicate" aria-label="Duplicate plan">
+                  <ng-icon name="phosphorCopyBold" size="16px" aria-hidden="true"></ng-icon>
                 </button>
-                <button class="btn-icon" (click)="confirmDeletePlan(plan); $event.stopPropagation()" title="Delete">
-                  🗑️
+                <button class="btn-icon" (click)="confirmDeletePlan(plan); $event.stopPropagation()" title="Delete" aria-label="Delete plan">
+                  <ng-icon name="phosphorTrashBold" size="16px" aria-hidden="true"></ng-icon>
                 </button>
               </div>
             </div>
@@ -92,7 +92,6 @@
   <div class="editor-panel">
     @if (!selectedPlan) {
       <div class="empty-state">
-        <div class="empty-icon">📋</div>
         <h3>No Plan Selected</h3>
         <p>Select a plan from the left sidebar or create a new one to get started.</p>
       </div>
@@ -104,7 +103,7 @@
         <div class="editor-header">
           <h2>{{ selectedPlan.name }}</h2>
           <button class="btn-save" [class.has-unsaved]="hasUnsavedEdits(selectedPlan.id)" (click)="savePlan()">
-            💾 Save Plan
+            Save Plan
           </button>
         </div>
         <!-- Section 1: Basic Info -->
@@ -164,9 +163,15 @@
                     (click)="toggleMainStatPreference(slot, stat)"
                     >
                     <span class="stat-name">{{ formatStatName(stat) }}</span>
-                    <span class="stat-status">
-                      {{ getMainStatPreference(slot, stat) === 'Acceptable' ? '✓ OK' : '✗ Bad' }}
-                    </span>
+                    @if (getMainStatPreference(slot, stat) === 'Acceptable') {
+                      <span class="stat-status">
+                        <ng-icon name="phosphorCheckBold" aria-hidden="true"></ng-icon> OK
+                      </span>
+                    } @else {
+                      <span class="stat-status">
+                        <ng-icon name="phosphorXBold" aria-hidden="true"></ng-icon> Bad
+                      </span>
+                    }
                   </button>
                 }
               </div>
@@ -267,7 +272,7 @@
         <!-- Save Button at Bottom -->
         <div class="editor-footer">
           <button class="btn-save-large" [class.has-unsaved]="hasUnsavedEdits(selectedPlan.id)" (click)="savePlan()">
-            💾 Save All Changes
+            Save All Changes
           </button>
         </div>
       </div>
@@ -287,7 +292,7 @@
     <div class="modal-content confirm-dialog" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h2 id="duplicate-plan-title">Duplicate Plan</h2>
-        <button class="close-btn" (click)="cancelDuplicate()">×</button>
+        <button class="close-btn" (click)="cancelDuplicate()" aria-label="Close"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
       </div>
       <div class="modal-body">
         <p class="confirm-message">
@@ -314,7 +319,7 @@
     <div class="modal-content confirm-dialog" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h2 id="delete-plan-title">Delete Plan</h2>
-        <button class="close-btn" (click)="cancelDelete()">×</button>
+        <button class="close-btn" (click)="cancelDelete()" aria-label="Close"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
       </div>
       <div class="modal-body">
         <p class="confirm-message">

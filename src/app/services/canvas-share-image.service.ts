@@ -5,6 +5,7 @@ import { WEngine } from '../models/wengine.model';
 import { DiscSet } from './disc-set.service';
 import { Disc } from '../models/disc.model';
 import { BuildRating, DiscRating } from '../constants/disc-scoring';
+import { SPECIAL_ELEMENT_ICON_FILES } from '../constants/special-element-icons';
 
 export interface ShareImageData {
   build: AgentBuild;
@@ -206,7 +207,7 @@ export class CanvasShareImageService {
         resolve(img);
       };
       img.onerror = (error) => {
-        console.error('[Canvas] ❌ Failed to load image:', src, error);
+        console.error('[Canvas] Failed to load image:', src, error);
         reject(new Error(`Failed to load image: ${src}`));
       };
       img.src = src;
@@ -254,7 +255,7 @@ export class CanvasShareImageService {
       ctx.drawImage(bgImage, drawX, drawY, drawWidth, drawHeight);
       ctx.restore();
     } catch (error) {
-      console.warn('[Canvas] ⚠️ Background image failed to load, using solid color:', error);
+      console.warn('[Canvas] Background image failed to load, using solid color:', error);
     }
   }
 
@@ -311,7 +312,7 @@ export class CanvasShareImageService {
         // Draw the custom image to cover the bar area (maintains aspect ratio)
         ctx.drawImage(barImg, drawX, drawY, drawWidth, drawHeight);
       } catch (error) {
-        console.warn('[Canvas] ⚠️ Custom bar image failed to load, using default:', error);
+        console.warn('[Canvas] Custom bar image failed to load, using default:', error);
         // Fallback to default grey bar
         ctx.fillStyle = '#444444';
         ctx.fillRect(-500, -750, 1000, 1500);
@@ -364,10 +365,10 @@ export class CanvasShareImageService {
         ctx.drawImage(agentImg, x, y, agentWidth, agentHeight);
         ctx.restore();
       } catch (error) {
-        console.warn('[Canvas] ⚠️ Agent image failed to load:', data.agent.name, error);
+        console.warn('[Canvas] Agent image failed to load:', data.agent.name, error);
       }
     } else {
-      console.warn('[Canvas] ⚠️ No agent icon available');
+      console.warn('[Canvas] No agent icon available');
     }
 
     // Draw build rating container (top-left) - only if showBuildRating is true
@@ -567,7 +568,7 @@ export class CanvasShareImageService {
       ctx.drawImage(menuImg, menuX, menuY, menuWidth, menuHeight);
       ctx.restore();
     } catch (error) {
-      console.warn('[Canvas] ⚠️ Equipment menu background failed to load, using solid color fallback:', error);
+      console.warn('[Canvas] Equipment menu background failed to load, using solid color fallback:', error);
       // Fallback to solid color
       ctx.save();
       ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
@@ -1012,9 +1013,7 @@ export class CanvasShareImageService {
     }
   }
 
-  // ============================================================================
   // Helper Methods
-  // ============================================================================
 
   /**
    * Draw rounded rectangle
@@ -1327,16 +1326,9 @@ export class CanvasShareImageService {
    * Get element icon path
    */
   private getElementIconPath(elementIcon: string): string {
-    // Special element icons mapping (matches DataMappingService)
-    const specialIconMap: { [key: string]: string } = {
-      Frost: 'IconFrost.webp',
-      AuricInk: 'IconAuricInk.webp',
-      HonedEdge: 'IconHonedEdge.webp',
-    };
-
     // Check if it's a special element
-    if (specialIconMap[elementIcon]) {
-      return `assets/data/images/elements/${specialIconMap[elementIcon]}`;
+    if (SPECIAL_ELEMENT_ICON_FILES[elementIcon]) {
+      return `assets/data/images/elements/${SPECIAL_ELEMENT_ICON_FILES[elementIcon]}`;
     }
 
     // Standard element icons

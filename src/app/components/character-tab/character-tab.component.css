@@ -162,11 +162,6 @@
   gap: 15px;
   position: relative;
 }
-.assumptions-notice > div:first-child {
-  display: flex;
-  gap: 15px;
-  align-items: flex-start;
-}
 .notice-actions {
   display: flex;
   justify-content: center;
@@ -206,10 +201,6 @@
     inset 0 1px 1px rgba(255, 255, 255, 0.4),
     0 0 20px rgba(244, 185, 66, 0.3);
   border-color: var(--gold);
-}
-.notice-icon {
-  font-size: 2em;
-  flex-shrink: 0;
 }
 .notice-content h3 {
   color: var(--gold);
@@ -615,7 +606,7 @@
     inset 0 0 20px rgba(139, 92, 246, 0.2),
     0 0 15px rgba(167, 139, 250, 0.3);
 }
-/* Selected card: pulses on selection, then holds the pulse's peak glow (S-Rank #ffb500, A-Rank #e900ff) */
+/* Selected card: a static glow (S-Rank #ffb500, A-Rank #e900ff) */
 .build-card.selected,
 .agent-card.selected {
   border-color: #ffb500;
@@ -623,7 +614,6 @@
     0 0 10px rgba(255, 181, 0, 0.8),
     0 0 20px rgba(255, 181, 0, 0.5),
     0 0 30px rgba(255, 181, 0, 0.3);
-  animation: selected-pulse-s 2s ease-in-out 3.5;
 }
 .build-card.selected::before,
 .agent-card.selected::before {
@@ -639,43 +629,12 @@
     0 0 10px rgba(233, 0, 255, 0.8),
     0 0 20px rgba(233, 0, 255, 0.5),
     0 0 30px rgba(233, 0, 255, 0.3);
-  animation-name: selected-pulse-a;
 }
 .build-card.selected.a-rank::before,
 .agent-card.selected.a-rank::before {
   box-shadow:
     inset 0 0 20px rgba(233, 0, 255, 0.2),
     0 0 15px rgba(233, 0, 255, 0.3);
-}
-@keyframes selected-pulse-s {
-  0%,
-  100% {
-    box-shadow:
-      0 0 5px rgba(255, 181, 0, 0.5),
-      0 0 10px rgba(255, 181, 0, 0.3),
-      0 0 15px rgba(255, 181, 0, 0.2);
-  }
-  50% {
-    box-shadow:
-      0 0 10px rgba(255, 181, 0, 0.8),
-      0 0 20px rgba(255, 181, 0, 0.5),
-      0 0 30px rgba(255, 181, 0, 0.3);
-  }
-}
-@keyframes selected-pulse-a {
-  0%,
-  100% {
-    box-shadow:
-      0 0 5px rgba(233, 0, 255, 0.5),
-      0 0 10px rgba(233, 0, 255, 0.3),
-      0 0 15px rgba(233, 0, 255, 0.2);
-  }
-  50% {
-    box-shadow:
-      0 0 10px rgba(233, 0, 255, 0.8),
-      0 0 20px rgba(233, 0, 255, 0.5),
-      0 0 30px rgba(233, 0, 255, 0.3);
-  }
 }
 .build-card .delete-btn,
 .agent-card .delete-btn,
@@ -876,6 +835,23 @@
 }
 .unequip-btn:hover {
   background: #c00;
+}
+.unequip-btn:focus-visible {
+  opacity: 1;
+}
+/* Touch screens and narrow windows: hover can't reveal the corner X there, so it sits visibly at the end of the disc
+   header instead, at the 44px touch size. The negative margin keeps the bigger tap target from making the header row
+   taller. */
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+  .unequip-btn {
+    position: static;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: -11px -11px -11px 0;
+    border-radius: 4px;
+    opacity: 1;
+  }
 }
 .agent-info {
   flex: 1 0 auto;
@@ -1110,7 +1086,6 @@
   border-radius: 12px 0 0 0;
   opacity: 0.8;
   filter: drop-shadow(0 0 6px rgba(244, 185, 66, 0.6));
-  animation: corner-glow 2s ease-in-out 3.5;
 }
 .modal-header::after {
   content: "";
@@ -1125,22 +1100,11 @@
   border-radius: 0 12px 0 0;
   opacity: 0.8;
   filter: drop-shadow(0 0 6px rgba(244, 185, 66, 0.6));
-  animation: corner-glow 2s ease-in-out 0.5s 3.5 backwards;
 }
 .modal-header h2 {
   color: var(--gold);
   margin: 0;
   text-shadow: 0 0 10px rgba(244, 185, 66, 0.5);
-}
-/* Opacity only, so the glow stays on the compositor; the drop-shadow is static at its old peak */
-@keyframes corner-glow {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.8;
-  }
 }
 .modal-body {
   padding: 20px;
@@ -1350,28 +1314,15 @@
     0 2px 4px rgba(0, 0, 0, 0.3),
     0 0 15px rgba(244, 185, 66, 0.25);
 }
-/* Pulses a few times, then holds the pulse's peak (no animation at idle) */
 .disc-slot:not(.equipped) {
   border: 2px dashed #ff8787;
   background: rgba(255, 107, 107, 0.05);
   box-shadow: 0 0 15px rgba(255, 107, 107, 0.4);
-  animation: p 2s ease-in-out 3.5;
 }
 .disc-slot:not(.equipped):hover {
   border-color: #ff6b6b;
   background: rgba(255, 107, 107, 0.1);
   box-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
-}
-@keyframes p {
-  0%,
-  100% {
-    border-color: #ff6b6b;
-    box-shadow: 0 0 0 rgba(255, 107, 107, 0.4);
-  }
-  50% {
-    border-color: #ff8787;
-    box-shadow: 0 0 15px rgba(255, 107, 107, 0.4);
-  }
 }
 .empty-disc-slot {
   display: flex;
@@ -1384,22 +1335,9 @@
   padding: 20px;
   gap: 8px;
 }
-.empty-disc-slot::before {
-  content: "⚠";
-  font-size: 2.5em;
+.empty-disc-slot .slot-warning {
+  --ng-icon__size: 2.5em;
   opacity: 0.8;
-  animation: i 2s ease-in-out 3;
-}
-@keyframes i {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 1;
-  }
 }
 .empty-disc-slot .slot-number {
   font-size: 1.5em;
@@ -1477,16 +1415,6 @@
   cursor: help;
   flex-shrink: 0;
   filter: drop-shadow(0 0 2px rgba(255, 193, 7, 0.6));
-  animation: pulse-warning 2s ease-in-out 3;
-}
-@keyframes pulse-warning {
-  0%,
-  100% {
-    opacity: 0.8;
-  }
-  50% {
-    opacity: 1;
-  }
 }
 .disc-slot-number {
   background: var(--bg);
@@ -2119,9 +2047,6 @@
     padding: 8px 20px;
     font-size: 0.9em;
   }
-  .notice-icon {
-    font-size: 1.6em;
-  }
   /* New: Delete button on small screens - removed, using more specific rules below */
   /* Mobile: Fix build card layout in side nav for small screens */
   .builds-grid .build-card {
@@ -2488,6 +2413,12 @@
   font-size: 0.85em;
   font-weight: 500;
   margin: 0;
+}
+.effect-match ng-icon,
+.effect-note ng-icon,
+.effect-mismatch ng-icon {
+  vertical-align: -0.125em;
+  margin-right: 2px;
 }
 .bonus-stat {
   color: #ffd700;
@@ -3044,7 +2975,7 @@
   min-width: auto;
 }
 .history-icon {
-  font-size: 0.9em;
+  display: flex;
 }
 .uid-history-dropdown-main {
   position: absolute;
@@ -3419,7 +3350,9 @@
   justify-content: center;
   font-size: 16px;
   line-height: 1;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  color: #fff;
+  /* text-shadow doesn't reach the SVG icon, so outline it with a filter */
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
 }
 
 .hex-input {
@@ -5352,5 +5285,26 @@
   /* The delete button sits 2px below the top of a clipped card here */
   .builds-grid .build-card .delete-btn:focus-visible {
     outline-offset: 0;
+  }
+}
+
+/* Mobile: the UID history dropdown opened rightward from the toggle's left edge and ran off screen. Center it under
+   the toggle and cap it to the viewport instead. */
+@media (max-width: 768px) {
+  .uid-history-dropdown-main {
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 0;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+  }
+  .uid-history-header {
+    gap: 16px;
+    white-space: nowrap;
+  }
+  .uid-history-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

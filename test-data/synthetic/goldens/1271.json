@@ -9414,13 +9414,13 @@
         "flatImpact": 0,
         "anomalyMastery": 86,
         "anomalyMasteryPercent": 0,
-        "critRate": 60.2,
+        "critRate": 36.2,
         "critDmg": 59.6,
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
+        "energyRegen": 2.5,
+        "energyRegenPercent": 60,
         "sheerForce": 2042
       },
       "setBonuses": [
@@ -9845,7 +9845,7 @@
         }
       },
       "compositeScore": {
-        "score": 50.5,
+        "score": 50.4,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -9904,16 +9904,16 @@
             ]
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 79.6,
-          "damageScore": 21.7,
+          "statEfficiencyScore": 79.8,
+          "damageScore": 18.9,
           "damageEstimate": {
-            "directDamage": 4335,
-            "totalDamage": 4335,
+            "directDamage": 3779,
+            "totalDamage": 3779,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "critRate": 6
+            "energyRegen": 15
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -12981,14 +12981,14 @@
         }
       ]
     },
-    "wengine-13112-r1": {
+    "wengine-12013-r1": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 1836,
+        "atk": 1658,
         "atkpercent": 10,
-        "def": 4138,
-        "defpercent": 208,
+        "def": 4168,
+        "defpercent": 220,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -13001,7 +13001,7 @@
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2013
+        "sheerForce": 1963
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -13367,7 +13367,7 @@
         }
       },
       "buildScore": {
-        "score": 67.6,
+        "score": 67,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -13376,7 +13376,7 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 3.8623684210526315,
+          "metBreakpoints": 3.827236842105263,
           "statDetails": [
             {
               "stat": "hp",
@@ -13389,7 +13389,7 @@
             },
             {
               "stat": "atk",
-              "current": 1836,
+              "current": 1658,
               "min": 1900,
               "optimal": 2200,
               "metMin": false,
@@ -13398,7 +13398,7 @@
             },
             {
               "stat": "def",
-              "current": 4138,
+              "current": 4168,
               "min": 740,
               "optimal": 740,
               "metMin": true,
@@ -13425,7 +13425,7 @@
         }
       },
       "compositeScore": {
-        "score": 50.2,
+        "score": 53.2,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -13433,10 +13433,10 @@
           "description": "Below Average - Missing key stats"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 67.4,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.48,
+            "metBreakpoints": 3.850674342105263,
             "statDetails": [
               {
                 "stat": "hp",
@@ -13449,16 +13449,16 @@
               },
               {
                 "stat": "atk",
-                "current": 1992,
+                "current": 1776.75,
                 "min": 1900,
                 "optimal": 2200,
-                "metMin": true,
+                "metMin": false,
                 "metOptimal": false,
                 "isPriority": true
               },
               {
                 "stat": "def",
-                "current": 4138,
+                "current": 4168,
                 "min": 740,
                 "optimal": 740,
                 "metMin": true,
@@ -13475,25 +13475,25 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
+            "penaltyMultiplier": 0.7,
             "penalties": [
               {
                 "stat": "atk",
-                "penalty": 100
+                "penalty": 30.000000000000004
               }
             ]
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 78.9,
-          "damageScore": 17.4,
+          "statEfficiencyScore": 77.1,
+          "damageScore": 15,
           "damageEstimate": {
-            "directDamage": 3484,
-            "totalDamage": 3484,
+            "directDamage": 2999,
+            "totalDamage": 2999,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
-            "defpercent": 10
+            "atk": 118.75,
+            "defpercent": 8
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -13523,21 +13523,21 @@
         {
           "priority": "high",
           "category": "stat",
-          "message": "ATK is 1836 (need 1900) - 64 below minimum",
+          "message": "ATK is 1658 (need 1900) - 242 below minimum",
           "stat": "atk",
-          "currentValue": 1836,
+          "currentValue": 1658,
           "targetValue": 1900
         }
       ]
     },
-    "wengine-13112-r2": {
+    "wengine-12013-r2": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 1836,
+        "atk": 1658,
         "atkpercent": 10,
-        "def": 4138,
-        "defpercent": 208,
+        "def": 4191,
+        "defpercent": 223,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -13550,7 +13550,7 @@
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2013
+        "sheerForce": 1963
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -13916,7 +13916,7 @@
         }
       },
       "buildScore": {
-        "score": 67.6,
+        "score": 67,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -13925,7 +13925,7 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 3.8623684210526315,
+          "metBreakpoints": 3.827236842105263,
           "statDetails": [
             {
               "stat": "hp",
@@ -13938,7 +13938,7 @@
             },
             {
               "stat": "atk",
-              "current": 1836,
+              "current": 1658,
               "min": 1900,
               "optimal": 2200,
               "metMin": false,
@@ -13947,7 +13947,7 @@
             },
             {
               "stat": "def",
-              "current": 4138,
+              "current": 4191,
               "min": 740,
               "optimal": 740,
               "metMin": true,
@@ -13974,7 +13974,7 @@
         }
       },
       "compositeScore": {
-        "score": 50.2,
+        "score": 53.2,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -13982,10 +13982,10 @@
           "description": "Below Average - Missing key stats"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 67.4,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.48,
+            "metBreakpoints": 3.850674342105263,
             "statDetails": [
               {
                 "stat": "hp",
@@ -13998,16 +13998,16 @@
               },
               {
                 "stat": "atk",
-                "current": 1992,
+                "current": 1776.75,
                 "min": 1900,
                 "optimal": 2200,
-                "metMin": true,
+                "metMin": false,
                 "metOptimal": false,
                 "isPriority": true
               },
               {
                 "stat": "def",
-                "current": 4138,
+                "current": 4191,
                 "min": 740,
                 "optimal": 740,
                 "metMin": true,
@@ -14024,25 +14024,25 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
+            "penaltyMultiplier": 0.7,
             "penalties": [
               {
                 "stat": "atk",
-                "penalty": 100
+                "penalty": 30.000000000000004
               }
             ]
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 78.9,
-          "damageScore": 17.4,
+          "statEfficiencyScore": 77.1,
+          "damageScore": 15,
           "damageEstimate": {
-            "directDamage": 3484,
-            "totalDamage": 3484,
+            "directDamage": 2999,
+            "totalDamage": 2999,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
-            "defpercent": 10
+            "atk": 118.75,
+            "defpercent": 8
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -14072,21 +14072,21 @@
         {
           "priority": "high",
           "category": "stat",
-          "message": "ATK is 1836 (need 1900) - 64 below minimum",
+          "message": "ATK is 1658 (need 1900) - 242 below minimum",
           "stat": "atk",
-          "currentValue": 1836,
+          "currentValue": 1658,
           "targetValue": 1900
         }
       ]
     },
-    "wengine-13112-r3": {
+    "wengine-12013-r3": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 1836,
+        "atk": 1658,
         "atkpercent": 10,
-        "def": 4138,
-        "defpercent": 208,
+        "def": 4213,
+        "defpercent": 226,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -14099,7 +14099,7 @@
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2013
+        "sheerForce": 1963
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -14465,7 +14465,7 @@
         }
       },
       "buildScore": {
-        "score": 67.6,
+        "score": 67,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -14474,7 +14474,7 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 3.8623684210526315,
+          "metBreakpoints": 3.827236842105263,
           "statDetails": [
             {
               "stat": "hp",
@@ -14487,7 +14487,7 @@
             },
             {
               "stat": "atk",
-              "current": 1836,
+              "current": 1658,
               "min": 1900,
               "optimal": 2200,
               "metMin": false,
@@ -14496,7 +14496,7 @@
             },
             {
               "stat": "def",
-              "current": 4138,
+              "current": 4213,
               "min": 740,
               "optimal": 740,
               "metMin": true,
@@ -14523,7 +14523,7 @@
         }
       },
       "compositeScore": {
-        "score": 50.2,
+        "score": 53.2,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -14531,10 +14531,10 @@
           "description": "Below Average - Missing key stats"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 67.4,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.48,
+            "metBreakpoints": 3.850674342105263,
             "statDetails": [
               {
                 "stat": "hp",
@@ -14547,16 +14547,16 @@
               },
               {
                 "stat": "atk",
-                "current": 1992,
+                "current": 1776.75,
                 "min": 1900,
                 "optimal": 2200,
-                "metMin": true,
+                "metMin": false,
                 "metOptimal": false,
                 "isPriority": true
               },
               {
                 "stat": "def",
-                "current": 4138,
+                "current": 4213,
                 "min": 740,
                 "optimal": 740,
                 "metMin": true,
@@ -14573,25 +14573,25 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
+            "penaltyMultiplier": 0.7,
             "penalties": [
               {
                 "stat": "atk",
-                "penalty": 100
+                "penalty": 30.000000000000004
               }
             ]
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 78.9,
-          "damageScore": 17.4,
+          "statEfficiencyScore": 77.1,
+          "damageScore": 15,
           "damageEstimate": {
-            "directDamage": 3484,
-            "totalDamage": 3484,
+            "directDamage": 2999,
+            "totalDamage": 2999,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
-            "defpercent": 10
+            "atk": 118.75,
+            "defpercent": 8
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -14621,21 +14621,21 @@
         {
           "priority": "high",
           "category": "stat",
-          "message": "ATK is 1836 (need 1900) - 64 below minimum",
+          "message": "ATK is 1658 (need 1900) - 242 below minimum",
           "stat": "atk",
-          "currentValue": 1836,
+          "currentValue": 1658,
           "targetValue": 1900
         }
       ]
     },
-    "wengine-13112-r4": {
+    "wengine-12013-r4": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 1836,
+        "atk": 1658,
         "atkpercent": 10,
-        "def": 4138,
-        "defpercent": 208,
+        "def": 4235,
+        "defpercent": 229,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -14648,7 +14648,7 @@
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2013
+        "sheerForce": 1963
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -15014,7 +15014,7 @@
         }
       },
       "buildScore": {
-        "score": 67.6,
+        "score": 67,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -15023,7 +15023,7 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 3.8623684210526315,
+          "metBreakpoints": 3.827236842105263,
           "statDetails": [
             {
               "stat": "hp",
@@ -15036,7 +15036,7 @@
             },
             {
               "stat": "atk",
-              "current": 1836,
+              "current": 1658,
               "min": 1900,
               "optimal": 2200,
               "metMin": false,
@@ -15045,7 +15045,7 @@
             },
             {
               "stat": "def",
-              "current": 4138,
+              "current": 4235,
               "min": 740,
               "optimal": 740,
               "metMin": true,
@@ -15072,7 +15072,7 @@
         }
       },
       "compositeScore": {
-        "score": 50.2,
+        "score": 53.2,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -15080,10 +15080,10 @@
           "description": "Below Average - Missing key stats"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 67.4,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.48,
+            "metBreakpoints": 3.850674342105263,
             "statDetails": [
               {
                 "stat": "hp",
@@ -15096,16 +15096,16 @@
               },
               {
                 "stat": "atk",
-                "current": 1992,
+                "current": 1776.75,
                 "min": 1900,
                 "optimal": 2200,
-                "metMin": true,
+                "metMin": false,
                 "metOptimal": false,
                 "isPriority": true
               },
               {
                 "stat": "def",
-                "current": 4138,
+                "current": 4235,
                 "min": 740,
                 "optimal": 740,
                 "metMin": true,
@@ -15122,25 +15122,25 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
+            "penaltyMultiplier": 0.7,
             "penalties": [
               {
                 "stat": "atk",
-                "penalty": 100
+                "penalty": 30.000000000000004
               }
             ]
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 78.9,
-          "damageScore": 17.4,
+          "statEfficiencyScore": 77.1,
+          "damageScore": 15,
           "damageEstimate": {
-            "directDamage": 3484,
-            "totalDamage": 3484,
+            "directDamage": 2999,
+            "totalDamage": 2999,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
-            "defpercent": 10
+            "atk": 118.75,
+            "defpercent": 8
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -15170,21 +15170,21 @@
         {
           "priority": "high",
           "category": "stat",
-          "message": "ATK is 1836 (need 1900) - 64 below minimum",
+          "message": "ATK is 1658 (need 1900) - 242 below minimum",
           "stat": "atk",
-          "currentValue": 1836,
+          "currentValue": 1658,
           "targetValue": 1900
         }
       ]
     },
-    "wengine-13112-r5": {
+    "wengine-12013-r5": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 1836,
+        "atk": 1658,
         "atkpercent": 10,
-        "def": 4138,
-        "defpercent": 208,
+        "def": 4258,
+        "defpercent": 232,
         "impact": 94,
         "impactpercent": 0,
         "flatImpact": 0,
@@ -15197,7 +15197,7 @@
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2013
+        "sheerForce": 1963
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -15563,7 +15563,7 @@
         }
       },
       "buildScore": {
-        "score": 67.6,
+        "score": 67,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -15572,7 +15572,7 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 3.8623684210526315,
+          "metBreakpoints": 3.827236842105263,
           "statDetails": [
             {
               "stat": "hp",
@@ -15585,7 +15585,7 @@
             },
             {
               "stat": "atk",
-              "current": 1836,
+              "current": 1658,
               "min": 1900,
               "optimal": 2200,
               "metMin": false,
@@ -15594,7 +15594,7 @@
             },
             {
               "stat": "def",
-              "current": 4138,
+              "current": 4258,
               "min": 740,
               "optimal": 740,
               "metMin": true,
@@ -15621,7 +15621,7 @@
         }
       },
       "compositeScore": {
-        "score": 50.2,
+        "score": 53.2,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -15629,10 +15629,10 @@
           "description": "Below Average - Missing key stats"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 67.4,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.48,
+            "metBreakpoints": 3.850674342105263,
             "statDetails": [
               {
                 "stat": "hp",
@@ -15645,16 +15645,16 @@
               },
               {
                 "stat": "atk",
-                "current": 1992,
+                "current": 1776.75,
                 "min": 1900,
                 "optimal": 2200,
-                "metMin": true,
+                "metMin": false,
                 "metOptimal": false,
                 "isPriority": true
               },
               {
                 "stat": "def",
-                "current": 4138,
+                "current": 4258,
                 "min": 740,
                 "optimal": 740,
                 "metMin": true,
@@ -15671,25 +15671,25 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
+            "penaltyMultiplier": 0.7,
             "penalties": [
               {
                 "stat": "atk",
-                "penalty": 100
+                "penalty": 30.000000000000004
               }
             ]
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 78.9,
-          "damageScore": 17.4,
+          "statEfficiencyScore": 77.1,
+          "damageScore": 15,
           "damageEstimate": {
-            "directDamage": 3484,
-            "totalDamage": 3484,
+            "directDamage": 2999,
+            "totalDamage": 2999,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
-            "defpercent": 10
+            "atk": 118.75,
+            "defpercent": 8
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -15719,18 +15719,18 @@
         {
           "priority": "high",
           "category": "stat",
-          "message": "ATK is 1836 (need 1900) - 64 below minimum",
+          "message": "ATK is 1658 (need 1900) - 242 below minimum",
           "stat": "atk",
-          "currentValue": 1836,
+          "currentValue": 1658,
           "targetValue": 1900
         }
       ]
     },
-    "wengine-13142-r1": {
+    "wengine-13011-r1": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 2470,
+        "atk": 2419,
         "atkpercent": 35,
         "def": 3542,
         "defpercent": 168,
@@ -15744,9 +15744,9 @@
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
-        "sheerForce": 2107
+        "energyRegen": 1.7,
+        "energyRegenPercent": 10,
+        "sheerForce": 2095
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -16134,7 +16134,7 @@
             },
             {
               "stat": "atk",
-              "current": 2470,
+              "current": 2419,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -16165,7 +16165,7 @@
         }
       },
       "compositeScore": {
-        "score": 57.8,
+        "score": 57.7,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -16189,7 +16189,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2626,
+                "current": 2567.5,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -16219,15 +16219,15 @@
             "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 85.2,
-          "damageScore": 24.8,
+          "statEfficiencyScore": 84.7,
+          "damageScore": 24.1,
           "damageEstimate": {
-            "directDamage": 4952,
-            "totalDamage": 4952,
+            "directDamage": 4814,
+            "totalDamage": 4814,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
+            "atk": 148.5,
             "atkpercent": 6.25
           },
           "mindscapeContribution": {},
@@ -16257,11 +16257,11 @@
         }
       ]
     },
-    "wengine-13142-r2": {
+    "wengine-13011-r2": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 2470,
+        "atk": 2419,
         "atkpercent": 35,
         "def": 3542,
         "defpercent": 168,
@@ -16275,9 +16275,9 @@
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
-        "sheerForce": 2107
+        "energyRegen": 1.7,
+        "energyRegenPercent": 11.5,
+        "sheerForce": 2095
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -16665,7 +16665,7 @@
             },
             {
               "stat": "atk",
-              "current": 2470,
+              "current": 2419,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -16696,7 +16696,7 @@
         }
       },
       "compositeScore": {
-        "score": 57.8,
+        "score": 57.7,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -16720,7 +16720,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2626,
+                "current": 2567.5,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -16750,15 +16750,15 @@
             "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 85.2,
-          "damageScore": 24.8,
+          "statEfficiencyScore": 84.7,
+          "damageScore": 24.1,
           "damageEstimate": {
-            "directDamage": 4952,
-            "totalDamage": 4952,
+            "directDamage": 4814,
+            "totalDamage": 4814,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
+            "atk": 148.5,
             "atkpercent": 6.25
           },
           "mindscapeContribution": {},
@@ -16788,11 +16788,11 @@
         }
       ]
     },
-    "wengine-13142-r3": {
+    "wengine-13011-r3": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 2470,
+        "atk": 2419,
         "atkpercent": 35,
         "def": 3542,
         "defpercent": 168,
@@ -16806,9 +16806,9 @@
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
-        "sheerForce": 2107
+        "energyRegen": 1.8,
+        "energyRegenPercent": 13,
+        "sheerForce": 2095
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -17196,7 +17196,7 @@
             },
             {
               "stat": "atk",
-              "current": 2470,
+              "current": 2419,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -17227,7 +17227,7 @@
         }
       },
       "compositeScore": {
-        "score": 57.8,
+        "score": 57.7,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -17251,7 +17251,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2626,
+                "current": 2567.5,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -17281,15 +17281,15 @@
             "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 85.2,
-          "damageScore": 24.8,
+          "statEfficiencyScore": 84.7,
+          "damageScore": 24.1,
           "damageEstimate": {
-            "directDamage": 4952,
-            "totalDamage": 4952,
+            "directDamage": 4814,
+            "totalDamage": 4814,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
+            "atk": 148.5,
             "atkpercent": 6.25
           },
           "mindscapeContribution": {},
@@ -17319,11 +17319,11 @@
         }
       ]
     },
-    "wengine-13142-r4": {
+    "wengine-13011-r4": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 2470,
+        "atk": 2419,
         "atkpercent": 35,
         "def": 3542,
         "defpercent": 168,
@@ -17337,9 +17337,9 @@
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
-        "sheerForce": 2107
+        "energyRegen": 1.8,
+        "energyRegenPercent": 14.5,
+        "sheerForce": 2095
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -17727,7 +17727,7 @@
             },
             {
               "stat": "atk",
-              "current": 2470,
+              "current": 2419,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -17758,7 +17758,7 @@
         }
       },
       "compositeScore": {
-        "score": 57.8,
+        "score": 57.7,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -17782,7 +17782,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2626,
+                "current": 2567.5,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -17812,15 +17812,15 @@
             "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 85.2,
-          "damageScore": 24.8,
+          "statEfficiencyScore": 84.7,
+          "damageScore": 24.1,
           "damageEstimate": {
-            "directDamage": 4952,
-            "totalDamage": 4952,
+            "directDamage": 4814,
+            "totalDamage": 4814,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
+            "atk": 148.5,
             "atkpercent": 6.25
           },
           "mindscapeContribution": {},
@@ -17850,11 +17850,11 @@
         }
       ]
     },
-    "wengine-13142-r5": {
+    "wengine-13011-r5": {
       "stats": {
         "hp": 18658,
         "hppercent": 42,
-        "atk": 2470,
+        "atk": 2419,
         "atkpercent": 35,
         "def": 3542,
         "defpercent": 168,
@@ -17868,9 +17868,9 @@
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
-        "energyRegen": 1.6,
-        "energyRegenPercent": 0,
-        "sheerForce": 2107
+        "energyRegen": 1.8,
+        "energyRegenPercent": 16,
+        "sheerForce": 2095
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -18258,7 +18258,7 @@
             },
             {
               "stat": "atk",
-              "current": 2470,
+              "current": 2419,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -18289,7 +18289,7 @@
         }
       },
       "compositeScore": {
-        "score": 57.8,
+        "score": 57.7,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -18313,7 +18313,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2626,
+                "current": 2567.5,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -18343,15 +18343,15 @@
             "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 85.2,
-          "damageScore": 24.8,
+          "statEfficiencyScore": 84.7,
+          "damageScore": 24.1,
           "damageEstimate": {
-            "directDamage": 4952,
-            "totalDamage": 4952,
+            "directDamage": 4814,
+            "totalDamage": 4814,
             "damageType": "direct"
           },
           "wEngineContribution": {
-            "atk": 156,
+            "atk": 148.5,
             "atkpercent": 6.25
           },
           "mindscapeContribution": {},
@@ -18381,27 +18381,27 @@
         }
       ]
     },
-    "wengine-14107-r1": {
+    "wengine-14134-r1": {
       "stats": {
-        "hp": 18658,
-        "hppercent": 42,
-        "atk": 1943,
-        "atkpercent": 10,
+        "hp": 24749,
+        "hppercent": 82,
+        "atk": 2079,
+        "atkpercent": 20,
         "def": 3542,
         "defpercent": 168,
-        "impact": 111,
-        "impactpercent": 18,
+        "impact": 94,
+        "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 86,
         "anomalyMasteryPercent": 0,
         "critRate": 36.2,
-        "critDmg": 59.6,
+        "critDmg": 89.6,
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2042
+        "sheerForce": 2303
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -18776,11 +18776,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 4.3575,
+          "metBreakpoints": 4.6975,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 18658,
+              "current": 24749,
               "min": 9080,
               "optimal": 9080,
               "metMin": true,
@@ -18789,7 +18789,7 @@
             },
             {
               "stat": "atk",
-              "current": 1943,
+              "current": 2079,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -18825,22 +18825,22 @@
         }
       },
       "compositeScore": {
-        "score": 50.4,
+        "score": 57,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 125,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.803125,
+            "metBreakpoints": 5,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 18658,
+                "current": 24749,
                 "min": 9080,
                 "optimal": 9080,
                 "metMin": true,
@@ -18849,11 +18849,11 @@
               },
               {
                 "stat": "atk",
-                "current": 2121.25,
+                "current": 2257.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
-                "metOptimal": false,
+                "metOptimal": true,
                 "isPriority": true
               },
               {
@@ -18875,25 +18875,20 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "atk",
-                "penalty": 100
-              }
-            ]
+            "penaltyMultiplier": 1,
+            "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 79.7,
-          "damageScore": 18.9,
+          "statEfficiencyScore": 80.7,
+          "damageScore": 22.3,
           "damageEstimate": {
-            "directDamage": 3779,
-            "totalDamage": 3779,
+            "directDamage": 4458,
+            "totalDamage": 4458,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "impact": 4.5
+            "hppercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -18923,34 +18918,34 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "ATK is 1943 (optimal: 2200) - 257 to go",
+          "message": "ATK is 2079 (optimal: 2200) - 121 to go",
           "stat": "atk",
-          "currentValue": 1943,
+          "currentValue": 2079,
           "targetValue": 2200
         }
       ]
     },
-    "wengine-14107-r2": {
+    "wengine-14134-r2": {
       "stats": {
-        "hp": 18658,
-        "hppercent": 42,
-        "atk": 1943,
-        "atkpercent": 10,
+        "hp": 24879,
+        "hppercent": 83.5,
+        "atk": 2099,
+        "atkpercent": 21.5,
         "def": 3542,
         "defpercent": 168,
-        "impact": 111,
-        "impactpercent": 18,
+        "impact": 94,
+        "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 86,
         "anomalyMasteryPercent": 0,
         "critRate": 36.2,
-        "critDmg": 59.6,
+        "critDmg": 94.1,
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2042
+        "sheerForce": 2303
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -19325,11 +19320,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 4.3575,
+          "metBreakpoints": 4.7475000000000005,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 18658,
+              "current": 24879,
               "min": 9080,
               "optimal": 9080,
               "metMin": true,
@@ -19338,7 +19333,7 @@
             },
             {
               "stat": "atk",
-              "current": 1943,
+              "current": 2099,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -19374,22 +19369,22 @@
         }
       },
       "compositeScore": {
-        "score": 50.4,
+        "score": 57,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 125,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.803125,
+            "metBreakpoints": 5,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 18658,
+                "current": 24879,
                 "min": 9080,
                 "optimal": 9080,
                 "metMin": true,
@@ -19398,11 +19393,11 @@
               },
               {
                 "stat": "atk",
-                "current": 2121.25,
+                "current": 2277.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
-                "metOptimal": false,
+                "metOptimal": true,
                 "isPriority": true
               },
               {
@@ -19424,25 +19419,20 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "atk",
-                "penalty": 100
-              }
-            ]
+            "penaltyMultiplier": 1,
+            "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 79.7,
-          "damageScore": 18.9,
+          "statEfficiencyScore": 81,
+          "damageScore": 22.8,
           "damageEstimate": {
-            "directDamage": 3779,
-            "totalDamage": 3779,
+            "directDamage": 4564,
+            "totalDamage": 4564,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "impact": 4.5
+            "hppercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -19472,34 +19462,34 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "ATK is 1943 (optimal: 2200) - 257 to go",
+          "message": "ATK is 2099 (optimal: 2200) - 101 to go",
           "stat": "atk",
-          "currentValue": 1943,
+          "currentValue": 2099,
           "targetValue": 2200
         }
       ]
     },
-    "wengine-14107-r3": {
+    "wengine-14134-r3": {
       "stats": {
-        "hp": 18658,
-        "hppercent": 42,
-        "atk": 1943,
-        "atkpercent": 10,
+        "hp": 25010,
+        "hppercent": 85,
+        "atk": 2119,
+        "atkpercent": 23,
         "def": 3542,
         "defpercent": 168,
-        "impact": 111,
-        "impactpercent": 18,
+        "impact": 94,
+        "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 86,
         "anomalyMasteryPercent": 0,
         "critRate": 36.2,
-        "critDmg": 59.6,
+        "critDmg": 98.6,
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2042
+        "sheerForce": 2303
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -19874,11 +19864,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 4.3575,
+          "metBreakpoints": 4.797499999999999,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 18658,
+              "current": 25010,
               "min": 9080,
               "optimal": 9080,
               "metMin": true,
@@ -19887,7 +19877,7 @@
             },
             {
               "stat": "atk",
-              "current": 1943,
+              "current": 2119,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -19923,22 +19913,22 @@
         }
       },
       "compositeScore": {
-        "score": 50.4,
+        "score": 57.1,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 125,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.803125,
+            "metBreakpoints": 5,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 18658,
+                "current": 25010,
                 "min": 9080,
                 "optimal": 9080,
                 "metMin": true,
@@ -19947,11 +19937,11 @@
               },
               {
                 "stat": "atk",
-                "current": 2121.25,
+                "current": 2297.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
-                "metOptimal": false,
+                "metOptimal": true,
                 "isPriority": true
               },
               {
@@ -19973,25 +19963,20 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "atk",
-                "penalty": 100
-              }
-            ]
+            "penaltyMultiplier": 1,
+            "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 79.7,
-          "damageScore": 18.9,
+          "statEfficiencyScore": 81.2,
+          "damageScore": 23.4,
           "damageEstimate": {
-            "directDamage": 3779,
-            "totalDamage": 3779,
+            "directDamage": 4671,
+            "totalDamage": 4671,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "impact": 4.5
+            "hppercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -20021,34 +20006,34 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "ATK is 1943 (optimal: 2200) - 257 to go",
+          "message": "ATK is 2119 (optimal: 2200) - 81 to go",
           "stat": "atk",
-          "currentValue": 1943,
+          "currentValue": 2119,
           "targetValue": 2200
         }
       ]
     },
-    "wengine-14107-r4": {
+    "wengine-14134-r4": {
       "stats": {
-        "hp": 18658,
-        "hppercent": 42,
-        "atk": 1943,
-        "atkpercent": 10,
+        "hp": 25140,
+        "hppercent": 86.5,
+        "atk": 2140,
+        "atkpercent": 24.5,
         "def": 3542,
         "defpercent": 168,
-        "impact": 111,
-        "impactpercent": 18,
+        "impact": 94,
+        "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 86,
         "anomalyMasteryPercent": 0,
         "critRate": 36.2,
-        "critDmg": 59.6,
+        "critDmg": 103.1,
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2042
+        "sheerForce": 2303
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -20423,11 +20408,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 4.3575,
+          "metBreakpoints": 4.85,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 18658,
+              "current": 25140,
               "min": 9080,
               "optimal": 9080,
               "metMin": true,
@@ -20436,7 +20421,7 @@
             },
             {
               "stat": "atk",
-              "current": 1943,
+              "current": 2140,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -20472,22 +20457,22 @@
         }
       },
       "compositeScore": {
-        "score": 50.4,
+        "score": 57.2,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 125,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.803125,
+            "metBreakpoints": 5,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 18658,
+                "current": 25140,
                 "min": 9080,
                 "optimal": 9080,
                 "metMin": true,
@@ -20496,11 +20481,11 @@
               },
               {
                 "stat": "atk",
-                "current": 2121.25,
+                "current": 2318.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
-                "metOptimal": false,
+                "metOptimal": true,
                 "isPriority": true
               },
               {
@@ -20522,25 +20507,20 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "atk",
-                "penalty": 100
-              }
-            ]
+            "penaltyMultiplier": 1,
+            "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 79.7,
-          "damageScore": 18.9,
+          "statEfficiencyScore": 81.4,
+          "damageScore": 23.9,
           "damageEstimate": {
-            "directDamage": 3779,
-            "totalDamage": 3779,
+            "directDamage": 4782,
+            "totalDamage": 4782,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "impact": 4.5
+            "hppercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -20570,34 +20550,34 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "ATK is 1943 (optimal: 2200) - 257 to go",
+          "message": "ATK is 2140 (optimal: 2200) - 60 to go",
           "stat": "atk",
-          "currentValue": 1943,
+          "currentValue": 2140,
           "targetValue": 2200
         }
       ]
     },
-    "wengine-14107-r5": {
+    "wengine-14134-r5": {
       "stats": {
-        "hp": 18658,
-        "hppercent": 42,
-        "atk": 1943,
-        "atkpercent": 10,
+        "hp": 25271,
+        "hppercent": 88,
+        "atk": 2160,
+        "atkpercent": 26,
         "def": 3542,
         "defpercent": 168,
-        "impact": 111,
-        "impactpercent": 18,
+        "impact": 94,
+        "impactpercent": 0,
         "flatImpact": 0,
         "anomalyMastery": 86,
         "anomalyMasteryPercent": 0,
         "critRate": 36.2,
-        "critDmg": 59.6,
+        "critDmg": 107.6,
         "anomalyProficiency": 253,
         "pen": 18,
         "penRatio": 0,
         "energyRegen": 1.6,
         "energyRegenPercent": 0,
-        "sheerForce": 2042
+        "sheerForce": 2303
       },
       "setBonuses": [
         "Fanged Metal (2pc): Physical DMG +10%",
@@ -20972,11 +20952,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 4,
-          "metBreakpoints": 4.3575,
+          "metBreakpoints": 4.9,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 18658,
+              "current": 25271,
               "min": 9080,
               "optimal": 9080,
               "metMin": true,
@@ -20985,7 +20965,7 @@
             },
             {
               "stat": "atk",
-              "current": 1943,
+              "current": 2160,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -21021,22 +21001,22 @@
         }
       },
       "compositeScore": {
-        "score": 50.4,
+        "score": 57.2,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
         },
         "breakdown": {
-          "breakpointScore": 0,
+          "breakpointScore": 125,
           "breakpointDetails": {
             "totalBreakpoints": 4,
-            "metBreakpoints": 4.803125,
+            "metBreakpoints": 5,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 18658,
+                "current": 25271,
                 "min": 9080,
                 "optimal": 9080,
                 "metMin": true,
@@ -21045,11 +21025,11 @@
               },
               {
                 "stat": "atk",
-                "current": 2121.25,
+                "current": 2338.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
-                "metOptimal": false,
+                "metOptimal": true,
                 "isPriority": true
               },
               {
@@ -21071,25 +21051,20 @@
                 "isPriority": true
               }
             ],
-            "penaltyMultiplier": 0,
-            "penalties": [
-              {
-                "stat": "atk",
-                "penalty": 100
-              }
-            ]
+            "penaltyMultiplier": 1,
+            "penalties": []
           },
           "discQualityScore": 50,
-          "statEfficiencyScore": 79.7,
-          "damageScore": 18.9,
+          "statEfficiencyScore": 81.6,
+          "damageScore": 24.5,
           "damageEstimate": {
-            "directDamage": 3779,
-            "totalDamage": 3779,
+            "directDamage": 4892,
+            "totalDamage": 4892,
             "damageType": "direct"
           },
           "wEngineContribution": {
             "atk": 178.25,
-            "impact": 4.5
+            "hppercent": 7.5
           },
           "mindscapeContribution": {},
           "componentWeights": {
@@ -21119,10 +21094,1092 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "ATK is 1943 (optimal: 2200) - 257 to go",
+          "message": "ATK is 2160 (optimal: 2200) - 40 to go",
           "stat": "atk",
-          "currentValue": 1943,
+          "currentValue": 2160,
           "targetValue": 2200
+        }
+      ]
+    },
+    "set-4pc-proto-punk": {
+      "stats": {
+        "hp": 18658,
+        "hppercent": 42,
+        "atk": 1553,
+        "atkpercent": 0,
+        "def": 3542,
+        "defpercent": 168,
+        "impact": 108,
+        "impactpercent": 15,
+        "flatImpact": 0,
+        "anomalyMastery": 86,
+        "anomalyMasteryPercent": 0,
+        "critRate": 36.2,
+        "critDmg": 59.6,
+        "anomalyProficiency": 253,
+        "pen": 18,
+        "penRatio": 0,
+        "energyRegen": 1.6,
+        "energyRegenPercent": 0,
+        "sheerForce": 1965
+      },
+      "setBonuses": [
+        "Proto Punk (2pc): Increases Shield effect by 15%.",
+        "Inferno Metal (2pc): Fire DMG +10%"
+      ],
+      "fourPcBonuses": [],
+      "detectedBuildType": "Anomaly",
+      "resolvedBuildType": "Anomaly",
+      "discScores": {
+        "Drive1": {
+          "score": 54.7,
+          "rating": {
+            "grade": "C",
+            "minPoints": 48,
+            "color": "#1920E6",
+            "description": "Below Average - Needs upgrading (C tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 7.3500000000000005,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 11.4,
+            "detectedBuild": "Anomaly",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "DEF (wasted)",
+                "value": 15,
+                "points": 1.2,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 2.4,
+                "points": 1.2,
+                "rolls": 1
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 6,
+                "points": 1.7,
+                "rolls": 2
+              },
+              {
+                "stat": "DEF% (wasted)",
+                "value": 24,
+                "points": 3.2,
+                "rolls": 5
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 11.4,
+                "points": 54.7,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive2": {
+          "score": 80.2,
+          "rating": {
+            "grade": "A",
+            "minPoints": 77,
+            "color": "#6BCF7F",
+            "description": "Good - Decent disc (A tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 12.66,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 16.7,
+            "detectedBuild": "Anomaly",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 4.8,
+                "points": 1.7,
+                "rolls": 2
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 30,
+                "points": 1.7,
+                "rolls": 2
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 9,
+                "points": 2.2,
+                "rolls": 3
+              },
+              {
+                "stat": "Anomaly_Proficiency (×1.17)",
+                "value": 18,
+                "points": 7,
+                "rolls": 2
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 16.7,
+                "points": 80.2,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive3": {
+          "score": 109,
+          "rating": {
+            "grade": "SS",
+            "minPoints": 98,
+            "color": "#FF8C42",
+            "description": "Excellent - Great disc (SS tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 17.97,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0.7,
+            "normalized_score": 22.7,
+            "detectedBuild": "Anomaly",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 2.4,
+                "points": 1.2,
+                "rolls": 1
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 6,
+                "points": 1.7,
+                "rolls": 2
+              },
+              {
+                "stat": "Anomaly_Proficiency (×1.17)",
+                "value": 36,
+                "points": 14,
+                "rolls": 4
+              },
+              {
+                "stat": "PEN (×0.17)",
+                "value": 18,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "Secondary Stat Investment (Anomaly build)",
+                "value": 0.7,
+                "points": 0.7,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 22.7,
+                "points": 109,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive4": {
+          "score": 26.9,
+          "rating": {
+            "grade": "F",
+            "minPoints": 0,
+            "color": "#6B1F00",
+            "description": "Unusable - Immediate fodder (F tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 0,
+            "subStatPoints": 4.59,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 5.6,
+            "detectedBuild": null,
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 7.2,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 3,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "HP (wasted)",
+                "value": 336,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "CRIT_DMG (wasted)",
+                "value": 9.6,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 5.6,
+                "points": 26.9,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive5": {
+          "score": 26.9,
+          "rating": {
+            "grade": "F",
+            "minPoints": 0,
+            "color": "#6B1F00",
+            "description": "Unusable - Immediate fodder (F tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 0,
+            "subStatPoints": 4.59,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 5.6,
+            "detectedBuild": null,
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 4.8,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 15,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 15,
+                "points": 2.6,
+                "rolls": 5
+              },
+              {
+                "stat": "Anomaly_Proficiency (wasted)",
+                "value": 9,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 5.6,
+                "points": 26.9,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive6": {
+          "score": 26.9,
+          "rating": {
+            "grade": "F",
+            "minPoints": 0,
+            "color": "#6B1F00",
+            "description": "Unusable - Immediate fodder (F tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 0,
+            "subStatPoints": 4.59,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 5.6,
+            "detectedBuild": null,
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 9.6,
+                "points": 2,
+                "rolls": 4
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 45,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 3,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "HP (wasted)",
+                "value": 112,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 5.6,
+                "points": 26.9,
+                "rolls": 9
+              }
+            ]
+          }
+        }
+      },
+      "buildScore": {
+        "score": 66.6,
+        "rating": {
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
+        },
+        "breakdown": {
+          "totalBreakpoints": 4,
+          "metBreakpoints": 3.806513157894737,
+          "statDetails": [
+            {
+              "stat": "hp",
+              "current": 18658,
+              "min": 9080,
+              "optimal": 9080,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "atk",
+              "current": 1553,
+              "min": 1900,
+              "optimal": 2200,
+              "metMin": false,
+              "metOptimal": false,
+              "isPriority": true
+            },
+            {
+              "stat": "def",
+              "current": 3542,
+              "min": 740,
+              "optimal": 740,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "anomalyProficiency",
+              "current": 253,
+              "min": 165,
+              "optimal": 220,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": true
+            }
+          ],
+          "penaltyMultiplier": 0.7,
+          "penalties": [
+            {
+              "stat": "atk",
+              "penalty": 30.000000000000004
+            }
+          ]
+        }
+      },
+      "compositeScore": {
+        "score": 53,
+        "rating": {
+          "grade": "C",
+          "breakpointsMetPercentage": 43,
+          "color": "#1920E6",
+          "description": "Below Average - Missing key stats"
+        },
+        "breakdown": {
+          "breakpointScore": 67.1,
+          "breakpointDetails": {
+            "totalBreakpoints": 4,
+            "metBreakpoints": 3.8358223684210526,
+            "statDetails": [
+              {
+                "stat": "hp",
+                "current": 18658,
+                "min": 9080,
+                "optimal": 9080,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "atk",
+                "current": 1701.5,
+                "min": 1900,
+                "optimal": 2200,
+                "metMin": false,
+                "metOptimal": false,
+                "isPriority": true
+              },
+              {
+                "stat": "def",
+                "current": 3542,
+                "min": 740,
+                "optimal": 740,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "anomalyProficiency",
+                "current": 253,
+                "min": 165,
+                "optimal": 220,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": true
+              }
+            ],
+            "penaltyMultiplier": 0.7,
+            "penalties": [
+              {
+                "stat": "atk",
+                "penalty": 30.000000000000004
+              }
+            ]
+          },
+          "discQualityScore": 50,
+          "statEfficiencyScore": 76.3,
+          "damageScore": 14.2,
+          "damageEstimate": {
+            "directDamage": 2832,
+            "totalDamage": 2832,
+            "damageType": "direct"
+          },
+          "wEngineContribution": {
+            "atk": 148.5,
+            "impact": 3.75
+          },
+          "mindscapeContribution": {},
+          "componentWeights": {
+            "BREAKPOINT": 0.05,
+            "DISC_QUALITY": 0.75,
+            "STAT_EFFICIENCY": 0.15,
+            "DAMAGE_OUTPUT": 0.05
+          }
+        }
+      },
+      "feedback": [
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 4 disc (rated F) - Substat Suggestion: ATK%, Anomaly Proficiency"
+        },
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 5 disc (rated F) - Substat Suggestion: ATK%"
+        },
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 6 disc (rated F) - Substat Suggestion: ATK%, Anomaly Proficiency"
+        },
+        {
+          "priority": "high",
+          "category": "stat",
+          "message": "ATK is 1553 (need 1900) - 347 below minimum",
+          "stat": "atk",
+          "currentValue": 1553,
+          "targetValue": 1900
+        }
+      ]
+    },
+    "set-4pc-woodpecker-electro": {
+      "stats": {
+        "hp": 18658,
+        "hppercent": 42,
+        "atk": 2221,
+        "atkpercent": 27,
+        "def": 3542,
+        "defpercent": 168,
+        "impact": 108,
+        "impactpercent": 15,
+        "flatImpact": 0,
+        "anomalyMastery": 86,
+        "anomalyMasteryPercent": 0,
+        "critRate": 44.2,
+        "critDmg": 59.6,
+        "anomalyProficiency": 253,
+        "pen": 18,
+        "penRatio": 0,
+        "energyRegen": 1.6,
+        "energyRegenPercent": 0,
+        "sheerForce": 2066
+      },
+      "setBonuses": [
+        "Woodpecker Electro (2pc): CRIT Rate +8%",
+        "Chaotic Metal (2pc): Ether DMG +10%"
+      ],
+      "fourPcBonuses": [
+        "Woodpecker Electro (4pc): ATK: +27%"
+      ],
+      "detectedBuildType": "Anomaly",
+      "resolvedBuildType": "Anomaly",
+      "discScores": {
+        "Drive1": {
+          "score": 54.7,
+          "rating": {
+            "grade": "C",
+            "minPoints": 48,
+            "color": "#1920E6",
+            "description": "Below Average - Needs upgrading (C tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 7.3500000000000005,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 11.4,
+            "detectedBuild": "Anomaly",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "DEF (wasted)",
+                "value": 15,
+                "points": 1.2,
+                "rolls": 1
+              },
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 2.4,
+                "points": 1.2,
+                "rolls": 1
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 6,
+                "points": 1.7,
+                "rolls": 2
+              },
+              {
+                "stat": "DEF% (wasted)",
+                "value": 24,
+                "points": 3.2,
+                "rolls": 5
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 11.4,
+                "points": 54.7,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive2": {
+          "score": 80.2,
+          "rating": {
+            "grade": "A",
+            "minPoints": 77,
+            "color": "#6BCF7F",
+            "description": "Good - Decent disc (A tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 12.66,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 16.7,
+            "detectedBuild": "Anomaly",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 4.8,
+                "points": 1.7,
+                "rolls": 2
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 30,
+                "points": 1.7,
+                "rolls": 2
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 9,
+                "points": 2.2,
+                "rolls": 3
+              },
+              {
+                "stat": "Anomaly_Proficiency (×1.17)",
+                "value": 18,
+                "points": 7,
+                "rolls": 2
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 16.7,
+                "points": 80.2,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive3": {
+          "score": 109,
+          "rating": {
+            "grade": "SS",
+            "minPoints": 98,
+            "color": "#FF8C42",
+            "description": "Excellent - Great disc (SS tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 3,
+            "subStatPoints": 17.97,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0.7,
+            "normalized_score": 22.7,
+            "detectedBuild": "Anomaly",
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 2.4,
+                "points": 1.2,
+                "rolls": 1
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 6,
+                "points": 1.7,
+                "rolls": 2
+              },
+              {
+                "stat": "Anomaly_Proficiency (×1.17)",
+                "value": 36,
+                "points": 14,
+                "rolls": 4
+              },
+              {
+                "stat": "PEN (×0.17)",
+                "value": 18,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "Secondary Stat Investment (Anomaly build)",
+                "value": 0.7,
+                "points": 0.7,
+                "rolls": 0
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 22.7,
+                "points": 109,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive4": {
+          "score": 26.9,
+          "rating": {
+            "grade": "F",
+            "minPoints": 0,
+            "color": "#6B1F00",
+            "description": "Unusable - Immediate fodder (F tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 0,
+            "subStatPoints": 4.59,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 5.6,
+            "detectedBuild": null,
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 7.2,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 3,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "HP (wasted)",
+                "value": 336,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "CRIT_DMG (wasted)",
+                "value": 9.6,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 5.6,
+                "points": 26.9,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive5": {
+          "score": 26.9,
+          "rating": {
+            "grade": "F",
+            "minPoints": 0,
+            "color": "#6B1F00",
+            "description": "Unusable - Immediate fodder (F tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 0,
+            "subStatPoints": 4.59,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 5.6,
+            "detectedBuild": null,
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 4.8,
+                "points": 1,
+                "rolls": 2
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 15,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 15,
+                "points": 2.6,
+                "rolls": 5
+              },
+              {
+                "stat": "Anomaly_Proficiency (wasted)",
+                "value": 9,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 5.6,
+                "points": 26.9,
+                "rolls": 9
+              }
+            ]
+          }
+        },
+        "Drive6": {
+          "score": 26.9,
+          "rating": {
+            "grade": "F",
+            "minPoints": 0,
+            "color": "#6B1F00",
+            "description": "Unusable - Immediate fodder (F tier)"
+          },
+          "breakdown": {
+            "mainStatPoints": 0,
+            "subStatPoints": 4.59,
+            "rollBonusPoints": 1,
+            "godRollBonus": 0,
+            "allGoodBonus": 0,
+            "secondaryBonus": 0,
+            "normalized_score": 5.6,
+            "detectedBuild": null,
+            "totalRolls": 9,
+            "details": [
+              {
+                "stat": "CRIT_Rate (wasted)",
+                "value": 9.6,
+                "points": 2,
+                "rolls": 4
+              },
+              {
+                "stat": "DEF (wasted)",
+                "value": 45,
+                "points": 1.5,
+                "rolls": 3
+              },
+              {
+                "stat": "HP% (wasted)",
+                "value": 3,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "HP (wasted)",
+                "value": 112,
+                "points": 0.5,
+                "rolls": 1
+              },
+              {
+                "stat": "Upgrade Rolls Bonus (5/5+)",
+                "value": 5,
+                "points": 1,
+                "rolls": 9
+              },
+              {
+                "stat": "Normalized Score (0-30 scale)",
+                "value": 5.6,
+                "points": 26.9,
+                "rolls": 9
+              }
+            ]
+          }
+        }
+      },
+      "buildScore": {
+        "score": 125,
+        "rating": {
+          "grade": "VOID HUNTER",
+          "breakpointsMetPercentage": 91,
+          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
+          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+        },
+        "breakdown": {
+          "totalBreakpoints": 4,
+          "metBreakpoints": 5,
+          "statDetails": [
+            {
+              "stat": "hp",
+              "current": 18658,
+              "min": 9080,
+              "optimal": 9080,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "atk",
+              "current": 2221,
+              "min": 1900,
+              "optimal": 2200,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": true
+            },
+            {
+              "stat": "def",
+              "current": 3542,
+              "min": 740,
+              "optimal": 740,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": false
+            },
+            {
+              "stat": "anomalyProficiency",
+              "current": 253,
+              "min": 165,
+              "optimal": 220,
+              "metMin": true,
+              "metOptimal": true,
+              "isPriority": true
+            }
+          ],
+          "penaltyMultiplier": 1,
+          "penalties": []
+        }
+      },
+      "compositeScore": {
+        "score": 57.2,
+        "rating": {
+          "grade": "B",
+          "breakpointsMetPercentage": 55,
+          "color": "#4D96FF",
+          "description": "Decent - Room for improvement"
+        },
+        "breakdown": {
+          "breakpointScore": 125,
+          "breakpointDetails": {
+            "totalBreakpoints": 4,
+            "metBreakpoints": 5,
+            "statDetails": [
+              {
+                "stat": "hp",
+                "current": 18658,
+                "min": 9080,
+                "optimal": 9080,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "atk",
+                "current": 2369.5,
+                "min": 1900,
+                "optimal": 2200,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": true
+              },
+              {
+                "stat": "def",
+                "current": 3542,
+                "min": 740,
+                "optimal": 740,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": false
+              },
+              {
+                "stat": "anomalyProficiency",
+                "current": 253,
+                "min": 165,
+                "optimal": 220,
+                "metMin": true,
+                "metOptimal": true,
+                "isPriority": true
+              }
+            ],
+            "penaltyMultiplier": 1,
+            "penalties": []
+          },
+          "discQualityScore": 50,
+          "statEfficiencyScore": 82.3,
+          "damageScore": 22.6,
+          "damageEstimate": {
+            "directDamage": 4523,
+            "totalDamage": 4523,
+            "damageType": "direct"
+          },
+          "wEngineContribution": {
+            "atk": 148.5,
+            "impact": 3.75
+          },
+          "mindscapeContribution": {},
+          "componentWeights": {
+            "BREAKPOINT": 0.05,
+            "DISC_QUALITY": 0.75,
+            "STAT_EFFICIENCY": 0.15,
+            "DAMAGE_OUTPUT": 0.05
+          }
+        }
+      },
+      "feedback": [
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 4 disc (rated F) - Substat Suggestion: ATK%, Anomaly Proficiency"
+        },
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 5 disc (rated F) - Substat Suggestion: ATK%"
+        },
+        {
+          "priority": "high",
+          "category": "disc",
+          "message": "Replace Drive 6 disc (rated F) - Substat Suggestion: ATK%, Anomaly Proficiency"
         }
       ]
     }

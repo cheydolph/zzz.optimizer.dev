@@ -61,7 +61,7 @@
                 type="button"
                 title="Recent UIDs"
                 >
-                <span class="history-icon">▼</span>
+                <ng-icon class="history-icon" name="phosphorCaretDownBold" size="16px" aria-hidden="true"></ng-icon>
               </button>
               @if (showUidHistoryDropdown) {
                 <div class="uid-history-dropdown-main" animate.enter="fx-fade-enter" animate.leave="fx-fade-leave">
@@ -81,6 +81,7 @@
                       <button
                         type="button"
                         class="uid-history-item"
+                        title="[{{ historyItem.uid }}] - {{ historyItem.username }}"
                         (click)="selectUidFromHistory(historyItem)"
                         >
                         [{{ historyItem.uid }}] - {{ historyItem.username }}
@@ -95,7 +96,7 @@
         <!-- Upgrade Plan Selector (right side) -->
         @if (selectedBuild) {
           <div class="upgrade-plan-selector">
-            <label>Active Upgrade Plan:</label>
+            <label>Active Upgrade Plan</label>
             <select
               [ngModel]="activePlanId()"
               (ngModelChange)="onUpgradePlanChange($event)"
@@ -114,7 +115,6 @@
       <!-- Important Assumptions Notice -->
       @if (showAssumptionsNotice) {
         <div class="assumptions-notice">
-          <div class="notice-icon">ℹ️</div>
           <div class="notice-content">
             <h3>Important Assumptions</h3>
             <ul>
@@ -136,7 +136,7 @@
               This tool provides estimates and is not indicative of your skill or
               build quality. I don't enforce "optimal" W-Engines or disc sets
               because I believe in player creativity and experimentation. Skill
-              expression is what makes ZZZ awesome - play your way! Check the
+              expression is what makes ZZZ awesome! Play your way! Check the
               credits page for more information.
             </p>
           </div>
@@ -200,7 +200,7 @@
                   <!-- Info Section with Drag Handle -->
                   <div class="build-info">
                     <div class="drag-handle-icon" cdkDragHandle title="Drag to reorder">
-                      <span>☰</span>
+                      <ng-icon name="phosphorDotsSixVerticalBold" size="18px" aria-hidden="true"></ng-icon>
                     </div>
                     <div class="info-content">
                       <button type="button" class="agent-name-label card-hit" [style.font-size]="getAgentNameFontSize(build.name)">{{ build.name }}</button>
@@ -258,7 +258,7 @@
                     (click)="deleteBuild(build.id, $event)"
                     title="Delete build"
                     >
-                    ×
+                    <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                   </button>
                 </div>
               }
@@ -271,7 +271,7 @@
             <div class="build-header-with-actions" #buildHeader>
               <h2>{{ selectedBuild.name }}</h2>
               <button class="btn-share" (click)="shareAsImage()" title="Share build as image">
-                📤 Share
+                Share
               </button>
             </div>
             <!-- Build Type - shown first because it determines how every disc below is rated -->
@@ -283,7 +283,7 @@
                     class="build-type-label"
                     [title]="buildTypeHint()"
                     [attr.aria-expanded]="showBuildTypeHint"
-                    (click)="showBuildTypeHint = !showBuildTypeHint">Build Type:<span class="build-type-info" aria-hidden="true">?</span></button>
+                    (click)="showBuildTypeHint = !showBuildTypeHint">Build Type<span class="build-type-info" aria-hidden="true">?</span></button>
                     <div class="build-type-options">
                       @for (buildType of availableBuildTypes(); track buildType) {
                         <button
@@ -378,11 +378,21 @@
                               @if (hasDiscValidationErrors(selectedBuild.equippedDiscs[slot]!)) {
                                 <span
                                   class="validation-warning-icon"
+                                  role="img"
+                                  aria-label="Disc has validation warnings"
                                   [title]="getDiscValidationTooltip(selectedBuild.equippedDiscs[slot]!)"
                                   >
-                                  ⚠️
+                                  <ng-icon name="phosphorWarningBold" aria-hidden="true"></ng-icon>
                                 </span>
                               }
+                              <button
+                                class="unequip-btn"
+                                (click)="unequipDisc(slot, $event)"
+                                title="Unequip disc"
+                                aria-label="Unequip disc"
+                                >
+                                <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
+                              </button>
                             </div>
                           </div>
                           <div class="disc-set">
@@ -427,16 +437,10 @@
                               </div>
                             }
                           </div>
-                          <button
-                            class="unequip-btn"
-                            (click)="unequipDisc(slot, $event)"
-                            title="Unequip disc"
-                            >
-                            ×
-                          </button>
                         </div>
                       } @else {
                         <button type="button" class="empty-disc-slot" (click)="openDiscPicker(slot)">
+                          <ng-icon class="slot-warning" name="phosphorWarningBold" aria-hidden="true"></ng-icon>
                           <span class="slot-number">{{ formatDiscSlot(slot) }}</span>
                           <span class="slot-label">Empty</span>
                         </button>
@@ -468,7 +472,7 @@
                         class="search-input"
                         />
                       <div class="filter-group">
-                        <label>Specialty:</label>
+                        <label>Specialty</label>
                         <select
                           [(ngModel)]="wengineSpecialtyFilter"
                           class="filter-select"
@@ -484,20 +488,12 @@
                         </select>
                       </div>
                       <div class="filter-group">
-                        <label>Rank:</label>
+                        <label>Rank</label>
                         <select [(ngModel)]="wengineRarityFilter" class="filter-select">
                           <option value="">All Ranks</option>
                           <option value="S">S-Rank</option>
                           <option value="A">A-Rank</option>
                           <option value="B">B-Rank</option>
-                        </select>
-                      </div>
-                      <div class="filter-group">
-                        <label>Sort By:</label>
-                        <select [(ngModel)]="wengineSortBy" class="filter-select">
-                          <option value="name">Name</option>
-                          <option value="rarity">Rarity</option>
-                          <option value="atk">ATK</option>
                         </select>
                       </div>
                     </div>
@@ -590,7 +586,7 @@
                     </div>
                     <!-- Refinement Selector -->
                     <div class="refinement-selector">
-                      <label><strong>Refinement (Copies):</strong></label>
+                      <label><strong>Refinement (Copies)</strong></label>
                       <div class="refinement-buttons">
                         @for (
                           level of [1, 2, 3, 4, 5]; track trackByMindscapeLevel($index,
@@ -612,7 +608,7 @@
                         selectedBuild.equippedWEngine.baseStatType === 'DEF'
                         ? 'DEF'
                         : 'ATK'
-                        }}:</strong
+                        }}</strong
                         >
                         {{ selectedBuild.equippedWEngine.baseAtk }}
                       </p>
@@ -620,7 +616,7 @@
                         <strong
                           >{{
                           formatWEngineStatType(selectedBuild.equippedWEngine.subStat.type)
-                          }}:</strong
+                          }}</strong
                           >
                           {{ formatWEngineSubstatValue(selectedBuild.equippedWEngine.subStat) }}
                         </p>
@@ -650,7 +646,7 @@
                     </div>
                     <div class="stats-grid">
                       <div class="stat-row">
-                        <span class="stat-label">HP:</span>
+                        <span class="stat-label">HP</span>
                         <span class="stat-value">{{
                           selectedBuild.calculatedStats.hp
                         }}</span>
@@ -658,7 +654,7 @@
                       <!-- Armorers show Laceration DMG in place of ATK -->
                       @if (!isArmorerAgent()) {
                         <div class="stat-row">
-                          <span class="stat-label">ATK:</span>
+                          <span class="stat-label">ATK</span>
                           <span class="stat-value">{{
                             selectedBuild.calculatedStats.atk
                           }}</span>
@@ -666,56 +662,56 @@
                       }
                       @if (isArmorerAgent()) {
                         <div class="stat-row">
-                          <span class="stat-label">Laceration DMG:</span>
+                          <span class="stat-label">Laceration DMG</span>
                           <span class="stat-value"
                             >{{ selectedBuild.calculatedStats.lacerationDamage ?? 0 }}%</span
                             >
                           </div>
                         }
                         <div class="stat-row">
-                          <span class="stat-label">DEF:</span>
+                          <span class="stat-label">DEF</span>
                           <span class="stat-value">{{
                             selectedBuild.calculatedStats.def
                           }}</span>
                         </div>
                         <div class="stat-row">
-                          <span class="stat-label">Impact:</span>
+                          <span class="stat-label">Impact</span>
                           <span class="stat-value">{{
                             selectedBuild.calculatedStats.impact
                           }}</span>
                         </div>
                         <div class="stat-row">
-                          <span class="stat-label">Anomaly Mastery:</span>
+                          <span class="stat-label">Anomaly Mastery</span>
                           <span class="stat-value">{{
                             selectedBuild.calculatedStats.anomalyMastery
                           }}</span>
                         </div>
                         <div class="stat-row">
-                          <span class="stat-label">Anomaly Proficiency:</span>
+                          <span class="stat-label">Anomaly Proficiency</span>
                           <span class="stat-value">{{
                             selectedBuild.calculatedStats.anomalyProficiency
                           }}</span>
                         </div>
                         <div class="stat-row">
-                          <span class="stat-label">PEN Ratio:</span>
+                          <span class="stat-label">PEN Ratio</span>
                           <span class="stat-value"
                             >{{ selectedBuild.calculatedStats.penRatio }}%</span
                             >
                           </div>
                           <div class="stat-row">
-                            <span class="stat-label">PEN:</span>
+                            <span class="stat-label">PEN</span>
                             <span class="stat-value">{{
                               selectedBuild.calculatedStats.pen
                             }}</span>
                           </div>
                           <div class="stat-row">
-                            <span class="stat-label">CRIT Rate:</span>
+                            <span class="stat-label">CRIT Rate</span>
                             <span class="stat-value"
                               >{{ selectedBuild.calculatedStats.critRate }}%</span
                               >
                             </div>
                             <div class="stat-row">
-                              <span class="stat-label">CRIT DMG:</span>
+                              <span class="stat-label">CRIT DMG</span>
                               <span class="stat-value"
                                 >{{ selectedBuild.calculatedStats.critDmg }}%</span
                                 >
@@ -723,7 +719,7 @@
                               <!-- Energy Regen for non-Rupture, non-Armorer agents -->
                               @if (!isRuptureAgent() && !isArmorerAgent()) {
                                 <div class="stat-row">
-                                  <span class="stat-label">Energy Regen:</span>
+                                  <span class="stat-label">Energy Regen</span>
                                   <span class="stat-value"
                                     >{{ selectedBuild.calculatedStats.energyRegen }}</span
                                     >
@@ -732,7 +728,7 @@
                                 <!-- Sharpness for Armorer agents (auto-accumulates) -->
                                 @if (isArmorerAgent()) {
                                   <div class="stat-row">
-                                    <span class="stat-label">Automatic Sharpness Accumulation:</span>
+                                    <span class="stat-label">Automatic Sharpness Accumulation</span>
                                     <span class="stat-value"
                                       >{{ selectedBuild.calculatedStats.sharpnessAutoAccumulation ?? 0 }}</span
                                       >
@@ -741,7 +737,7 @@
                                   <!-- Sheer Force for Rupture agents -->
                                   @if (isRuptureAgent()) {
                                     <div class="stat-row">
-                                      <span class="stat-label">Sheer Force:</span>
+                                      <span class="stat-label">Sheer Force</span>
                                       <span class="stat-value"
                                         >{{ selectedBuild.calculatedStats.sheerForce || 0 }}</span
                                         >
@@ -763,7 +759,7 @@
                                       >
                                       <strong
                                         data-tooltip="Overall rating of your build based on disc quality and optimization for this agent"
-                                        >Build Rating:</strong
+                                        >Build Rating</strong
                                         >
                                         <div
                                           class="build-rating-badge"
@@ -838,7 +834,7 @@
                                           class="wengine-active-effect"
                                           >
                                           <div class="bonus-header">
-                                            <h4>W-Engine Bonuses:</h4>
+                                            <h4>W-Engine Bonuses</h4>
                                             <label class="enable-toggle" [class.disabled]="inGameStatsMode">
                                               <input
                                                 type="checkbox"
@@ -865,7 +861,8 @@
                                               <div
                                                 >
                                                 <p class="effect-match">
-                                                  ✓ Specialty matches - applying bonuses:
+                                                  <ng-icon name="phosphorCheckBold" aria-hidden="true"></ng-icon>
+                                                  Specialty matches, applying bonuses
                                                 </p>
                                                 @for (
                                                   prop of wEngineRefinementBonuses(); track trackByBonusIndex($index,
@@ -873,7 +870,7 @@
                                                   <div
                                                     class="bonus-stat"
                                                     >
-                                                    {{ prop.name }}: +{{ prop.value
+                                                    {{ prop.name }} +{{ prop.value
                                                     }}{{ prop.isPercent ? "%" : "" }}
                                                   </div>
                                                 }
@@ -889,13 +886,15 @@
                                               <p
                                                 class="effect-note"
                                                 >
-                                                ✓ Specialty matches (no additional refinement stats)
+                                                <ng-icon name="phosphorCheckBold" aria-hidden="true"></ng-icon>
+                                                Specialty matches (no additional refinement stats)
                                               </p>
                                             }
                                             <!-- Show mismatch warning -->
                                             @if (!isWEngineSpecialtyMatch()) {
                                               <p class="effect-mismatch">
-                                                ⚠ Specialty mismatch - refinement bonuses not applied
+                                                <ng-icon name="phosphorWarningBold" aria-hidden="true"></ng-icon>
+                                                Specialty mismatch, refinement bonuses not applied
                                               </p>
                                             }
                                           </div>
@@ -907,7 +906,7 @@
                                           class="mindscape-active-effect"
                                           >
                                           <div class="bonus-header">
-                                            <h4>Mindscape Bonuses:</h4>
+                                            <h4>Mindscape Bonuses</h4>
                                             <div class="bonus-header-controls">
                                               <label class="enable-toggle" [class.disabled]="inGameStatsMode">
                                                 <input
@@ -932,7 +931,7 @@
                                                 class="bonus-stat"
                                                 >
                                                 <span class="mindscape-label"
-                                                  >M{{ bonus.level }} - {{ bonus.name }}:</span
+                                                  >M{{ bonus.level }} - {{ bonus.name }}</span
                                                   >
                                                   <span class="mindscape-stats">
                                                     @for (
@@ -940,7 +939,7 @@
                                                       stat); let last = $last) {
                                                       <span
                                                         >
-                                                        {{ stat.name }}: +{{ stat.value
+                                                        {{ stat.name }} +{{ stat.value
                                                         }}{{ stat.isPercent ? "%" : "" }}{{ !last ? ", " : "" }}
                                                       </span>
                                                     }
@@ -956,7 +955,7 @@
                                             class="passive-bonuses"
                                             >
                                             <div class="bonus-header">
-                                              <h4>Active Passive Bonuses:</h4>
+                                              <h4>Active Passive Bonuses</h4>
                                               <label class="enable-toggle" [class.disabled]="inGameStatsMode">
                                                 <input
                                                   type="checkbox"
@@ -973,7 +972,7 @@
                                                 <div
                                                   class="bonus-stat"
                                                   >
-                                                  <span class="bonus-label">{{ bonus.name }}:</span>
+                                                  <span class="bonus-label">{{ bonus.name }}</span>
                                                   <span class="bonus-value">+{{ bonus.value }}{{ bonus.isPercent ? "%" : "" }}</span>
                                                 </div>
                                               }
@@ -988,7 +987,7 @@
                                             class="set-bonuses"
                                             >
                                             <div class="bonus-header">
-                                              <h4>Active Set Bonuses:</h4>
+                                              <h4>Active Set Bonuses</h4>
                                               <label class="enable-toggle" [class.disabled]="inGameStatsMode">
                                                 <input
                                                   type="checkbox"
@@ -1025,13 +1024,13 @@
                                           <div
                                             class="substat-breakdown"
                                             >
-                                            <h4>Substat Breakdown:</h4>
+                                            <h4>Substat Breakdown</h4>
                                             <div class="substat-breakdown-box">
                                               @for (stat of substatBreakdown().breakdown; track trackByBonusIndex($index, stat)) {
                                                 <div
                                                   class="bonus-stat"
                                                   >
-                                                  <span class="bonus-label">{{ stat.name }}:</span>
+                                                  <span class="bonus-label">{{ stat.name }}</span>
                                                   <span class="bonus-value">+{{ stat.value }}{{ stat.isPercent ? "%" : "" }}</span>
                                                 </div>
                                               }
@@ -1063,7 +1062,7 @@
                                       (click)="closeAddAgentModal()"
                                       aria-label="Close modal"
                                       >
-                                      ×
+                                      <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                     </button>
                                   </div>
                                   <div class="modal-body">
@@ -1072,7 +1071,7 @@
                                     <div class="agent-icon-filters desktop-only">
                                       <!-- Element Filters -->
                                       <div class="filter-section-inline">
-                                        <label class="filter-section-label">Element:</label>
+                                        <label class="filter-section-label">Element</label>
                                         <div class="icon-filter-group">
                                           <button
                                             type="button"
@@ -1136,7 +1135,7 @@
                                       <div class="filter-divider"></div>
                                       <!-- Specialty Filters -->
                                       <div class="filter-section-inline">
-                                        <label class="filter-section-label">Specialty:</label>
+                                        <label class="filter-section-label">Specialty</label>
                                         <div class="icon-filter-group">
                                           <button
                                             type="button"
@@ -1200,7 +1199,7 @@
                                       <div class="filter-divider"></div>
                                       <!-- Controls -->
                                       <div class="filter-section-inline">
-                                        <label class="filter-section-label">Filters:</label>
+                                        <label class="filter-section-label">Filters</label>
                                         <select [(ngModel)]="agentRarityFilter" class="filter-select compact">
                                           <option value="">All Ranks</option>
                                           <option value="S">S-Rank</option>
@@ -1217,7 +1216,7 @@
                                       <div class="filter-divider"></div>
                                       <!-- Search Bar -->
                                       <div class="filter-section-inline search-section">
-                                        <label class="filter-section-label">Search:</label>
+                                        <label class="filter-section-label">Search</label>
                                         <input
                                           type="text"
                                           [(ngModel)]="agentSearchTerm"
@@ -1229,7 +1228,7 @@
                                     <!-- Mobile Dropdown Filters (hidden on desktop) -->
                                     <div class="agent-picker-controls mobile-only">
                                       <div class="filter-group">
-                                        <label>Element:</label>
+                                        <label>Element</label>
                                         <select [(ngModel)]="agentElementFilter" class="filter-select">
                                           <option value="">All Elements</option>
                                           <option value="Fire">Fire</option>
@@ -1242,7 +1241,7 @@
                                         </select>
                                       </div>
                                       <div class="filter-group">
-                                        <label>Specialty:</label>
+                                        <label>Specialty</label>
                                         <select [(ngModel)]="agentSpecialtyFilter" class="filter-select">
                                           <option value="">All Specialties</option>
                                           <option value="Attack">Attack</option>
@@ -1255,7 +1254,7 @@
                                         </select>
                                       </div>
                                       <div class="filter-group">
-                                        <label>Rank:</label>
+                                        <label>Rank</label>
                                         <select [(ngModel)]="agentRarityFilter" class="filter-select">
                                           <option value="">All Ranks</option>
                                           <option value="S">S-Rank</option>
@@ -1263,7 +1262,7 @@
                                         </select>
                                       </div>
                                       <div class="filter-group">
-                                        <label>Sort By:</label>
+                                        <label>Sort By</label>
                                         <select [(ngModel)]="agentSortBy" class="filter-select">
                                           <option value="name">Name</option>
                                           <option value="element">Element</option>
@@ -1272,7 +1271,7 @@
                                         </select>
                                       </div>
                                       <div class="filter-group search-group">
-                                        <label>Search:</label>
+                                        <label>Search</label>
                                         <input
                                           type="text"
                                           [(ngModel)]="agentSearchTerm"
@@ -1381,7 +1380,7 @@
                                       (click)="closeDiscPicker()"
                                       aria-label="Close modal"
                                       >
-                                      ×
+                                      <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                     </button>
                                   </div>
                                   <div class="modal-body">
@@ -1466,7 +1465,7 @@
                                   >
                                   <div class="modal-header">
                                     <h2 id="disc-form-title">{{ isEditMode ? "Edit Disc Stats" : "Configure Disc Stats" }}</h2>
-                                    <button class="close-btn" (click)="closeDiscForm()">×</button>
+                                    <button class="close-btn" (click)="closeDiscForm()" aria-label="Close modal"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
                                   </div>
                                   <div class="modal-body">
                                     <div class="disc-form-info">
@@ -1476,7 +1475,7 @@
                                     <!-- Main Stat Selection for All Slots -->
                                     <!-- Main Stat Selection for All Slots -->
                                     <div class="form-section">
-                                      <label class="section-label">Main Stat:</label>
+                                      <label class="section-label">Main Stat</label>
                                       <div class="substat-row">
                                         <!-- Drive 1–3: fixed main stat TYPE -->
                                         @if (
@@ -1543,7 +1542,7 @@
                                       </div>
                                     </div>
                                     <div class="form-section">
-                                      <label class="section-label">Sub Stats:</label>
+                                      <label class="section-label">Sub Stats</label>
                                       <div class="substats-list">
                                         @for (
                                           subStat of discFormData.subStats; track trackBySubStatIndex(i,
@@ -1551,7 +1550,7 @@
                                           <div
                                             class="substat-row"
                                             >
-                                            <label class="substat-label">Substat {{ i + 1 }}:</label>
+                                            <label class="substat-label">Substat {{ i + 1 }}</label>
                                             <select [ngModel]="subStat.type" (ngModelChange)="setDiscFormSubStat(i, { type: $event })" class="substat-type-select">
                                               <option value="">Select substat...</option>
                                               @for (statType of discFormSubstatOptions()[i]; track statType) {
@@ -1620,7 +1619,7 @@
                                   >
                                   <div class="modal-header">
                                     <h2 id="compare-modal-title">Compare Discs - {{ formatDiscSlot(compareDiscSlot!) }}</h2>
-                                    <button class="close-btn" (click)="closeCompareModal()">×</button>
+                                    <button class="close-btn" (click)="closeCompareModal()" aria-label="Close modal"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
                                   </div>
                                   <div class="modal-body">
                                     <div class="comparison-grid">
@@ -1656,14 +1655,14 @@
                                             </div>
                                             <div class="stat-display">
                                               <div class="stat-row main-stat-row">
-                                                <span class="stat-label">Main Stat:</span>
+                                                <span class="stat-label">Main Stat</span>
                                                 <span class="stat-value">
                                                   {{ formatStatType(selectedBuild.equippedDiscs[compareDiscSlot]!.mainStat.type) }}
                                                   {{ selectedBuild.equippedDiscs[compareDiscSlot]!.mainStat.value }}
                                                 </span>
                                               </div>
                                               <div class="stat-section">
-                                                <div class="stat-label">Sub Stats:</div>
+                                                <div class="stat-label">Sub Stats</div>
                                                 @for (subStat of selectedBuild.equippedDiscs[compareDiscSlot]!.subStats; track trackBySubStatIndex($index, subStat)) {
                                                   <div
                                                     class="stat-row substat-row"
@@ -1722,7 +1721,7 @@
                                               </div>
                                             </div>
                                             <div class="form-section">
-                                              <label class="section-label">Main Stat:</label>
+                                              <label class="section-label">Main Stat</label>
                                               <div class="substat-row">
                                                 <!-- Drive 1–3: fixed main stat TYPE -->
                                                 @if (compareDiscSlot === 'Drive1' || compareDiscSlot === 'Drive2' || compareDiscSlot === 'Drive3') {
@@ -1770,11 +1769,11 @@
                                               </div>
                                             </div>
                                             <div class="form-section">
-                                              <label class="section-label">Sub Stats:</label>
+                                              <label class="section-label">Sub Stats</label>
                                               <div class="substats-list">
                                                 @for (i of [0, 1, 2, 3]; track i) {
                                                   <div class="substat-row">
-                                                    <label class="substat-label">Substat {{ i + 1 }}:</label>
+                                                    <label class="substat-label">Substat {{ i + 1 }}</label>
                                                     <select
                                                       [value]="compareCustomDisc.subStats?.[i]?.type || ''"
                                                       (change)="updateCompareCustomDisc('subStat-' + i + '-type', $any($event.target).value)"
@@ -1847,7 +1846,7 @@
                                       (click)="closeConfirmDialog()"
                                       aria-label="Close dialog"
                                       >
-                                      ×
+                                      <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                     </button>
                                   </div>
                                   <div class="modal-body">
@@ -1864,7 +1863,8 @@
                                       {{ confirmDialogData.cancelText }}
                                     </button>
                                     <button
-                                      class="btn-danger"
+                                      [class.btn-danger]="confirmDialogData.danger !== false"
+                                      [class.btn-primary]="confirmDialogData.danger === false"
                                       (click)="confirmAction()"
                                       aria-label="Confirm action"
                                       >
@@ -1898,7 +1898,7 @@
                                     (click)="closeEnkaImportModal()"
                                     aria-label="Close modal"
                                     >
-                                    ×
+                                    <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                   </button>
                                   <h2 id="enka-import-title">Import Agents from UID</h2>
                                   <div class="modal-body">
@@ -1915,7 +1915,7 @@
                                       </ul>
                                       <!-- API Cache Warning -->
                                       <div class="alert alert-warning">
-                                        <div class="alert-icon">⚠️</div>
+                                        <div class="alert-icon"><ng-icon name="phosphorWarningBold" aria-hidden="true"></ng-icon></div>
                                         <div class="alert-content">
                                           <strong>Note:</strong> API calls cache character data for several minutes. If you just changed your build in-game, please wait 5-10 minutes before re-importing to ensure you get the latest data.
                                         </div>
@@ -2002,7 +2002,7 @@
                                         (click)="closeShareModal()"
                                         aria-label="Close modal"
                                         >
-                                        ×
+                                        <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                       </button>
                                     </div>
                                     <div class="modal-body share-modal-body">
@@ -2026,7 +2026,8 @@
                                           (click)="toggleCustomizationOptions()"
                                           [disabled]="isGeneratingShareImage"
                                           title="{{customizationOptionsExpanded ? 'Hide' : 'Show'}} customization options">
-                                          {{ customizationOptionsExpanded ? '▼' : '▶' }} Customization Options
+                                          <ng-icon [name]="customizationOptionsExpanded ? 'phosphorCaretDownBold' : 'phosphorCaretRightBold'" size="16px" aria-hidden="true"></ng-icon>
+                                          Customization Options
                                         </button>
                                       </div>
                                       <!-- Customization Options -->
@@ -2034,7 +2035,7 @@
                                         <div class="share-customization-options">
                                           <div class="custom-image-option">
                                             <label class="file-upload-label">
-                                              <span class="label-text" title="Suggested: 400x630px or similar tall portrait. Character image on the left side">Replace Character Portrait:</span>
+                                              <span class="label-text" title="Suggested: 400x630px or similar tall portrait. Character image on the left side">Replace Character Portrait</span>
                                               <input
                                                 type="file"
                                                 #agentImageInput
@@ -2076,7 +2077,7 @@
                                           </div>
                                           <div class="custom-image-option">
                                             <label class="file-upload-label">
-                                              <span class="label-text" title="Suggested: 1180x630px. Background image behind all elements">Replace Main Background:</span>
+                                              <span class="label-text" title="Suggested: 1180x630px. Background image behind all elements">Replace Main Background</span>
                                               <input
                                                 type="file"
                                                 #backgroundImageInput
@@ -2118,7 +2119,7 @@
                                           </div>
                                           <div class="custom-image-option">
                                             <label class="file-upload-label">
-                                              <span class="label-text" title="Suggested: 1000x1500px. Angled bar on the right side">Replace Diagonal Bar:</span>
+                                              <span class="label-text" title="Suggested: 1000x1500px. Angled bar on the right side">Replace Diagonal Bar</span>
                                               <input
                                                 type="file"
                                                 #barImageInput
@@ -2160,7 +2161,7 @@
                                           </div>
                                           <!-- Accent Color Picker -->
                                           <div class="accent-color-section">
-                                            <span class="label-text" title="Color used for borders, labels, and accents">Accent Color:</span>
+                                            <span class="label-text" title="Color used for borders, labels, and accents">Accent Color</span>
                                             <div class="accent-color-picker">
                                               <!-- Preset color swatches -->
                                               @for (preset of presetColors; track preset.name) {
@@ -2183,7 +2184,7 @@
                                                 (click)="customColorInput.click()"
                                                 [disabled]="isGeneratingShareImage">
                                                 @if (!isCustomColor()) {
-                                                  <span class="custom-color-icon">🎨</span>
+                                                  <span class="custom-color-icon"><ng-icon name="phosphorPaletteBold" aria-hidden="true"></ng-icon></span>
                                                 }
                                               </button>
                                               <!-- Hidden native color picker -->
@@ -2261,7 +2262,7 @@
                                   <div class="modal-content loadouts-modal-content" (click)="$event.stopPropagation()">
                                     <div class="modal-header">
                                       <h2>Disc Loadouts - {{ selectedBuild?.name }}</h2>
-                                      <button class="close-btn" (click)="closeLoadoutsModal()">×</button>
+                                      <button class="close-btn" (click)="closeLoadoutsModal()" aria-label="Close modal"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
                                     </div>
                                     <div class="modal-body">
                                       <!-- Action Buttons -->
@@ -2272,7 +2273,7 @@
                                           [disabled]="!loadoutLimits().canAdd"
                                           title="Save your currently equipped discs as a loadout"
                                           >
-                                          💾 Save Current as Loadout
+                                          Save Current as Loadout
                                         </button>
                                         <button
                                           class="btn-secondary btn-action"
@@ -2280,18 +2281,18 @@
                                           [disabled]="!loadoutLimits().canAdd"
                                           title="Create a new loadout by selecting discs"
                                           >
-                                          ➕ Create Empty Loadout
+                                          Create Empty Loadout
                                         </button>
                                       </div>
                                       <div class="loadout-limit-info">
                                         @if (loadoutLimits().canAdd) {
                                           <span>
-                                            {{ loadoutLimits().remaining }} slot(s) remaining (max 5 per agent)
+                                            {{ loadoutLimits().remaining }} slot(s) remaining. Loadouts are shared across all agents.
                                           </span>
                                         }
                                         @if (!loadoutLimits().canAdd) {
                                           <span class="limit-reached">
-                                            Maximum loadouts reached (5/5). Delete a loadout to save a new one.
+                                            Maximum loadouts reached ({{ agentLoadouts.length }}/{{ maxLoadouts }}). Delete a loadout to save a new one.
                                           </span>
                                         }
                                       </div>
@@ -2362,7 +2363,7 @@
                                                             <span class="rating-score">{{ discScore.score }}</span>
                                                           </div>
                                                         }
-                                                        <button class="remove-disc-btn" (click)="removeDiscFromNewLoadout(slot, $event)" title="Remove disc">×</button>
+                                                        <button class="remove-disc-btn" (click)="removeDiscFromNewLoadout(slot, $event)" title="Remove disc"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
                                                       </div>
                                                     </div>
                                                     <div class="disc-set">
@@ -2426,7 +2427,7 @@
                                       }
                                       <!-- Saved Loadouts Section -->
                                       <div class="saved-loadouts-section">
-                                        <h3>Saved Loadouts ({{ agentLoadouts.length }}/5)</h3>
+                                        <h3>Saved Loadouts ({{ agentLoadouts.length }}/{{ maxLoadouts }})</h3>
                                         <!-- Empty State -->
                                         @if (agentLoadouts.length === 0) {
                                           <div class="empty-loadouts-state">
@@ -2448,7 +2449,7 @@
                                                   <h4 class="loadout-name"><button type="button" class="card-hit">{{ loadout.name }}</button></h4>
                                                   <div class="loadout-actions">
                                                     <button class="btn-delete-loadout" (click)="deleteLoadout(loadout); $event.stopPropagation()" title="Delete loadout">
-                                                      ×
+                                                      <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                                     </button>
                                                   </div>
                                                 </div>
@@ -2480,7 +2481,7 @@
                                           <!-- Validation Warnings -->
                                           @if (loadoutValidation && !loadoutValidation.isValid) {
                                             <div class="validation-warning">
-                                              <strong>⚠️ Warning:</strong> {{ loadoutValidation.missingSlots.length }} disc(s) missing from inventory
+                                              <strong>Warning:</strong> {{ loadoutValidation.missingSlots.length }} disc(s) missing from inventory
                                               <div class="missing-slots">
                                                 Missing: {{ loadoutValidation.missingSlots.join(', ') }}
                                               </div>
@@ -2575,65 +2576,65 @@
                                               @if (loadoutPreviewStats) {
                                                 <div class="stats-display">
                                                   <div class="stat-row">
-                                                    <span class="stat-label">HP:</span>
+                                                    <span class="stat-label">HP</span>
                                                     <span class="stat-value">{{ loadoutPreviewStats.hp | number:'1.0-0' }}</span>
                                                   </div>
                                                   <!-- Armorers show Laceration DMG in place of ATK -->
                                                   @if (!isArmorerAgent()) {
                                                     <div class="stat-row">
-                                                      <span class="stat-label">ATK:</span>
+                                                      <span class="stat-label">ATK</span>
                                                       <span class="stat-value">{{ loadoutPreviewStats.atk | number:'1.0-0' }}</span>
                                                     </div>
                                                   }
                                                   @if (isArmorerAgent()) {
                                                     <div class="stat-row">
-                                                      <span class="stat-label">Laceration DMG:</span>
+                                                      <span class="stat-label">Laceration DMG</span>
                                                       <span class="stat-value">{{ loadoutPreviewStats.lacerationDamage ?? 0 }}%</span>
                                                     </div>
                                                   }
                                                   <div class="stat-row">
-                                                    <span class="stat-label">DEF:</span>
+                                                    <span class="stat-label">DEF</span>
                                                     <span class="stat-value">{{ loadoutPreviewStats.def | number:'1.0-0' }}</span>
                                                   </div>
                                                   <div class="stat-row">
-                                                    <span class="stat-label">CRIT Rate:</span>
+                                                    <span class="stat-label">CRIT Rate</span>
                                                     <span class="stat-value">{{ loadoutPreviewStats.critRate }}%</span>
                                                   </div>
                                                   <div class="stat-row">
-                                                    <span class="stat-label">CRIT DMG:</span>
+                                                    <span class="stat-label">CRIT DMG</span>
                                                     <span class="stat-value">{{ loadoutPreviewStats.critDmg }}%</span>
                                                   </div>
                                                   <div class="stat-row">
-                                                    <span class="stat-label">PEN Ratio:</span>
+                                                    <span class="stat-label">PEN Ratio</span>
                                                     <span class="stat-value">{{ loadoutPreviewStats.penRatio }}%</span>
                                                   </div>
                                                   <div class="stat-row">
-                                                    <span class="stat-label">Anomaly Proficiency:</span>
+                                                    <span class="stat-label">Anomaly Proficiency</span>
                                                     <span class="stat-value">{{ loadoutPreviewStats.anomalyProficiency | number:'1.0-0' }}</span>
                                                   </div>
                                                   <!-- Energy Regen for non-Rupture, non-Armorer agents -->
                                                   @if (!isRuptureAgent() && !isArmorerAgent()) {
                                                     <div class="stat-row">
-                                                      <span class="stat-label">Energy Regen:</span>
+                                                      <span class="stat-label">Energy Regen</span>
                                                       <span class="stat-value">{{ loadoutPreviewStats.energyRegen }}</span>
                                                     </div>
                                                   }
                                                   <!-- Sharpness for Armorer agents (auto-accumulates) -->
                                                   @if (isArmorerAgent()) {
                                                     <div class="stat-row">
-                                                      <span class="stat-label">Automatic Sharpness Accumulation:</span>
+                                                      <span class="stat-label">Automatic Sharpness Accumulation</span>
                                                       <span class="stat-value">{{ loadoutPreviewStats.sharpnessAutoAccumulation ?? 0 }}</span>
                                                     </div>
                                                   }
                                                   <!-- Sheer Force for Rupture agents -->
                                                   @if (isRuptureAgent()) {
                                                     <div class="stat-row">
-                                                      <span class="stat-label">Sheer Force:</span>
+                                                      <span class="stat-label">Sheer Force</span>
                                                       <span class="stat-value">{{ loadoutPreviewStats.sheerForce || 0 }}</span>
                                                     </div>
                                                   }
                                                   <div class="stat-row">
-                                                    <span class="stat-label">Impact:</span>
+                                                    <span class="stat-label">Impact</span>
                                                     <span class="stat-value">{{ loadoutPreviewStats.impact }}%</span>
                                                   </div>
                                                 </div>
@@ -2661,7 +2662,7 @@
                                   title="Scroll to top"
                                   aria-label="Scroll to top"
                                   >
-                                  ↑
+                                  <ng-icon name="phosphorArrowUpBold" size="24px" aria-hidden="true"></ng-icon>
                                 </button>
                               }
                             </div>
