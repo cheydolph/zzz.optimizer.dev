@@ -183,6 +183,14 @@ export class DbService extends Dexie {
     return await this.discs.update(uid, changes);
   }
 
+  /**
+   * Change fields of many stored discs in one operation. A disc that is no longer stored is
+   * skipped, not added back.
+   */
+  async updateDiscs(updates: { key: string; changes: Partial<Disc> }[]): Promise<void> {
+    await this.discs.bulkUpdate(updates);
+  }
+
   async deleteDisc(uid: string): Promise<void> {
     await this.discs.delete(uid);
   }

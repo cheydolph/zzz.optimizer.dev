@@ -8,8 +8,7 @@ import { Agent, BaseStats } from '../models/agent.model';
 import { WEngine } from '../models/wengine.model';
 import { Disc } from '../models/disc.model';
 import { backUpStoredValue, readStoredArray, storageReadNotice } from '../utils/stored-array';
-// Type only: DiscService is loaded on demand (attachDiscInventory), so it stays out of the initial bundle
-import type { DiscService } from './disc.service';
+import { DiscService } from './disc.service';
 
 const BUILDS_STORAGE_KEY = 'zzz-optimizer-builds';
 
@@ -247,25 +246,26 @@ export class BuildService {
   }
 
   /**
-   * The disc inventory by uid, loading it on first use. DiscService is imported here, on demand, so
-   * startup neither downloads it nor reads the discs table for builds; only a recalculation (ratings
-   * use the inventory discs) needs it. Later saves then keep a disc copy only for slots whose disc
-   * is not in the inventory. Undefined when the inventory cannot be loaded; a later call retries.
+   * The disc inventory by uid, loading it on first use. DiscService is created here, on demand, so
+   * startup does not read the discs table for builds; only a recalculation (ratings use the
+   * inventory discs) needs it. Later saves then keep a disc copy only for slots whose disc is not
+   * in the inventory. Undefined when the inventory cannot be loaded; a later call retries.
    */
   private async loadDiscIndex(): Promise<DiscIndex | undefined> {
-    this.inventoryAttached ??= import('./disc.service').then(async ({ DiscService }) => {
-      const discService: DiscService = this.injector.get(DiscService);
-      await discService.whenLoaded();
-      // The live index: DiscService rebuilds it on every inventory change
-      this.discIndex = discService.getDiscIndex();
-    });
     try {
+      this.inventoryAttached ??= this.attachInventory(this.injector.get(DiscService));
       await this.inventoryAttached;
     } catch (error: unknown) {
       this.inventoryAttached = undefined;
       console.error('Disc inventory could not be loaded; ratings use the discs stored with the builds:', error);
     }
     return this.discIndex;
+  }
+
+  private async attachInventory(discService: DiscService): Promise<void> {
+    await discService.whenLoaded();
+    // The live index: DiscService rebuilds it on every inventory change
+    this.discIndex = discService.getDiscIndex();
   }
 
   /**

@@ -1,14 +1,10 @@
 import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { phosphorXBold } from '@ng-icons/phosphor-icons/bold';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { NotificationService, Notification } from '../../services/notification.service';
 
 @Component({
   selector: 'app-notification',
-  imports: [NgIcon],
-  viewProviders: [provideIcons({ phosphorXBold })],
   templateUrl: './notification.component.html',
   styleUrl: './notification.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -141,6 +141,12 @@ ng-icon.icon-x {
   vertical-align: middle;
 }
 
+/* The same icon drawn inline (notification close button) */
+svg.icon-x {
+  width: 0.7em;
+  height: 0.7em;
+}
+
 /* Custom Animations */
 @keyframes fadeInUp {
   0% {

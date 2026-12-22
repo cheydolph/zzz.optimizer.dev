@@ -73,6 +73,7 @@ describe('DiscService', () => {
     clearDiscs: Mock;
     deleteDisc: Mock;
     updateDisc: Mock;
+    updateDiscs: Mock;
     addDisc: Mock;
   };
 
@@ -83,6 +84,7 @@ describe('DiscService', () => {
       clearDiscs: vi.fn().mockResolvedValue(undefined),
       deleteDisc: vi.fn().mockResolvedValue(undefined),
       updateDisc: vi.fn().mockResolvedValue(1),
+      updateDiscs: vi.fn().mockResolvedValue(undefined),
       addDisc: vi.fn().mockResolvedValue('uid'),
     };
 
@@ -168,7 +170,7 @@ describe('DiscService', () => {
   });
 
   describe('typeless substat repair on load', () => {
-    it('drops substats without a type, saves the repair, and leaves the stored objects alone', async () => {
+    it('drops substats without a type, saves the repairs in one write, and leaves the stored objects alone', async () => {
       const broken = deepFreeze(
         disc({
           uid: 'broken',
@@ -178,11 +180,16 @@ describe('DiscService', () => {
           ],
         }),
       );
-      await createWith([broken, disc({ uid: 'fine' })]);
+      const blank = disc({ uid: 'blank', subStats: [{ type: '' as SubStatType, value: 0 }] });
+      await createWith([broken, disc({ uid: 'fine' }), blank]);
 
       expect(service.getDiscById('broken')!.subStats).toEqual([{ type: 'CRIT_Rate', value: 9.6 }]);
-      expect(db.updateDisc).toHaveBeenCalledTimes(1);
-      expect(db.updateDisc).toHaveBeenCalledWith('broken', { subStats: [{ type: 'CRIT_Rate', value: 9.6 }] });
+      expect(db.updateDiscs).toHaveBeenCalledTimes(1);
+      expect(db.updateDiscs).toHaveBeenCalledWith([
+        { key: 'broken', changes: { subStats: [{ type: 'CRIT_Rate', value: 9.6 }] } },
+        { key: 'blank', changes: { subStats: [] } },
+      ]);
+      expect(db.updateDisc).not.toHaveBeenCalled();
       expect(broken.subStats.length).toBe(2);
     });
   });

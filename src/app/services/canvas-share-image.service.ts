@@ -5,7 +5,6 @@ import { WEngine } from '../models/wengine.model';
 import { DiscSet } from './disc-set.service';
 import { Disc } from '../models/disc.model';
 import { BuildRating, DiscRating } from '../constants/disc-scoring';
-import { SPECIAL_ELEMENT_ICON_FILES } from '../constants/special-element-icons';
 
 export interface ShareImageData {
   build: AgentBuild;
@@ -1326,23 +1325,9 @@ export class CanvasShareImageService {
    * Get element icon path
    */
   private getElementIconPath(elementIcon: string): string {
-    // Check if it's a special element
-    if (SPECIAL_ELEMENT_ICON_FILES[elementIcon]) {
-      return `assets/data/images/elements/${SPECIAL_ELEMENT_ICON_FILES[elementIcon]}`;
-    }
-
-    // Standard element icons
-    const iconMap: { [key: string]: string } = {
-      Physical: 'IconPhysical.webp',
-      Fire: 'IconFire.webp',
-      Ice: 'IconIce.webp',
-      Electric: 'IconElectric.webp',
-      Wind: 'IconWind.webp',
-      Ether: 'IconEther.webp',
-      Lumen: 'IconLumen.webp',
-    };
-
-    return `assets/data/images/elements/${iconMap[elementIcon] || elementIcon + '.webp'}`;
+    // Every element icon, standard or special variant, is Icon<Name>.webp. Not read from
+    // special-element-icons.ts: importing it here splits it into one more startup chunk (BUILD-23).
+    return `assets/data/images/elements/Icon${elementIcon}.webp`;
   }
 
   /**

@@ -92,7 +92,7 @@ describe('UI icons and button styles', () => {
   /** The button renders an SVG icon and no leftover text glyph. */
   function expectIconOnly(button: Element | null, glyph: string): void {
     expect(button, 'button exists').not.toBeNull();
-    expect(button?.querySelector('ng-icon svg'), 'renders an SVG').not.toBeNull();
+    expect(button?.querySelector('svg'), 'renders an SVG').not.toBeNull();
     expect(button?.textContent ?? '').not.toContain(glyph);
   }
 
@@ -132,7 +132,7 @@ describe('UI icons and button styles', () => {
   });
 
   describe('UpdateNotificationComponent', () => {
-    it('renders the refresh icon from the icon library', () => {
+    it('renders the refresh icon as an SVG', () => {
       const fixture = TestBed.createComponent(UpdateNotificationComponent);
       // ngOnInit sets updateAvailable from the service, so show the popup
       // afterwards the same way the dev "Test Update" button does.
@@ -140,7 +140,7 @@ describe('UI icons and button styles', () => {
       fixture.componentInstance.testUpdateNotification();
       const el = render(fixture);
 
-      expect(el.querySelector('.update-icon ng-icon svg')).not.toBeNull();
+      expect(el.querySelector('.update-icon svg')).not.toBeNull();
     });
   });
 

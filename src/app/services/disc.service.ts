@@ -99,7 +99,7 @@ export class DiscService {
         // correct, so a write failure must not take the whole load down with it
         // and leave the user looking at an empty inventory.
         try {
-          await Promise.all(repaired.map((disc) => this.db.updateDisc(disc.uid, { subStats: disc.subStats })));
+          await this.db.updateDiscs(repaired.map((disc) => ({ key: disc.uid, changes: { subStats: disc.subStats } })));
         } catch (error) {
           console.error('Failed to persist disc substat repair:', error);
         }

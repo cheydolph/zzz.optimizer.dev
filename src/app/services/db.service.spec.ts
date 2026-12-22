@@ -95,6 +95,21 @@ describe('DbService (IndexedDB)', () => {
     });
   });
 
+  describe('updateDiscs', () => {
+    it('changes only the given fields, and does not bring back a deleted disc', async () => {
+      await db.putDiscs([disc({ uid: 'a', level: 9 }), disc({ uid: 'b' })]);
+
+      await db.updateDiscs([
+        { key: 'a', changes: { subStats: [] } },
+        { key: 'gone', changes: { subStats: [] } },
+      ]);
+
+      expect(await db.discs.get('a')).toEqual(disc({ uid: 'a', level: 9, subStats: [] }));
+      expect(await db.discs.get('b')).toEqual(disc({ uid: 'b' }));
+      expect(await storedUids(db)).toEqual(['a', 'b']);
+    });
+  });
+
   describe('clearDiscs', () => {
     it('deletes every disc', async () => {
       await db.putDiscs([disc({ uid: 'a' }), disc({ uid: 'b' })]);
