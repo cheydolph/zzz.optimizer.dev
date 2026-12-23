@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { InfoDialogComponent } from './info-dialog.component';
 
 // jsdom has no HTMLDialogElement.showModal()/close(), so these tests exercise the attribute
-// fallback; the native behaviour (top layer, inert page, Esc, focus return) is checked end to end
+// fallback; the native behavior (top layer, inert page, Esc, focus return) is checked end to end
 // in a real browser (trunk-review/info-dialog-e2e.mjs).
 describe('InfoDialogComponent', () => {
   function setup(open: boolean) {

@@ -133,7 +133,7 @@ export class DataTransformerService {
 
     // Thumbnail path for list/grid views, derived from the full-size path.
     // Thumbnails are always .webp even when the source is not (one portrait is a
-    // PNG with a .webp extension), so normalise the extension here too.
+    // PNG with a .webp extension), so normalize the extension here too.
     const iconThumb = icon.replace('/images/agents/', '/images/agents/thumbs/').replace(/\.(png|jpg|jpeg)$/i, '.webp');
 
     // Map element icon

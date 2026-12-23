@@ -28,6 +28,13 @@
     letter-spacing: 0.5px;
     font-weight: 400;
   }
+
+  /* One placeholder color for every field without its own rule (MOB-20, slice 4.8b): #999 reaches 5.58:1 or more on
+     the app's field backgrounds, where Tailwind's default (half the text color) gave 4.2 to 4.7:1 */
+  ::placeholder {
+    color: #999;
+    opacity: 1;
+  }
 }
 
 html {

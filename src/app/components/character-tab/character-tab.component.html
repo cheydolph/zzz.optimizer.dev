@@ -56,6 +56,8 @@
           @if (uidHistory.length > 0) {
             <div class="uid-history-container">
               <button
+                aria-label="Recent UIDs"
+                [attr.aria-expanded]="showUidHistoryDropdown"
                 class="btn-secondary btn-compact uid-history-toggle"
                 (click)="toggleUidHistoryDropdown()"
                 type="button"
@@ -96,8 +98,9 @@
         <!-- Upgrade Plan Selector (right side) -->
         @if (selectedBuild) {
           <div class="upgrade-plan-selector">
-            <label>Active Upgrade Plan</label>
+            <label for="active-plan-select">Active Upgrade Plan</label>
             <select
+              id="active-plan-select"
               [ngModel]="activePlanId()"
               (ngModelChange)="onUpgradePlanChange($event)"
               class="plan-select">
@@ -116,7 +119,7 @@
       @if (showAssumptionsNotice) {
         <div class="assumptions-notice">
           <div class="notice-content">
-            <h3>Important Assumptions</h3>
+            <h2>Important Assumptions</h2>
             <ul>
               <li><strong>All Discs:</strong> Assumed to be S-Rank and +15</li>
               <li>
@@ -254,6 +257,7 @@
                   </div>
                   <!-- Delete Button -->
                   <button
+                    aria-label="Delete build"
                     class="delete-btn"
                     (click)="deleteBuild(build.id, $event)"
                     title="Delete build"
@@ -287,6 +291,7 @@
                     <div class="build-type-options">
                       @for (buildType of availableBuildTypes(); track buildType) {
                         <button
+                          [attr.aria-pressed]="activeBuildType() === buildType"
                           type="button"
                           class="build-type-btn"
                           [class.active]="activeBuildType() === buildType"
@@ -304,14 +309,24 @@
               }
               <!-- Mindscape Cinema -->
               <div class="mindscape-section">
-                <h3 data-tooltip="Agent duplication level (constellations/eidolons)">
-                  Mindscape Cinema
+                <!-- The hint toggles like Build Type's, so it reaches keyboard and touch users (MOB-20) -->
+                <h3>
+                  <button
+                    type="button"
+                    class="build-type-label"
+                    title="Agent duplication level (constellations/eidolons)"
+                    [attr.aria-expanded]="showMindscapeHint"
+                    (click)="showMindscapeHint = !showMindscapeHint">Mindscape Cinema<span class="build-type-info" aria-hidden="true">?</span></button>
                 </h3>
+                @if (showMindscapeHint) {
+                  <p class="build-type-hint">Agent duplication level (constellations/eidolons)</p>
+                }
                 <div class="mindscape-toggles">
                   @for (
                     m of [1, 2, 3, 4, 5, 6]; track trackByMindscapeLevel($index,
                     m)) {
                     <button
+                      [attr.aria-pressed]="selectedBuild.mindscapeLevel >= m"
                       class="mindscape-btn"
                       [class.active]="selectedBuild.mindscapeLevel >= m"
                       (click)="toggleMindscape(m)"
@@ -336,6 +351,7 @@
                       [class.equipped]="selectedBuild.equippedDiscs[slot]"
                       >
                       @if (selectedBuild.equippedDiscs[slot]) {
+                        @let slotName = formatDiscSlot(slot);
                         <div
                           class="disc-card"
                           (click)="openDiscEdit(slot)"
@@ -343,7 +359,7 @@
                           <div class="disc-header">
                             <div class="disc-header-left">
                               <button type="button" class="disc-slot-number card-hit">{{
-                                formatDiscSlot(slot)
+                                slotName
                               }}</button>
                               <button
                                 class="compare-btn-inline"
@@ -356,6 +372,7 @@
                             <div class="disc-header-right">
                               <label class="disc-enable-checkbox" (click)="$event.stopPropagation()" title="Enable/Disable disc">
                                 <input
+                                  [attr.aria-label]="'Enable ' + slotName + ' disc'"
                                   type="checkbox"
                                   [checked]="isDiscEnabled(slot)"
                                   (change)="onDiscToggle(slot)"
@@ -465,6 +482,7 @@
                   <div class="wengine-picker" animate.enter="fx-fade-enter" animate.leave="fx-fade-leave">
                     <div class="wengine-picker-controls">
                       <input
+                        aria-label="Search W-Engines"
                         type="text"
                         [(ngModel)]="wengineSearchTerm"
                         (ngModelChange)="onWEngineSearchChange($event)"
@@ -472,8 +490,9 @@
                         class="search-input"
                         />
                       <div class="filter-group">
-                        <label>Specialty</label>
+                        <label for="wengine-specialty-filter">Specialty</label>
                         <select
+                          id="wengine-specialty-filter"
                           [(ngModel)]="wengineSpecialtyFilter"
                           class="filter-select"
                           >
@@ -488,8 +507,8 @@
                         </select>
                       </div>
                       <div class="filter-group">
-                        <label>Rank</label>
-                        <select [(ngModel)]="wengineRarityFilter" class="filter-select">
+                        <label for="wengine-rank-filter">Rank</label>
+                        <select id="wengine-rank-filter" [(ngModel)]="wengineRarityFilter" class="filter-select">
                           <option value="">All Ranks</option>
                           <option value="S">S-Rank</option>
                           <option value="A">A-Rank</option>
@@ -586,12 +605,13 @@
                     </div>
                     <!-- Refinement Selector -->
                     <div class="refinement-selector">
-                      <label><strong>Refinement (Copies)</strong></label>
-                      <div class="refinement-buttons">
+                      <label id="wengine-refinement-label"><strong>Refinement (Copies)</strong></label>
+                      <div class="refinement-buttons" role="group" aria-labelledby="wengine-refinement-label">
                         @for (
                           level of [1, 2, 3, 4, 5]; track trackByMindscapeLevel($index,
                           level)) {
                           <button
+                            [attr.aria-pressed]="selectedBuild.wEngineRefinement === level"
                             class="refinement-btn"
                             [class.active]="selectedBuild.wEngineRefinement === level"
                             (click)="setWEngineRefinement(level)"
@@ -757,10 +777,17 @@
                                       class="summary-item build-rating-display"
                                       [class.disabled-ingame-mode]="inGameStatsMode"
                                       >
-                                      <strong
-                                        data-tooltip="Overall rating of your build based on disc quality and optimization for this agent"
-                                        >Build Rating</strong
-                                        >
+                                      <strong>
+                                        <button
+                                          type="button"
+                                          class="build-type-label"
+                                          title="Overall rating of your build based on disc quality and optimization for this agent"
+                                          [attr.aria-expanded]="showBuildRatingHint"
+                                          (click)="showBuildRatingHint = !showBuildRatingHint">Build Rating<span class="build-type-info" aria-hidden="true">?</span></button>
+                                      </strong>
+                                      @if (showBuildRatingHint) {
+                                        <p class="build-type-hint">Overall rating of your build based on disc quality and optimization for this agent</p>
+                                      }
                                         <div
                                           class="build-rating-badge"
                                           [class]="buildScore.ratingClass"
@@ -1060,7 +1087,7 @@
                                     <button
                                       class="close-btn"
                                       (click)="closeAddAgentModal()"
-                                      aria-label="Close modal"
+                                      aria-label="Close"
                                       >
                                       <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                     </button>
@@ -1071,11 +1098,12 @@
                                     <div class="agent-icon-filters desktop-only">
                                       <!-- Element Filters -->
                                       <div class="filter-section-inline">
-                                        <label class="filter-section-label">Element</label>
-                                        <div class="icon-filter-group">
+                                        <label id="agent-element-group-label" class="filter-section-label">Element</label>
+                                        <div class="icon-filter-group" role="group" aria-labelledby="agent-element-group-label">
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentElementFilters().has('Fire')"
                                             [class.active]="agentElementFilters().has('Fire')"
                                             (click)="toggleElementFilter('Fire')"
                                             title="Fire">
@@ -1084,6 +1112,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentElementFilters().has('Ice')"
                                             [class.active]="agentElementFilters().has('Ice')"
                                             (click)="toggleElementFilter('Ice')"
                                             title="Ice">
@@ -1092,6 +1121,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentElementFilters().has('Electric')"
                                             [class.active]="agentElementFilters().has('Electric')"
                                             (click)="toggleElementFilter('Electric')"
                                             title="Electric">
@@ -1100,6 +1130,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentElementFilters().has('Physical')"
                                             [class.active]="agentElementFilters().has('Physical')"
                                             (click)="toggleElementFilter('Physical')"
                                             title="Physical">
@@ -1108,6 +1139,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentElementFilters().has('Ether')"
                                             [class.active]="agentElementFilters().has('Ether')"
                                             (click)="toggleElementFilter('Ether')"
                                             title="Ether">
@@ -1116,6 +1148,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentElementFilters().has('Wind')"
                                             [class.active]="agentElementFilters().has('Wind')"
                                             (click)="toggleElementFilter('Wind')"
                                             title="Wind">
@@ -1124,6 +1157,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentElementFilters().has('Lumen')"
                                             [class.active]="agentElementFilters().has('Lumen')"
                                             (click)="toggleElementFilter('Lumen')"
                                             title="Lumen">
@@ -1135,11 +1169,12 @@
                                       <div class="filter-divider"></div>
                                       <!-- Specialty Filters -->
                                       <div class="filter-section-inline">
-                                        <label class="filter-section-label">Specialty</label>
-                                        <div class="icon-filter-group">
+                                        <label id="agent-specialty-group-label" class="filter-section-label">Specialty</label>
+                                        <div class="icon-filter-group" role="group" aria-labelledby="agent-specialty-group-label">
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentSpecialtyFilters().has('Attack')"
                                             [class.active]="agentSpecialtyFilters().has('Attack')"
                                             (click)="toggleSpecialtyFilter('Attack')"
                                             title="Attack">
@@ -1148,6 +1183,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentSpecialtyFilters().has('Stun')"
                                             [class.active]="agentSpecialtyFilters().has('Stun')"
                                             (click)="toggleSpecialtyFilter('Stun')"
                                             title="Stun">
@@ -1156,6 +1192,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentSpecialtyFilters().has('Anomaly')"
                                             [class.active]="agentSpecialtyFilters().has('Anomaly')"
                                             (click)="toggleSpecialtyFilter('Anomaly')"
                                             title="Anomaly">
@@ -1164,6 +1201,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentSpecialtyFilters().has('Support')"
                                             [class.active]="agentSpecialtyFilters().has('Support')"
                                             (click)="toggleSpecialtyFilter('Support')"
                                             title="Support">
@@ -1172,6 +1210,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentSpecialtyFilters().has('Defense')"
                                             [class.active]="agentSpecialtyFilters().has('Defense')"
                                             (click)="toggleSpecialtyFilter('Defense')"
                                             title="Defense">
@@ -1180,6 +1219,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentSpecialtyFilters().has('Rupture')"
                                             [class.active]="agentSpecialtyFilters().has('Rupture')"
                                             (click)="toggleSpecialtyFilter('Rupture')"
                                             title="Rupture">
@@ -1188,6 +1228,7 @@
                                           <button
                                             type="button"
                                             class="icon-filter-btn"
+                                            [attr.aria-pressed]="agentSpecialtyFilters().has('Armorer')"
                                             [class.active]="agentSpecialtyFilters().has('Armorer')"
                                             (click)="toggleSpecialtyFilter('Armorer')"
                                             title="Armorer">
@@ -1198,14 +1239,14 @@
                                       <!-- Divider -->
                                       <div class="filter-divider"></div>
                                       <!-- Controls -->
-                                      <div class="filter-section-inline">
-                                        <label class="filter-section-label">Filters</label>
-                                        <select [(ngModel)]="agentRarityFilter" class="filter-select compact">
+                                      <div class="filter-section-inline" role="group" aria-labelledby="agent-filters-label">
+                                        <label id="agent-filters-label" class="filter-section-label" aria-hidden="true">Filters</label>
+                                        <select aria-label="Filter agents" [(ngModel)]="agentRarityFilter" class="filter-select compact">
                                           <option value="">All Ranks</option>
                                           <option value="S">S-Rank</option>
                                           <option value="A">A-Rank</option>
                                         </select>
-                                        <select [(ngModel)]="agentSortBy" class="filter-select compact">
+                                        <select aria-label="Sort agents" [(ngModel)]="agentSortBy" class="filter-select compact">
                                           <option value="name">Sort: Name</option>
                                           <option value="element">Sort: Element</option>
                                           <option value="specialty">Sort: Specialty</option>
@@ -1216,8 +1257,9 @@
                                       <div class="filter-divider"></div>
                                       <!-- Search Bar -->
                                       <div class="filter-section-inline search-section">
-                                        <label class="filter-section-label">Search</label>
+                                        <label for="agent-search" class="filter-section-label">Search</label>
                                         <input
+                                          id="agent-search"
                                           type="text"
                                           [(ngModel)]="agentSearchTerm"
                                           placeholder="Search by name, element, or specialty..."
@@ -1228,8 +1270,8 @@
                                     <!-- Mobile Dropdown Filters (hidden on desktop) -->
                                     <div class="agent-picker-controls mobile-only">
                                       <div class="filter-group">
-                                        <label>Element</label>
-                                        <select [(ngModel)]="agentElementFilter" class="filter-select">
+                                        <label for="agent-element-filter">Element</label>
+                                        <select id="agent-element-filter" [(ngModel)]="agentElementFilter" class="filter-select">
                                           <option value="">All Elements</option>
                                           <option value="Fire">Fire</option>
                                           <option value="Ice">Ice</option>
@@ -1241,8 +1283,8 @@
                                         </select>
                                       </div>
                                       <div class="filter-group">
-                                        <label>Specialty</label>
-                                        <select [(ngModel)]="agentSpecialtyFilter" class="filter-select">
+                                        <label for="agent-specialty-filter">Specialty</label>
+                                        <select id="agent-specialty-filter" [(ngModel)]="agentSpecialtyFilter" class="filter-select">
                                           <option value="">All Specialties</option>
                                           <option value="Attack">Attack</option>
                                           <option value="Stun">Stun</option>
@@ -1254,16 +1296,16 @@
                                         </select>
                                       </div>
                                       <div class="filter-group">
-                                        <label>Rank</label>
-                                        <select [(ngModel)]="agentRarityFilter" class="filter-select">
+                                        <label for="agent-rank-filter">Rank</label>
+                                        <select id="agent-rank-filter" [(ngModel)]="agentRarityFilter" class="filter-select">
                                           <option value="">All Ranks</option>
                                           <option value="S">S-Rank</option>
                                           <option value="A">A-Rank</option>
                                         </select>
                                       </div>
                                       <div class="filter-group">
-                                        <label>Sort By</label>
-                                        <select [(ngModel)]="agentSortBy" class="filter-select">
+                                        <label for="agent-sort">Sort By</label>
+                                        <select id="agent-sort" [(ngModel)]="agentSortBy" class="filter-select">
                                           <option value="name">Name</option>
                                           <option value="element">Element</option>
                                           <option value="specialty">Specialty</option>
@@ -1271,8 +1313,9 @@
                                         </select>
                                       </div>
                                       <div class="filter-group search-group">
-                                        <label>Search</label>
+                                        <label for="agent-search-mobile">Search</label>
                                         <input
+                                          id="agent-search-mobile"
                                           type="text"
                                           [(ngModel)]="agentSearchTerm"
                                           placeholder="Search agents..."
@@ -1378,7 +1421,7 @@
                                     <button
                                       class="close-btn"
                                       (click)="closeDiscPicker()"
-                                      aria-label="Close modal"
+                                      aria-label="Close"
                                       >
                                       <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                     </button>
@@ -1386,6 +1429,7 @@
                                   <div class="modal-body">
                                     <div class="disc-picker-controls">
                                       <input
+                                        aria-label="Search disc sets by name"
                                         type="text"
                                         [(ngModel)]="discSearchTerm"
                                         (ngModelChange)="onDiscSearchChange($event)"
@@ -1393,6 +1437,7 @@
                                         class="search-input"
                                         />
                                       <input
+                                        aria-label="Search disc sets by effect"
                                         type="text"
                                         [(ngModel)]="discEffectSearchTerm"
                                         (ngModelChange)="onDiscEffectSearchChange($event)"
@@ -1465,7 +1510,7 @@
                                   >
                                   <div class="modal-header">
                                     <h2 id="disc-form-title">{{ isEditMode ? "Edit Disc Stats" : "Configure Disc Stats" }}</h2>
-                                    <button class="close-btn" (click)="closeDiscForm()" aria-label="Close modal"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
+                                    <button class="close-btn" (click)="closeDiscForm()" aria-label="Close"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
                                   </div>
                                   <div class="modal-body">
                                     <div class="disc-form-info">
@@ -1475,7 +1520,7 @@
                                     <!-- Main Stat Selection for All Slots -->
                                     <!-- Main Stat Selection for All Slots -->
                                     <div class="form-section">
-                                      <label class="section-label">Main Stat</label>
+                                      <label for="disc-form-main-stat" class="section-label">Main Stat</label>
                                       <div class="substat-row">
                                         <!-- Drive 1–3: fixed main stat TYPE -->
                                         @if (
@@ -1484,6 +1529,7 @@
                                           selectedDiscSlot === 'Drive3'
                                           ) {
                                           <input
+                                            id="disc-form-main-stat"
                                             type="text"
               [value]="
                 formatStatType(getDefaultMainStatForSlot(selectedDiscSlot!))
@@ -1512,6 +1558,7 @@
                                           selectedDiscSlot !== 'Drive3'
                                           ) {
                                           <select
+                                            id="disc-form-main-stat"
                                             [ngModel]="discFormData.mainStatType"
                                             (ngModelChange)="onMainStatTypeChange($event)"
                                             class="substat-type-select"
@@ -1542,16 +1589,16 @@
                                       </div>
                                     </div>
                                     <div class="form-section">
-                                      <label class="section-label">Sub Stats</label>
-                                      <div class="substats-list">
+                                      <label id="disc-form-substats-label" class="section-label">Sub Stats</label>
+                                      <div class="substats-list" role="group" aria-labelledby="disc-form-substats-label">
                                         @for (
                                           subStat of discFormData.subStats; track trackBySubStatIndex(i,
                                           subStat); let i = $index) {
                                           <div
                                             class="substat-row"
                                             >
-                                            <label class="substat-label">Substat {{ i + 1 }}</label>
-                                            <select [ngModel]="subStat.type" (ngModelChange)="setDiscFormSubStat(i, { type: $event })" class="substat-type-select">
+                                            <label [attr.for]="'disc-form-substat-' + i" class="substat-label">Substat {{ i + 1 }}</label>
+                                            <select [id]="'disc-form-substat-' + i" [ngModel]="subStat.type" (ngModelChange)="setDiscFormSubStat(i, { type: $event })" class="substat-type-select">
                                               <option value="">Select substat...</option>
                                               @for (statType of discFormSubstatOptions()[i]; track statType) {
                                                 <option
@@ -1563,6 +1610,7 @@
                                               }
                                             </select>
                                             <input
+                                              [attr.aria-label]="'Substat ' + (i + 1) + ' value'"
                                               type="text"
                                               [ngModel]="subStat.value"
                                               (ngModelChange)="setDiscFormSubStat(i, { value: $event })"
@@ -1619,7 +1667,7 @@
                                   >
                                   <div class="modal-header">
                                     <h2 id="compare-modal-title">Compare Discs - {{ formatDiscSlot(compareDiscSlot!) }}</h2>
-                                    <button class="close-btn" (click)="closeCompareModal()" aria-label="Close modal"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
+                                    <button class="close-btn" (click)="closeCompareModal()" aria-label="Close"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
                                   </div>
                                   <div class="modal-body">
                                     <div class="comparison-grid">
@@ -1721,11 +1769,12 @@
                                               </div>
                                             </div>
                                             <div class="form-section">
-                                              <label class="section-label">Main Stat</label>
+                                              <label for="compare-main-stat" class="section-label">Main Stat</label>
                                               <div class="substat-row">
                                                 <!-- Drive 1–3: fixed main stat TYPE -->
                                                 @if (compareDiscSlot === 'Drive1' || compareDiscSlot === 'Drive2' || compareDiscSlot === 'Drive3') {
                                                   <input
+                                                    id="compare-main-stat"
                                                     type="text"
                                                     [value]="formatStatType(compareCustomDisc.mainStat!.type)"
                                                     class="substat-type-select"
@@ -1736,6 +1785,7 @@
                                                 <!-- Drive 4–6: selectable main stat TYPE -->
                                                 @if (compareDiscSlot !== 'Drive1' && compareDiscSlot !== 'Drive2' && compareDiscSlot !== 'Drive3') {
                                                   <select
+                                                    id="compare-main-stat"
                                                     [value]="compareCustomDisc.mainStat?.type"
                                                     (change)="onCompareMainStatTypeChange($any($event.target).value)"
                                                     class="substat-type-select"
@@ -1769,12 +1819,13 @@
                                               </div>
                                             </div>
                                             <div class="form-section">
-                                              <label class="section-label">Sub Stats</label>
-                                              <div class="substats-list">
+                                              <label id="compare-substats-label" class="section-label">Sub Stats</label>
+                                              <div class="substats-list" role="group" aria-labelledby="compare-substats-label">
                                                 @for (i of [0, 1, 2, 3]; track i) {
                                                   <div class="substat-row">
-                                                    <label class="substat-label">Substat {{ i + 1 }}</label>
+                                                    <label [attr.for]="'compare-substat-' + i" class="substat-label">Substat {{ i + 1 }}</label>
                                                     <select
+                                                      [id]="'compare-substat-' + i"
                                                       [value]="compareCustomDisc.subStats?.[i]?.type || ''"
                                                       (change)="updateCompareCustomDisc('subStat-' + i + '-type', $any($event.target).value)"
                                                       class="substat-type-select"
@@ -1790,6 +1841,7 @@
                                                       }
                                                     </select>
                                                     <input
+                                                      [attr.aria-label]="'Substat ' + (i + 1) + ' value'"
                                                       type="number"
                                                       [value]="compareCustomDisc.subStats?.[i]?.value || ''"
                                                       (input)="updateCompareCustomDisc('subStat-' + i + '-value', $any($event.target).value)"
@@ -1844,7 +1896,7 @@
                                     <button
                                       class="close-btn"
                                       (click)="closeConfirmDialog()"
-                                      aria-label="Close dialog"
+                                      aria-label="Close"
                                       >
                                       <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                     </button>
@@ -1858,7 +1910,6 @@
                                     <button
                                       class="btn-secondary"
                                       (click)="closeConfirmDialog()"
-                                      aria-label="Cancel action"
                                       >
                                       {{ confirmDialogData.cancelText }}
                                     </button>
@@ -1866,7 +1917,6 @@
                                       [class.btn-danger]="confirmDialogData.danger !== false"
                                       [class.btn-primary]="confirmDialogData.danger === false"
                                       (click)="confirmAction()"
-                                      aria-label="Confirm action"
                                       >
                                       {{ confirmDialogData.confirmText }}
                                     </button>
@@ -1891,12 +1941,13 @@
                                 (click)="closeEnkaImportModal()"
                                 animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
                                 aria-labelledby="enka-import-title"
+                                aria-describedby="enka-import-status"
                                 >
                                 <div class="modal-content enka-import-modal" (click)="$event.stopPropagation()">
                                   <button
                                     class="modal-close-btn"
                                     (click)="closeEnkaImportModal()"
-                                    aria-label="Close modal"
+                                    aria-label="Close Enka"
                                     >
                                     <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                   </button>
@@ -1932,23 +1983,26 @@
                                           (keyup.enter)="importFromEnka()"
                                           />
                                       </div>
-                                      @if (enkaImportError) {
-                                        <div class="alert alert-error">
-                                          {{ enkaImportError }}
-                                        </div>
-                                      }
-                                      @if (enkaImportSuccess) {
-                                        <div class="alert alert-success">
-                                          {{ enkaImportSuccess }}
-                                        </div>
-                                      }
-                                      @if (isImportingFromEnka) {
-                                        <div class="loading-spinner">
-                                          <div class="spinner"></div>
-                                          <p>Fetching data from UID...</p>
-                                          <p class="spinner-note">This may take a few seconds</p>
-                                        </div>
-                                      }
+                                      <!-- Error, success and progress text, announced (MOB-18): the region stays in the dialog so new text is read; the dialog's aria-describedby reads a message already there when it opens -->
+                                      <div id="enka-import-status" role="status">
+                                        @if (enkaImportError) {
+                                          <div class="alert alert-error">
+                                            {{ enkaImportError }}
+                                          </div>
+                                        }
+                                        @if (enkaImportSuccess) {
+                                          <div class="alert alert-success">
+                                            {{ enkaImportSuccess }}
+                                          </div>
+                                        }
+                                        @if (isImportingFromEnka) {
+                                          <div class="loading-spinner">
+                                            <div class="spinner"></div>
+                                            <p>Fetching data from UID...</p>
+                                            <p class="spinner-note">This may take a few seconds</p>
+                                          </div>
+                                        }
+                                      </div>
                                     </div>
                                     <div class="modal-footer">
                                       <button
@@ -1993,6 +2047,7 @@
                                   (click)="closeShareModal()"
                                   animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
                                   aria-labelledby="share-modal-title"
+                                  aria-describedby="share-image-status"
                                   >
                                   <div class="modal-content share-modal-content" (click)="$event.stopPropagation()">
                                     <div class="modal-header">
@@ -2000,14 +2055,14 @@
                                       <button
                                         class="close-btn"
                                         (click)="closeShareModal()"
-                                        aria-label="Close modal"
+                                        aria-label="Close"
                                         >
                                         <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                       </button>
                                     </div>
                                     <div class="modal-body share-modal-body">
                                       <!-- Preview canvas (where the image will be shown) -->
-                                      <div class="share-image-preview">
+                                      <div id="share-image-status" class="share-image-preview" role="status">
                                         <!-- Loading indicator -->
                                         @if (isGeneratingShareImage) {
                                           <div class="share-loading">
@@ -2022,6 +2077,7 @@
                                       <!-- Customization Options Header -->
                                       <div class="customization-header">
                                         <button
+                                          [attr.aria-expanded]="customizationOptionsExpanded"
                                           class="btn-secondary btn-compact toggle-customization-btn"
                                           (click)="toggleCustomizationOptions()"
                                           [disabled]="isGeneratingShareImage"
@@ -2065,6 +2121,7 @@
                                             </label>
                                             @if (customAgentImageUrl) {
                                               <input
+                                                aria-label="Character portrait artist credit"
                                                 type="text"
                                                 class="artist-credit-input"
                                                 [(ngModel)]="agentImageArtist"
@@ -2107,6 +2164,7 @@
                                             </label>
                                             @if (customBackgroundImageUrl) {
                                               <input
+                                                aria-label="Background artist credit"
                                                 type="text"
                                                 class="artist-credit-input"
                                                 [(ngModel)]="backgroundImageArtist"
@@ -2149,6 +2207,7 @@
                                             </label>
                                             @if (customBarImageUrl) {
                                               <input
+                                                aria-label="Diagonal bar artist credit"
                                                 type="text"
                                                 class="artist-credit-input"
                                                 [(ngModel)]="barImageArtist"
@@ -2164,10 +2223,13 @@
                                             <span class="label-text" title="Color used for borders, labels, and accents">Accent Color</span>
                                             <div class="accent-color-picker">
                                               <!-- Preset color swatches -->
+                                              <!-- A typed hex is stored in upper case; the presets are lower case -->
+                                              @let accentKey = accentColor.toLowerCase();
                                               @for (preset of presetColors; track preset.name) {
                                                 <button
+                                                  [attr.aria-pressed]="accentKey === preset.color"
                                                   class="color-swatch"
-                                                  [class.active]="accentColor === preset.color"
+                                                  [class.active]="accentKey === preset.color"
                                                   [style.background-color]="preset.color"
                                                   [title]="preset.name"
                                                   (click)="selectAccentColor(preset.color)"
@@ -2176,6 +2238,7 @@
                                               }
                                               <!-- Custom color button -->
                                               <button
+                                                [attr.aria-pressed]="isCustomColor()"
                                                 class="color-swatch color-swatch-custom"
                                                 [class.active]="isCustomColor()"
                                                 [class.default-gradient]="!isCustomColor()"
@@ -2196,6 +2259,7 @@
                                                 style="display: none">
                                               <!-- Hex input field -->
                                               <input
+                                                aria-label="Accent color hex code"
                                                 type="text"
                                                 class="hex-input"
                                                 [(ngModel)]="hexInputValue"
@@ -2258,11 +2322,11 @@
 
                               <!-- Disc Loadouts Modal -->
                               @if (showLoadoutsModal) {
-                                <div class="modal-overlay" (click)="closeLoadoutsModal()" animate.enter="fx-fade-enter" animate.leave="fx-fade-leave">
+                                <div class="modal-overlay" role="dialog" aria-labelledby="loadouts-title" (click)="closeLoadoutsModal()" animate.enter="fx-fade-enter" animate.leave="fx-fade-leave">
                                   <div class="modal-content loadouts-modal-content" (click)="$event.stopPropagation()">
                                     <div class="modal-header">
-                                      <h2>Disc Loadouts - {{ selectedBuild?.name }}</h2>
-                                      <button class="close-btn" (click)="closeLoadoutsModal()" aria-label="Close modal"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
+                                      <h2 id="loadouts-title">Disc Loadouts - {{ selectedBuild?.name }}</h2>
+                                      <button class="close-btn" (click)="closeLoadoutsModal()" aria-label="Close"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
                                     </div>
                                     <div class="modal-body">
                                       <!-- Action Buttons -->
@@ -2284,7 +2348,7 @@
                                           Create Empty Loadout
                                         </button>
                                       </div>
-                                      <div class="loadout-limit-info">
+                                      <div class="loadout-limit-info" role="status">
                                         @if (loadoutLimits().canAdd) {
                                           <span>
                                             {{ loadoutLimits().remaining }} slot(s) remaining. Loadouts are shared across all agents.
@@ -2304,12 +2368,14 @@
                                           <p class="form-description">Save your currently equipped discs ({{ getEquippedDiscsCount(selectedBuild!) }}/6) as a loadout</p>
                                           <div class="save-loadout-form">
                                             <input
+                                              aria-label="Loadout name"
                                               type="text"
                                               [(ngModel)]="newLoadoutName"
                                               placeholder="Enter loadout name (e.g., 'Crit DPS', 'Energy Regen')"
                                               maxlength="50"
                                               class="loadout-name-input"
                                               [class.error]="errorFields.has('newLoadoutName')"
+                                              [attr.aria-invalid]="errorFields.has('newLoadoutName') || null"
                                               (input)="errorFields.delete('newLoadoutName')"
                                               (keyup.enter)="confirmSaveCurrentLoadout()"
                                               />
@@ -2329,12 +2395,14 @@
                                           <p class="form-description">Name your loadout, then select discs for each slot</p>
                                           <div class="save-loadout-form">
                                             <input
+                                              aria-label="Loadout name"
                                               type="text"
                                               [(ngModel)]="newLoadoutName"
                                               placeholder="Enter loadout name (e.g., 'Crit DPS', 'Energy Regen')"
                                               maxlength="50"
                                               class="loadout-name-input"
                                               [class.error]="errorFields.has('newLoadoutName')"
+                                              [attr.aria-invalid]="errorFields.has('newLoadoutName') || null"
                                               (input)="errorFields.delete('newLoadoutName')"
                                               />
                                           </div>
@@ -2363,7 +2431,7 @@
                                                             <span class="rating-score">{{ discScore.score }}</span>
                                                           </div>
                                                         }
-                                                        <button class="remove-disc-btn" (click)="removeDiscFromNewLoadout(slot, $event)" title="Remove disc"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
+                                                        <button class="remove-disc-btn" aria-label="Remove disc" (click)="removeDiscFromNewLoadout(slot, $event)" title="Remove disc"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
                                                       </div>
                                                     </div>
                                                     <div class="disc-set">
@@ -2448,7 +2516,7 @@
                                                 <div class="loadout-card-header">
                                                   <h4 class="loadout-name"><button type="button" class="card-hit">{{ loadout.name }}</button></h4>
                                                   <div class="loadout-actions">
-                                                    <button class="btn-delete-loadout" (click)="deleteLoadout(loadout); $event.stopPropagation()" title="Delete loadout">
+                                                    <button class="btn-delete-loadout" aria-label="Delete loadout" (click)="deleteLoadout(loadout); $event.stopPropagation()" title="Delete loadout">
                                                       <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
                                                     </button>
                                                   </div>

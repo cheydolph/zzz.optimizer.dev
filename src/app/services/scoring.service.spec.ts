@@ -9,7 +9,7 @@ import type { WEngine } from '../models/wengine.model';
 import { ScoringService } from './scoring.service';
 
 /**
- * These specs pin CURRENT scoring behaviour as the baseline. They are a
+ * These specs pin CURRENT scoring behavior as the baseline. They are a
  * regression net for the performance work (memoisation, moving transform work
  * off the main thread); they are not a statement that every number here is
  * the ideal game-accurate value.
@@ -175,7 +175,7 @@ describe('ScoringService', () => {
       agent1: { builds: { CRIT: {}, Anomaly: {} } },
     };
 
-    it('honours a valid pinned build type over detection', () => {
+    it('honors a valid pinned build type over detection', () => {
       setStatWeights(twoBuilds);
       const discs = sixDiscs();
       // Discs look like CRIT, but Anomaly is pinned.

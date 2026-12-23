@@ -1457,7 +1457,7 @@ export class ScoringService {
    * the entry for the equipped refinement wins.
    *
    * Falls back to the flat ratio/cap - which hold the W5 values - whenever the
-   * refinement is unknown or absent from the map, preserving previous behaviour.
+   * refinement is unknown or absent from the map, preserving previous behavior.
    */
   private resolveConditionScaling(
     condition: { ratio?: number; cap?: number; Overclock?: { [rank: string]: { ratio?: number; cap?: number } } },

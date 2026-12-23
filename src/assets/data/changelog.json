@@ -15,7 +15,8 @@
         "Unsaved upgrade plan edits no longer change your ratings before you save them",
         "Fixed [Reverb] Mark I Impact%. It now adds 8% to 12% Impact, as its description says",
         "Severian's W-Engine is now Incarcerating Grip with its correct stats, and his build rating uses updated stat targets",
-        "Banyue's rating now counts his core passive correctly. Before, it overstated his damage."
+        "Banyue's rating now counts his core passive correctly. Before, it overstated his damage.",
+        "If saving builds imported from a UID fails, the import window now shows why instead of reopening empty"
       ],
       "improvements": [
         "Updated the app's framework and removed unused code",
@@ -28,7 +29,8 @@
         "Unsaved upgrade plan edits are kept when you switch plans or tabs, the plan you were editing reopens when you come back, and a dot marks plans with unsaved changes",
         "Added automated checks so agent stats, disc scores, and build ratings don't change unexpectedly in future updates",
         "Updated Claret's and Sunbringer's stat targets and disc weights to match current build guides.",
-        "You can now use dialogs, tabs, and agent cards with the keyboard, with clear focus outlines"
+        "You can now use dialogs, tabs, and agent cards with the keyboard, with clear focus outlines",
+        "Screen readers now name every field and button and announce messages, and Skip to main content jumps past the menu"
       ]
     },
     {

@@ -86,6 +86,14 @@ function hasUidOnlySlot(build: AgentBuild): boolean {
   return Object.keys(build.equippedDiscUids ?? {}).some((slot) => !build.equippedDiscs?.[slot]);
 }
 
+/**
+ * How long an auto-closing message stays up: a second for a screen reader to start the live-region announcement, then
+ * 400 ms a word (150 words a minute, a slow speech rate), so closing the dialog, which moves focus, does not cut it short.
+ */
+function readingTimeMs(text: string): number {
+  return 1000 + text.split(/\s+/).filter(Boolean).length * 400;
+}
+
 /** A disc's score as the rating badges show it; `ratingClass` feeds the badge's `[class]` binding. */
 interface ScoredDisc {
   score: number;
@@ -483,6 +491,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   // refs and state and would otherwise run against a torn-down view if the user
   // navigates away first.
   private pendingDomTimeouts = new Set<ReturnType<typeof setTimeout>>();
+  /** The pending auto-close of the UID import modal, cancelled when the modal closes or opens again. */
+  private enkaAutoClose?: ReturnType<typeof setTimeout>;
 
   // Click guard flags to prevent double-clicking
   private isProcessingDiscAction = false;
@@ -675,12 +685,13 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   /**
    * setTimeout for deferred work, cancelled automatically on destroy.
    */
-  private deferDom(fn: () => void, delay: number): void {
+  private deferDom(fn: () => void, delay: number): ReturnType<typeof setTimeout> {
     const id = setTimeout(() => {
       this.pendingDomTimeouts.delete(id);
       fn();
     }, delay);
     this.pendingDomTimeouts.add(id);
+    return id;
   }
 
   async selectBuild(build: AgentBuild) {
@@ -1106,6 +1117,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   // Tap-to-reveal state for the build type explanation. Needed because `title`
   // tooltips never fire on touch devices, where this hint matters just as much.
   showBuildTypeHint = false;
+  showMindscapeHint = false;
+  showBuildRatingHint = false;
 
   /**
    * Explanatory tooltip for the build type control. Mentions auto-detection only
@@ -3475,7 +3488,9 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   isCustomColor(): boolean {
-    return !this.presetColors.some((p) => p.color === this.accentColor);
+    // The presets are lower case; a typed hex is stored in upper case, so compare without regard to case
+    const accent = this.accentColor.toLowerCase();
+    return !this.presetColors.some((p) => p.color === accent);
   }
 
   onHexInputChange(value: string) {
@@ -3512,8 +3527,9 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   validateHexInput() {
     // On blur, ensure we have a valid complete hex color
     if (!this.isCompleteHex(this.accentColor)) {
-      // Reset to default if invalid
+      // Reset to default if invalid, in the hex field too
       this.accentColor = '#f4b942';
+      this.hexInputValue = '#f4b942';
       this.saveCustomizations();
       this.onShareOptionChange();
     }
@@ -3534,7 +3550,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       this.customAgentImageUrl !== null ||
       this.customBackgroundImageUrl !== null ||
       this.customBarImageUrl !== null ||
-      this.accentColor !== '#f4b942'
+      this.accentColor.toLowerCase() !== '#f4b942'
     );
   }
 
@@ -3552,8 +3568,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       this.agentImageArtist = '';
       this.backgroundImageArtist = '';
       this.barImageArtist = '';
-      this.accentColor = '#F4B942'; // Reset to default gold
-      this.hexInputValue = '#F4B942'; // Sync hex input
+      this.accentColor = '#f4b942'; // Reset to default gold (lower case, as the Gold preset and the default compare it)
+      this.hexInputValue = '#f4b942'; // Sync hex input
 
       // Regenerate the image with defaults
       this.onShareOptionChange();
@@ -3880,7 +3896,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   /**
    * Build the message shown when an import produced no importable changes.
    *
-   * "All builds are already up to date" is only true when we actually recognised
+   * "All builds are already up to date" is only true when we actually recognized
    * every agent on the profile. If agents were dropped because they're missing
    * from local game data, saying "up to date" hides the real problem - the user
    * sees brand new agents in game and no explanation for why they never import.
@@ -3986,6 +4002,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   openEnkaImportModal() {
+    this.cancelEnkaAutoClose();
     this.showEnkaImportModal = true;
     this.enkaImportError = '';
     this.enkaImportSuccess = '';
@@ -3995,12 +4012,20 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   closeEnkaImportModal() {
+    this.cancelEnkaAutoClose();
     this.showEnkaImportModal = false;
     this.enkaUid = '';
     this.enkaImportError = '';
     this.enkaImportSuccess = '';
     this.showUidHistoryDropdown = false;
     this.cdr.markForCheck();
+  }
+
+  private cancelEnkaAutoClose(): void {
+    if (this.enkaAutoClose === undefined) return;
+    clearTimeout(this.enkaAutoClose);
+    this.pendingDomTimeouts.delete(this.enkaAutoClose);
+    this.enkaAutoClose = undefined;
   }
 
   async importFromEnka() {
@@ -4010,6 +4035,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // A new import replaces any "nothing changed" message, so its auto-close must not fire over the new result
+    this.cancelEnkaAutoClose();
     this.isImportingFromEnka = true;
     this.enkaImportError = '';
     this.enkaImportSuccess = '';
@@ -4061,9 +4088,9 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
               this.warnAboutAffectedLoadouts(result.affectedLoadouts);
             } catch (error) {
               console.error('Import error:', error);
-              // Re-open the Enka modal to show error
-              this.enkaImportError = describeUidImportError(error, 'save');
+              // Re-open the Enka modal to show the error. Opening it clears the error, so set the error after.
               this.openEnkaImportModal();
+              this.enkaImportError = describeUidImportError(error, 'save');
             }
           },
           confirm.confirmText,
@@ -4083,10 +4110,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           this.enkaImportSuccess = this.buildNoChangesMessage(enkaResult);
           this.cdr.markForCheck();
 
-          // Close modal after 2 seconds
-          this.deferDom(() => {
-            this.closeEnkaImportModal();
-          }, 2000);
+          // Close once the message has had time to be read aloud (it was 2 s, which cut screen readers short)
+          this.enkaAutoClose = this.deferDom(() => this.closeEnkaImportModal(), readingTimeMs(this.enkaImportSuccess));
         }
       }
     } catch (error) {
@@ -4328,6 +4353,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.loadoutPreviewStats = null;
     this.loadoutValidation = null;
     this.newLoadoutName = '';
+    this.errorFields.delete('newLoadoutName'); // a reopened form starts without the old error
     this.showLoadoutsModal = true;
 
     this.cdr.markForCheck();
@@ -4342,6 +4368,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.loadoutPreviewStats = null;
     this.loadoutValidation = null;
     this.newLoadoutName = '';
+    this.errorFields.delete('newLoadoutName'); // a reopened form starts without the old error
     this.showSaveCurrentForm = false;
     this.showCreateEmptyForm = false;
     this.newLoadoutDiscs = {};
@@ -4357,6 +4384,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.showSaveCurrentForm = true;
     this.showCreateEmptyForm = false;
     this.newLoadoutName = '';
+    this.errorFields.delete('newLoadoutName'); // a reopened form starts without the old error
     this.newLoadoutDiscs = {};
     this.selectedLoadoutForPreview = null;
     this.cdr.markForCheck();
@@ -4368,6 +4396,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   cancelSaveCurrentLoadout(): void {
     this.showSaveCurrentForm = false;
     this.newLoadoutName = '';
+    this.errorFields.delete('newLoadoutName'); // a reopened form starts without the old error
     this.cdr.markForCheck();
   }
 
@@ -4425,6 +4454,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.showCreateEmptyForm = true;
     this.showSaveCurrentForm = false;
     this.newLoadoutName = '';
+    this.errorFields.delete('newLoadoutName'); // a reopened form starts without the old error
     this.newLoadoutDiscs = {};
     this.selectedLoadoutForPreview = null;
     this.cdr.markForCheck();
@@ -4436,6 +4466,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   cancelCreateEmptyLoadout(): void {
     this.showCreateEmptyForm = false;
     this.newLoadoutName = '';
+    this.errorFields.delete('newLoadoutName'); // a reopened form starts without the old error
     this.newLoadoutDiscs = {};
     this.cdr.markForCheck();
   }

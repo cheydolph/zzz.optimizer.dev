@@ -101,7 +101,7 @@ async function main() {
 
     // Always emit .webp regardless of what the source actually is. At least one
     // portrait is a PNG carrying a .webp extension, so the extension cannot be
-    // trusted - re-encoding normalises them all.
+    // trusted - re-encoding normalizes them all.
     const thumbName = name.replace(/\.(webp|png|jpg|jpeg)$/i, '.webp');
     const thumbPath = path.join(THUMB_DIR, thumbName);
 

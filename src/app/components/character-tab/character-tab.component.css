@@ -202,7 +202,7 @@
     0 0 20px rgba(244, 185, 66, 0.3);
   border-color: var(--gold);
 }
-.notice-content h3 {
+.notice-content h2 {
   color: var(--gold);
   margin: 0 0 10px;
   font-size: 1.2em;
@@ -958,9 +958,10 @@
   background: #222;
   box-shadow: 0 0 0 3px rgba(244, 185, 66, 0.1);
 }
+/* Placeholders are #999 app-wide (MOB-20, slice 4.8b): 5.58:1 or more on every field background */
 .substat-value-input::placeholder,
 .stat-input::placeholder {
-  color: #666;
+  color: #999;
 }
 .wengine-details,
 .summary-item {
@@ -1171,7 +1172,7 @@
     inset 0 1px 0 rgba(244, 185, 66, 0.1);
 }
 .filter-input::placeholder {
-  color: #666;
+  color: #999;
 }
 .agent-select-grid {
   display: grid;
@@ -1650,7 +1651,7 @@
 }
 
 .agent-search-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #999;
 }
 
 .agent-search-input:focus {
@@ -2638,7 +2639,7 @@
 /* SSS and below were flat fills next to the gradient-backed VH/PHT badges,
    which made them read as dull by comparison. Each now uses a light-to-deep
    sweep of its own hue plus an inset top highlight and bottom shade, so the
-   badge catches light like enamel while keeping its original identity colour.
+   badge catches light like enamel while keeping its original identity color.
    Placeholder polish until the illustrated badges are ready. */
 .rating-sss,
 .rating-ss,
@@ -3237,8 +3238,8 @@
 }
 
 .artist-credit-input::placeholder {
-  color: var(--light);
-  opacity: 0.5;
+  color: #999;
+  opacity: 1;
 }
 
 .file-upload-label {
@@ -3379,7 +3380,7 @@
 }
 
 .hex-input::placeholder {
-  color: var(--muted);
+  color: #999;
 }
 
 .reset-all-customizations {
@@ -4129,13 +4130,18 @@
 }
 
 .loadout-name-input::placeholder {
-  color: var(--muted);
+  color: #999;
 }
 
 .loadout-name-input.error {
   border-color: #ff6b6b !important;
   background: rgba(255, 107, 107, 0.5) !important;
   animation: shake 0.4s ease-in-out;
+}
+
+/* The error tint is a mid red, where #999 reaches only 2.5:1; white reaches 7.2:1 */
+.loadout-name-input.error::placeholder {
+  color: #fff;
 }
 
 .loadout-name-input.error:focus {
@@ -5171,51 +5177,6 @@
 @media (min-width: 769px) and (max-width: 1200px) {
   .build-type-section {
     padding: 12px 15px;
-  }
-}
-
-/* Tooltip for [data-tooltip] elements. These attributes already existed in the
-   template but had no styling, so the hints never appeared on hover. */
-[data-tooltip] {
-  position: relative;
-  cursor: help;
-}
-
-[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 0;
-  z-index: 50;
-  width: max-content;
-  max-width: 260px;
-  padding: 8px 10px;
-  background: rgba(10, 10, 10, 0.97);
-  border: 1px solid rgba(244, 185, 66, 0.4);
-  border-radius: 6px;
-  color: var(--txt);
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1.4;
-  white-space: normal;
-  text-align: left;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.15s ease;
-  pointer-events: none;
-}
-
-[data-tooltip]:hover::after,
-[data-tooltip]:focus-visible::after {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* Touch devices have no hover, so the tooltip can never be triggered - hide it
-   rather than leaving an element that only some users can reach. */
-@media (hover: none) and (pointer: coarse) {
-  [data-tooltip]::after {
-    display: none;
   }
 }
 

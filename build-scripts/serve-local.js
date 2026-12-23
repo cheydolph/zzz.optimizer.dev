@@ -101,7 +101,7 @@ function resolveFilePath(urlPath) {
 const CACHE_CONTROL = 'no-cache, no-store, must-revalidate';
 
 /**
- * Honour range requests. Returns false when the header is absent or not a
+ * Honor range requests. Returns false when the header is absent or not a
  * simple byte range, so the caller sends the whole file.
  *
  * Browsers fetch media in ranges and expect 206 responses. Answering a range

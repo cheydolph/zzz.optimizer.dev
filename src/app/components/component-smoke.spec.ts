@@ -26,9 +26,9 @@ import { MediaQueryService } from '../services/media-query.service';
  *
  * These are deliberately shallow. Their job is to catch the failure mode the
  * performance work is most likely to introduce - a component that no longer
- * initialises because a dependency became lazy, a template binding was
+ * initializes because a dependency became lazy, a template binding was
  * converted to a signal incorrectly, or change detection was reconfigured.
- * They are a tripwire, not a behavioural specification.
+ * They are a tripwire, not a behavioral specification.
  */
 
 /** Components with no required @Input()s, safe to create bare. */

@@ -36,3 +36,8 @@
     min-height: 100svh;
   }
 }
+
+/* The skip link moves focus to <main> (MOB-16); the page itself needs no focus ring */
+.route-outlet:focus {
+  outline: none;
+}

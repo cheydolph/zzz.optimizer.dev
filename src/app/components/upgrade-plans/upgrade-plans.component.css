@@ -243,7 +243,7 @@
 
 /* Unsaved-draft cue (slice 4.6b): a dot after the plan's name, and in the top right corner of both Save buttons
    (inside their padding, so the buttons keep their size), while the plan has edits that are not saved. A shape, not
-   only a colour; text for screen readers waits for slice 4.8 (labelling). */
+   only a color; text for screen readers waits for slice 4.8 (labelling). */
 .plan-card.has-unsaved .plan-name::after,
 .btn-save.has-unsaved::after,
 .btn-save-large.has-unsaved::after {

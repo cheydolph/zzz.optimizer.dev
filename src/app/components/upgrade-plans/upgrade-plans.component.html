@@ -14,17 +14,21 @@
     <div class="create-plan-form">
       <h3>Create New Plan</h3>
       <input
+        aria-label="New plan name"
         type="text"
         [(ngModel)]="newPlanName"
         placeholder="Plan Name"
         class="form-input"
         [class.error]="errorFields.has('newPlanName')"
+        [attr.aria-invalid]="errorFields.has('newPlanName') || null"
         (input)="errorFields.delete('newPlanName')"
         />
       <select
+        aria-label="New plan agent"
         [(ngModel)]="newPlanAgentId"
         class="form-select"
         [class.error]="errorFields.has('newPlanAgentId')"
+        [attr.aria-invalid]="errorFields.has('newPlanAgentId') || null"
         (change)="errorFields.delete('newPlanAgentId')"
         >
         <option value="">Select Agent</option>
@@ -35,6 +39,7 @@
         }
       </select>
       <textarea
+        aria-label="New plan description"
         [(ngModel)]="newPlanDescription"
         placeholder="Description (optional)"
         class="form-textarea"
@@ -110,8 +115,9 @@
         <div class="editor-section">
           <h3>Basic Information</h3>
           <div class="form-group">
-            <label>Plan Name</label>
+            <label for="plan-edit-name">Plan Name</label>
             <input
+              id="plan-edit-name"
               type="text"
               [(ngModel)]="selectedPlan.name"
               (ngModelChange)="markEdited()"
@@ -119,8 +125,9 @@
               />
           </div>
           <div class="form-group">
-            <label>Agent</label>
+            <label for="plan-edit-agent">Agent</label>
             <select
+              id="plan-edit-agent"
               [(ngModel)]="selectedPlan.agentId"
               class="form-select"
               disabled
@@ -134,8 +141,9 @@
             <small class="form-hint">Agent cannot be changed after creation</small>
           </div>
           <div class="form-group">
-            <label>Description</label>
+            <label for="plan-edit-description">Description</label>
             <textarea
+              id="plan-edit-description"
               [(ngModel)]="selectedPlan.description"
               (ngModelChange)="markEdited()"
               class="form-textarea"
@@ -192,9 +200,11 @@
               </h4>
               <div class="substat-grid">
                 @for (stat of allSubstats; track trackByString($index, stat)) {
+                  @let statName = formatStatName(stat);
                   <div class="substat-item">
-                    <label class="substat-label">{{ formatStatName(stat) }}</label>
+                    <label class="substat-label">{{ statName }}</label>
                     <select
+                      [attr.aria-label]="'Drive ' + slot.replace('Drive', '') + ' ' + statName + ' priority'"
                       [value]="getSubstatPriority(slot, stat)"
                       (change)="setSubstatPriority(slot, stat, $any($event.target).value)"
                       class="substat-select"
@@ -234,6 +244,7 @@
                 </div>
                 <div class="col-min">
                   <input
+                    [attr.aria-label]="stat.label + ' minimum'"
                     type="number"
                     [value]="getBreakpoint(stat.key, 'min')"
                     (input)="setBreakpoint(stat.key, 'min', $any($event.target).value)"
@@ -246,6 +257,7 @@
                 </div>
                 <div class="col-optimal">
                   <input
+                    [attr.aria-label]="stat.label + ' optimal'"
                     type="number"
                     [value]="getBreakpoint(stat.key, 'optimal')"
                     (input)="setBreakpoint(stat.key, 'optimal', $any($event.target).value)"

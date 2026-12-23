@@ -169,7 +169,7 @@ describe('UI icons and button styles', () => {
 
       const close = fixture.nativeElement.querySelector('dialog[aria-labelledby="disc-picker-title"] .close-btn');
       expectIconOnly(close, '×');
-      expect(close?.getAttribute('aria-label')).toBe('Close modal');
+      expect(close?.getAttribute('aria-label')).toBe('Close');
     });
   });
 
@@ -289,7 +289,9 @@ describe('UI icons and button styles', () => {
   describe('CharacterTabComponent confirm dialog', () => {
     function confirmButton(fixture: ComponentFixture<CharacterTabComponent>): HTMLElement {
       refresh(fixture);
-      return fixture.nativeElement.querySelector('button[aria-label="Confirm action"]');
+      return fixture.nativeElement.querySelector(
+        'dialog[aria-labelledby="confirm-dialog-title"] .modal-actions button:last-child',
+      );
     }
 
     let fixture: ComponentFixture<CharacterTabComponent>;

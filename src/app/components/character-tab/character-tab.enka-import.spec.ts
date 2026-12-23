@@ -3,25 +3,29 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
-import { EMPTY } from 'rxjs';
-import { OWNING_UID_STORAGE_KEY } from '../../constants/storage-keys';
+import { EMPTY, of } from 'rxjs';
+import { OWNING_UID_STORAGE_KEY, UID_HISTORY_STORAGE_KEY } from '../../constants/storage-keys';
 import { Agent } from '../../models/agent.model';
 import { AgentService } from '../../services/agent.service';
 import { DbService } from '../../services/db.service';
-import type { EnkaImportResult } from '../../services/enka-api.service';
-import type { ImportComparison } from '../../services/enka-import.service';
+import type { EnkaApiService, EnkaImportResult } from '../../services/enka-api.service';
+import type { EnkaImportService, ImportComparison } from '../../services/enka-import.service';
+import { UID_IMPORT_MESSAGES } from '../../utils/uid-import-errors';
 import { CharacterTabComponent } from './character-tab.component';
 
 type Confirmation = { title: string; message: string; confirmText: string };
-/** The two private helpers under test, reached through a cast. */
+/** The private helpers under test or stubbed, reached through a cast. */
 type Internals = {
   buildImportConfirmation(uid: string, r: EnkaImportResult, summary: string, c: ImportComparison): Confirmation;
   buildNoChangesMessage(r: EnkaImportResult): string;
+  loadEnkaServices(): Promise<{ api: EnkaApiService; importer: EnkaImportService }>;
+  buildImportSummaryMessage(...args: unknown[]): string;
 };
 
 // The different-UID warning is folded into the import confirmation (user, 2026-11-12): it appears
 // only when a previous import came from another UID and an existing build would be overwritten.
 describe('CharacterTabComponent Enka import messages', () => {
+  let component: CharacterTabComponent;
   let internals: Internals;
   let http: HttpTestingController;
 
@@ -66,14 +70,17 @@ describe('CharacterTabComponent Enka import messages', () => {
       ],
     });
     http = TestBed.inject(HttpTestingController);
-    const component = TestBed.createComponent(CharacterTabComponent).componentInstance;
+    component = TestBed.createComponent(CharacterTabComponent).componentInstance;
     component.ngOnInit();
     internals = component as unknown as Internals;
   });
 
-  afterEach(() => {
+  afterEach(async () => {
     for (const req of http.match(() => true)) req.flush({}, { status: 404, statusText: 'Not Found' });
+    // Let the failed loads log while console is still muted
+    await new Promise((resolve) => setTimeout(resolve));
     localStorage.removeItem(OWNING_UID_STORAGE_KEY);
+    localStorage.removeItem(UID_HISTORY_STORAGE_KEY);
     vi.restoreAllMocks();
   });
 
@@ -116,5 +123,30 @@ describe('CharacterTabComponent Enka import messages', () => {
       'Your showcased agents (Anby, Severian) are already up to date. Only agents in your in-game ' +
         "Character Showcase can be imported; other agents weren't changed.",
     );
+  });
+
+  // Slice 4.8b step 1: reopening the modal used to clear the message it was reopened to show.
+  it('shows the save error in the reopened modal when saving the import fails', async () => {
+    const importer = {
+      compareBuilds: vi.fn().mockResolvedValue(comparison(0, 1)),
+      importBuilds: vi.fn().mockRejectedValue(new Error('write failed')),
+    };
+    const api = { fetchPlayerData: () => of(result([{ agentId: '1011' }])) };
+    vi.spyOn(internals, 'loadEnkaServices').mockResolvedValue({
+      api: api as unknown as EnkaApiService, // only fetchPlayerData is called
+      importer: importer as unknown as EnkaImportService, // only compareBuilds and importBuilds are called
+    });
+    vi.spyOn(internals, 'buildImportSummaryMessage').mockReturnValue('Summary');
+
+    component.openEnkaImportModal();
+    component.enkaUid = '200';
+    await component.importFromEnka();
+    expect(component.showEnkaImportModal).toBe(false);
+    expect(component.showConfirmDialog).toBe(true);
+
+    component.confirmAction();
+    await vi.waitFor(() => expect(component.showEnkaImportModal).toBe(true));
+    expect(importer.importBuilds).toHaveBeenCalledTimes(1);
+    expect(component.enkaImportError).toBe(UID_IMPORT_MESSAGES.saveFailed);
   });
 });

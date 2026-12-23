@@ -1,7 +1,10 @@
+<!-- Skip to main content (MOB-16). The click is handled in skipToMain() because the href resolves against <base href>,
+     so the browser would load another URL instead of moving to the anchor; Enter on the link fires the same click. -->
+<a href="#main-content" class="skip-link" (click)="skipToMain($event, main)">Skip to main content</a>
 <app-navigation></app-navigation>
-<div class="route-outlet">
+<main #main id="main-content" class="route-outlet">
   <router-outlet />
-</div>
+</main>
 <app-footer></app-footer>
 
 <!-- Global components -->

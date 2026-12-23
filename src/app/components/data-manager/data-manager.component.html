@@ -3,20 +3,23 @@
     <h1>Data Manager</h1>
     <p class="subtitle">Back up, restore, or clear your data</p>
 
-    <!-- Message Display -->
-    @if (message) {
-      <div class="message" [class]="messageType">
-        {{ message }}
-      </div>
-    }
+    <!-- Message and loading text, announced (MOB-18): the region stays in the page so new text is read -->
+    <div role="status">
+      <!-- Message Display -->
+      @if (message) {
+        <div class="message" [class]="messageType">
+          {{ message }}
+        </div>
+      }
 
-    <!-- Loading Indicator -->
-    @if (isLoading) {
-      <div class="loading">
-        <div class="spinner"></div>
-        <p>Processing...</p>
-      </div>
-    }
+      <!-- Loading Indicator -->
+      @if (isLoading) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Processing...</p>
+        </div>
+      }
+    </div>
 
     <!-- Reference Data Status -->
     <div class="section info-section">

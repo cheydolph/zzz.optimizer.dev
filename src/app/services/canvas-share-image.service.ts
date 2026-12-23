@@ -117,7 +117,7 @@ export class CanvasShareImageService {
    * not a failure).
    *
    * Failures are swallowed on purpose: the draw methods each have their own
-   * try/catch fallbacks (solid colour, skipped icon), and prefetching must not
+   * try/catch fallbacks (solid color, skipped icon), and prefetching must not
    * turn a missing optional icon into a rejected render.
    */
   private async prefetchImages(data: ShareImageData): Promise<void> {
@@ -1057,8 +1057,8 @@ export class CanvasShareImageService {
   /**
    * Shine ramp for SSS and below, mirroring the badge CSS in
    * character-tab.component.css. Each grade sweeps from a lighter tint,
-   * through its identity colour at the midpoint, into a deeper shade, so the
-   * badge reads as lit rather than flat while staying recognisably its grade.
+   * through its identity color at the midpoint, into a deeper shade, so the
+   * badge reads as lit rather than flat while staying recognizably its grade.
    *
    * VH/PHT are absent on purpose - they have their own multi-stop gradients.
    */
@@ -1076,7 +1076,7 @@ export class CanvasShareImageService {
   };
 
   /**
-   * Text colour for a rating badge.
+   * Text color for a rating badge.
    *
    * C, D and F are dark fills, so the near-black used on the bright grades is
    * close to unreadable on them - the badge CSS already switches those to
@@ -1089,7 +1089,7 @@ export class CanvasShareImageService {
 
   /**
    * Build the shine gradient for a grade, or null when the grade has none
-   * (VH/PHT, INCOMPLETE, or anything unrecognised).
+   * (VH/PHT, INCOMPLETE, or anything unrecognized).
    *
    * The CSS uses a 160deg sweep, which is close to vertical - matched here
    * with a mostly-vertical gradient rather than the corner-to-corner one
@@ -1225,7 +1225,7 @@ export class CanvasShareImageService {
     }
 
     // SSS and below get the shine ramp; anything without one (INCOMPLETE,
-    // unknown grades) still falls back to its solid colour.
+    // unknown grades) still falls back to its solid color.
     return this.createRatingShineGradient(ctx, grade, x, y, width, height) ?? this.getBuildRatingColor(grade);
   }
 
@@ -1294,7 +1294,7 @@ export class CanvasShareImageService {
     }
 
     // SSS and below get the shine ramp; anything without one (INCOMPLETE,
-    // unknown grades) still falls back to its solid colour.
+    // unknown grades) still falls back to its solid color.
     return this.createRatingShineGradient(ctx, grade, x, y, width, height) ?? this.getDiscRatingColor(grade);
   }
 
