@@ -157,4 +157,38 @@ describe('UpgradePlansComponent copy-on-edit (BUG-14)', () => {
     component = createComponent();
     expect(component.selectedPlan).toBeNull();
   });
+  it('scrolls the editor to the top and focuses its heading when a plan opens in the stacked layout (slice 4.8c)', async () => {
+    const plan = await plans.createPlan('1091', 'Stacked', '');
+    const scroll = vi.fn();
+    // jsdom has neither scrollIntoView nor matchMedia; both are removed again in finally
+    Object.defineProperty(Element.prototype, 'scrollIntoView', { configurable: true, value: scroll });
+    const setStacked = (matches: boolean) =>
+      Object.defineProperty(window, 'matchMedia', { configurable: true, value: () => ({ matches }) });
+    const fixture = TestBed.createComponent(UpgradePlansComponent);
+    try {
+      document.body.appendChild(fixture.nativeElement);
+      fixture.detectChanges();
+
+      setStacked(true);
+      fixture.componentInstance.openPlan(plan);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(scroll).toHaveBeenCalledWith({ block: 'start' });
+      expect(document.activeElement?.tagName).toBe('H2');
+      expect(document.activeElement?.textContent).toContain('Stacked');
+
+      (document.activeElement as HTMLElement).blur();
+      scroll.mockClear();
+      setStacked(false);
+      fixture.componentInstance.openPlan(plan);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(scroll).not.toHaveBeenCalled();
+      expect(document.activeElement).toBe(document.body);
+    } finally {
+      fixture.destroy();
+      Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+      Reflect.deleteProperty(window, 'matchMedia');
+    }
+  });
 });

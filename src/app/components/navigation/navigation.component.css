@@ -1,3 +1,16 @@
+/* MOB-14 (slice 4.8c): the bar stays at the top while the page scrolls, from 769 px wide and 700 px tall. The stacked
+   phone layout (768 px and below), landscape phones and short windows keep it in the flow: below 700 px the 600 px
+   desktop panels and the 72 px bar do not both fit. Sticky needs overflow-x: clip, not hidden, on html and body
+   (src/styles.css). */
+@media (min-width: 769px) and (min-height: 700px) {
+  :host {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+}
+
 .navbar {
   background: linear-gradient(180deg, #1a1a1a 0%, #151515 100%);
   border-bottom: 2px solid #f4b942;

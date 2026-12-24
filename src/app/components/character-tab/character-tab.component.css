@@ -22,7 +22,7 @@
   padding: 20px;
   background: var(--bg);
   color: var(--txt);
-  min-height: 100vh;
+  min-height: 100svh;
 }
 .header {
   display: flex;
@@ -348,7 +348,7 @@
   display: grid;
   grid-template-columns: 350px 1fr 400px;
   gap: 20px;
-  height: calc(100vh - 200px);
+  height: calc(100svh - 200px);
   min-height: 600px;
 }
 
@@ -1057,7 +1057,7 @@
   border-radius: 12px;
   width: 90%;
   max-width: 900px;
-  max-height: 90vh;
+  max-height: 90svh;
   overflow: hidden;
   box-shadow:
     0 8px 32px rgba(244, 185, 66, 0.3),
@@ -1109,7 +1109,7 @@
 }
 .modal-body {
   padding: 20px;
-  max-height: calc(90vh - 140px);
+  max-height: calc(90svh - 140px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -1377,6 +1377,8 @@
   gap: 8px;
 }
 .compare-btn-inline {
+  min-width: 24px;
+  min-height: 24px;
   background: transparent;
   border: 1px solid var(--gold);
   color: var(--gold);
@@ -1425,6 +1427,9 @@
 .disc-enable-checkbox {
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -1448,6 +1453,12 @@
   font-size: 0.9em;
   margin-bottom: 8px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The name truncates so the set icon after it stays visible (it was pushed out by long names) */
+.disc-set-name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -1736,8 +1747,8 @@
     z-index: 20;
   }
   .delete-btn {
-    width: 20px !important;
-    height: 20px !important;
+    width: 24px !important;
+    height: 24px !important;
     padding: 0 !important;
     border-radius: 2px !important;
     border-width: 0.5px !important;
@@ -1834,7 +1845,7 @@
   }
   .agent-select-grid {
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    max-height: 55vh;
+    max-height: 55svh;
     -webkit-overflow-scrolling: touch;
   }
   .modal-content {
@@ -1936,10 +1947,10 @@
     opacity: 1 !important;
     z-index: 20;
   }
-  /* Mobile: Make ALL delete buttons small */
+  /* Mobile: compact delete buttons, at the 24 px minimum target size (MOB-03) */
   .delete-btn {
-    width: 18px !important;
-    height: 18px !important;
+    width: 24px !important;
+    height: 24px !important;
     padding: 0 !important;
     border-radius: 2px !important;
     border-width: 0.5px !important;
@@ -2012,7 +2023,7 @@
   }
   .agent-select-grid {
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    max-height: 50vh;
+    max-height: 50svh;
     gap: 10px;
   }
   .modal-header {
@@ -2091,10 +2102,8 @@
     opacity: 1 !important;
     z-index: 20;
   }
-  /* Mobile: Make ALL delete buttons small */
+  /* Mobile: compact delete buttons (the 768 px block sets their 24 px size, MOB-03) */
   .delete-btn {
-    width: 16px !important;
-    height: 16px !important;
     padding: 0 !important;
     border-radius: 2px !important;
     border-width: 0.5px !important;
@@ -2108,7 +2117,7 @@
 }
 .disc-picker-modal {
   max-width: 900px;
-  max-height: 80vh;
+  max-height: 80svh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -2119,7 +2128,7 @@
 }
 .share-modal-content {
   max-width: min(1400px, 95vw);
-  max-height: 95vh;
+  max-height: 95svh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2151,6 +2160,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  min-height: 24px;
   color: #eee;
   font-size: 0.9em;
   cursor: pointer;
@@ -2320,8 +2330,10 @@
   flex-direction: column;
   gap: 4px;
   flex-grow: 1;
+  min-width: 0; /* long names wrap instead of pushing the specialty icon out of the item */
 }
 .wengine-list-name {
+  overflow-wrap: anywhere;
   color: #fff;
   font-size: 1em;
   font-weight: 600;
@@ -2467,16 +2479,27 @@
   gap: 12px;
 }
 .enable-toggle {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 24px;
   color: var(--txt);
   font-size: 0.85em;
   user-select: none;
   cursor: pointer;
 }
+/* Visually hidden, not display: none, so the keyboard and screen readers reach it (MOB-22); the ring goes on the switch */
 .enable-toggle input[type="checkbox"] {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.enable-toggle:has(input:focus-visible) .toggle-switch {
+  outline: 2px solid #f4b942;
+  outline-offset: 2px;
 }
 .toggle-switch {
   position: relative;
@@ -2905,6 +2928,8 @@
   position: absolute;
   top: 20px;
   right: 30px;
+  min-width: 24px;
+  min-height: 24px;
 }
 .enka-import-modal .form-control {
   width: 100%;
@@ -3421,7 +3446,7 @@
   max-width: 100%;
   width: auto;
   height: auto;
-  max-height: 70vh;
+  max-height: 70svh;
   border: 2px solid #f4b942;
   border-radius: 8px;
   image-rendering: -webkit-optimize-contrast;
@@ -3438,7 +3463,7 @@
   /* The finished image's shape (1180 x 630) and cap, so the modal keeps its size when the image replaces this */
   width: 100%;
   aspect-ratio: 1180 / 630;
-  max-height: 70vh;
+  max-height: 70svh;
 }
 
 .share-loading p {
@@ -3460,13 +3485,13 @@
 /* Mobile-specific fixes for Enka Import Modal scrolling */
 @media (max-width: 768px) {
   .enka-import-modal .modal-body {
-    max-height: calc(85vh - 220px);
+    max-height: calc(85svh - 220px);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
 
   .enka-import-modal .modal-content {
-    max-height: 85vh;
+    max-height: 85svh;
     display: flex;
     flex-direction: column;
   }
@@ -3483,12 +3508,12 @@
 
 @media (max-width: 480px) {
   .enka-import-modal .modal-body {
-    max-height: calc(80vh - 200px);
+    max-height: calc(80svh - 200px);
     padding: 15px 20px;
   }
 
   .enka-import-modal .modal-content {
-    max-height: 80vh;
+    max-height: 80svh;
     width: 95%;
   }
 
@@ -3642,7 +3667,7 @@
 
   /* Modal adjustments for mobile */
   .share-modal-content {
-    max-height: 90vh;
+    max-height: 90svh;
   }
 
   .share-modal-content .modal-header {
@@ -3659,15 +3684,6 @@
   .disc-picker-subs .sub-line,
   .disc-rating-badge {
     font-size: 0.85em;
-  }
-
-  /* Increase touch targets for mobile - REMOVED, using smaller buttons above */
-
-  .unequip-btn {
-    min-width: 44px;
-    min-height: 44px;
-    width: 44px;
-    height: 44px;
   }
 
   /* Hide custom color picker on mobile - native color pickers don't work well on mobile */
@@ -3738,7 +3754,8 @@
 
 /* Compare Modal Styles */
 .compare-modal-content {
-  width: min(1200px, calc(100vw - 40px)); /* Prevent overflow on all screens */
+  /* Prevent overflow on all screens; 100% is the overlay, which does not count a scrollbar as 100vw did */
+  width: min(1200px, calc(100% - 40px));
   max-width: 1200px;
   box-sizing: border-box;
   display: flex;
@@ -3889,7 +3906,7 @@
 @media (max-width: 900px) {
   .compare-modal-content {
     max-width: 100%;
-    width: calc(100vw - 20px);
+    width: calc(100% - 20px);
   }
 
   .comparison-grid {
@@ -3909,8 +3926,8 @@
 /* Mobile optimizations for compare modal */
 @media (max-width: 768px) {
   .compare-modal-content {
-    width: calc(100vw - 20px);
-    max-height: calc(100vh - 20px);
+    width: 100%;
+    max-height: calc(100svh - 20px);
   }
 
   .compare-modal-content .modal-header {
@@ -3924,7 +3941,7 @@
 
   .compare-modal-content .modal-body {
     padding: 12px;
-    max-height: calc(100vh - 140px);
+    max-height: calc(100svh - 140px);
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -4006,8 +4023,8 @@
 
 @media (max-width: 480px) {
   .compare-modal-content {
-    width: calc(100vw - 16px);
-    max-height: calc(100vh - 16px);
+    width: 100%;
+    max-height: calc(100svh - 16px);
   }
 
   .comparison-column {
@@ -4035,7 +4052,7 @@
 .loadouts-modal-content {
   max-width: 1200px;
   width: 95%;
-  max-height: 90vh;
+  max-height: 90svh;
 }
 
 /* Action Buttons Section */
@@ -4623,8 +4640,8 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .loadouts-modal-content {
-    width: calc(100vw - 20px);
-    max-height: calc(100vh - 20px);
+    width: 100%;
+    max-height: calc(100svh - 20px);
   }
 
   .loadouts-modal-content .modal-header {
@@ -4637,7 +4654,7 @@
 
   .loadouts-modal-content .modal-body {
     padding: 12px;
-    max-height: calc(100vh - 140px);
+    max-height: calc(100svh - 140px);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -4755,8 +4772,8 @@
 
 @media (max-width: 480px) {
   .loadouts-modal-content {
-    width: calc(100vw - 16px);
-    max-height: calc(100vh - 16px);
+    width: 100%;
+    max-height: calc(100svh - 16px);
   }
 
   .loadouts-modal-content .modal-header h2 {
@@ -4923,7 +4940,8 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Ensure content doesn't overflow horizontally */
+  /* Ensure content doesn't overflow horizontally. Kept (slice 4.8c, your decision 2026-12-23): removing it slowed
+     the build switch and the plan tab at 360 px by 20 to 35 ms (Chromium 4x) */
   .character-tab,
   .content-grid,
   .section {
@@ -4960,8 +4978,8 @@
   }
 
   .modal-content {
-    max-width: calc(100vw - 20px);
-    max-height: calc(100vh - 20px);
+    max-width: 100%;
+    max-height: calc(100svh - 20px);
   }
 
   /* Better visual feedback for touch interactions */
@@ -5027,8 +5045,8 @@
 
   /* Better modal sizing for small screens */
   .modal-content {
-    width: calc(100vw - 16px);
-    max-height: calc(100vh - 16px);
+    width: 100%;
+    max-height: calc(100svh - 16px);
   }
 
   /* Ensure scrollable areas are easily accessible */
@@ -5078,6 +5096,7 @@
 .build-type-label {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   background: none;
   border: none;
   padding: 0;
@@ -5159,6 +5178,28 @@
   .build-type-label {
     min-height: 44px;
     font-size: 0.95em;
+  }
+
+  /* Touch targets that do not sit inside another target (MOB-11, slice 4.8c). Delete, compare and the disc checkbox
+     stay at 24 px: they sit inside clickable cards, so a bigger area would take the card's taps. */
+  .enable-toggle {
+    min-height: 44px;
+    margin-block: -10px;
+  }
+
+  .share-options .checkbox-label {
+    min-height: 44px;
+  }
+
+  .enka-import-modal > .modal-close-btn {
+    min-width: 44px;
+    min-height: 44px;
+    top: 8px;
+    right: 12px;
+  }
+
+  .enka-import-modal > h2 {
+    padding-right: 56px; /* the close button's right inset plus its width */
   }
 
   .build-type-info {

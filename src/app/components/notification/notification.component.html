@@ -1,18 +1,18 @@
 <!-- Announces the message (MOB-18): the region stays in the page so each new message is read; the toast's own copy is hidden from screen readers so it is not read twice, and the buttons are not part of the announcement -->
 <div class="sr-only" role="status">{{ notification?.message }}</div>
 @if (notification) {
-  <div class="fixed top-5 right-5 z-[10000] md:left-2.5 md:top-2.5" animate.enter="fx-slide-right-enter" animate.leave="fx-slide-right-leave">
-    <div class="notification flex items-center gap-3 px-6 py-4 rounded-lg shadow-2xl min-w-[300px] max-w-[500px] md:min-w-0 md:w-full transition-all duration-300 hover:scale-105"
+  <div class="fixed top-5 right-5 z-[10000] max-md:left-2.5 max-md:top-2.5 max-md:right-2.5" animate.enter="fx-slide-right-enter" animate.leave="fx-slide-right-leave">
+    <div class="notification flex items-center gap-3 px-6 py-4 rounded-lg shadow-2xl min-w-[300px] max-w-[500px] max-md:min-w-0 max-md:w-full max-md:max-w-none transition-all duration-300 hover:scale-105 max-md:hover:scale-100"
       [style.background]="getNotificationBackground()">
-      <span class="flex-1 text-[0.95rem] text-white font-medium md:text-sm" aria-hidden="true">{{ notification.message }}</span>
+      <span class="flex-1 text-[0.95rem] text-white font-medium max-md:text-sm" aria-hidden="true">{{ notification.message }}</span>
       @if (notification.action) {
         <button
-          class="notification-action px-4 py-2 bg-white/20 border border-white/30 text-white text-sm font-semibold rounded-md cursor-pointer transition-all duration-200 whitespace-nowrap hover:bg-white/30 hover:border-white/50 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 touch-target"
+          class="notification-action px-4 py-2 bg-white/20 border border-white/30 text-white text-sm font-semibold rounded-md cursor-pointer transition-all duration-200 whitespace-nowrap hover:bg-white/30 hover:border-white/50 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
           (click)="onAction()">
           {{ notification.action.label }}
         </button>
       }
-      <button class="notification-close bg-transparent border-0 text-white text-2xl cursor-pointer p-0 w-6 h-6 flex items-center justify-center opacity-70 transition-opacity duration-200 flex-shrink-0 hover:opacity-100 md:touch-target md:w-11 md:h-11 md:min-w-11 md:min-h-11"
+      <button class="notification-close bg-transparent border-0 text-white text-2xl cursor-pointer p-0 w-6 h-6 flex items-center justify-center opacity-70 transition-opacity duration-200 flex-shrink-0 hover:opacity-100 max-md:w-11 max-md:h-11 pointer-coarse:w-11 pointer-coarse:h-11"
         (click)="close()"
         aria-label="Dismiss notification">
         <!-- Phosphor "x" (bold), inline: ng-icon here would put the icon library in the startup bundle -->

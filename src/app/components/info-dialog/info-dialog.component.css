@@ -2,7 +2,7 @@
 .info-dialog {
   padding: 0;
   width: min(90vw, 520px);
-  max-height: 90vh;
+  max-height: 90svh;
   border: 1px solid rgba(244, 185, 66, 0.2);
   border-radius: 12px;
   background: rgba(26, 26, 26, 0.97);

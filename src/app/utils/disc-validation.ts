@@ -62,6 +62,14 @@ export function hasValidationErrors(disc: Disc): boolean {
   return getDiscValidationErrors(disc).length > 0;
 }
 
+/**
+ * A typed number, with "," read as the decimal point: a phone's decimal keypad in a comma locale offers only ","
+ * (BUG-32). NaN when the text holds no number, as parseFloat.
+ */
+export function parseDecimalInput(text: string): number {
+  return parseFloat(text.replace(/,/g, '.'));
+}
+
 /** One substat row of the disc form, before it is saved. */
 export interface DiscFormSubStat {
   type: string;
@@ -79,7 +87,7 @@ export function getDiscFormSubstatError(subStats: readonly DiscFormSubStat[]): s
   // Parsed the way the save parses them, so the check sees the value that will be stored
   const rows = subStats.map((s) => ({
     type: s.type,
-    value: typeof s.value === 'string' ? parseFloat(s.value) || 0 : s.value,
+    value: typeof s.value === 'string' ? parseDecimalInput(s.value) || 0 : s.value,
   }));
 
   if (rows.length < 4 || rows.some((row) => !row.type || !(row.value > 0))) {

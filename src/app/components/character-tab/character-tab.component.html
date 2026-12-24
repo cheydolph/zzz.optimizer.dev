@@ -413,7 +413,7 @@
                             </div>
                           </div>
                           <div class="disc-set">
-                            {{ selectedBuild.equippedDiscs[slot]!.set }}
+                            <span class="disc-set-name">{{ selectedBuild.equippedDiscs[slot]!.set }}</span>
                             @if (getDiscSetByName(selectedBuild.equippedDiscs[slot]!.set)?.icon) {
                               <img
                                 [src]="getDiscSetByName(selectedBuild.equippedDiscs[slot]!.set)!.icon"
@@ -653,7 +653,7 @@
                       <h3 style="margin: 0;">Calculated Stats</h3>
                       <label
                         class="enable-toggle"
-                        style="margin: 0; flex-shrink: 0;"
+                        style="flex-shrink: 0;"
                         title="Match in-game character screen stats (2pc bonuses only, no 4pc/W-Engine refinement/Mindscape/Passive)">
                         <input
                           type="checkbox"
@@ -861,16 +861,17 @@
                                           class="wengine-active-effect"
                                           >
                                           <div class="bonus-header">
-                                            <h4>W-Engine Bonuses</h4>
+                                            <h4 id="wengine-bonuses-heading">W-Engine Bonuses</h4>
                                             <label class="enable-toggle" [class.disabled]="inGameStatsMode">
                                               <input
                                                 type="checkbox"
+                                                aria-labelledby="wengine-bonuses-heading wengine-bonuses-enable"
                                                 [(ngModel)]="includeWEngineBonuses"
                                                 (change)="onWEngineBonusesToggle()"
                                                 [disabled]="inGameStatsMode"
                                                 />
                                               <span class="toggle-switch"></span>
-                                              <span class="toggle-label">Enable</span>
+                                              <span id="wengine-bonuses-enable" class="toggle-label">Enable</span>
                                             </label>
                                           </div>
                                           <div class="wengine-effect-box">
@@ -933,17 +934,18 @@
                                           class="mindscape-active-effect"
                                           >
                                           <div class="bonus-header">
-                                            <h4>Mindscape Bonuses</h4>
+                                            <h4 id="mindscape-bonuses-heading">Mindscape Bonuses</h4>
                                             <div class="bonus-header-controls">
                                               <label class="enable-toggle" [class.disabled]="inGameStatsMode">
                                                 <input
                                                   type="checkbox"
+                                                  aria-labelledby="mindscape-bonuses-heading mindscape-bonuses-enable"
                                                   [(ngModel)]="includeMindscapeBonuses"
                                                   (change)="onMindscapeBonusesToggle()"
                                                   [disabled]="inGameStatsMode"
                                                   />
                                                 <span class="toggle-switch"></span>
-                                                <span class="toggle-label">Enable</span>
+                                                <span id="mindscape-bonuses-enable" class="toggle-label">Enable</span>
                                               </label>
                                             </div>
                                           </div>
@@ -982,16 +984,17 @@
                                             class="passive-bonuses"
                                             >
                                             <div class="bonus-header">
-                                              <h4>Active Passive Bonuses</h4>
+                                              <h4 id="passive-bonuses-heading">Active Passive Bonuses</h4>
                                               <label class="enable-toggle" [class.disabled]="inGameStatsMode">
                                                 <input
                                                   type="checkbox"
+                                                  aria-labelledby="passive-bonuses-heading passive-bonuses-enable"
                                                   [(ngModel)]="includePassiveBonuses"
                                                   (change)="onPassiveBonusesToggle()"
                                                   [disabled]="inGameStatsMode"
                                                   />
                                                 <span class="toggle-switch"></span>
-                                                <span class="toggle-label">Enable</span>
+                                                <span id="passive-bonuses-enable" class="toggle-label">Enable</span>
                                               </label>
                                             </div>
                                             <div class="passive-bonus-box">
@@ -1014,16 +1017,17 @@
                                             class="set-bonuses"
                                             >
                                             <div class="bonus-header">
-                                              <h4>Active Set Bonuses</h4>
+                                              <h4 id="set-bonuses-heading">Active Set Bonuses</h4>
                                               <label class="enable-toggle" [class.disabled]="inGameStatsMode">
                                                 <input
                                                   type="checkbox"
+                                                  aria-labelledby="set-bonuses-heading set-bonuses-enable"
                                                   [(ngModel)]="includeSetBonuses"
                                                   (change)="onSetBonusesToggle()"
                                                   [disabled]="inGameStatsMode"
                                                   />
                                                 <span class="toggle-switch"></span>
-                                                <span class="toggle-label">Enable</span>
+                                                <span id="set-bonuses-enable" class="toggle-label">Enable</span>
                                               </label>
                                             </div>
                                             <div class="set-bonus-box">
@@ -1612,6 +1616,7 @@
                                             <input
                                               [attr.aria-label]="'Substat ' + (i + 1) + ' value'"
                                               type="text"
+                                              inputmode="decimal"
                                               [ngModel]="subStat.value"
                                               (ngModelChange)="setDiscFormSubStat(i, { value: $event })"
                                               (blur)="validateAndFormatSubStat(i)"
@@ -1842,12 +1847,13 @@
                                                     </select>
                                                     <input
                                                       [attr.aria-label]="'Substat ' + (i + 1) + ' value'"
-                                                      type="number"
-                                                      [value]="compareCustomDisc.subStats?.[i]?.value || ''"
-                                                      (input)="updateCompareCustomDisc('subStat-' + i + '-value', $any($event.target).value)"
+                                                      type="text"
+                                                      inputmode="decimal"
+                                                      [value]="compareValueText[i] ?? (compareCustomDisc.subStats?.[i]?.value || '')"
+                                                      (input)="onCompareSubstatValueInput(i, $any($event.target).value)"
+                                                      (blur)="onCompareSubstatValueBlur(i)"
                                                       placeholder="Value"
                                                       class="substat-value-input"
-                                                      step="0.1"
                                                       />
                                                   </div>
                                                 }
@@ -2435,7 +2441,7 @@
                                                       </div>
                                                     </div>
                                                     <div class="disc-set">
-                                                      {{ newLoadoutDiscs[slot].set }}
+                                                      <span class="disc-set-name">{{ newLoadoutDiscs[slot].set }}</span>
                                                       @if (getDiscSetByName(newLoadoutDiscs[slot].set)?.icon) {
                                                         <img
                                                           [src]="getDiscSetByName(newLoadoutDiscs[slot].set)!.icon"
@@ -2595,7 +2601,7 @@
                                                           </div>
                                                         </div>
                                                         <div class="disc-set">
-                                                          {{ selectedLoadoutForPreview.equippedDiscs[slot].set }}
+                                                          <span class="disc-set-name">{{ selectedLoadoutForPreview.equippedDiscs[slot].set }}</span>
                                                           @if (getDiscSetByName(selectedLoadoutForPreview.equippedDiscs[slot].set)?.icon) {
                                                             <img
                                                               [src]="getDiscSetByName(selectedLoadoutForPreview.equippedDiscs[slot].set)!.icon"

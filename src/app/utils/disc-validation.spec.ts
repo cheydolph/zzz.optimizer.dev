@@ -1,4 +1,9 @@
-import { getDiscFormSubstatError, getDiscValidationErrors, hasValidationErrors } from './disc-validation';
+import {
+  getDiscFormSubstatError,
+  getDiscValidationErrors,
+  hasValidationErrors,
+  parseDecimalInput,
+} from './disc-validation';
 import { Disc, MainStatType, SubStatType } from '../models/disc.model';
 import { DiscSlot } from '../models/agent.model';
 
@@ -39,6 +44,14 @@ describe('getDiscFormSubstatError', () => {
     );
   });
 
+  it('reads a comma as the decimal point, as the save does (BUG-32)', () => {
+    const comma = valid.map((row) =>
+      typeof row.value === 'string' ? { ...row, value: row.value.replace('.', ',') } : row,
+    );
+    expect(comma[0].value).toBe('7,2');
+    expect(getDiscFormSubstatError(comma)).toBeNull();
+  });
+
   it('blocks a 7-roll total (the Astra Yao Drive 5 case in the BUG-27 row)', () => {
     const astraDrive5 = [
       { type: 'HP', value: 224 },
@@ -47,6 +60,20 @@ describe('getDiscFormSubstatError', () => {
       { type: 'Anomaly_Proficiency', value: 9 },
     ];
     expect(getDiscFormSubstatError(astraDrive5)).toBe('Substat rolls total 7. An S-rank +15 disc has 8 or 9 in total.');
+  });
+});
+
+describe('parseDecimalInput (BUG-32)', () => {
+  it('reads a comma or a point as the decimal point', () => {
+    expect(parseDecimalInput('4,8')).toBe(4.8);
+    expect(parseDecimalInput('4.8')).toBe(4.8);
+    expect(parseDecimalInput('112')).toBe(112);
+  });
+
+  it('parses like parseFloat otherwise', () => {
+    expect(parseDecimalInput('4.')).toBe(4);
+    expect(parseDecimalInput('')).toBeNaN();
+    expect(parseDecimalInput('abc')).toBeNaN();
   });
 });
 

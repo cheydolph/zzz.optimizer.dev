@@ -1,4 +1,15 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { phosphorCheckBold, phosphorCopyBold, phosphorTrashBold, phosphorXBold } from '@ng-icons/phosphor-icons/bold';
 import { FormsModule } from '@angular/forms';
@@ -27,6 +38,9 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
   private readonly discSetService = inject(DiscSetService);
   private readonly notificationService = inject(NotificationService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly injector = inject(Injector);
+  private readonly editorPanel = viewChild<ElementRef<HTMLElement>>('editorPanel');
+  private readonly editorHeading = viewChild<ElementRef<HTMLElement>>('editorHeading');
 
   private destroy$ = new Subject<void>();
 
@@ -139,7 +153,7 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
     );
 
     // Select the newly created plan
-    this.selectPlan(plan);
+    this.openPlan(plan);
 
     // Show success notification
     this.notificationService.success('Upgrade plan created successfully!', 3000);
@@ -157,6 +171,25 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
   selectPlan(plan: UpgradePlan) {
     this.selectedPlan = this.upgradePlanService.getDraft(plan);
     this.upgradePlanService.selectPlan(plan);
+  }
+
+  /**
+   * A plan chosen from the list or just created. Below 1200 px the editor sits under the plan list, so once it has
+   * rendered it is scrolled to the top of the screen and its heading takes focus (slice 4.8c): the user sees the plan
+   * they opened, and keyboard and screen reader users land where the page went.
+   */
+  openPlan(plan: UpgradePlan) {
+    this.selectPlan(plan);
+    if (!window.matchMedia?.('(max-width: 1200px)').matches) return;
+    // The editor must render with this plan before it can be scrolled to (also when called after an await)
+    this.cdr.markForCheck();
+    afterNextRender(
+      () => {
+        this.editorPanel()?.nativeElement.scrollIntoView({ block: 'start' });
+        this.editorHeading()?.nativeElement.focus({ preventScroll: true });
+      },
+      { injector: this.injector },
+    );
   }
 
   /** Called by every edit of the open draft (the setters below and the name and description fields). */

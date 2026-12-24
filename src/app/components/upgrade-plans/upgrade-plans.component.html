@@ -5,7 +5,7 @@
       <h2>Upgrade Plans</h2>
       <div class="sidebar-actions">
         <button class="btn-export" (click)="exportPlans()" title="Export All Plans">Export</button>
-        <label class="btn-import" title="Import Plans">Import<input type="file" accept=".json" (change)="importPlans($event)" style="display: none;">
+        <label class="btn-import" title="Import Plans">Import<input type="file" accept=".json" (change)="importPlans($event)">
         </label>
       </div>
     </div>
@@ -68,7 +68,7 @@
               class="plan-card"
               [class.selected]="selectedPlan?.id === plan.id"
               [class.has-unsaved]="hasUnsavedEdits(plan.id)"
-              (click)="selectPlan(plan)"
+              (click)="openPlan(plan)"
               >
               <div class="plan-card-content">
                 <button type="button" class="plan-name card-hit">{{ plan.name }}</button>
@@ -94,7 +94,7 @@
   </div>
 
   <!-- Right Panel: Plan Editor -->
-  <div class="editor-panel">
+  <div #editorPanel class="editor-panel">
     @if (!selectedPlan) {
       <div class="empty-state">
         <h3>No Plan Selected</h3>
@@ -106,7 +106,7 @@
       <div class="editor-content">
         <!-- Editor Header -->
         <div class="editor-header">
-          <h2>{{ selectedPlan.name }}</h2>
+          <h2 #editorHeading tabindex="-1">{{ selectedPlan.name }}</h2>
           <button class="btn-save" [class.has-unsaved]="hasUnsavedEdits(selectedPlan.id)" (click)="savePlan()">
             Save Plan
           </button>

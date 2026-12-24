@@ -221,6 +221,45 @@ describe('CharacterTabComponent form state (NG-07b)', () => {
     expect(component.compareCustomDisc?.set).toBe('Swing Jazz');
   });
 
+  it('reads a comma as the decimal point in the disc and compare forms, and keeps the typed compare text (BUG-32)', () => {
+    component.discFormData = { ...component.discFormData, subStats: emptyRows() };
+    component.setDiscFormSubStat(0, { type: 'ATK', value: '4,8' });
+    component.validateAndFormatSubStat(0);
+    expect(component.discFormData.subStats[0]).toEqual({ type: 'ATK', value: 4.8 });
+
+    component.compareDiscSlot = 'Drive4';
+    component.compareCustomDisc = {
+      slot: 'Drive4',
+      set: 'Woodpecker Electro',
+      rarity: 'S',
+      level: 15,
+      mainStat: { type: 'ATK%', value: 0 },
+      subStats: [],
+      lock: false,
+    };
+    const typed = () =>
+      (component as unknown as { compareValueText: Partial<Record<number, string>> }).compareValueText;
+    expect(typed()).toEqual({});
+    component.onCompareSubstatValueInput(1, '4,');
+    expect(component.compareCustomDisc?.subStats?.[1].value).toBe(4);
+    component.onCompareSubstatValueInput(1, '4,8');
+    expect(component.compareCustomDisc?.subStats?.[1].value).toBe(4.8);
+    expect(typed()).toEqual({ 1: '4,8' });
+    component.onCompareSubstatValueInput(2, '9.6');
+    component.onCompareSubstatValueBlur(1);
+    expect(typed()).toEqual({ 2: '9.6' });
+    expect(component.compareCustomDisc?.subStats?.[1].value).toBe(4.8);
+
+    component.closeCompareModal();
+    expect(typed()).toEqual({});
+
+    component.onCompareSubstatValueInput(0, '3,');
+    component.selectedBuild = { equippedDiscs: { Drive4: disc('d4', 'Drive4') } } as unknown as AgentBuild;
+    component.openCompareModal('Drive4');
+    expect(component.compareDiscSlot).toBe('Drive4');
+    expect(typed()).toEqual({});
+  });
+
   it('replaces the new loadout discs when one is added or removed', async () => {
     const discService = TestBed.inject(DiscService);
     vi.spyOn(discService, 'addDisc').mockResolvedValue();

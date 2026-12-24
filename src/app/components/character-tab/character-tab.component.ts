@@ -68,7 +68,12 @@ import { UpgradePlansComponent } from '../upgrade-plans/upgrade-plans.component'
 // Type-only: the ~1,700-line canvas service is reachable only from the share modal and is
 // fetched on demand in loadCanvasShareService().
 import type { CanvasShareImageService, ShareImageData } from '../../services/canvas-share-image.service';
-import { getDiscFormSubstatError, getDiscValidationErrors, hasValidationErrors } from '../../utils/disc-validation';
+import {
+  getDiscFormSubstatError,
+  getDiscValidationErrors,
+  hasValidationErrors,
+  parseDecimalInput,
+} from '../../utils/disc-validation';
 import { OWNING_UID_STORAGE_KEY, UID_HISTORY_STORAGE_KEY } from '../../constants/storage-keys';
 import { describeUidImportError, UidImportError, UID_IMPORT_MESSAGES } from '../../utils/uid-import-errors';
 import { InfoDialogComponent } from '../info-dialog/info-dialog.component';
@@ -266,6 +271,11 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
   showShareModal = false;
   showCompareModal = false;
+  /**
+   * The compare form's substat values as typed (BUG-32). While the user types, the field shows this text, not the
+   * parsed number: writing the number back would turn "4." into "4" and "4,8" into "4.8" mid-entry.
+   */
+  protected compareValueText: Partial<Record<number, string>> = {};
   private readonly compareDiscSlotState = signal<DiscSlot | null>(null);
   get compareDiscSlot(): DiscSlot | null {
     return this.compareDiscSlotState();
@@ -2049,6 +2059,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     if (!equippedDisc) return;
 
     this.compareDiscSlot = slot;
+    this.compareValueText = {};
     this.selectedDiscSlot = slot; // Set this so disc picker works
     // Initialize with empty values like the custom disc editor
     this.compareCustomDisc = {
@@ -2074,6 +2085,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.showCompareModal = false;
     this.compareDiscSlot = null;
     this.compareCustomDisc = null;
+    this.compareValueText = {};
     this.cdr.markForCheck();
   }
 
@@ -2182,6 +2194,17 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.cdr.markForCheck();
   }
 
+  onCompareSubstatValueInput(index: number, text: string) {
+    this.compareValueText = { ...this.compareValueText, [index]: text };
+    this.updateCompareCustomDisc(`subStat-${index}-value`, text);
+  }
+
+  /** On blur the field shows the stored number again, as the disc form formats its value on blur. */
+  onCompareSubstatValueBlur(index: number) {
+    const { [index]: _typed, ...rest } = this.compareValueText;
+    this.compareValueText = rest;
+  }
+
   /**
    * Updates custom disc for comparison
    */
@@ -2202,7 +2225,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       if (subField === 'type') {
         subStats[index] = { ...subStats[index], type: value };
       } else if (subField === 'value') {
-        subStats[index] = { ...subStats[index], value: parseFloat(value) || 0 };
+        subStats[index] = { ...subStats[index], value: parseDecimalInput(String(value)) || 0 };
       }
       this.compareCustomDisc = { ...disc, subStats };
     } else if (field === 'mainStatValue') {
@@ -2356,7 +2379,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           subStats: this.discFormData.subStats
             .filter((s) => s.type !== '')
             .map((s) => {
-              const value = typeof s.value === 'string' ? parseFloat(s.value) || 0 : s.value;
+              const value = typeof s.value === 'string' ? parseDecimalInput(s.value) || 0 : s.value;
               return {
                 type: s.type as SubStatType,
                 value: value,
@@ -2405,7 +2428,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           subStats: this.discFormData.subStats
             .filter((s) => s.type !== '')
             .map((s) => {
-              const value = typeof s.value === 'string' ? parseFloat(s.value) || 0 : s.value;
+              const value = typeof s.value === 'string' ? parseDecimalInput(s.value) || 0 : s.value;
               return {
                 type: s.type as SubStatType,
                 value: value,
@@ -2824,9 +2847,9 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
     const value = subStat.value;
     if (typeof value === 'string') {
-      // Remove any non-numeric characters except decimal point and negative sign
-      const cleaned = value.replace(/[^\d.-]/g, '');
-      const parsed = parseFloat(cleaned);
+      // Remove any non-numeric characters except the decimal point ("." or ",", BUG-32) and the negative sign
+      const cleaned = value.replace(/[^\d.,-]/g, '');
+      const parsed = parseDecimalInput(cleaned);
 
       // Round to 1 decimal place
       this.setDiscFormSubStat(index, { value: isNaN(parsed) ? 0 : Math.round(parsed * 10) / 10 });
