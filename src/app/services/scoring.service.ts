@@ -151,21 +151,6 @@ interface CompositeScoreBreakdown {
   componentWeights: typeof BUILD_SCORE_WEIGHTS;
 }
 
-interface DiscSetData {
-  Id: number;
-  Name: string;
-  Desc2: string;
-  Desc4: string;
-  '4pcEffect': {
-    Properties: Array<{
-      Name: string;
-      Name2: string;
-      Format: string;
-      Value: number;
-    }>;
-  };
-}
-
 @Injectable({
   providedIn: 'root',
 })
@@ -590,10 +575,11 @@ export class ScoringService {
     breakdown.mainStatPoints = mainStatPoints;
 
     // ANOMALY EXCEPTION GATE
-    // Anomaly builds have far fewer stats worth rolling into than CRIT builds: 47% of Anomaly
-    // weight contexts expose only ONE Tier-S stat (and 42 of 45 Drive4 contexts do), versus 93%
-    // of CRIT contexts exposing two or more. That makes "wasted" substats largely unavoidable
-    // rather than a player mistake, so a few scoring rules below are relaxed for Anomaly only.
+    // Anomaly builds have far fewer stats worth rolling into than CRIT builds: 107 of 235 Anomaly
+    // weight contexts (45.5%) expose only ONE Tier-S stat (and 45 of 49 Drive4 contexts do), versus
+    // 477 of 517 CRIT contexts (92.3%) exposing two or more (agent-stat-weights.json, 2026-12-24).
+    // That makes "wasted" substats largely unavoidable rather than a player mistake, so a few
+    // scoring rules below are relaxed for Anomaly only.
     // Derived from breakdown.detectedBuild (the RESOLVED build) rather than the raw buildType
     // parameter, so custom upgrade plans ('Custom Plan') correctly fall through to the old path.
     const isAnomalyBuild = breakdown.detectedBuild === 'Anomaly';
@@ -1580,7 +1566,7 @@ export class ScoringService {
 
   /**
    * Calculate disc quality score (average of all equipped discs)
-   * Component 2 of composite build rating (30% weight)
+   * Component 2 of composite build rating (weight BUILD_SCORE_WEIGHTS.DISC_QUALITY)
    */
   private calculateDiscQualityScore(
     equippedDiscs: Disc[],
@@ -1629,7 +1615,7 @@ export class ScoringService {
 
   /**
    * Calculate stat efficiency score
-   * Component 3 of composite build rating (15% weight)
+   * Component 3 of composite build rating (weight BUILD_SCORE_WEIGHTS.STAT_EFFICIENCY)
    * Rewards balanced stat allocation and penalizes wasted investment
    * Evaluates how well stats are distributed across priority vs non-priority stats
    *
@@ -2070,11 +2056,12 @@ export class ScoringService {
 
   /**
    * Calculate composite build score
-   * Combines 4 components:
-   * - Breakpoint Score (40%): Meeting stat breakpoints
-   * - Disc Quality Score (30%): Average rating of equipped discs
-   * - Stat Efficiency Score (20%): Bonus for exceeding optimal, penalty for waste
-   * - Set Bonus Score (10%): Whether set effects align with agent needs
+   * Combines 4 components, weighted by BUILD_SCORE_WEIGHTS (constants/disc-scoring.ts):
+   * - Breakpoint Score (BREAKPOINT): Meeting stat breakpoints
+   * - Disc Quality Score (DISC_QUALITY): Average rating of equipped discs
+   * - Stat Efficiency Score (STAT_EFFICIENCY): Bonus for exceeding optimal, penalty for waste
+   * - Damage Score (DAMAGE_OUTPUT): Estimated damage, averaged over the weighted enemy profiles; 0 unless the
+   *   agent's name, role and element are passed
    *
    * W-Engine and Mindscape stats are included with 0.25x weight
    *

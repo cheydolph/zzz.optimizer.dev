@@ -163,23 +163,6 @@ svg.icon-x {
   height: 0.7em;
 }
 
-/* Custom Animations */
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Utility animations */
-.animate-fade-in-up {
-  animation: fadeInUp 0.5s ease-out;
-}
-
 /* Opacity-only progress indicator for spinners under reduced motion */
 @keyframes progress-pulse {
   0%,

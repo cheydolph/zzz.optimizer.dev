@@ -164,13 +164,6 @@ export class DiscService {
     }
   }
 
-  async deleteDisc(uid: string): Promise<void> {
-    await this.db.deleteDisc(uid);
-    const current = this.discsSubject.value.filter((d) => d.uid !== uid);
-    this.rebuildIndexes(current);
-    this.discsSubject.next(current);
-  }
-
   // Indexed lookup, O(1)
   getDiscsBySlot(slot: DiscSlot): Disc[] {
     return this.discsBySlot.get(slot) || [];
@@ -186,43 +179,8 @@ export class DiscService {
     return this.unequippedDiscs;
   }
 
-  /**
-   * Unequipped discs above a minimum level.
-   * Reduces search space by filtering out low-level discs
-   */
-  getUnequippedDiscsForOptimization(minLevel: number = 0): Disc[] {
-    if (minLevel <= 0) {
-      return this.getUnequippedDiscs();
-    }
-    return this.discsSubject.value.filter((d) => !d.equippedBy && d.level >= minLevel);
-  }
-
-  getDiscsEquippedBy(agentId: string): Disc[] {
-    return this.discsSubject.value.filter((d) => d.equippedBy === agentId);
-  }
-
-  async equipDisc(uid: string, agentId: string): Promise<void> {
-    const disc = this.getDiscById(uid);
-    if (disc) {
-      // Unequip any disc in the same slot from this agent
-      const sameSlotDisc = this.getDiscsEquippedBy(agentId).find((d) => d.slot === disc.slot);
-      if (sameSlotDisc) {
-        await this.updateDisc(sameSlotDisc.uid, { equippedBy: undefined });
-      }
-
-      // Equip the new disc
-      await this.updateDisc(uid, { equippedBy: agentId });
-    }
-  }
-
   async unequipDisc(uid: string): Promise<void> {
     await this.updateDisc(uid, { equippedBy: undefined });
-  }
-
-  // Legacy scoring methods removed - now handled by ScoringService
-
-  exportDiscs(): string {
-    return JSON.stringify(this.discsSubject.value, null, 2);
   }
 
   async getAllDiscs(): Promise<Disc[]> {

@@ -45,6 +45,7 @@ describe('CharacterTabComponent Enka import messages', () => {
       updatedBuilds: Array.from({ length: updated }, () => ({ old: {}, new: {} })),
       unchangedBuilds: [],
       newDiscs: [],
+      buildChoices: [],
     }) as unknown as ImportComparison; // only the array lengths are read
 
   beforeEach(() => {
@@ -148,5 +149,90 @@ describe('CharacterTabComponent Enka import messages', () => {
     await vi.waitFor(() => expect(component.showEnkaImportModal).toBe(true));
     expect(importer.importBuilds).toHaveBeenCalledTimes(1);
     expect(component.enkaImportError).toBe(UID_IMPORT_MESSAGES.saveFailed);
+  });
+  // BUG-09 (Q8): the import confirmation offers a build choice for agents with several builds and redoes the
+  // comparison when it changes; the import then uses the chosen comparison.
+  it('offers a build choice and imports the comparison for the chosen build', async () => {
+    const older = { id: 'old', name: 'Miyabi', mindscapeLevel: 1, updatedAt: '2026-01-01T00:00:00Z' };
+    const newer = {
+      id: 'new',
+      name: 'Miyabi',
+      mindscapeLevel: 2,
+      updatedAt: '2026-02-01T00:00:00Z',
+      equippedWEngine: { name: 'Hailstorm Shrine' },
+    };
+    component.builds = [older, newer] as unknown as typeof component.builds; // only id is read from the list
+    const first = {
+      ...comparison(1, 0),
+      updatedBuilds: [{ old: newer, new: {} }],
+      buildChoices: [{ agentId: '1091', builds: [older, newer], targetId: 'new' }],
+    } as unknown as ImportComparison; // only these fields are read
+    const second = { ...comparison(1, 0), updatedBuilds: [{ old: older, new: {} }], buildChoices: [] };
+    const importer = {
+      compareBuilds: vi.fn().mockResolvedValueOnce(first).mockResolvedValueOnce(second),
+      importBuilds: vi.fn().mockResolvedValue({ affectedLoadouts: 0 }),
+      generateImportSummary: () => 'Summary',
+    };
+    const api = { fetchPlayerData: () => of(result([{ agentId: '1091' }])) };
+    vi.spyOn(internals, 'loadEnkaServices').mockResolvedValue({
+      api: api as unknown as EnkaApiService, // only fetchPlayerData is called
+      importer: importer as unknown as EnkaImportService, // only these three are called
+    });
+
+    component.enkaUid = '200';
+    await component.importFromEnka();
+    expect(component.enkaBuildChoices).toEqual([
+      {
+        agentId: '1091',
+        agentName: 'Miyabi',
+        selectedId: 'new',
+        options: [
+          { id: 'old', label: `Build 1: M1, no W-Engine, edited ${new Date(older.updatedAt).toLocaleDateString()}` },
+          {
+            id: 'new',
+            label: `Build 2: M2, Hailstorm Shrine, edited ${new Date(newer.updatedAt).toLocaleDateString()}`,
+          },
+        ],
+      },
+    ]);
+
+    await component.onEnkaBuildChoice('1091', 'old');
+    expect(importer.compareBuilds).toHaveBeenLastCalledWith([{ agentId: '1091' }], new Map([['1091', 'old']]));
+    expect(component.enkaBuildChoices[0].selectedId).toBe('old');
+
+    component.confirmAction();
+    expect(importer.importBuilds).toHaveBeenCalledExactlyOnceWith(second);
+    expect(component.enkaBuildChoices).toEqual([]);
+  });
+
+  it('disables Import when a build choice leaves nothing to import', async () => {
+    const older = { id: 'old', name: 'Miyabi', mindscapeLevel: 1, updatedAt: 'not a date' };
+    const newer = { id: 'new', name: 'Miyabi', mindscapeLevel: 2, updatedAt: '2026-02-01T00:00:00Z' };
+    component.builds = [older, newer] as unknown as typeof component.builds; // only id is read from the list
+    const first = {
+      ...comparison(1, 0),
+      updatedBuilds: [{ old: newer, new: {} }],
+      buildChoices: [{ agentId: '1091', builds: [older, newer], targetId: 'new' }],
+    } as unknown as ImportComparison; // only these fields are read
+    const importer = {
+      compareBuilds: vi.fn().mockResolvedValueOnce(first).mockResolvedValueOnce(comparison(0, 0)),
+      importBuilds: vi.fn(),
+      generateImportSummary: () => 'Summary',
+    };
+    const api = { fetchPlayerData: () => of(result([{ agentId: '1091' }])) };
+    vi.spyOn(internals, 'loadEnkaServices').mockResolvedValue({
+      api: api as unknown as EnkaApiService, // only fetchPlayerData is called
+      importer: importer as unknown as EnkaImportService, // only these three are called
+    });
+
+    component.enkaUid = '200';
+    await component.importFromEnka();
+    expect(component.enkaBuildChoices[0].options[0].label).toBe('Build 1: M1, no W-Engine');
+
+    await component.onEnkaBuildChoice('1091', 'old');
+    expect(component.confirmDialogData.confirmDisabled).toBe(true);
+    component.confirmAction();
+    expect(importer.importBuilds).not.toHaveBeenCalled();
+    expect(component.showConfirmDialog).toBe(true);
   });
 });

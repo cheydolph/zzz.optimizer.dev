@@ -26,12 +26,16 @@ interface ShareCustomization {
  * Database Service
  *
  * What lives where:
- * - agents/wEngines tables = REFERENCE DATA (game database, loaded once from assets)
- * - discs table = USER DATA (user's disc inventory)
- * - builds table = USER DATA (user's character builds)
+ * - agents, wEngines, discSets tables = REFERENCE DATA (game database, loaded from assets on the
+ *   first run and again after a version change)
+ * - discs table = USER DATA (the user's disc inventory)
+ * - shareCustomizations table = USER DATA (share image settings per agent)
+ * - metadata table = the version the reference data was loaded for
  *
- * Reference data is loaded from assets/data/*.json and users never modify it.
- * User data is created/modified by users and stored separately.
+ * Reference data is loaded from assets/data (agents.json, wengines.json, equipment/*.json) and
+ * users never modify it. Builds, upgrade plans, disc loadouts, the UID history and the owning UID
+ * are user data too, but they live in localStorage (BuildService, UpgradePlanService,
+ * DiscLoadoutService, the character tab), not in this database.
  */
 @Injectable({
   providedIn: 'root',
@@ -46,7 +50,7 @@ export class DbService extends Dexie {
   // USER DATA - Created and managed by users
   discs!: Table<Disc, string>;
 
-  // APP METADATA - Stores app version, settings, etc.
+  // APP METADATA - the dataVersion record: the app version the reference data was loaded for
   metadata!: Table<AppMetadata, string>;
 
   // SHARE CUSTOMIZATIONS - User's custom share image settings per agent
@@ -107,19 +111,6 @@ export class DbService extends Dexie {
     });
   }
 
-  // Agent operations
-  async addAgent(agent: Agent): Promise<string> {
-    return await this.agents.add(agent);
-  }
-
-  async updateAgent(id: string, changes: Partial<Agent>): Promise<number> {
-    return await this.agents.update(id, changes);
-  }
-
-  async deleteAgent(id: string): Promise<void> {
-    await this.agents.delete(id);
-  }
-
   async getAgent(id: string): Promise<Agent | undefined> {
     return await this.agents.get(id);
   }
@@ -128,35 +119,8 @@ export class DbService extends Dexie {
     return await this.agents.toArray();
   }
 
-  async bulkAddAgents(agents: Agent[]): Promise<string[]> {
-    // Use bulkPut for reference data to allow updates on reload
-    return await this.agents.bulkPut(agents, { allKeys: true });
-  }
-
-  // W-Engine operations
-  async addWEngine(wEngine: WEngine): Promise<string> {
-    return await this.wEngines.add(wEngine);
-  }
-
-  async updateWEngine(id: string, changes: Partial<WEngine>): Promise<number> {
-    return await this.wEngines.update(id, changes);
-  }
-
-  async deleteWEngine(id: string): Promise<void> {
-    await this.wEngines.delete(id);
-  }
-
-  async getWEngine(id: string): Promise<WEngine | undefined> {
-    return await this.wEngines.get(id);
-  }
-
   async getAllWEngines(): Promise<WEngine[]> {
     return await this.wEngines.toArray();
-  }
-
-  async bulkAddWEngines(wEngines: WEngine[]): Promise<string[]> {
-    // Use bulkPut for reference data to allow updates on reload
-    return await this.wEngines.bulkPut(wEngines, { allKeys: true });
   }
 
   // Disc operations
@@ -191,30 +155,13 @@ export class DbService extends Dexie {
     await this.discs.bulkUpdate(updates);
   }
 
-  async deleteDisc(uid: string): Promise<void> {
-    await this.discs.delete(uid);
-  }
-
-  async getDisc(uid: string): Promise<Disc | undefined> {
-    return await this.discs.get(uid);
-  }
-
   async getAllDiscs(): Promise<Disc[]> {
     return await this.discs.toArray();
-  }
-
-  async bulkAddDiscs(discs: Disc[]): Promise<string[]> {
-    return await this.discs.bulkAdd(discs, { allKeys: true });
   }
 
   // Disc Set operations
   async getAllDiscSets(): Promise<DiscSet[]> {
     return await this.discSets.toArray();
-  }
-
-  async bulkAddDiscSets(discSets: DiscSet[]): Promise<string[]> {
-    // Use bulkPut for reference data to allow updates on reload
-    return await this.discSets.bulkPut(discSets, { allKeys: true });
   }
 
   // Clear reference data only
@@ -240,10 +187,6 @@ export class DbService extends Dexie {
     } catch {
       return null;
     }
-  }
-
-  async setStoredDataVersion(version: string): Promise<void> {
-    await this.metadata.put({ key: 'dataVersion', value: version });
   }
 
   getCurrentAppVersion(): string {

@@ -72,7 +72,6 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
 
   // Available options
   discSlots = ['Drive1', 'Drive2', 'Drive3', 'Drive4', 'Drive5', 'Drive6'];
-  priorityLevels = ['Essential', 'Important', 'Nice', 'Ignore'];
 
   // Main stat options per slot (imported from constants to ensure accuracy)
   drive4MainStats = MAIN_STAT_BY_SLOT.Drive4;
@@ -328,31 +327,6 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
 
     this.selectedPlan.customBreakpoints[statKey] = { min: 0, optimal: 0 };
     this.markEdited();
-  }
-
-  // Disc set preferences
-
-  toggleDiscSetType(type: '4pc+2pc' | '2pc+2pc+2pc') {
-    if (!this.selectedPlan) return;
-    this.selectedPlan.setPreferences.type = type;
-    this.markEdited();
-  }
-
-  togglePreferredSet(setName: string) {
-    if (!this.selectedPlan) return;
-
-    const index = this.selectedPlan.setPreferences.preferredSets.indexOf(setName);
-    if (index > -1) {
-      this.selectedPlan.setPreferences.preferredSets.splice(index, 1);
-    } else {
-      this.selectedPlan.setPreferences.preferredSets.push(setName);
-    }
-    this.markEdited();
-  }
-
-  isSetPreferred(setName: string): boolean {
-    if (!this.selectedPlan) return false;
-    return this.selectedPlan.setPreferences.preferredSets.includes(setName);
   }
 
   // Export/import

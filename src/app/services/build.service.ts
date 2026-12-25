@@ -12,6 +12,15 @@ import { DiscService } from './disc.service';
 
 const BUILDS_STORAGE_KEY = 'zzz-optimizer-builds';
 
+/** The bonus switches In-Game Stats mode sets: how the stats are shown, not what the build holds */
+const DISPLAY_FLAGS: ReadonlySet<string> = new Set([
+  'includeWEngineBonuses',
+  'includeMindscapeBonuses',
+  'includePassiveBonuses',
+  'includeSetBonuses',
+  'include4pcBonuses',
+]);
+
 /**
  * Represents a user's built character (agent + equipped gear)
  */
@@ -304,13 +313,6 @@ export class BuildService {
   }
 
   /**
-   * Get all builds for a specific agent
-   */
-  getBuildsByAgentId(agentId: string): AgentBuild[] {
-    return this.builds.filter((b) => b.agentId === agentId);
-  }
-
-  /**
    * Create a new build from a reference agent
    */
   async createBuild(agent: Agent, mindscapeLevel: number = 0): Promise<AgentBuild> {
@@ -355,10 +357,13 @@ export class BuildService {
       throw new Error(`Build ${id} not found`);
     }
 
+    const current = this.builds[index];
     const updated: AgentBuild = {
-      ...this.builds[index],
+      ...current,
       ...updates,
-      updatedAt: new Date(),
+      // updatedAt means "last edited by the user" (the Enka import's default target, BUG-09): an update of the
+      // In-Game Stats display switches alone, including their automatic restore on load, does not move it
+      updatedAt: Object.keys(updates).every((key) => DISPLAY_FLAGS.has(key)) ? current.updatedAt : new Date(),
     };
 
     // Handle explicit undefined for equippedWEngine (to properly remove it)
@@ -557,32 +562,6 @@ export class BuildService {
       equippedDiscUids: equippedDiscUids,
       enabledDiscs: enabledDiscs,
     });
-  }
-
-  /**
-   * Export all user builds as JSON
-   */
-  exportBuilds(): string {
-    return JSON.stringify(this.builds, null, 2);
-  }
-
-  /**
-   * Import builds from JSON
-   */
-  async importBuilds(jsonString: string): Promise<number> {
-    try {
-      const builds: AgentBuild[] = JSON.parse(jsonString);
-
-      if (!Array.isArray(builds)) {
-        throw new Error('Invalid builds format');
-      }
-
-      await this.saveBuilds(builds);
-      return builds.length;
-    } catch (error) {
-      console.error('Error importing builds:', error);
-      throw error;
-    }
   }
 
   /**

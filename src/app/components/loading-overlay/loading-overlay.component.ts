@@ -23,8 +23,6 @@ import {
 export class LoadingOverlayComponent implements OnDestroy {
   readonly logoVideo = viewChild<ElementRef<HTMLVideoElement>>('logoVideo');
   readonly bangbooVideo = viewChild<ElementRef<HTMLVideoElement>>('bangbooVideo');
-  readonly message = input('Loading...');
-
   readonly show = input(false);
 
   private readonly reducedMotion = reducedMotionSignal(inject(DestroyRef));

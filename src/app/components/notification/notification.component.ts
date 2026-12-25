@@ -49,13 +49,6 @@ export class NotificationComponent implements OnInit, OnDestroy {
     }, 300); // Match the CSS animation duration
   }
 
-  onAction() {
-    if (this.notification?.action) {
-      this.notification.action.callback();
-      this.close();
-    }
-  }
-
   getNotificationBackground(): string {
     if (!this.notification) {
       return '';

@@ -23,7 +23,6 @@ export class SwUpdateService implements OnDestroy {
   private destroy$ = new Subject<void>();
   private readonly VERSION_KEY = 'app_version';
   private readonly INSTALLED_TIMESTAMP_KEY = 'installed_ngsw_timestamp';
-  private readonly HARD_RELOAD_FLAG = 'sw_needs_hard_reload';
   private readonly EXPECTING_UPDATE_KEY = 'sw_expecting_update'; // Persist across reloads
   private readonly BROKEN_SW_TIMEOUT_MS = 60000; // 60 seconds
 
@@ -59,7 +58,6 @@ export class SwUpdateService implements OnDestroy {
     await this.clearExpectingUpdateIfCurrent();
 
     if (!this.swUpdate.isEnabled) {
-      console.log('Service Worker is not enabled');
       return;
     }
 
@@ -70,29 +68,17 @@ export class SwUpdateService implements OnDestroy {
     appIsStable$
       .pipe(
         switchMap(() => {
-          const timestamp = new Date().toLocaleTimeString();
-          console.log(`[SW Update] ${timestamp} - App is stable - starting 30-minute update check interval`);
           // Only start the interval, don't check immediately on page load
           return interval(30 * 60 * 1000);
         }),
         switchMap(() => {
           // Check for new version by comparing server and installed timestamps
-          const timestamp = new Date().toLocaleTimeString();
-          console.log(`[SW Update] ${timestamp} - Update check triggered (30min interval)`);
           return this.bustCacheAndCheckForUpdate();
         }),
         // Last, so it also ends the interval inside switchMap when the service is destroyed (NG-06)
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: (updateFound) => {
-          const timestamp = new Date().toLocaleTimeString();
-          if (updateFound) {
-            console.log(`[SW Update] ${timestamp} - New version available`);
-          } else {
-            console.log(`[SW Update] ${timestamp} - ℹ️ App is up to date`);
-          }
-        },
         error: (err) => {
           console.error('[SW Update] Failed to check for updates:', err);
         },
@@ -103,16 +89,12 @@ export class SwUpdateService implements OnDestroy {
       if (evt.type === 'VERSION_READY') {
         // Check localStorage flag to see if we're expecting an update
         const expectingUpdate = localStorage.getItem(this.EXPECTING_UPDATE_KEY) === 'true';
-        console.log(`[SW Update] VERSION_READY received (expecting from localStorage: ${expectingUpdate})`);
 
         // Only show update button if we detected an update from a background check
         // This prevents the button from showing on page refresh/SW activation
         if (!expectingUpdate) {
-          console.log('[SW Update] VERSION_READY received but not from background check - ignoring');
           return;
         }
-
-        console.log('[SW Update] New version ready - showing update notification');
 
         // Clear the timeout since VERSION_READY fired successfully
         if (this.versionReadyTimeout) {
@@ -154,12 +136,8 @@ export class SwUpdateService implements OnDestroy {
         // Retry after delay to give GitHub Pages CDN time to propagate all files
         if (this.updateRetryCount < this.MAX_UPDATE_RETRIES) {
           this.updateRetryCount++;
-          console.log(
-            `[SW Update] Retrying in 10 seconds (attempt ${this.updateRetryCount}/${this.MAX_UPDATE_RETRIES})...`,
-          );
 
           setTimeout(() => {
-            console.log('[SW Update] Retry attempt starting now');
             this.bustCacheAndCheckForUpdate();
           }, 10000);
         } else {
@@ -168,8 +146,6 @@ export class SwUpdateService implements OnDestroy {
           await this.forceNuclearSwReplacement();
         }
       } else if (evt.type === 'NO_NEW_VERSION_DETECTED') {
-        console.log('[SW Update] No new version detected');
-
         // Clear timeout if running
         if (this.versionReadyTimeout) {
           clearTimeout(this.versionReadyTimeout);
@@ -181,11 +157,8 @@ export class SwUpdateService implements OnDestroy {
         // but Angular SW didn't detect it (GitHub Pages CDN inconsistency)
         const expectingUpdate = localStorage.getItem(this.EXPECTING_UPDATE_KEY) === 'true';
         if (expectingUpdate) {
-          console.log('[SW Update] Manual check found update but Angular SW did not - showing button anyway');
           // Show the update button since our manual check found a new version
           this.updateAvailable$.next(true);
-        } else {
-          console.log("[SW Update] Not clearing update button (if showing, it's legitimate)");
         }
       }
     });
@@ -219,11 +192,8 @@ export class SwUpdateService implements OnDestroy {
       const storedVersion = localStorage.getItem(this.VERSION_KEY);
 
       if (storedVersion && storedVersion !== currentVersion) {
-        console.log(`[SW Update] Version changed from ${storedVersion} to ${currentVersion}`);
-
         // Clear the expecting update flag since we're now on the new version
         localStorage.removeItem(this.EXPECTING_UPDATE_KEY);
-        console.log('[SW Update] Cleared expecting update flag (version updated)');
 
         // localStorage is deliberately left alone: it holds user data (builds, plans,
         // disc loadouts, UID history) and settings, and none of it goes stale on an update.
@@ -253,8 +223,6 @@ export class SwUpdateService implements OnDestroy {
       const baseUrl = document.baseURI || window.location.origin + window.location.pathname;
       const ngswUrl = new URL('ngsw.json', baseUrl).href + `?v=${cacheBuster}`;
 
-      console.log('[SW Update] Fetching fresh ngsw.json from:', ngswUrl);
-
       const response = await fetch(ngswUrl, {
         cache: 'no-store',
         headers: {
@@ -276,14 +244,10 @@ export class SwUpdateService implements OnDestroy {
         return false;
       }
 
-      console.log('[SW Update] Server version timestamp:', serverTimestamp);
-
       // Get currently installed version
       const installedTimestamp = await this.getInstalledVersionTimestamp();
 
       if (!installedTimestamp) {
-        console.log('[SW Update] Could not determine installed version - storing server timestamp');
-
         // First load or cache lookup failed
         // Store the server timestamp as our baseline for future comparisons
         localStorage.setItem(this.INSTALLED_TIMESTAMP_KEY, serverTimestamp.toString());
@@ -296,16 +260,10 @@ export class SwUpdateService implements OnDestroy {
         return false;
       }
 
-      console.log('[SW Update] Installed version timestamp:', installedTimestamp);
-
       // Compare versions (newer timestamp = new version)
       if (serverTimestamp > installedTimestamp) {
-        console.log('[SW Update] New version detected, downloading');
-        console.log('[SW Update] Server is newer:', serverTimestamp, 'vs', installedTimestamp);
-
         // Set localStorage flag so VERSION_READY knows this is from a background check
         // This persists across page reloads, unlike in-memory variables
-        console.log('[SW Update] Setting localStorage flag: sw_expecting_update = true');
         localStorage.setItem(this.EXPECTING_UPDATE_KEY, 'true');
 
         // Set flag and timeout BEFORE calling checkForUpdate (since VERSION_READY fires immediately)
@@ -314,11 +272,9 @@ export class SwUpdateService implements OnDestroy {
 
           // Start timeout - if VERSION_READY doesn't fire within 60 seconds,
           // the SW is probably broken and can't update itself
-          console.log(`[SW Update] Starting ${this.BROKEN_SW_TIMEOUT_MS}ms timeout for VERSION_READY`);
           this.versionReadyTimeout = setTimeout(async () => {
             if (this.waitingForVersionReady) {
               console.error('[SW Update] VERSION_READY never fired; the SW is broken and cannot update itself');
-              console.log('[SW Update] Forcing nuclear SW replacement...');
               // Clear the flag since update failed
               localStorage.removeItem(this.EXPECTING_UPDATE_KEY);
               await this.forceNuclearSwReplacement();
@@ -335,8 +291,6 @@ export class SwUpdateService implements OnDestroy {
         // updateAvailable$ will be set by VERSION_READY listener when SW is ready
         return true;
       } else {
-        console.log('[SW Update] Already on latest version');
-
         // Store the current timestamp so we have it for next check
         localStorage.setItem(this.INSTALLED_TIMESTAMP_KEY, serverTimestamp.toString());
 
@@ -345,19 +299,14 @@ export class SwUpdateService implements OnDestroy {
         // but the user hasn't applied it yet - keep the button visible!
         const expectingUpdate = localStorage.getItem(this.EXPECTING_UPDATE_KEY) === 'true';
         if (!expectingUpdate) {
-          console.log('[SW Update] Resetting update button (no pending update)');
           this.updateAvailable$.next(false);
-        } else {
-          console.log('[SW Update] Keeping update button visible (pending update not applied yet)');
         }
 
         return false;
       }
     } catch (err: any) {
-      // Network errors during SW initialization are normal - just log and skip
-      if (err?.message?.includes('NetworkError') || err?.message?.includes('fetch')) {
-        console.log('[SW Update] Network unavailable or SW not ready, skipping check');
-      } else {
+      // Network errors during SW initialization are normal - skip them
+      if (!(err?.message?.includes('NetworkError') || err?.message?.includes('fetch'))) {
         console.error('[SW Update] Error checking for updates:', err);
       }
       return false;
@@ -375,7 +324,6 @@ export class SwUpdateService implements OnDestroy {
       if (storedTimestamp) {
         const timestamp = parseInt(storedTimestamp, 10);
         if (!isNaN(timestamp)) {
-          console.log('[SW Update] Found installed timestamp in localStorage:', timestamp);
           return timestamp;
         }
       }
@@ -397,7 +345,6 @@ export class SwUpdateService implements OnDestroy {
                 try {
                   const manifest = await response.json();
                   if (manifest?.timestamp) {
-                    console.log('[SW Update] Found cached manifest in:', cacheName);
                     // Store it for next time
                     localStorage.setItem(this.INSTALLED_TIMESTAMP_KEY, manifest.timestamp.toString());
                     return manifest.timestamp;
@@ -421,7 +368,6 @@ export class SwUpdateService implements OnDestroy {
         try {
           const manifest = await cachedResponse.json();
           if (manifest?.timestamp) {
-            console.log('[SW Update] Found manifest via direct cache match');
             // Store it for next time
             localStorage.setItem(this.INSTALLED_TIMESTAMP_KEY, manifest.timestamp.toString());
             return manifest.timestamp;
@@ -449,15 +395,6 @@ export class SwUpdateService implements OnDestroy {
   }
 
   /**
-   * Manually check for updates
-   * Can be called from UI button
-   */
-  async checkForUpdate(): Promise<boolean> {
-    console.log('[SW Update] Manual update check triggered');
-    return await this.bustCacheAndCheckForUpdate();
-  }
-
-  /**
    * Check for broken service worker (e.g., can't load MP4s) and unregister if needed
    * This helps users stuck with a broken SW that can't update itself
    */
@@ -470,38 +407,25 @@ export class SwUpdateService implements OnDestroy {
       // Check if we've marked this SW as broken before
       const brokenSwMarker = localStorage.getItem('broken_sw_detected');
       if (brokenSwMarker === 'true') {
-        console.log('[SW Update] Broken service worker detected - unregistering...');
-
         // Unregister all service workers
         const registrations = await navigator.serviceWorker.getRegistrations();
         for (const registration of registrations) {
           await registration.unregister();
-          console.log('[SW Update] Unregistered service worker');
         }
 
         // Clear all caches
         const cacheNames = await caches.keys();
         await Promise.all(cacheNames.map((name) => caches.delete(name)));
-        console.log('[SW Update] Cleared all caches');
 
         // Remove the marker and reload
         localStorage.removeItem('broken_sw_detected');
         localStorage.removeItem(this.INSTALLED_TIMESTAMP_KEY);
 
-        console.log('[SW Update] Reloading to get fresh service worker...');
         window.location.reload();
       }
     } catch (err) {
       console.error('[SW Update] Error checking for broken service worker:', err);
     }
-  }
-
-  /**
-   * Mark service worker as broken (call this if MP4 loading fails repeatedly)
-   */
-  markServiceWorkerAsBroken(): void {
-    localStorage.setItem('broken_sw_detected', 'true');
-    console.log('[SW Update] Service worker marked as broken - will unregister on next load');
   }
 
   /**
@@ -519,7 +443,6 @@ export class SwUpdateService implements OnDestroy {
       const installedTimestamp = await this.getInstalledVersionTimestamp();
       if (!installedTimestamp) {
         // Can't determine, clear the flag to be safe
-        console.log('[SW Update] Cannot determine installed version - clearing expecting update flag');
         localStorage.removeItem(this.EXPECTING_UPDATE_KEY);
         return;
       }
@@ -532,21 +455,16 @@ export class SwUpdateService implements OnDestroy {
       const serverTimestamp = manifest?.timestamp;
 
       if (!serverTimestamp) {
-        console.log('[SW Update] Cannot determine server version - clearing expecting update flag');
         localStorage.removeItem(this.EXPECTING_UPDATE_KEY);
         return;
       }
 
       // If we're already on the latest version, clear the flag
       if (installedTimestamp >= serverTimestamp) {
-        console.log('[SW Update] Already on latest version - clearing expecting update flag');
         localStorage.removeItem(this.EXPECTING_UPDATE_KEY);
-      } else {
-        console.log('[SW Update] Update still pending:', installedTimestamp, '<', serverTimestamp);
       }
     } catch (err) {
       // If we can't check, clear the flag to avoid showing stale update button
-      console.log('[SW Update] Error checking version - clearing expecting update flag:', err);
       localStorage.removeItem(this.EXPECTING_UPDATE_KEY);
     }
   }
@@ -557,8 +475,6 @@ export class SwUpdateService implements OnDestroy {
    */
   private async forceNuclearSwReplacement(): Promise<void> {
     try {
-      console.log('[SW Update] Full reset: unregistering all SWs and clearing all caches');
-
       // Clear timeout and flag
       if (this.versionReadyTimeout) {
         clearTimeout(this.versionReadyTimeout);
@@ -570,20 +486,17 @@ export class SwUpdateService implements OnDestroy {
       const registrations = await navigator.serviceWorker.getRegistrations();
       for (const registration of registrations) {
         await registration.unregister();
-        console.log('[SW Update] Unregistered service worker');
       }
 
       // Clear ALL caches (including broken SW caches)
       const cacheNames = await caches.keys();
       await Promise.all(cacheNames.map((name) => caches.delete(name)));
-      console.log('[SW Update] Cleared all caches');
 
       // Clear the installed timestamp so we start fresh
       localStorage.removeItem(this.INSTALLED_TIMESTAMP_KEY);
 
       // Reload - page will load WITHOUT a service worker
       // Then Angular will install the NEW service worker on this fresh load
-      console.log('[SW Update] Reloading to get a fresh service worker');
       window.location.reload();
     } catch (err) {
       console.error('[SW Update] Full SW reset failed:', err);
@@ -597,14 +510,11 @@ export class SwUpdateService implements OnDestroy {
    * Clears all caches before reloading
    */
   async applyUpdate(): Promise<void> {
-    console.log('[SW Update] Applying update - reloading to use new service worker');
-
     try {
       // Clear the installed timestamp so next load will pick up the new version
       localStorage.removeItem(this.INSTALLED_TIMESTAMP_KEY);
 
       // Clear the expecting update flag so VERSION_READY on next page load won't show button
-      console.log('[SW Update] Clearing localStorage flag: sw_expecting_update');
       localStorage.removeItem(this.EXPECTING_UPDATE_KEY);
 
       // We don't unregister the service worker here because we already
@@ -615,7 +525,6 @@ export class SwUpdateService implements OnDestroy {
       // This fixes "error loading dynamically imported module" errors
       if ('caches' in window) {
         const cacheNames = await caches.keys();
-        console.log('[SW Update] Clearing browser caches:', cacheNames);
         await Promise.all(cacheNames.map((name) => caches.delete(name)));
       }
     } catch (err) {
@@ -625,7 +534,6 @@ export class SwUpdateService implements OnDestroy {
     // Hard reload - bypasses ALL caches (browser cache, service worker cache, etc.)
     // This prevents "error loading dynamically imported module" errors where
     // the app tries to load old chunk files that no longer exist after an update
-    console.log('[SW Update] Performing hard reload (bypass cache)');
     window.location.reload();
   }
 }

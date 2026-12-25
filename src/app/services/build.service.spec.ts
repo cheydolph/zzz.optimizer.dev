@@ -131,6 +131,22 @@ describe('BuildService immutable updates (BUG-17)', () => {
     expect(service.getBuilds()).toEqual(stored.map((b) => expect.objectContaining({ id: b.id })));
   });
 
+  it('moves updatedAt for an edit, not for the In-Game Stats switches alone (BUG-09)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
+      const build = await service.createBuild(agent as unknown as Agent);
+      const editedAt = () => new Date(service.getBuildById(build.id)?.updatedAt ?? 0).toISOString();
+      vi.setSystemTime(new Date('2026-02-01T00:00:00Z'));
+      await service.updateBuild(build.id, { includeSetBonuses: false, include4pcBonuses: false });
+      expect(editedAt()).toBe('2026-01-01T00:00:00.000Z');
+      await service.updateBuild(build.id, { mindscapeLevel: 3 });
+      expect(editedAt()).toBe('2026-02-01T00:00:00.000Z');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('emits a new array and a new build object on every change, and keeps untouched builds', async () => {
     const emitted: AgentBuild[][] = [];
     service.builds$.subscribe((b) => emitted.push(b));

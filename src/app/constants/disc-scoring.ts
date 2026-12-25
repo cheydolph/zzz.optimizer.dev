@@ -14,8 +14,9 @@ export const BREAKPOINT_PENALTIES = {
  * Anomaly build scoring adjustments
  *
  * Anomaly agents have far fewer stats worth rolling into than CRIT agents. Across the weight
- * dataset, 47% of Anomaly contexts expose only ONE Tier-S stat (42 of 45 Drive4 contexts do),
- * versus 93% of CRIT contexts exposing two or more. Without these adjustments, an Anomaly disc
+ * dataset (agent-stat-weights.json, counted 2026-12-24; a Tier-S stat has weight 1.0 or more),
+ * 107 of 235 Anomaly contexts (45.5%) expose only ONE Tier-S stat (45 of 49 Drive4 contexts do),
+ * versus 477 of 517 CRIT contexts (92.3%) exposing two or more. Without these adjustments, an Anomaly disc
  * scores roughly 20 points below a CRIT disc built with identical player effort, because the
  * unavoidable filler substats are charged as if the player had chosen them.
  *

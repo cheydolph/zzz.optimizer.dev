@@ -13,8 +13,11 @@ interface ChangelogVersion {
   improvements: string[];
 }
 
+type ChangeList = 'features' | 'fixes' | 'improvements';
+
+/** changelog.json as stored: an entry may leave out any of its three lists (BUG-23) */
 interface Changelog {
-  versions: ChangelogVersion[];
+  versions: (Omit<ChangelogVersion, ChangeList> & Partial<Pick<ChangelogVersion, ChangeList>>)[];
 }
 
 @Component({
@@ -34,7 +37,14 @@ export class WhatsNewComponent implements OnInit {
   async ngOnInit() {
     try {
       const data = await firstValueFrom(this.http.get<Changelog>(versionedUrl('assets/data/changelog.json')));
-      this.changelog.set(data.versions);
+      this.changelog.set(
+        data.versions.map((entry) => ({
+          ...entry,
+          features: entry.features ?? [],
+          fixes: entry.fixes ?? [],
+          improvements: entry.improvements ?? [],
+        })),
+      );
       this.loading.set(false);
 
       // Mark that user has viewed the current app version

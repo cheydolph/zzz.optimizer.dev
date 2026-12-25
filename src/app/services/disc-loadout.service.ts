@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { DiscLoadout } from '../models/disc-loadout.model';
 import { Disc } from '../models/disc.model';
 import { readStoredArray, storageReadNotice } from '../utils/stored-array';
@@ -16,7 +16,6 @@ export class DiscLoadoutService {
   private readonly notificationService = inject(NotificationService);
 
   private loadoutsSubject = new BehaviorSubject<DiscLoadout[]>([]);
-  public loadouts$: Observable<DiscLoadout[]> = this.loadoutsSubject.asObservable();
 
   private readonly STORAGE_KEY = 'zzz-optimizer-disc-loadouts';
   readonly MAX_LOADOUTS = 50;
@@ -117,7 +116,6 @@ export class DiscLoadoutService {
     this.setLoadouts(loadouts);
     this.saveLoadouts();
 
-    console.log('[DiscLoadoutService] Saved loadout:', newLoadout.name);
     return newLoadout;
   }
 
@@ -138,7 +136,6 @@ export class DiscLoadoutService {
     this.setLoadouts(newLoadouts);
     this.saveLoadouts();
 
-    console.log('[DiscLoadoutService] Deleted loadout:', id);
     return true;
   }
 
@@ -225,7 +222,6 @@ export class DiscLoadoutService {
   clearAllLoadouts(): void {
     this.setLoadouts([]);
     this.saveLoadouts();
-    console.log('[DiscLoadoutService] All loadouts cleared');
   }
 
   /** Save `loadouts` and then emit them. Throws, emitting nothing, if they cannot be saved. */

@@ -43,10 +43,9 @@ export class AnniversaryService {
 
   /**
    * TEST ONLY: Manually trigger celebration (ignores date and localStorage flag)
-   * Usage: Open browser console and run: window['testAnniversary']()
+   * Usage (development builds only, BUG-22): open the browser console and run window['testAnniversary']()
    */
   testCelebration(): void {
-    console.log('[Anniversary] Test celebration triggered');
     this.triggerCelebration();
   }
 

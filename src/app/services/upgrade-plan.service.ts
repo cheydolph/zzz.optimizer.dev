@@ -98,13 +98,6 @@ export class UpgradePlanService {
   }
 
   /**
-   * Get all plans for a specific agent
-   */
-  getPlansByAgentId(agentId: string): UpgradePlan[] {
-    return this.plansSubject.value.filter((p) => p.agentId === agentId);
-  }
-
-  /**
    * Create a new upgrade plan
    * Only copies default breakpoints from agent-breakpoints.json
    * NO other pre-filling - user has complete freedom

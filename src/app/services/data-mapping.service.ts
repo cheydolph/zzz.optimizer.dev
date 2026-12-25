@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { SPECIAL_ELEMENT_ICON_FILES } from '../constants/special-element-icons';
-import { Element, RawAgent, Specialty } from '../models/agent.model';
+import { Element, Specialty } from '../models/agent.model';
 
 /**
  * Service for mapping game data IDs and codes to application format
@@ -88,27 +88,6 @@ export class DataMappingService {
   }
 
   /**
-   * Get W-Engine image path from weapon data
-   * W-Engine icons follow the pattern: Weapon_{Rarity}_{ID}.webp
-   * Example: Weapon_S_1021.webp, Weapon_A_1011.webp
-   */
-  getWEngineImagePath(icon: string): string {
-    // icon format is like "Weapon_S_1021" or "Weapon_B_Common_01"
-    return `assets/data/images/wengines/${icon}.webp`;
-  }
-
-  /**
-   * Get disc set image path from equipment data
-   * Disc icons are stored with set names like SuitWoodpeckerElectro.webp
-   */
-  getDiscSetImagePath(setName: string): string {
-    // Convert set name to match image filename format
-    // Example: "Woodpecker Electro" -> "SuitWoodpeckerElectro.webp"
-    const formattedName = `Suit${setName.replace(/\s+/g, '')}`;
-    return `assets/data/images/discs/${formattedName}.webp`;
-  }
-
-  /**
    * Get element icon path
    * Can accept a special element icon name (Frost, AuricInk, HonedEdge, GenesisFlare) or standard element
    */
@@ -129,35 +108,5 @@ export class DataMappingService {
       Lumen: 'IconLumen.webp',
     };
     return `assets/data/images/elements/${iconMap[element as Element]}`;
-  }
-
-  /**
-   * Get specialty/role icon path
-   */
-  getSpecialtyIconPath(specialty: Specialty): string {
-    const iconMap: { [key in Specialty]: string } = {
-      Attack: 'IconAttackType.webp',
-      Stun: 'IconStun.webp',
-      Anomaly: 'IconAnomaly.webp',
-      Support: 'IconSupport.webp',
-      Defense: 'IconDefense.webp',
-      Rupture: 'IconRupture.webp',
-      Armorer: 'IconArmorer.webp',
-    };
-    return `assets/data/images/roles/${iconMap[specialty]}`;
-  }
-
-  /**
-   * Extract agent code name from agents.json data
-   */
-  getAgentCodeName(rawAgent: RawAgent): string {
-    return rawAgent.code || rawAgent.EN || 'Unknown';
-  }
-
-  /**
-   * Extract agent description from agents.json data
-   */
-  getAgentDescription(rawAgent: RawAgent): string {
-    return rawAgent.desc || '';
   }
 }

@@ -12,6 +12,8 @@ export interface ImportComparison {
   updatedBuilds: { old: AgentBuild; new: EnkaBuildData }[];
   unchangedBuilds: AgentBuild[];
   newDiscs: Disc[];
+  /** Agents with more than one build: their builds in list order and the one this comparison used (BUG-09) */
+  buildChoices: { agentId: string; builds: AgentBuild[]; targetId: string }[];
 }
 
 export interface ImportResult {
@@ -33,9 +35,13 @@ export class EnkaImportService {
   private readonly discLoadoutService = inject(DiscLoadoutService);
 
   /**
-   * Compare Enka builds with existing builds and determine what to import
+   * Compare Enka builds with existing builds and determine what to import. An agent with several builds is compared
+   * with the build `targetBuildIds` names for it, or else with its most recently edited build (BUG-09, Q8).
    */
-  async compareBuilds(enkaBuilds: EnkaBuildData[]): Promise<ImportComparison> {
+  async compareBuilds(
+    enkaBuilds: EnkaBuildData[],
+    targetBuildIds: ReadonlyMap<string, string> = new Map(),
+  ): Promise<ImportComparison> {
     // Compared with the inventory's discs: a stored build may hold only the uid for a slot
     await this.discService.whenLoaded();
     const existingBuilds = resolveBuildsDiscs(this.buildService.getBuilds(), this.discService.getDiscIndex());
@@ -43,10 +49,15 @@ export class EnkaImportService {
     const updatedBuilds: { old: AgentBuild; new: EnkaBuildData }[] = [];
     const unchangedBuilds: AgentBuild[] = [];
     const newDiscs: Disc[] = [];
+    const buildChoices: ImportComparison['buildChoices'] = [];
 
     for (const enkaBuild of enkaBuilds) {
-      // Find existing build for this agent
-      const existingBuild = existingBuilds.find((b) => b.agentId === enkaBuild.agentId);
+      const agentBuilds = existingBuilds.filter((b) => b.agentId === enkaBuild.agentId);
+      const existingBuild =
+        agentBuilds.find((b) => b.id === targetBuildIds.get(enkaBuild.agentId)) ?? mostRecentlyEdited(agentBuilds);
+      if (existingBuild && agentBuilds.length > 1) {
+        buildChoices.push({ agentId: enkaBuild.agentId, builds: agentBuilds, targetId: existingBuild.id });
+      }
 
       if (!existingBuild) {
         // New agent build
@@ -63,7 +74,7 @@ export class EnkaImportService {
       }
     }
 
-    return { newBuilds, updatedBuilds, unchangedBuilds, newDiscs };
+    return { newBuilds, updatedBuilds, unchangedBuilds, newDiscs, buildChoices };
   }
 
   /**
@@ -369,4 +380,18 @@ export class EnkaImportService {
 
     return parts.join(', ');
   }
+}
+
+/** The build with the latest updatedAt (a Date, or its string form in a build read back from storage); the first on a tie */
+function mostRecentlyEdited(builds: readonly AgentBuild[]): AgentBuild | undefined {
+  let latest: AgentBuild | undefined;
+  let latestTime = Number.NEGATIVE_INFINITY;
+  for (const build of builds) {
+    const time = new Date(build.updatedAt).getTime();
+    if (latest === undefined || time > latestTime) {
+      latest = build;
+      latestTime = Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
+    }
+  }
+  return latest;
 }

@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AgentBuild } from './build.service';
 import { Agent, DiscSlot } from '../models/agent.model';
-import { WEngine } from '../models/wengine.model';
 import { DiscSet } from './disc-set.service';
 import { Disc } from '../models/disc.model';
 import { BuildRating, DiscRating } from '../constants/disc-scoring';
@@ -921,8 +920,6 @@ export class CanvasShareImageService {
         ctx.font = 'bold 8px Arial';
         ctx.fillText(` +${subStat.rolls - 1}`, x + 5 + subTypeWidth, textY);
 
-        const rollWidth = this.measureTextWidth(ctx, ` +${subStat.rolls - 1}`, 'bold 8px Arial');
-
         // Use accent color for priority stat values, white for others
         ctx.fillStyle = isPriority ? color : '#fff';
         ctx.font = '500 8px Arial';
@@ -1539,10 +1536,5 @@ export class CanvasShareImageService {
 
     // Preload default background
     iconPromises.push(this.loadImage('assets/data/images/share-image/ZZZTV.jpg').catch(() => {}));
-
-    // Don't wait for preloading to complete - let it happen in background
-    Promise.all(iconPromises).finally(() => {
-      console.log('[Canvas] Preloaded common images for faster share image generation');
-    });
   }
 }

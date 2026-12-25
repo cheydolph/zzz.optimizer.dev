@@ -64,8 +64,6 @@ describe('UpgradePlansComponent copy-on-edit (BUG-14)', () => {
     component.toggleMainStatPreference('Drive4', 'ATK%');
     component.setBreakpoint('atk', 'min', '1234');
     component.resetBreakpoint('hp');
-    component.toggleDiscSetType('2pc+2pc+2pc');
-    component.togglePreferredSet('Woodpecker Electro');
   };
 
   it('sorts a copy of the agents, not the array the agent service shares', () => {
@@ -86,11 +84,9 @@ describe('UpgradePlansComponent copy-on-edit (BUG-14)', () => {
     expect(saved.substatPriorities).toEqual(expect.objectContaining({ Drive1: { 'ATK%': 'Essential' } }));
     expect(saved.mainStatPreferences.Drive4).toEqual({ 'ATK%': 'Not Acceptable' });
     expect(saved.customBreakpoints).toEqual(expect.objectContaining({ atk: { min: 1234, optimal: 0 } }));
-    expect(saved.setPreferences).toEqual({ type: '2pc+2pc+2pc', preferredSets: ['Woodpecker Electro'] });
 
     const savedCopy = structuredClone(saved);
     component.setSubstatPriority('Drive2', 'CRIT_Rate', 'Essential');
-    component.togglePreferredSet('Woodpecker Electro');
     component.setBreakpoint('atk', 'optimal', '9999');
     expect(plans.getPlanById(created.id)).toEqual(savedCopy);
   });

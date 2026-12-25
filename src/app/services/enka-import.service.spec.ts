@@ -111,6 +111,7 @@ describe('EnkaImportService', () => {
         updatedBuilds: fill(counts.updated, { old: existingBuild(), new: incomingBuild() }),
         unchangedBuilds: fill(counts.unchanged, existingBuild()),
         newDiscs: fill(counts.discs, {} as any),
+        buildChoices: [],
       });
     }
 
@@ -130,6 +131,46 @@ describe('EnkaImportService', () => {
 
     it('never falls back to the "(s)" form', () => {
       expect(summary({ added: 1, updated: 2, discs: 1 })).not.toContain('(s)');
+    });
+  });
+  // BUG-09 (Q8): with several builds for one agent, the import compares with the most recently edited one by
+  // default, or with the one the user chose, and lists the choice.
+  describe('compareBuilds with several builds for one agent', () => {
+    const older = existingBuild({ id: 'old', mindscapeLevel: 1, updatedAt: new Date('2026-01-01T00:00:00Z') });
+    // read back from storage, a date is its ISO string
+    const newer = existingBuild({ id: 'new', mindscapeLevel: 2, updatedAt: '2026-02-01T00:00:00Z' as unknown as Date });
+    const other = existingBuild({ id: 'other', agentId: '1011', name: 'Anby' });
+
+    beforeEach(() => {
+      Object.assign(TestBed.inject(BuildService), { getBuilds: () => [older, newer, other] });
+      Object.assign(TestBed.inject(DiscService), {
+        whenLoaded: () => Promise.resolve(),
+        getDiscIndex: () => new Map(),
+      });
+    });
+
+    it('updates the most recently edited build by default and lists the choice', async () => {
+      const c = await service.compareBuilds([incomingBuild({ mindscapeLevel: 6 })]);
+      expect(c.updatedBuilds.map((u) => u.old.id)).toEqual(['new']);
+      expect(c.buildChoices).toEqual([{ agentId: '1091', builds: [older, newer], targetId: 'new' }]);
+    });
+
+    it('updates the build the user chose', async () => {
+      const c = await service.compareBuilds([incomingBuild({ mindscapeLevel: 6 })], new Map([['1091', 'old']]));
+      expect(c.updatedBuilds.map((u) => u.old.id)).toEqual(['old']);
+      expect(c.buildChoices[0].targetId).toBe('old');
+    });
+
+    it('counts the chosen build as unchanged when it already matches', async () => {
+      const c = await service.compareBuilds([incomingBuild({ mindscapeLevel: 1 })], new Map([['1091', 'old']]));
+      expect(c.updatedBuilds).toEqual([]);
+      expect(c.unchangedBuilds.map((b) => b.id)).toEqual(['old']);
+    });
+
+    it('lists no choice for an agent with one build', async () => {
+      const c = await service.compareBuilds([incomingBuild({ agentId: '1011', mindscapeLevel: 6 })]);
+      expect(c.updatedBuilds.map((u) => u.old.id)).toEqual(['other']);
+      expect(c.buildChoices).toEqual([]);
     });
   });
 });

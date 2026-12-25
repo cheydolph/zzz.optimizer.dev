@@ -48,16 +48,14 @@ export class AppInitService {
       return;
     }
 
-    this.loadingService.show('Initializing ZZZ Optimizer...');
+    this.loadingService.show();
 
     try {
       // Check if reference data needs to be loaded or reloaded (version mismatch)
       const needsReload = await this.checkNeedsDataReload();
 
       if (needsReload) {
-        const hasExistingData = await this.dataImport.hasReferenceData();
         // The import clears the old tables itself, in the same transaction as the new data
-        this.loadingService.show(hasExistingData ? 'Updating game data for new version...' : 'Loading game data...');
         await this.loadReferenceData();
         // Stored builds keep the stats and score from their last edit; recalculate them
         // against the new game data (BUG-02). Builds whose agent is missing are left as they are.
@@ -106,7 +104,7 @@ export class AppInitService {
    */
   private async loadReferenceData(): Promise<void> {
     try {
-      const results = await this.dataImport.importReferenceDataFromIndividualFiles();
+      await this.dataImport.importReferenceDataFromIndividualFiles();
     } catch (error) {
       console.error('Error loading reference data:', error);
       throw error;
@@ -122,14 +120,13 @@ export class AppInitService {
 
       // Force reload from assets (bypass the hasData check). The import clears the old
       // tables in the same transaction, so a failure keeps them.
-      this.loadingService.show('Loading fresh data from assets...');
+      this.loadingService.show();
       await this.loadReferenceData();
 
       this.initialized = true;
       this.notificationService.success('Reference data reloaded successfully!');
 
       // Recalculate all existing builds to use updated agent base stats
-      this.loadingService.show('Recalculating builds...');
       await this.buildService.recalculateAllBuilds();
 
       this.notificationService.success('All builds updated with new data!');

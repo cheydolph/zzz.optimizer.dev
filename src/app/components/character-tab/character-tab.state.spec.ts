@@ -294,4 +294,75 @@ describe('CharacterTabComponent form state (NG-07b)', () => {
     component.removeDiscFromNewLoadout('Drive1', new Event('click'));
     expect(Object.keys(component.newLoadoutDiscs)).toEqual(['Drive2']);
   });
+  // Slice 4.9a: canceling the disc picker returns to Compare or to the disc form when one of them opened it for a set
+  // change, with what was entered; otherwise it ends the flow that opened it, so the next picker starts clean
+  describe('canceling the disc picker', () => {
+    const woodpecker = { id: '1', name: 'Woodpecker Electro', bonuses: [] } as DiscSet;
+    const swingJazz = { id: '2', name: 'Swing Jazz', bonuses: [] } as DiscSet;
+    const withDisc = () =>
+      ({ id: 'b1', agentId: '1011', equippedDiscs: { Drive4: disc('d4', 'Drive4') } }) as unknown as AgentBuild; // only these fields are read
+
+    it('from Compare, returns to Compare with its values; once Compare closes, the next set opens the disc form', () => {
+      component.selectedBuild = withDisc();
+      component.openCompareModal('Drive4');
+      component.compareCustomDisc = { ...component.compareCustomDisc, level: 12 };
+      component.openCompareDiscPicker();
+      component.closeDiscPicker();
+      expect(component.showCompareModal).toBe(true);
+      expect(component.compareDiscSlot).toBe('Drive4');
+      expect(component.compareCustomDisc?.level).toBe(12);
+      expect(component.pickerReturnFocus).toBe(true); // "Change Set" takes focus again
+
+      component.closeCompareModal();
+      component.openDiscPicker('Drive1');
+      component.selectDiscSet(swingJazz);
+      expect(component.showCompareModal).toBe(false);
+      expect(component.showDiscForm).toBe(true);
+    });
+
+    it('after a Loadouts slot, the slot is cleared', () => {
+      component.selectedBuild = withDisc();
+      component.showCreateEmptyForm = true;
+      component.openDiscPickerForLoadout('Drive2');
+      expect(component.loadoutCreationSlot).toBe('Drive2');
+      component.closeDiscPicker();
+      expect(component.loadoutCreationSlot).toBeNull();
+    });
+
+    it("from a disc form's set change, returns to the form with what was entered", () => {
+      component.selectedBuild = withDisc();
+      component.referenceDiscSets = [woodpecker, swingJazz];
+      component.openDiscEdit('Drive4');
+      component.discFormData = { ...component.discFormData, mainStatValue: '2000' };
+      component.openDiscPickerWithoutClosingForm();
+      component.closeDiscPicker();
+      expect(component.showDiscForm).toBe(true);
+      expect(component.isEditMode).toBe(true);
+      expect(component.selectedDiscSlot).toBe('Drive4');
+      expect(component.discFormData.mainStatValue).toBe('2000');
+      expect(component.pickerReturnFocus).toBe(true);
+    });
+
+    it('after the disc form is closed, the next set chosen opens a new disc, not the old edit', () => {
+      component.selectedBuild = withDisc();
+      component.referenceDiscSets = [woodpecker, swingJazz];
+      component.openDiscEdit('Drive4');
+      component.closeDiscForm();
+
+      component.openDiscPicker('Drive1');
+      component.selectDiscSet(swingJazz);
+      expect(component.isEditMode).toBe(false);
+      expect(component.editingDiscUid).toBeNull();
+      expect(component.discFormData.mainStatType).toBe('');
+    });
+
+    it('keeps the Compare flow when a set is chosen', () => {
+      component.selectedBuild = withDisc();
+      component.openCompareModal('Drive4');
+      component.openCompareDiscPicker();
+      component.selectDiscSet(swingJazz);
+      expect(component.showCompareModal).toBe(true);
+      expect(component.compareCustomDisc?.set).toBe('Swing Jazz');
+    });
+  });
 });

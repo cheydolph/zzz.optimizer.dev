@@ -106,6 +106,22 @@ interface ScoredDisc {
   ratingClass: string;
 }
 
+/** One agent's build choice in the Enka import confirmation (BUG-09) */
+interface EnkaBuildChoice {
+  agentId: string;
+  agentName: string;
+  selectedId: string;
+  options: { id: string; label: string }[];
+}
+
+/** An Enka import waiting in the confirmation dialog */
+interface PendingEnkaImport {
+  importer: EnkaImportService;
+  enkaResult: EnkaImportResult;
+  uid: string;
+  comparison: ImportComparison;
+}
+
 @Component({
   selector: 'app-character-tab',
   imports: [
@@ -336,7 +352,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   loadoutCreationSlot: DiscSlot | null = null; // Track which slot we're selecting for
 
   readonly shareCanvasRef = viewChild<ElementRef<HTMLCanvasElement>>('shareCanvas');
-  readonly shareCardRef = viewChild<ElementRef<HTMLDivElement>>('shareCard');
 
   // Bonus enable/disable toggles (for stat calculations)
   private readonly includeWEngineBonusesState = signal<boolean>(true);
@@ -464,6 +479,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
   // Confirmation dialog
   showConfirmDialog = false;
+  /** The dialog the disc picker returns to on Cancel: the one that opened it for a set change, or none */
+  private discPickerReturnTo: 'form' | 'compare' | null = null;
+  /** After such a return, the dialog's "Change Set" button takes focus again (the control that opened the picker) */
+  pickerReturnFocus = false;
+  /** Per agent with several builds, the build an Enka import updates (BUG-09); shown in the import confirmation */
+  enkaBuildChoices: EnkaBuildChoice[] = [];
+  /** The Enka import waiting in the confirmation, kept so a build choice can redo its comparison */
+  private enkaPending: PendingEnkaImport | null = null;
   confirmDialogData: {
     title: string;
     message: string;
@@ -471,6 +494,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     cancelText: string;
     onConfirm: () => void;
     danger?: boolean;
+    /** Set when confirming would do nothing (an Enka build choice left nothing to import, BUG-09) */
+    confirmDisabled?: boolean;
   } = {
     title: '',
     message: '',
@@ -887,31 +912,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     await this.buildService.reorderBuilds(reordered);
 
     this.cdr.markForCheck();
-  }
-
-  // Mobile-friendly reordering methods
-  async moveBuildUp(index: number, event: Event) {
-    event.stopPropagation();
-    event.preventDefault();
-    if (index <= 0 || index >= this.builds.length) return;
-
-    // Work directly with service's internal array to avoid double updates
-    const currentBuilds = [...this.builds];
-    moveItemInArray(currentBuilds, index, index - 1);
-    await this.buildService.reorderBuilds(currentBuilds);
-    // Service subscription will update this.builds automatically
-  }
-
-  async moveBuildDown(index: number, event: Event) {
-    event.stopPropagation();
-    event.preventDefault();
-    if (index < 0 || index >= this.builds.length - 1) return;
-
-    // Work directly with service's internal array to avoid double updates
-    const currentBuilds = [...this.builds];
-    moveItemInArray(currentBuilds, index, index + 1);
-    await this.buildService.reorderBuilds(currentBuilds);
-    // Service subscription will update this.builds automatically
   }
 
   toggleMindscape(level: number) {
@@ -1464,8 +1464,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       return [];
     }
 
-    const stats = this.selectedBuild.calculatedStats;
-
     // Calculate stats WITHOUT passive bonuses AND without W-Engine refinement bonuses for display purposes
     // so the passive bonus display matches the stat calculator, which uses
     // pre-refinement stats for passive conversions
@@ -1782,6 +1780,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   openDiscPicker(slot: DiscSlot) {
     if (!this.selectedBuild) return;
     this.selectedDiscSlot = slot;
+    this.discPickerReturnTo = null;
+    this.pickerReturnFocus = false;
     this.showDiscPicker = true;
     // Update the filtered discs when opening the picker (the disc set list is a computed())
     this.updateFilteredDiscs();
@@ -1833,10 +1833,32 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.cdr.markForCheck();
   }
 
+  /**
+   * Cancel. A picker opened from Compare or from the disc form for a set change returns to that dialog with what was
+   * entered in it; otherwise Cancel ends the flow that opened the picker (a Loadouts slot, a new disc), so the next
+   * picker starts clean
+   */
   closeDiscPicker() {
     this.showDiscPicker = false;
+    const returnTo = this.discPickerReturnTo;
+    this.discPickerReturnTo = null;
+    if (returnTo === 'compare') {
+      this.pickerReturnFocus = true;
+      this.showCompareModal = true;
+      this.cdr.markForCheck();
+      return;
+    }
+    if (returnTo === 'form') {
+      this.pickerReturnFocus = true;
+      this.showDiscForm = true;
+      this.cdr.markForCheck();
+      return;
+    }
     this.selectedDiscSlot = null;
-    this.cdr.markForCheck();
+    this.compareDiscSlot = null;
+    this.compareCustomDisc = null;
+    this.compareValueText = {};
+    this.closeDiscForm(); // also clears loadoutCreationSlot and the hidden form's data
   }
 
   // The stat calculator's cache is size-limited and keyed on every input; clearing it changes no value. The score
@@ -1968,29 +1990,10 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     });
   }
 
-  /**
-   * Returns cached filtered discs (used in template)
-   * This is fast because it just returns the pre-computed array
-   */
-  async equipDiscToBuild(disc: Disc) {
-    if (!this.selectedBuild || !this.selectedDiscSlot || this.isProcessingDiscAction) return;
-
-    this.isProcessingDiscAction = true;
-
-    try {
-      await this.buildService.equipDisc(this.selectedBuild.id, disc);
-      this.clearScoreCaches();
-      this.closeDiscPicker();
-    } catch (error) {
-      console.error('Error equipping disc:', error);
-      alert('Error equipping disc');
-    } finally {
-      this.isProcessingDiscAction = false;
-    }
-  }
-
   selectDiscSet(discSet: DiscSet) {
     if (this.isProcessingDiscAction) return;
+    this.discPickerReturnTo = null;
+    this.pickerReturnFocus = false;
 
     this.selectedDiscSetForCreation = discSet;
     this.showDiscPicker = false;
@@ -2030,9 +2033,11 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
   closeDiscForm() {
     this.showDiscForm = false;
+    this.pickerReturnFocus = false;
     this.selectedDiscSetForCreation = null;
     this.isEditMode = false;
     this.editingDiscUid = null;
+    this.loadoutCreationSlot = null;
     this.discFormData = {
       mainStatType: '',
       mainStatValue: '',
@@ -2083,6 +2088,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
    */
   closeCompareModal() {
     this.showCompareModal = false;
+    this.pickerReturnFocus = false;
     this.compareDiscSlot = null;
     this.compareCustomDisc = null;
     this.compareValueText = {};
@@ -2096,6 +2102,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     // selectedDiscSlot is already set from openCompareModal
     // Close compare modal and open disc picker
     this.showCompareModal = false;
+    this.discPickerReturnTo = 'compare';
     this.showDiscPicker = true;
     this.cdr.markForCheck();
   }
@@ -2320,6 +2327,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
    */
   openDiscPickerWithoutClosingForm() {
     this.showDiscForm = false;
+    this.discPickerReturnTo = 'form';
     this.showDiscPicker = true;
     // We don't clear discFormData here - it gets preserved
     // When selectDiscSet() is called, it will check if form has data and preserve it
@@ -2727,13 +2735,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Get validation error messages for a disc
-   */
-  getDiscValidationErrors(disc: Disc): string[] {
-    return getDiscValidationErrors(disc);
-  }
-
-  /**
    * Get formatted validation error tooltip for a disc
    */
   getDiscValidationTooltip(disc: Disc): string {
@@ -2961,12 +2962,15 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   confirmAction() {
+    if (this.confirmDialogData.confirmDisabled) return;
     this.confirmDialogData.onConfirm();
     this.closeConfirmDialog();
   }
 
   closeConfirmDialog() {
     this.showConfirmDialog = false;
+    this.enkaPending = null;
+    this.enkaBuildChoices = [];
     this.cdr.markForCheck();
   }
 
@@ -3618,8 +3622,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           const quotaInMB = quota / (1024 * 1024);
           const percentUsed = (usage / quota) * 100;
 
-          console.log(`Storage: ${usageInMB.toFixed(2)}MB / ${quotaInMB.toFixed(2)}MB (${percentUsed.toFixed(1)}%)`);
-
           // Warn if over 80% capacity
           if (percentUsed > 80) {
             alert(
@@ -3660,8 +3662,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
         barImageArtist: this.barImageArtist || undefined,
         accentColor: this.accentColor,
       });
-
-      console.log(`Saved customizations for agent ${agentId}`);
 
       // Check storage quota after saving
       await this.checkStorageQuota();
@@ -3775,8 +3775,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   async selectUidFromHistory(historyItem: { uid: string; username: string }) {
     this.showUidHistoryDropdown = false;
 
-    // Use global loading overlay for better UX
-    this.loadingService.show(`Fetching data for ${historyItem.username}...`);
+    // Use global loading overlay for better UX. Released exactly once, by whichever path gets there first, since the
+    // overlay counts its holders (BUG-24).
+    this.loadingService.show();
+    let overlayHeld = true;
+    const releaseOverlay = (): void => {
+      if (overlayHeld) this.loadingService.hide();
+      overlayHeld = false;
+    };
 
     try {
       const enka = await this.loadEnkaServices();
@@ -3792,7 +3798,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       // Compare with existing builds
       const comparison = await enka.importer.compareBuilds(enkaResult.builds);
 
-      this.loadingService.hide();
+      releaseOverlay();
 
       // Show confirmation dialog if there are changes
       if (comparison.newBuilds.length > 0 || comparison.updatedBuilds.length > 0) {
@@ -3800,30 +3806,30 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
         await this.handleUnknownAgents(enkaResult);
 
+        const pending = this.prepareEnkaBuildChoices(enka.importer, enkaResult, uid, comparison);
         const confirm = this.buildImportConfirmation(uid, enkaResult, summary, comparison);
         this.showConfirmation(
           confirm.title,
           confirm.message,
           async () => {
+            this.loadingService.show();
             try {
-              this.loadingService.show('Importing builds...');
-              const result = await enka.importer.importBuilds(comparison);
+              const result = await enka.importer.importBuilds(pending.comparison);
               this.setOwningUid(uid);
 
               // Reload builds to show the imported data. Checked on its own:
               // the builds are already saved, so a failure here must not be
               // reported as a failed save.
               if (!(await this.reloadBuildsAfterImport())) {
-                this.loadingService.hide();
                 this.showInfo('Builds imported', UID_IMPORT_MESSAGES.savedButNotShown);
                 return;
               }
-              this.loadingService.hide();
               this.warnAboutAffectedLoadouts(result.affectedLoadouts);
             } catch (error) {
-              this.loadingService.hide();
               console.error('Import error:', error);
               this.showInfo('Import failed', describeUidImportError(error, 'save'));
+            } finally {
+              this.loadingService.hide();
             }
           },
           confirm.confirmText,
@@ -3835,7 +3841,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
         this.showInfo('Nothing to import', this.buildNoChangesMessage(enkaResult));
       }
     } catch (error) {
-      this.loadingService.hide();
+      releaseOverlay();
       console.error('Enka API error:', error);
       this.showInfo('Import failed', describeUidImportError(error, 'fetch'));
     }
@@ -3876,6 +3882,66 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       // Importing from your own UID (or the first import) is routine: no red button (7.1.21)
       danger: false,
     };
+  }
+
+  /**
+   * BUG-09 (Q8): an agent with several builds gets a choice of the build the import updates, defaulting to the most
+   * recently edited one; offered only for agents the default comparison would update. Returns the pending import,
+   * whose comparison a later choice replaces; the confirmation reads it when the user confirms.
+   */
+  private prepareEnkaBuildChoices(
+    importer: EnkaImportService,
+    enkaResult: EnkaImportResult,
+    uid: string,
+    comparison: ImportComparison,
+  ): PendingEnkaImport {
+    const updatedIds = new Set(comparison.updatedBuilds.map(({ old }) => old.id));
+    this.enkaBuildChoices = comparison.buildChoices
+      .filter((choice) => updatedIds.has(choice.targetId))
+      .map((choice) => ({
+        agentId: choice.agentId,
+        agentName: choice.builds[0].name,
+        selectedId: choice.targetId,
+        options: choice.builds.map((build) => ({ id: build.id, label: this.buildChoiceLabel(build) })),
+      }));
+    this.enkaPending = { importer, enkaResult, uid, comparison };
+    return this.enkaPending;
+  }
+
+  /**
+   * "Build 2: M2, Hailstorm Shrine, edited 12/20/2026": the build's place in the list, the date in the browser's format;
+   * the date part is left out when the stored date cannot be read
+   */
+  private buildChoiceLabel(build: AgentBuild): string {
+    const position = this.builds.findIndex((b) => b.id === build.id) + 1;
+    const wEngine = build.equippedWEngine?.name ?? 'no W-Engine';
+    const edited = new Date(build.updatedAt);
+    const date = Number.isNaN(edited.getTime()) ? '' : `, edited ${edited.toLocaleDateString()}`;
+    return `Build ${position}: M${build.mindscapeLevel}, ${wEngine}${date}`;
+  }
+
+  /** A build choice changed: compare again against the chosen builds and refresh the confirmation's text */
+  async onEnkaBuildChoice(agentId: string, buildId: string): Promise<void> {
+    const pending = this.enkaPending;
+    if (!pending) return;
+    this.enkaBuildChoices = this.enkaBuildChoices.map((choice) =>
+      choice.agentId === agentId ? { ...choice, selectedId: buildId } : choice,
+    );
+    const targets = new Map(this.enkaBuildChoices.map((choice) => [choice.agentId, choice.selectedId]));
+    const comparison = await pending.importer.compareBuilds(pending.enkaResult.builds, targets);
+    if (this.enkaPending !== pending) return; // the dialog closed meanwhile
+    pending.comparison = comparison;
+    const summary = this.buildImportSummaryMessage(pending.importer, comparison, pending.enkaResult);
+    const { title, message, confirmText, danger } = this.buildImportConfirmation(
+      pending.uid,
+      pending.enkaResult,
+      summary,
+      comparison,
+    );
+    // A choice can leave nothing to import; confirming would then only record the UID as the owner
+    const confirmDisabled = comparison.newBuilds.length === 0 && comparison.updatedBuilds.length === 0;
+    this.confirmDialogData = { ...this.confirmDialogData, title, message, confirmText, danger, confirmDisabled };
+    this.cdr.markForCheck();
   }
 
   /** The UID of the last completed import on this device, or null (none yet, or storage unavailable). */
@@ -4092,13 +4158,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
         // Close the Enka import modal before showing confirmation dialog
         this.closeEnkaImportModal();
 
+        const pending = this.prepareEnkaBuildChoices(enka.importer, enkaResult, uid, comparison);
         const confirm = this.buildImportConfirmation(uid, enkaResult, summary, comparison);
         this.showConfirmation(
           confirm.title,
           confirm.message,
           async () => {
             try {
-              const result = await enka.importer.importBuilds(comparison);
+              const result = await enka.importer.importBuilds(pending.comparison);
               this.setOwningUid(uid);
 
               // Reload builds to show the imported data. Checked on its own:
@@ -4706,7 +4773,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }
 
     // Then equip the loadout discs
-    for (const [slot, disc] of Object.entries(discsToEquip)) {
+    for (const disc of Object.values(discsToEquip)) {
       await this.buildService.equipDisc(this.selectedBuild.id, disc);
     }
 

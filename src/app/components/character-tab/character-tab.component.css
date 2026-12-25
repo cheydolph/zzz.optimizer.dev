@@ -13,8 +13,7 @@
 }
 
 /* FIX: Make build cards flex containers so content fills properly */
-.build-card,
-.agent-card {
+.build-card {
   display: flex;
   flex-direction: column;
 }
@@ -230,7 +229,6 @@
   border-top: 1px solid rgba(244, 185, 66, 0.3);
   font-style: italic;
 }
-.notice-close-btn,
 .close-btn {
   background: transparent;
   border: none;
@@ -254,7 +252,6 @@
   padding: 0;
   line-height: 1;
 }
-.notice-close-btn:hover,
 .close-btn:hover {
   background: rgba(244, 185, 66, 0.2);
   transform: scale(1.1);
@@ -506,8 +503,7 @@
   height: 0;
   flex-grow: 1;
 }
-.build-card,
-.agent-card {
+.build-card {
   cursor: pointer;
   border-radius: 8px;
   overflow: hidden;
@@ -523,8 +519,7 @@
   position: relative;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
-.build-card::before,
-.agent-card::before {
+.build-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -547,7 +542,6 @@
   height: 80px;
 }
 .build-card.s-rank,
-.agent-card.s-rank,
 .agent-select-card.s-rank,
 .wengine-list-item.s-rank {
   background: linear-gradient(135deg, #eab308, #ca8a04);
@@ -556,7 +550,6 @@
   overflow: hidden;
 }
 .build-card.s-rank::after,
-.agent-card.s-rank::after,
 .agent-select-card.s-rank::after {
   content: "";
   position: absolute;
@@ -569,7 +562,6 @@
   pointer-events: none;
 }
 .build-card.a-rank,
-.agent-card.a-rank,
 .agent-select-card.a-rank,
 .wengine-list-item.a-rank {
   background: linear-gradient(135deg, #8b5cf6, #6d28d9);
@@ -579,8 +571,7 @@
   background: linear-gradient(135deg, #3b82f6, #1d4ed8);
   border-color: #60a5fa;
 }
-.build-card:hover,
-.agent-card:hover {
+.build-card:hover {
   border-color: var(--gold);
   box-shadow:
     0 6px 20px rgba(0, 217, 255, 0.3),
@@ -588,62 +579,51 @@
     inset 0 0 30px rgba(244, 185, 66, 0.1);
   transform: translateY(-2px);
 }
-.build-card:hover::before,
-.agent-card:hover::before {
+.build-card:hover::before {
   opacity: 1;
 }
-.build-card.a-rank:hover,
-.agent-card.a-rank:hover {
+.build-card.a-rank:hover {
   border-color: #a78bfa;
   box-shadow:
     0 6px 20px rgba(139, 92, 246, 0.3),
     0 0 30px rgba(167, 139, 250, 0.4),
     inset 0 0 30px rgba(139, 92, 246, 0.1);
 }
-.build-card.a-rank:hover::before,
-.agent-card.a-rank:hover::before {
+.build-card.a-rank:hover::before {
   box-shadow:
     inset 0 0 20px rgba(139, 92, 246, 0.2),
     0 0 15px rgba(167, 139, 250, 0.3);
 }
 /* Selected card: a static glow (S-Rank #ffb500, A-Rank #e900ff) */
-.build-card.selected,
-.agent-card.selected {
+.build-card.selected {
   border-color: #ffb500;
   box-shadow:
     0 0 10px rgba(255, 181, 0, 0.8),
     0 0 20px rgba(255, 181, 0, 0.5),
     0 0 30px rgba(255, 181, 0, 0.3);
 }
-.build-card.selected::before,
-.agent-card.selected::before {
+.build-card.selected::before {
   opacity: 0.7;
   box-shadow:
     inset 0 0 20px rgba(255, 181, 0, 0.2),
     0 0 15px rgba(255, 181, 0, 0.3);
 }
-.build-card.selected.a-rank,
-.agent-card.selected.a-rank {
+.build-card.selected.a-rank {
   border-color: #e900ff;
   box-shadow:
     0 0 10px rgba(233, 0, 255, 0.8),
     0 0 20px rgba(233, 0, 255, 0.5),
     0 0 30px rgba(233, 0, 255, 0.3);
 }
-.build-card.selected.a-rank::before,
-.agent-card.selected.a-rank::before {
+.build-card.selected.a-rank::before {
   box-shadow:
     inset 0 0 20px rgba(233, 0, 255, 0.2),
     0 0 15px rgba(233, 0, 255, 0.3);
 }
-.build-card .delete-btn,
-.agent-card .delete-btn,
-.build-card:hover .delete-btn,
-.agent-card:hover .delete-btn {
+.build-card .delete-btn {
   opacity: 0;
 }
-.build-card:hover .delete-btn,
-.agent-card:hover .delete-btn {
+.build-card:hover .delete-btn {
   opacity: 1;
 }
 .build-portrait {
@@ -774,8 +754,7 @@
   padding: 2px;
 }
 .delete-btn,
-.unequip-btn,
-.compare-btn {
+.unequip-btn {
   position: absolute;
   border: none;
   cursor: pointer;
@@ -870,10 +849,6 @@
   margin-bottom: 4px;
   text-shadow: none;
 }
-.rank {
-  color: #ffd700;
-  font-weight: 600;
-}
 .specialty {
   color: var(--gold2);
 }
@@ -905,11 +880,9 @@
   color: var(--bg);
   border-color: var(--gold);
 }
-.wengine-select,
 .search-input,
 .filter-select,
 .substat-type-select,
-.stat-input,
 .substat-value-input {
   background: #151515;
   color: #eee;
@@ -927,11 +900,9 @@
     0 2px 4px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(244, 185, 66, 0.05);
 }
-.wengine-select:focus,
 .search-input:focus,
 .filter-select:focus,
 .substat-type-select:focus,
-.stat-input:focus,
 .substat-value-input:focus {
   outline: none;
   border-color: var(--gold);
@@ -941,26 +912,22 @@
     inset 0 1px 0 rgba(244, 185, 66, 0.1);
 }
 .substat-type-select,
-.stat-input,
 .substat-value-input {
   background: var(--card);
   border-color: var(--bord);
 }
 .substat-type-select:hover,
-.stat-input:hover,
 .substat-value-input:hover {
   border-color: var(--gold);
   background: #222;
 }
 .substat-type-select:focus,
-.stat-input:focus,
 .substat-value-input:focus {
   background: #222;
   box-shadow: 0 0 0 3px rgba(244, 185, 66, 0.1);
 }
 /* Placeholders are #999 app-wide (MOB-20, slice 4.8b): 5.58:1 or more on every field background */
-.substat-value-input::placeholder,
-.stat-input::placeholder {
+.substat-value-input::placeholder {
   color: #999;
 }
 .wengine-details,
@@ -1359,8 +1326,7 @@
   display: flex;
   flex-direction: column;
 }
-.disc-header,
-.disc-picker-header {
+.disc-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1471,8 +1437,7 @@
   padding: 2px;
   flex-shrink: 0;
 }
-.disc-main-stat,
-.disc-picker-main {
+.disc-main-stat {
   display: flex;
   justify-content: space-between;
   background: var(--bg);
@@ -1526,8 +1491,7 @@
   margin-left: 4px;
   opacity: 0.85;
 }
-.disc-slot:hover .unequip-btn,
-.disc-slot:hover .compare-btn {
+.disc-slot:hover .unequip-btn {
   opacity: 1;
 }
 .set-bonuses,
@@ -1741,8 +1705,7 @@
 }
 /* Touch devices (tablets/iPads): Always show delete buttons since no hover */
 @media (hover: none) and (pointer: coarse) {
-  .build-card .delete-btn,
-  .agent-card .delete-btn {
+  .build-card .delete-btn {
     opacity: 1 !important;
     z-index: 20;
   }
@@ -1868,11 +1831,9 @@
   .modal-body {
     padding: 16px;
   }
-  .wengine-select,
   .search-input,
   .filter-select,
   .substat-type-select,
-  .stat-input,
   .substat-value-input {
     padding: 10px 14px;
   }
@@ -1898,10 +1859,8 @@
   /* New: Delete button on mobile - removed, using more specific rules below */
   /* Mobile: Faster transitions for snappier feel */
   .build-card,
-  .agent-card,
   .disc-slot,
   .wengine-list-item,
-  .disc-picker-card,
   .disc-set-card,
   .refinement-btn,
   .toggle-switch,
@@ -1942,8 +1901,7 @@
     object-position: center top;
   }
   /* Mobile: Always show delete button (no hover on touch devices) */
-  .build-card .delete-btn,
-  .agent-card .delete-btn {
+  .build-card .delete-btn {
     opacity: 1 !important;
     z-index: 20;
   }
@@ -1972,7 +1930,6 @@
   }
   /* Mobile: Optimize touch interactions */
   .build-card,
-  .agent-card,
   .disc-slot,
   .delete-btn,
   .btn-acknowledge,
@@ -2097,8 +2054,7 @@
     object-position: center top;
   }
   /* Mobile: Always show delete button (no hover on touch devices) */
-  .build-card .delete-btn,
-  .agent-card .delete-btn {
+  .build-card .delete-btn {
     opacity: 1 !important;
     z-index: 20;
   }
@@ -2827,6 +2783,23 @@
   font-size: 1em;
   line-height: 1.6;
   margin: 0;
+}
+
+/* BUG-09: the build choice per agent in the Enka import confirmation */
+.enka-build-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+}
+.enka-build-choice-label {
+  color: var(--gold2);
+  font-weight: 600;
+  margin-top: 6px;
+}
+.enka-build-choice-select {
+  width: 100%;
+  min-width: 0;
 }
 .btn-danger {
   padding: 10px 24px;
@@ -3681,7 +3654,6 @@
   /* Increase small text for better mobile readability */
   .stat-badge,
   .disc-substats .substat,
-  .disc-picker-subs .sub-line,
   .disc-rating-badge {
     font-size: 0.85em;
   }

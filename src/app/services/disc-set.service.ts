@@ -23,10 +23,6 @@ export class DiscSetService {
   private discSetsSubject = new BehaviorSubject<DiscSet[]>([]);
   public discSets$: Observable<DiscSet[]> = this.discSetsSubject.asObservable();
 
-  // Maps for O(1) lookups
-  private discSetMapById = new Map<string, DiscSet>();
-  private discSetMapByName = new Map<string, DiscSet>();
-
   constructor() {
     this.loadDiscSetsFromDb();
   }
@@ -35,28 +31,10 @@ export class DiscSetService {
     try {
       const discSets = await this.db.getAllDiscSets();
       this.discSetsSubject.next(discSets);
-
-      // Build Maps for O(1) lookups
-      this.buildLookupMaps(discSets);
     } catch (error) {
       console.error('Error loading disc sets from IndexedDB:', error);
       this.discSetsSubject.next([]);
-      this.clearLookupMaps();
     }
-  }
-
-  private buildLookupMaps(discSets: DiscSet[]): void {
-    this.clearLookupMaps();
-
-    discSets.forEach((discSet) => {
-      this.discSetMapById.set(discSet.id, discSet);
-      this.discSetMapByName.set(discSet.name, discSet);
-    });
-  }
-
-  private clearLookupMaps(): void {
-    this.discSetMapById.clear();
-    this.discSetMapByName.clear();
   }
 
   /**
@@ -65,19 +43,5 @@ export class DiscSetService {
    */
   async reloadDiscSets(): Promise<void> {
     await this.loadDiscSetsFromDb();
-  }
-
-  getDiscSets(): DiscSet[] {
-    return this.discSetsSubject.value;
-  }
-
-  getDiscSetById(id: string): DiscSet | undefined {
-    // O(1) lookup using Map instead of O(n) find
-    return this.discSetMapById.get(id);
-  }
-
-  getDiscSetByName(name: string): DiscSet | undefined {
-    // O(1) lookup using Map instead of O(n) find
-    return this.discSetMapByName.get(name);
   }
 }

@@ -4,7 +4,7 @@ import { Agent, BaseStats, DiscSlot, MindscapeData } from '../models/agent.model
 import { Disc } from '../models/disc.model';
 import { WEngine, RefinementProperty } from '../models/wengine.model';
 // DISC_SETS import removed - now using equipment data from DiscSetDataService
-import { DiscSetDataService, DiscSetEquipmentData } from './disc-set-data.service';
+import { DiscSetDataService } from './disc-set-data.service';
 import { DataFileService } from './data-file.service';
 
 @Injectable({
@@ -97,12 +97,9 @@ export class StatCalculatorService {
       this.applyWEngineBaseStats(stats, wEngine);
     }
 
-    // Save ATK/HP BEFORE mindscape for Sheer Force calculation
-    // Will update these after discs/sets are applied
+    // The in-game character screen ATK/HP for the Sheer Force calculation, set after discs and sets are applied
     let inGameScreenATK = 0;
     let inGameScreenHP = 0;
-    const atkBeforeMindscape = stats.atk;
-    const hpBeforeMindscape = stats.hp;
 
     // Apply mindscape stat bonuses (if enabled)
     if (includeMindscapeBonuses && mindscapeLevel > 0) {
@@ -818,7 +815,7 @@ export class StatCalculatorService {
     stats: BaseStats,
     agent: Agent,
     wEngine: WEngine | null,
-    discs: { [key in DiscSlot]?: Disc },
+    _discs: { [key in DiscSlot]?: Disc },
   ): void {
     const baseHP = agent.lvl60Stats.hp;
     const baseATK = agent.lvl60Stats.atk;

@@ -33,10 +33,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private readonly swUpdate = inject(SwUpdateService);
   private readonly anniversary = inject(AnniversaryService);
   private readonly zone = inject(NgZone);
-
-  title = 'zzz.optimizer';
   readonly isLoading = signal(false);
-  readonly loadingMessage = signal('Loading...');
   private destroy$ = new Subject<void>();
 
   async ngOnInit() {
@@ -48,19 +45,17 @@ export class AppComponent implements OnInit, OnDestroy {
       this.isLoading.set(loading);
     });
 
-    this.loadingService.message$.pipe(takeUntil(this.destroy$)).subscribe((message) => {
-      this.loadingMessage.set(message);
-    });
-
     // Auto-load reference data on app startup
     await this.appInit.initialize();
 
     // Check for anniversary celebration (January 10th)
     this.anniversary.checkAndCelebrate();
 
-    // TEST ONLY: Expose anniversary test to window for console testing
-    // Usage: Open console and run window['testAnniversary']()
-    (window as any)['testAnniversary'] = () => this.anniversary.testCelebration();
+    // Development builds only (BUG-22): run window['testAnniversary']() in the console to see the celebration. ngDevMode,
+    // not isDevMode(): production builds define it as false, so this block is removed from them, not just skipped.
+    if (typeof ngDevMode === 'undefined' || ngDevMode) {
+      (window as unknown as Record<string, unknown>)['testAnniversary'] = () => this.anniversary.testCelebration();
+    }
   }
 
   /**

@@ -33,7 +33,7 @@ export class SkillParserService {
    * Currently disabled as character skill files (assets/data/character/*.json) don't exist
    * The app uses default multipliers instead (see getAgentMultiplier() below)
    */
-  async loadSkillMultipliers(agentIds: string[]): Promise<void> {
+  async loadSkillMultipliers(_agentIds: string[]): Promise<void> {
     if (this.loaded) return;
 
     // DISABLED: Character skill files don't exist, causes 404 errors
@@ -46,9 +46,10 @@ export class SkillParserService {
   }
 
   /**
-   * Parse skill multipliers from a character JSON file
+   * Parse skill multipliers from a character JSON file. Never called (LOGIC-13); not private only so that
+   * noUnusedLocals (TS-07) passes until CLEAN-10 removes the parser in slice 4.9d.
    */
-  private async parseAgentSkills(agentId: string): Promise<void> {
+  async parseAgentSkills(agentId: string): Promise<void> {
     try {
       const characterData: any = await firstValueFrom(
         this.http.get(versionedUrl(`assets/data/character/${agentId}.json`)),

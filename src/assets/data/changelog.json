@@ -16,7 +16,8 @@
         "Fixed [Reverb] Mark I Impact%. It now adds 8% to 12% Impact, as its description says",
         "Severian's W-Engine is now Incarcerating Grip with its correct stats, and his build rating uses updated stat targets",
         "Banyue's rating now counts his core passive correctly. Before, it overstated his damage.",
-        "If saving builds imported from a UID fails, the import window now shows why instead of reopening empty"
+        "If saving builds imported from a UID fails, the import window now shows why instead of reopening empty",
+        "If you have more than one build for an agent, a UID import now lets you choose which build to update, starting with the one you edited most recently"
       ],
       "improvements": [
         "Updated the app's framework and removed unused code",

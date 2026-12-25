@@ -67,18 +67,4 @@ export class ImagePreloaderService {
       await Promise.allSettled(uniqueSrcs.map((src) => this.preloadImage(src)));
     }
   }
-
-  /**
-   * Check if an image is preloaded
-   */
-  isPreloaded(src: string): boolean {
-    return this.preloadedImages.has(src);
-  }
-
-  /**
-   * Get count of preloaded images
-   */
-  getPreloadedCount(): number {
-    return this.preloadedImages.size;
-  }
 }

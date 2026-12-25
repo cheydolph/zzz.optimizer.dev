@@ -63,4 +63,21 @@ describe('WhatsNewComponent', () => {
     expect(el.querySelector('.version-card')).toBeNull();
     expect(localStorage.getItem('last_viewed_version')).toBeNull();
   });
+
+  it('renders an entry that leaves out a list (BUG-23)', async () => {
+    const { fixture, el, req } = setup();
+
+    req.flush({
+      versions: [
+        { version: '9.9.9', date: '2026-01-02', fixes: ['A'] },
+        { version: '9.9.8', date: '2026-01-01' },
+      ],
+    });
+    await vi.waitFor(() => expect(fixture.componentInstance.loading()).toBe(false));
+    fixture.detectChanges();
+
+    expect(el.querySelectorAll('.version-card').length).toBe(2);
+    expect(el.querySelectorAll('.changelog-category li').length).toBe(1);
+    expect(el.querySelectorAll('.no-content').length).toBe(1);
+  });
 });

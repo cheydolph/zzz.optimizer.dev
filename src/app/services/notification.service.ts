@@ -1,16 +1,10 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-export interface NotificationAction {
-  label: string;
-  callback: () => void;
-}
-
 export interface Notification {
   message: string;
   type: 'success' | 'error' | 'warning' | 'info';
   duration?: number;
-  action?: NotificationAction;
 }
 
 @Injectable({
@@ -25,19 +19,14 @@ export class NotificationService {
 
   private hideTimeout: any = null;
 
-  show(
-    message: string,
-    type: 'success' | 'error' | 'warning' | 'info' = 'info',
-    duration: number = 5000,
-    action?: NotificationAction,
-  ) {
+  show(message: string, type: 'success' | 'error' | 'warning' | 'info' = 'info', duration: number = 5000) {
     // Clear any existing timeout to prevent memory leaks
     if (this.hideTimeout) {
       clearTimeout(this.hideTimeout);
       this.hideTimeout = null;
     }
 
-    this.notificationSubject.next({ message, type, duration, action });
+    this.notificationSubject.next({ message, type, duration });
 
     if (duration > 0) {
       this.hideTimeout = setTimeout(() => this.triggerHide(), duration);
@@ -54,10 +43,6 @@ export class NotificationService {
 
   warning(message: string, duration?: number) {
     this.show(message, 'warning', duration);
-  }
-
-  info(message: string, duration?: number) {
-    this.show(message, 'info', duration);
   }
 
   // Trigger the hide animation

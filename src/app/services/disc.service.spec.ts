@@ -71,7 +71,6 @@ describe('DiscService', () => {
     getAllDiscs: Mock;
     putDiscs: Mock;
     clearDiscs: Mock;
-    deleteDisc: Mock;
     updateDisc: Mock;
     updateDiscs: Mock;
     addDisc: Mock;
@@ -82,7 +81,6 @@ describe('DiscService', () => {
       getAllDiscs: vi.fn().mockResolvedValue(stored),
       putDiscs: vi.fn().mockResolvedValue(undefined),
       clearDiscs: vi.fn().mockResolvedValue(undefined),
-      deleteDisc: vi.fn().mockResolvedValue(undefined),
       updateDisc: vi.fn().mockResolvedValue(1),
       updateDiscs: vi.fn().mockResolvedValue(undefined),
       addDisc: vi.fn().mockResolvedValue('uid'),
@@ -163,7 +161,6 @@ describe('DiscService', () => {
       await service.clearAllDiscs();
 
       expect(db.clearDiscs).toHaveBeenCalledTimes(1);
-      expect(db.deleteDisc).not.toHaveBeenCalled();
       expect(service.getDiscs()).toEqual([]);
       expect(service.getDiscById('a')).toBeUndefined();
     });

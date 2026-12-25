@@ -1637,6 +1637,7 @@
                                       </button>
                                       <button
                                         class="btn-secondary"
+                                        [attr.autofocus]="pickerReturnFocus ? '' : null"
                                         (click)="openDiscPickerWithoutClosingForm()"
                                         >
                                         Change Set
@@ -1756,6 +1757,7 @@
                                               <div class="disc-info-right">
                                                 <button
                                                   class="btn-secondary btn-change-set"
+                                                  [attr.autofocus]="pickerReturnFocus ? '' : null"
                                                   (click)="openCompareDiscPicker()"
                                                   title="Change disc set"
                                                   >
@@ -1911,6 +1913,25 @@
                                     <p id="confirm-dialog-message" class="confirm-message" style="white-space: pre-line;">
                                       {{ confirmDialogData.message }}
                                     </p>
+                                    @if (enkaBuildChoices.length > 0) {
+                                      <!-- BUG-09: which build an Enka import updates, for agents with several builds -->
+                                      <div class="enka-build-choices">
+                                        <p class="confirm-message">Some agents have more than one build. Choose the build each import updates:</p>
+                                        @for (choice of enkaBuildChoices; track choice.agentId) {
+                                          <label class="enka-build-choice-label" [for]="'enka-build-' + choice.agentId">{{ choice.agentName }}</label>
+                                          <select
+                                            class="filter-select enka-build-choice-select"
+                                            [id]="'enka-build-' + choice.agentId"
+                                            [ngModel]="choice.selectedId"
+                                            (ngModelChange)="onEnkaBuildChoice(choice.agentId, $event)"
+                                            >
+                                            @for (option of choice.options; track option.id) {
+                                              <option [value]="option.id">{{ option.label }}</option>
+                                            }
+                                          </select>
+                                        }
+                                      </div>
+                                    }
                                   </div>
                                   <div class="modal-actions">
                                     <button
@@ -1922,6 +1943,7 @@
                                     <button
                                       [class.btn-danger]="confirmDialogData.danger !== false"
                                       [class.btn-primary]="confirmDialogData.danger === false"
+                                      [disabled]="confirmDialogData.confirmDisabled"
                                       (click)="confirmAction()"
                                       >
                                       {{ confirmDialogData.confirmText }}
