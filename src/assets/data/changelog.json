@@ -17,7 +17,8 @@
         "Severian's W-Engine is now Incarcerating Grip with its correct stats, and his build rating uses updated stat targets",
         "Banyue's rating now counts his core passive correctly. Before, it overstated his damage.",
         "If saving builds imported from a UID fails, the import window now shows why instead of reopening empty",
-        "If you have more than one build for an agent, a UID import now lets you choose which build to update, starting with the one you edited most recently"
+        "If you have more than one build for an agent, a UID import now lets you choose which build to update, starting with the one you edited most recently",
+        "From the next update on, the app keeps working offline right after an update, and Update Now no longer downloads the whole app again"
       ],
       "improvements": [
         "Updated the app's framework and removed unused code",
