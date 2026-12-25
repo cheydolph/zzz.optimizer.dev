@@ -9,7 +9,7 @@
       "installMode": "prefetch",
       "updateMode": "prefetch",
       "resources": {
-        "files": ["/favicon.ico", "/index.html", "/robots.txt", "/sitemap.xml", "/*.css", "/*.js"]
+        "files": ["/index.html", "/manifest.webmanifest", "/robots.txt", "/sitemap.xml", "/*.css", "/*.js"]
       }
     },
     {
@@ -18,6 +18,8 @@
       "updateMode": "lazy",
       "resources": {
         "files": [
+          "/IGNOREME.png",
+          "/icons/*.png",
           "/assets/data/images/**/*.webp",
           "/assets/data/images/**/*.png",
           "/**/*.(svg|cur|jpg|jpeg|apng|avif|gif|otf|ttf|woff|woff2)"
@@ -27,7 +29,8 @@
     {
       "name": "assets-data",
       "installMode": "lazy",
-      "updateMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": { "ignoreSearch": true },
       "resources": {
         "files": ["/assets/data/*.json", "/assets/data/equipment/*.json"]
       }

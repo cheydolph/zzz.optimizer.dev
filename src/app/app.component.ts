@@ -37,13 +37,17 @@ export class AppComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   async ngOnInit() {
-    // Initialize Service Worker update checking (clears caches on version change)
-    await this.swUpdate.init();
-
     // Subscribe to loading state
     this.loadingService.loading$.pipe(takeUntil(this.destroy$)).subscribe((loading) => {
       this.isLoading.set(loading);
     });
+
+    // Service worker update checking and the game-data load do not depend on each other, so the data load does not
+    // wait for init() (SW-06). On the start path the reference tables have one owner: DataImportService clears and
+    // refills them in one transaction.
+    this.swUpdate
+      .init()
+      .catch((error: unknown) => console.error('Error starting service worker update checks:', error));
 
     // Auto-load reference data on app startup
     await this.appInit.initialize();
