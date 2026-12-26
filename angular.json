@@ -23,7 +23,12 @@
                 "glob": "**/*",
                 "input": "public"
               },
-              "src/assets"
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets",
+                "ignore": ["data/agents.full.json"]
+              }
             ],
             "styles": ["src/styles.css"],
             "scripts": []

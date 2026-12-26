@@ -4,26 +4,17 @@
  * This worker proxies requests to the Enka Network API to avoid CORS issues
  * when making requests from the browser.
  *
- * Deployment Instructions:
- * 1. Go to https://dash.cloudflare.com/
- * 2. Sign up or log in (free account is fine)
- * 3. Go to "Workers & Pages" in the sidebar
- * 4. Click "Create Application" → "Create Worker"
- * 5. Name it something like "enka-zzz-proxy"
- * 6. Click "Deploy", then "Edit Code"
- * 7. Replace the default code with this file's contents
- * 8. Click "Save and Deploy"
- * 9. Copy your worker URL (e.g., https://enka-zzz-proxy.your-username.workers.dev)
- * 10. Put your worker URL in enkaProxyUrl in src/environments/environment.ts
- *     and environment.prod.ts. That URL ships in the built app, so treat it
- *     as public: this worker only ever forwards to Enka's ZZZ profile
- *     endpoint for a numeric UID.
- *
- * Rate limiting needs a binding that the dashboard cannot add, so deploy with
- * Wrangler instead (wrangler.toml in the repo root sets it up):
+ * Deploy with Wrangler. wrangler.toml in the repo root sets the worker's name,
+ * the rate-limit binding and its settings:
  *   npx wrangler login     (once)
  *   npx wrangler deploy
- * Without the binding the worker still runs, just without the limit.
+ * Pasting this file into the dashboard also works, but without the rate
+ * limit: the dashboard cannot add the binding.
+ *
+ * The worker's URL goes in enkaProxyUrl in src/environments/environment.ts
+ * and environment.prod.ts. That URL ships in the built app, so treat it as
+ * public: this worker only ever forwards to Enka's ZZZ profile endpoint for
+ * a numeric UID.
  */
 
 /**
@@ -59,6 +50,19 @@ export default {
       return handleOptions(request);
     }
 
+    // Only GET is proxied. Before this check any other method reached Enka as a GET.
+    if (request.method !== 'GET') {
+      return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
+        status: 405,
+        headers: {
+          'Content-Type': 'application/json',
+          Allow: 'GET, OPTIONS',
+          'Cache-Control': 'no-store, max-age=0',
+          ...corsHeaders(origin),
+        },
+      });
+    }
+
     // Per-IP limit (set in wrangler.toml). Approximate and counted per
     // Cloudflare location. Skipped if the binding is not configured, so a
     // dashboard deploy without it keeps working.
@@ -87,33 +91,14 @@ export default {
     // pre-change response and be told their builds are already up to date.
     const wantsFresh = url.searchParams.get('fresh') === '1';
 
-    // Validate UID parameter
-    if (!uid) {
-      return new Response(JSON.stringify({ error: 'Missing required parameter: uid' }), {
-        status: 400,
-        headers: {
-          'Content-Type': 'application/json',
-          ...corsHeaders(origin),
-        },
-      });
-    }
-
-    // Validate UID format (should be numeric)
-    if (!/^\d+$/.test(uid)) {
-      return new Response(JSON.stringify({ error: 'Invalid UID format. UID must be numeric.' }), {
-        status: 400,
-        headers: {
-          'Content-Type': 'application/json',
-          ...corsHeaders(origin),
-        },
-      });
+    const uidError = uidErrorResponse(uid, origin);
+    if (uidError) {
+      return uidError;
     }
 
     try {
       // Construct Enka API URL
       const enkaUrl = `https://enka.network/api/zzz/uid/${uid}`;
-
-      console.log(`Proxying request to: ${enkaUrl}`);
 
       // Fetch from Enka API. On a fresh request also bypass Cloudflare's own
       // edge cache, otherwise the worker can still be served a stored copy.
@@ -189,6 +174,35 @@ export default {
     }
   },
 };
+
+/**
+ * The 400 answer for a missing or malformed UID, or null when the UID is valid.
+ */
+function uidErrorResponse(uid, origin) {
+  // Validate UID parameter
+  if (!uid) {
+    return new Response(JSON.stringify({ error: 'Missing required parameter: uid' }), {
+      status: 400,
+      headers: {
+        'Content-Type': 'application/json',
+        ...corsHeaders(origin),
+      },
+    });
+  }
+
+  // Validate UID format: digits only, at most 12 (ZZZ UIDs have 10 today)
+  if (!/^\d{1,12}$/.test(uid)) {
+    return new Response(JSON.stringify({ error: 'Invalid UID format. UID must be 1 to 12 digits.' }), {
+      status: 400,
+      headers: {
+        'Content-Type': 'application/json',
+        ...corsHeaders(origin),
+      },
+    });
+  }
+
+  return null;
+}
 
 /**
  * Decide whether an upstream response is really JSON.

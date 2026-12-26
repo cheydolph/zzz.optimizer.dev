@@ -15,6 +15,7 @@
  *
  * Skips files whose thumbnail is already newer than the source, so re-runs are
  * cheap. Pass --force to regenerate everything (e.g. after changing SIZE).
+ * Removes thumbnails whose portrait no longer exists, so they stop shipping.
  */
 
 const fs = require('fs');
@@ -69,6 +70,32 @@ async function isCorrectWidth(thumbPath, sourcePath) {
   } catch {
     return false;
   }
+}
+
+/**
+ * Delete thumbnails left behind by a removed or renamed portrait (BUILD-12).
+ *
+ * Names are compared case-insensitively and without the extension, so a
+ * thumbnail is never deleted while any portrait of that name exists; on a
+ * case-insensitive file system (Windows) a case difference must not count as
+ * a missing portrait.
+ */
+function removeOrphanThumbnails(sources) {
+  const stem = (name) => name.replace(/\.(webp|png|jpg|jpeg)$/i, '').toLowerCase();
+  const portraits = new Set(sources.map(stem));
+  let removed = 0;
+  for (const entry of fs.readdirSync(THUMB_DIR, { withFileTypes: true })) {
+    if (!entry.isFile() || !/\.webp$/i.test(entry.name) || portraits.has(stem(entry.name))) continue;
+    try {
+      fs.unlinkSync(path.join(THUMB_DIR, entry.name));
+      console.log(`  removed orphan thumbnail: ${entry.name}`);
+      removed++;
+    } catch (error) {
+      // A stale extra file is not worth failing the build over.
+      console.warn(`  ! could not remove orphan thumbnail ${entry.name} - ${error.message}`);
+    }
+  }
+  return removed;
 }
 
 async function main() {
@@ -147,10 +174,12 @@ async function main() {
     }
   }
 
+  const removed = removeOrphanThumbnails(sources);
+
   const mb = (bytes) => (bytes / 1024 / 1024).toFixed(2);
 
   console.log(`Agent thumbnails -> ${path.relative(process.cwd(), THUMB_DIR)}`);
-  console.log(`  generated: ${written}   unchanged: ${skipped}   failed: ${failed}`);
+  console.log(`  generated: ${written}   unchanged: ${skipped}   removed: ${removed}   failed: ${failed}`);
   console.log(`  full-size: ${mb(sourceBytes)} MB   thumbnails: ${mb(thumbBytes)} MB`);
 
   if (thumbBytes > 0) {

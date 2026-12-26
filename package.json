@@ -56,11 +56,6 @@
     "typescript": "~5.9.3",
     "vitest": "^4.1.12"
   },
-  "overrides": {
-    "@angular-devkit/core@21": {
-      "chokidar": "^5.0.0"
-    }
-  },
   "allowScripts": {
     "esbuild@0.28.1": true,
     "esbuild@0.25.4": true,
