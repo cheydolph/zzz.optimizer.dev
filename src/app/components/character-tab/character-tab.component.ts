@@ -29,7 +29,9 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DragDropModule, CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Subject, takeUntil, debounceTime, distinctUntilChanged, firstValueFrom } from 'rxjs';
-import { Agent, DiscSlot, MindscapeData } from '../../models/agent.model';
+import { Agent, BaseStats, DiscSlot, MindscapeData } from '../../models/agent.model';
+import { isBreakpointStatKey } from '../../constants/stat-keys';
+import { isEffectiveSubstat } from '../../utils/effective-substat';
 import { WEngine } from '../../models/wengine.model';
 import { Disc, MainStatType, SubStatType } from '../../models/disc.model';
 import { DiscLoadout } from '../../models/disc-loadout.model';
@@ -81,9 +83,25 @@ import { ModalDialogDirective } from '../../directives/modal-dialog.directive';
 
 /** The disc form's state; replaced as a whole on every change (never written in place), so computed() values follow it. */
 interface DiscFormData {
-  mainStatType: string; // Only used for slots 4-6
+  mainStatType: MainStatType | ''; // Only used for slots 4-6; '' until one is chosen
   mainStatValue: string | number; // Can be string for input, number for processing
-  subStats: Array<{ type: string; value: string | number }>;
+  subStats: Array<{ type: SubStatType | ''; value: string | number }>; // type '' for an empty row
+}
+
+/** The Compare dialog's custom disc: openCompareModal builds it with every field; a row's type is '' until chosen. */
+interface CompareDisc {
+  slot: DiscSlot;
+  set: string;
+  rarity: Disc['rarity'];
+  level: number;
+  mainStat: { type: MainStatType | ''; value: number };
+  subStats: Array<{ type: SubStatType | ''; value: number }>;
+  lock: boolean;
+}
+
+/** A substat row with a chosen type (rows with type '' are empty, BUG-25, TS-08). */
+function hasSubStatType<T extends { type: SubStatType | '' }>(row: T): row is T & { type: SubStatType } {
+  return row.type !== '';
 }
 
 /** Whether a stored build names a disc by uid only (no embedded copy), so it renders only once the inventory is read. */
@@ -300,11 +318,11 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.compareDiscSlotState.set(value);
   }
   // The compare form's new disc: replaced on every change, never written in place
-  private readonly compareCustomDiscState = signal<Partial<Disc> | null>(null);
-  get compareCustomDisc(): Partial<Disc> | null {
+  private readonly compareCustomDiscState = signal<CompareDisc | null>(null);
+  get compareCustomDisc(): CompareDisc | null {
     return this.compareCustomDiscState();
   }
-  set compareCustomDisc(value: Partial<Disc> | null) {
+  set compareCustomDisc(value: CompareDisc | null) {
     this.compareCustomDiscState.set(value);
   }
 
@@ -442,8 +460,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   // Disc picker filters
   discSearchTerm = '';
   discEffectSearchTerm = '';
-  discFilterSet = '';
-  showOnlyUnequipped = false;
 
   // Search subjects for debouncing
   private discSearchSubject$ = new Subject<string>();
@@ -454,8 +470,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   private readonly debouncedDiscSearch = signal('');
   private readonly debouncedDiscEffectSearch = signal('');
   private readonly debouncedWEngineSearch = signal('');
-
-  cachedFilteredDiscs: Disc[] = [];
 
   // W-Engine picker (the filters are signals, bound two-way, and feed filteredWEngines)
   showWEnginePicker = false;
@@ -677,8 +691,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     // Load user disc inventory
     this.discService.discs$.pipe(takeUntil(this.destroy$)).subscribe((discs) => {
       this.allDiscs = discs;
-      // Update cached filtered discs whenever inventory changes
-      this.updateFilteredDiscs();
       this.cdr.markForCheck();
     });
 
@@ -942,7 +954,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.buildService.updateBuild(this.selectedBuild.id, {
         includeWEngineBonuses: this.includeWEngineBonuses,
       });
-      this.clearScoreCaches();
     }
   }
 
@@ -952,7 +963,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.buildService.updateBuild(this.selectedBuild.id, {
         includeMindscapeBonuses: this.includeMindscapeBonuses,
       });
-      this.clearScoreCaches();
     }
   }
 
@@ -962,7 +972,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.buildService.updateBuild(this.selectedBuild.id, {
         includePassiveBonuses: this.includePassiveBonuses,
       });
-      this.clearScoreCaches();
     }
   }
 
@@ -972,7 +981,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.buildService.updateBuild(this.selectedBuild.id, {
         includeSetBonuses: this.includeSetBonuses,
       });
-      this.clearScoreCaches();
     }
   }
 
@@ -1012,7 +1020,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       }
     }
 
-    this.clearScoreCaches();
     this.cdr.markForCheck();
   }
 
@@ -1039,7 +1046,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     await this.buildService.updateBuild(this.selectedBuild.id, {
       enabledDiscs: updatedEnabledDiscs,
     });
-    this.clearScoreCaches();
   }
 
   async equipWEngine(wEngine: WEngine | undefined) {
@@ -1154,7 +1160,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     await this.buildService.updateBuild(this.selectedBuild.id, {
       preferredBuildType: buildType,
     });
-    this.clearScoreCaches();
     this.cdr.markForCheck();
   }
 
@@ -1573,23 +1578,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }));
   }
 
-  private getStatValueFromStats(stats: any, statKey: string): number {
-    const statMap: { [key: string]: string } = {
-      hp: 'hp',
-      atk: 'atk',
-      def: 'def',
-      impact: 'impact',
-      anomalyMastery: 'anomalyMastery',
-      critRate: 'critRate',
-      critDmg: 'critDmg',
-      anomalyProficiency: 'anomalyProficiency',
-      pen: 'pen',
-      penRatio: 'penRatio',
-      energyRegen: 'energyRegen',
-    };
-
-    const mappedKey = statMap[statKey];
-    return mappedKey ? stats[mappedKey] : 0;
+  private getStatValueFromStats(stats: BaseStats, statKey: string): number {
+    return isBreakpointStatKey(statKey) ? stats[statKey] : 0;
   }
 
   // Reads stat weights and breakpoints; breakdown plus the total of effective substats
@@ -1629,15 +1619,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       ),
     );
 
-    const agentBreakpoints = this.scoringService.getAgentBreakpoints(this.selectedBuild.agentId);
-    // Any stat the build values at all counts as effective, matching how the game
-    // and HoYoLAB report effective substats - low-weight stats like flat ATK still
-    // contribute. Agents with no weights fall back to the breakpoints list, as
-    // isPrioritySubstat() does.
-    const priorityStats =
-      Object.keys(buildWeights).length > 0
-        ? Object.keys(buildWeights).filter((stat) => buildWeights[stat] > 0)
-        : agentBreakpoints?.priorityStats || [];
+    const agentId = this.selectedBuild.agentId;
+    const legacyPriorityStats = this.scoringService.getAgentBreakpoints(agentId)?.priorityStats;
 
     Object.entries(this.selectedBuild.equippedDiscs).forEach(([slot, disc]) => {
       const isEnabled = enabledDiscs[slot] ?? true;
@@ -1703,13 +1686,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           displayName = type;
       }
 
-      // Anything the resolved priority list names is highlighted and counted,
-      // flat stats included - the list already reflects what the build values.
-      const isPriority = priorityStats.some((priorityStat: string) => {
-        const normalizedType = type.replace(/_/g, ' ').toLowerCase();
-        const normalizedPriority = priorityStat.replace(/_/g, ' ').toLowerCase();
-        return normalizedType === normalizedPriority || displayName.toLowerCase() === normalizedPriority;
-      });
+      // The shared rule (LOGIC-26): the exact stat type, not its display name, so ATK% does not count through flat ATK
+      const isPriority = isEffectiveSubstat(type, agentId, buildWeights, legacyPriorityStats);
 
       return {
         name: displayName,
@@ -1783,8 +1761,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.discPickerReturnTo = null;
     this.pickerReturnFocus = false;
     this.showDiscPicker = true;
-    // Update the filtered discs when opening the picker (the disc set list is a computed())
-    this.updateFilteredDiscs();
     this.cdr.markForCheck();
   }
 
@@ -1810,15 +1786,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
     // Pre-populate form data with existing disc stats
     // Always ensure we have 4 substat slots
-    const existingSubStats = equippedDisc.subStats.map((s) => ({
+    const existingSubStats: DiscFormData['subStats'] = equippedDisc.subStats.map((s) => ({
       type: s.type,
-      // Widened, not narrowed: the padding rows below hold ''
-      value: s.value as string | number, // Keep as number for display
+      value: s.value, // Keep as number for display
     }));
 
     // Pad with empty substats to always have 4 slots
     while (existingSubStats.length < 4) {
-      existingSubStats.push({ type: '' as SubStatType, value: '' });
+      existingSubStats.push({ type: '', value: '' });
     }
 
     this.discFormData = {
@@ -1861,19 +1836,12 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.closeDiscForm(); // also clears loadoutCreationSlot and the hidden form's data
   }
 
-  // The stat calculator's cache is size-limited and keyed on every input; clearing it changes no value. The score
-  // and display caches this used to clear are computed() values now (LOGIC-10).
-  private clearScoreCaches(): void {
-    this.statCalculator.clearCache();
-  }
-
   async unequipDisc(slot: DiscSlot, event: Event) {
     event.stopPropagation();
     if (!this.selectedBuild) return;
 
     try {
       await this.buildService.unequipDisc(this.selectedBuild.id, slot);
-      this.clearScoreCaches();
     } catch (error) {
       console.error('Error unequipping disc:', error);
     }
@@ -1882,30 +1850,36 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   protected readonly setBonuses = computed((): string[] => {
     this.referenceDataReady();
     if (!this.selectedBuild) return [];
-    return this.statCalculator.getSetBonuses(this.selectedBuild.equippedDiscs);
+    return this.statCalculator.getSetBonuses(this.selectedBuild.equippedDiscs, this.selectedBuild.enabledDiscs ?? {});
   });
 
   protected readonly fourPcEffectBonuses = computed((): string[] => {
     this.referenceDataReady();
     if (!this.selectedBuild) return [];
-    // selectedBuild was checked above; TS drops that narrowing inside the callback
-    const agent = this.referenceAgents.find((a) => a.id === this.selectedBuild!.agentId);
+    const build = this.selectedBuild;
+    const agent = this.referenceAgents.find((a) => a.id === build.agentId);
     if (!agent) return [];
 
+    // The build's own toggles and enabled discs, as BuildService passes them to calculateFinalStats (LOGIC-09)
     return this.statCalculator.get4pcEffectBonuses(
-      this.selectedBuild.equippedDiscs,
+      build.equippedDiscs,
       agent,
-      this.selectedBuild.equippedWEngine || null,
-      this.selectedBuild.mindscapeLevel || 0,
-      this.selectedBuild.wEngineRefinement || 1,
+      build.equippedWEngine || null,
+      build.mindscapeLevel || 0,
+      build.wEngineRefinement || 1,
+      build.includeWEngineBonuses ?? true,
+      build.includeMindscapeBonuses ?? true,
+      build.includePassiveBonuses ?? true,
+      build.enabledDiscs ?? {},
+      build.includeSetBonuses ?? true,
+      build.include4pcBonuses ?? true,
     );
   });
 
   // Disc picker methods
 
   /**
-   * The disc sets the picker lists, filtered by the debounced search terms. `discFilterSet` is a plain field that
-   * nothing writes (no template binding; CLEAN-11), so it is not a dependency.
+   * The disc sets the picker lists, filtered by the debounced search terms.
    */
   protected readonly filteredDiscSets = computed((): DiscSet[] => {
     // OPTIMIZED: Single-pass filtering instead of 3 separate filter() calls
@@ -1913,11 +1887,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     const effectSearchLower = this.debouncedDiscEffectSearch().toLowerCase();
 
     return this.referenceDiscSets.filter((s) => {
-      // Filter by set name (exact match)
-      if (this.discFilterSet && s.name !== this.discFilterSet) {
-        return false;
-      }
-
       // Filter by set name search term (debounced)
       if (searchLower && !s.name.toLowerCase().includes(searchLower)) {
         return false;
@@ -1936,59 +1905,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       return true;
     });
   });
-
-  /**
-   * Updates the cached filtered discs based on current filter criteria
-   * Called when filters change
-   */
-  private updateFilteredDiscs(): void {
-    // OPTIMIZED: Single-pass filtering instead of 4 separate filter() calls
-    // Pre-compute lowercase search term outside the loop
-    const searchLower = this.debouncedDiscSearch().toLowerCase();
-
-    // DiscService's indexes keep this search small
-    let sourceDiscs: Disc[];
-
-    // Start with the smallest possible set for maximum performance
-    if (this.showOnlyUnequipped) {
-      // Use pre-filtered unequipped list (O(1) lookup)
-      sourceDiscs = this.discService.getUnequippedDiscs();
-    } else if (this.selectedDiscSlot) {
-      // Use slot index (O(1) lookup) - reduces from ~500 discs to ~80 discs
-      sourceDiscs = this.discService.getDiscsBySlot(this.selectedDiscSlot);
-    } else if (this.discFilterSet) {
-      // Use set index (O(1) lookup) - reduces from ~500 discs to ~30 discs
-      sourceDiscs = this.discService.getDiscsBySet(this.discFilterSet);
-    } else {
-      // No indexes apply, use full array
-      sourceDiscs = this.allDiscs;
-    }
-
-    // Single-pass filter on remaining criteria
-    this.cachedFilteredDiscs = sourceDiscs.filter((d) => {
-      // Filter by selected slot (only if not already pre-filtered by index above)
-      if (this.selectedDiscSlot && !this.showOnlyUnequipped && d.slot !== this.selectedDiscSlot) {
-        return false;
-      }
-
-      // Filter by set (only if not already pre-filtered by index above)
-      if (this.discFilterSet && !this.selectedDiscSlot && !this.showOnlyUnequipped && d.set !== this.discFilterSet) {
-        return false;
-      }
-
-      // Filter by search term
-      if (searchLower && !d.set.toLowerCase().includes(searchLower)) {
-        return false;
-      }
-
-      // Filter unequipped only (only if not already pre-filtered by index above)
-      if (this.showOnlyUnequipped && d.equippedBy) {
-        return false;
-      }
-
-      return true;
-    });
-  }
 
   selectDiscSet(discSet: DiscSet) {
     if (this.isProcessingDiscAction) return;
@@ -2137,19 +2053,21 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           value: this.getMainStatValueForSlot(this.compareDiscSlot),
         };
       } else {
-        // User-provided main stat for slots 4-6
-        mainStat = this.compareCustomDisc.mainStat!;
+        // User-provided main stat for slots 4-6 (customDiscScore above needs one, so the type is set)
+        const { type, value } = this.compareCustomDisc.mainStat;
+        if (!type) return;
+        mainStat = { type, value };
       }
 
-      // Create a new disc from the custom disc data
+      // Create a new disc from the custom disc data; a row counts only with a type and a value (A7, TS-08)
       const newDisc: Disc = {
         uid: `custom-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-        slot: this.compareCustomDisc.slot!,
-        set: this.compareCustomDisc.set!,
+        slot: this.compareCustomDisc.slot,
+        set: this.compareCustomDisc.set,
         rarity: this.compareCustomDisc.rarity || 'S',
         level: this.compareCustomDisc.level || 15,
         mainStat: mainStat,
-        subStats: this.compareCustomDisc.subStats!.filter((s) => s.value > 0), // Filter out empty substats
+        subStats: this.compareCustomDisc.subStats.filter(hasSubStatType).filter((s) => s.value > 0),
         lock: false,
       };
 
@@ -2168,7 +2086,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.discService.addDisc(newDisc);
       await this.buildService.equipDisc(this.selectedBuild.id, newDisc);
 
-      this.clearScoreCaches(); // Invalidate caches
       this.closeCompareModal();
       this.cdr.markForCheck(); // Trigger change detection to update UI
     } catch (error) {
@@ -2182,7 +2099,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   /**
    * Handles main stat type change for comparison modal (Drive 4-6 only)
    */
-  onCompareMainStatTypeChange(mainStatType: string): void {
+  onCompareMainStatTypeChange(mainStatType: MainStatType | ''): void {
     if (!this.compareCustomDisc || !this.compareDiscSlot) return;
 
     // The new main stat type, its value cleared, then auto-filled for slots 4-6 (a new object, not written in place)
@@ -2195,7 +2112,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           value = maxValues[mainStatType];
         }
       }
-      this.compareCustomDisc = { ...this.compareCustomDisc, mainStat: { type: mainStatType as MainStatType, value } };
+      this.compareCustomDisc = { ...this.compareCustomDisc, mainStat: { type: mainStatType, value } };
     }
 
     this.cdr.markForCheck();
@@ -2226,7 +2143,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
       const subStats = [...(disc.subStats || [])];
       while (subStats.length <= index) {
-        subStats.push({ type: '' as SubStatType, value: 0 });
+        subStats.push({ type: '', value: 0 });
       }
 
       if (subField === 'type') {
@@ -2248,6 +2165,12 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.cdr.markForCheck();
   }
 
+  /** The compare form's four substat rows; a row not filled in yet is undefined (rows are added as they are typed in). */
+  protected readonly compareSubStatRows = computed(() => {
+    const rows = this.compareCustomDisc?.subStats ?? [];
+    return [0, 1, 2, 3].map((i): CompareDisc['subStats'][number] | undefined => rows[i]);
+  });
+
   /** The compare form's substat options for each of its four rows. */
   protected readonly compareSubstatOptions = computed(() =>
     [0, 1, 2, 3].map((index) => this.getAvailableCompareSubstatTypesForIndex(index)),
@@ -2268,7 +2191,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     // Get already selected substats from OTHER positions (not current index)
     const selectedSubstats = (this.compareCustomDisc.subStats || [])
       .map((s, i) => (i !== index ? s.type : null))
-      .filter((t): t is SubStatType => t !== null);
+      .filter((t): t is SubStatType => t !== null && t !== '');
 
     // Filter out main stat conflicts and already-selected substats
     return this.availableSubStatTypes.filter(
@@ -2290,13 +2213,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       mainStatValue = this.getMainStatValueForSlot(this.compareDiscSlot);
     }
 
-    // Check if main stat has a value
-    if (!mainStatValue || mainStatValue === 0) {
+    // Check if main stat has a value (slots 4-6 hold value 0 until a type is chosen; slots 1-3 have a fixed type)
+    const mainStatType = this.compareCustomDisc.mainStat.type;
+    if (!mainStatValue || mainStatValue === 0 || !mainStatType) {
       return null;
     }
 
-    // Filter out empty substats (those with no value or value === 0)
-    const validSubStats = (this.compareCustomDisc.subStats || []).filter((s) => s && s.value && s.value > 0);
+    // Filter out empty substats: a row counts only with a type and a value above 0 (A7, TS-08)
+    const validSubStats = this.compareCustomDisc.subStats.filter(hasSubStatType).filter((s) => s.value && s.value > 0);
 
     // Need ALL 4 substats filled in before showing a rating
     if (validSubStats.length < 4) {
@@ -2306,12 +2230,12 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     // Create a temporary full disc object for scoring
     const tempDisc: Disc = {
       uid: 'temp-compare',
-      slot: this.compareCustomDisc.slot!,
-      set: this.compareCustomDisc.set!,
+      slot: this.compareCustomDisc.slot,
+      set: this.compareCustomDisc.set,
       rarity: this.compareCustomDisc.rarity || 'S',
       level: this.compareCustomDisc.level || 15,
       mainStat: {
-        type: this.compareCustomDisc.mainStat.type,
+        type: mainStatType,
         value: mainStatValue,
       },
       subStats: validSubStats,
@@ -2357,8 +2281,13 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       mainStatType = this.getDefaultMainStatForSlot(this.selectedDiscSlot);
       mainStatValue = this.getMainStatValueForSlot(this.selectedDiscSlot);
     } else {
-      // User input for slots 4-6
-      mainStatType = this.discFormData.mainStatType as MainStatType;
+      // User input for slots 4-6 (getDiscFormError keeps Save disabled until one is chosen, TS-08 A2)
+      const chosen = this.discFormData.mainStatType;
+      if (!chosen) {
+        this.isProcessingDiscAction = false;
+        return;
+      }
+      mainStatType = chosen;
       // Convert string to number if needed
       mainStatValue =
         typeof this.discFormData.mainStatValue === 'string'
@@ -2367,7 +2296,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     }
 
     // Validate substats: Impact and Energy_Regen cannot be disc substats
-    const invalidSubstats = this.discFormData.subStats.filter((s) => s.type === 'Impact' || s.type === 'Energy_Regen');
+    // The form offers neither, so this guards stored or edited data only
+    const invalidSubstats = this.discFormData.subStats.filter((s) => ['Impact', 'Energy_Regen'].includes(s.type));
     if (invalidSubstats.length > 0) {
       alert('Error: Impact and Energy_Regen can only be main stats (Drive 6), not substats.');
       this.isProcessingDiscAction = false;
@@ -2384,16 +2314,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
             value: mainStatValue,
           },
           // Rows left empty are dropped instead of saved as type '' (BUG-25)
-          subStats: this.discFormData.subStats
-            .filter((s) => s.type !== '')
-            .map((s) => {
-              const value = typeof s.value === 'string' ? parseDecimalInput(s.value) || 0 : s.value;
-              return {
-                type: s.type as SubStatType,
-                value: value,
-                rolls: calculateRollCount(s.type, value),
-              };
-            }),
+          subStats: this.discFormData.subStats.filter(hasSubStatType).map((s) => {
+            const value = typeof s.value === 'string' ? parseDecimalInput(s.value) || 0 : s.value;
+            return {
+              type: s.type,
+              value: value,
+              rolls: calculateRollCount(s.type, value),
+            };
+          }),
         };
 
         // Update in inventory
@@ -2417,9 +2345,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
             });
           }
         }
-
-        // Disc stats changed, so cached scores are stale
-        this.clearScoreCaches();
       } else {
         // CREATE MODE: Create new disc
         const newDisc: Disc = {
@@ -2433,16 +2358,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
             value: mainStatValue,
           },
           // Rows left empty are dropped instead of saved as type '' (BUG-25)
-          subStats: this.discFormData.subStats
-            .filter((s) => s.type !== '')
-            .map((s) => {
-              const value = typeof s.value === 'string' ? parseDecimalInput(s.value) || 0 : s.value;
-              return {
-                type: s.type as SubStatType,
-                value: value,
-                rolls: calculateRollCount(s.type, value),
-              };
-            }),
+          subStats: this.discFormData.subStats.filter(hasSubStatType).map((s) => {
+            const value = typeof s.value === 'string' ? parseDecimalInput(s.value) || 0 : s.value;
+            return {
+              type: s.type,
+              value: value,
+              rolls: calculateRollCount(s.type, value),
+            };
+          }),
           lock: false,
         };
 
@@ -2458,9 +2381,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
           // Normal mode: Equip it to the build
           await this.buildService.equipDisc(this.selectedBuild.id, newDisc);
         }
-
-        // New disc, so cached scores are stale
-        this.clearScoreCaches();
       }
 
       this.closeDiscForm();
@@ -2660,7 +2580,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       if (!this.discFormData.mainStatType) {
         return null; // No main stat selected yet
       }
-      mainStatType = this.discFormData.mainStatType as MainStatType;
+      mainStatType = this.discFormData.mainStatType;
     }
 
     return mainStatType;
@@ -2705,7 +2625,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     // Get already selected substats from OTHER positions (not current index)
     const selectedSubstats = this.discFormData.subStats
       .map((s, i) => (i !== index ? s.type : null))
-      .filter((t): t is SubStatType => t !== null);
+      .filter((t): t is SubStatType => t !== null && t !== '');
 
     // Filter out main stat conflicts and already-selected substats
     return this.availableSubStatTypes.filter(
@@ -2719,6 +2639,11 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
    * discs) is not checked, and its empty rows are dropped on save.
    */
   getDiscFormError(): string | null {
+    // A Drive 4 to 6 disc needs a main stat (slots 1 to 3 have a fixed one), TS-08 A2
+    const slot = this.selectedDiscSlot;
+    if ((slot === 'Drive4' || slot === 'Drive5' || slot === 'Drive6') && !this.discFormData.mainStatType) {
+      return 'Choose a main stat.';
+    }
     const editedDisc =
       this.isEditMode && this.editingDiscUid ? this.discService.getDiscById(this.editingDiscUid) : null;
     if (editedDisc && (editedDisc.rarity !== 'S' || editedDisc.level !== 15)) {
@@ -2759,23 +2684,12 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       return false;
     }
 
-    // Special case: Miyabi (1091) - always treat Anomaly_Proficiency as priority
-    if (priority.agentId === '1091' && substatType === 'Anomaly_Proficiency') {
-      return true;
-    }
-
-    // Check if this substat is valued in the detected build (weight >= 1.0)
-    if (Object.keys(priority.buildWeights).length > 0) {
-      return (priority.buildWeights[substatType] || 0) >= 1.0;
-    }
-
-    // Fallback to priorityStats array if no stat weights available (legacy agents)
-    const breakpoints = priority.breakpoints;
-    if (breakpoints?.priorityStats && Array.isArray(breakpoints.priorityStats)) {
-      return breakpoints.priorityStats.includes(substatType);
-    }
-
-    return false;
+    return isEffectiveSubstat(
+      substatType,
+      priority.agentId,
+      priority.buildWeights,
+      priority.breakpoints?.priorityStats,
+    );
   }
 
   /** What isPrioritySubstat() checks against, for the selected build: its build-aware weights and breakpoints. */
@@ -2813,7 +2727,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   });
 
   // The main stat type, with its value auto-filled for slots 4-6 (cleared otherwise)
-  onMainStatTypeChange(mainStatType: string): void {
+  onMainStatTypeChange(mainStatType: MainStatType | ''): void {
     let mainStatValue: string | number = 0;
 
     // Only auto-fill for slots 4-6
@@ -2829,7 +2743,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   /** Changes one substat row of the disc form (a new form object and row, never written in place). */
-  setDiscFormSubStat(index: number, change: { type?: string; value?: string | number }): void {
+  setDiscFormSubStat(index: number, change: { type?: SubStatType | ''; value?: string | number }): void {
     this.discFormData = {
       ...this.discFormData,
       subStats: this.discFormData.subStats.map((s, i) => (i === index ? { ...s, ...change } : s)),
@@ -3276,8 +3190,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       }
     });
 
-    // Get priority stats for highlighting (stats with weight >= 1.0)
-    // Use the same logic as isPrioritySubstat() to ensure consistency
+    // Stats to highlight: the shared rule (LOGIC-26), as for the bold substats and the breakdown
 
     // Detect build type from equipped discs
     const equippedDiscsList: Disc[] = [];
@@ -3292,13 +3205,11 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
     const buildWeights = this.scoringService.getBuildStatWeights(build.agentId, detectedBuildType);
 
-    // Build list of priority stats (weight >= 1.0)
-    const priorityStats = Object.keys(buildWeights).filter((stat) => buildWeights[stat] >= 1.0);
-
-    // Special case: Miyabi (1091) - always include Anomaly_Proficiency as priority
-    if (build.agentId === '1091' && !priorityStats.includes('Anomaly_Proficiency')) {
-      priorityStats.push('Anomaly_Proficiency');
-    }
+    const legacyPriorityStats = this.scoringService.getAgentBreakpoints(build.agentId)?.priorityStats ?? [];
+    const candidates = new Set([...Object.keys(buildWeights), ...legacyPriorityStats, 'Anomaly_Proficiency']);
+    const priorityStats = [...candidates].filter((stat) =>
+      isEffectiveSubstat(stat, build.agentId, buildWeights, legacyPriorityStats),
+    );
 
     // Prepare data for Canvas renderer
     return {
@@ -3334,10 +3245,11 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
   downloadShareImage() {
     const canvas = this.shareCanvasRef()?.nativeElement;
-    if (!this.selectedBuild || !canvas) return;
+    // The build that was drawn, kept for the file name after the asynchronous encode
+    const build = this.selectedBuild;
+    if (!build || !canvas) return;
 
-    // selectedBuild was checked above; TS drops that narrowing inside the callback (this find runs before toBlob)
-    const agent = this.referenceAgents.find((a) => a.id === this.selectedBuild!.agentId);
+    const agent = this.referenceAgents.find((a) => a.id === build.agentId);
 
     const timestamp = new Date()
       .toISOString()
@@ -3349,7 +3261,7 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       if (blob) {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.download = `${agent?.name || 'build'}-${this.selectedBuild!.name}-${timestamp}.png`;
+        link.download = `${agent?.name || 'build'}-${build.name}-${timestamp}.png`;
         link.href = url;
         link.click();
         URL.revokeObjectURL(url);
@@ -3411,8 +3323,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
   // Custom image upload handlers
   async onCustomAgentImageSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
+    const input = event.target;
+    if (input instanceof HTMLInputElement && input.files && input.files[0]) {
       const file = input.files[0];
 
       try {
@@ -3429,8 +3341,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   async onCustomBackgroundImageSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
+    const input = event.target;
+    if (input instanceof HTMLInputElement && input.files && input.files[0]) {
       const file = input.files[0];
 
       try {
@@ -3447,8 +3359,8 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   }
 
   async onCustomBarImageSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
+    const input = event.target;
+    if (input instanceof HTMLInputElement && input.files && input.files[0]) {
       const file = input.files[0];
 
       try {
@@ -4243,8 +4155,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       await this.buildService.updateBuild(this.selectedBuild.id, {
         activeUpgradePlanId: planId,
       });
-
-      this.clearScoreCaches();
     } catch (error) {
       console.error('Error updating build with upgrade plan:', error);
     }
@@ -4594,15 +4504,14 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
     this.loadoutCreationSlot = slot; // Keep track that we're in loadout mode
 
     // Pre-populate form data with existing disc stats
-    const existingSubStats = existingDisc.subStats.map((s) => ({
+    const existingSubStats: DiscFormData['subStats'] = existingDisc.subStats.map((s) => ({
       type: s.type,
-      // Widened, not narrowed: the padding rows below hold ''
-      value: s.value as string | number,
+      value: s.value,
     }));
 
     // Pad with empty substats to always have 4 slots
     while (existingSubStats.length < 4) {
-      existingSubStats.push({ type: '' as SubStatType, value: '' });
+      existingSubStats.push({ type: '', value: '' });
     }
 
     this.discFormData = {

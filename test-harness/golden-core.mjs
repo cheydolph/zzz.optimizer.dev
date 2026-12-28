@@ -75,7 +75,6 @@ export function runCase(ctx, agent, build, plan) {
 
   // BuildService.recalculateStats
   out.stats = capture(() => {
-    statCalc.clearCache();
     return statCalc.calculateFinalStats(
       agent,
       build.level,
@@ -96,7 +95,6 @@ export function runCase(ctx, agent, build, plan) {
   // CharacterTabComponent.getSetBonuses / get4pcEffectBonuses
   out.setBonuses = capture(() => statCalc.getSetBonuses(discs));
   out.fourPcBonuses = capture(() => {
-    statCalc.clearCache();
     return statCalc.get4pcEffectBonuses(
       discs,
       agent,

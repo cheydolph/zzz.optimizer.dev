@@ -1745,7 +1745,7 @@
                                                 {{ compareCustomDisc.set }}
                                                 @if (compareCustomDisc.set && getDiscSetByName(compareCustomDisc.set)?.icon) {
                                                   <img
-                                                    [src]="getDiscSetByName(compareCustomDisc.set!)!.icon"
+                                                    [src]="getDiscSetByName(compareCustomDisc.set)!.icon"
                                                     [alt]="compareCustomDisc.set"
                                                     class="disc-set-icon-inline"
                                                     width="20"
@@ -1783,7 +1783,7 @@
                                                   <input
                                                     id="compare-main-stat"
                                                     type="text"
-                                                    [value]="formatStatType(compareCustomDisc.mainStat!.type)"
+                                                    [value]="formatStatType(compareCustomDisc.mainStat.type)"
                                                     class="substat-type-select"
                                                     readonly
                                                     title="Main stat is fixed for this slot"
@@ -1793,7 +1793,7 @@
                                                 @if (compareDiscSlot !== 'Drive1' && compareDiscSlot !== 'Drive2' && compareDiscSlot !== 'Drive3') {
                                                   <select
                                                     id="compare-main-stat"
-                                                    [value]="compareCustomDisc.mainStat?.type"
+                                                    [value]="compareCustomDisc.mainStat.type"
                                                     (change)="onCompareMainStatTypeChange($any($event.target).value)"
                                                     class="substat-type-select"
                                                     >
@@ -1816,11 +1816,11 @@
                                                   </span>
                                                 }
                                                 <!-- Drive 4–6: main stat VALUE (auto-calculated, display only) -->
-                                                @if (compareDiscSlot !== 'Drive1' && compareDiscSlot !== 'Drive2' && compareDiscSlot !== 'Drive3' && compareCustomDisc.mainStat?.type) {
+                                                @if (compareDiscSlot !== 'Drive1' && compareDiscSlot !== 'Drive2' && compareDiscSlot !== 'Drive3' && compareCustomDisc.mainStat.type) {
                                                   <span
                                                     class="main-stat-value"
                                                     >
-                                                    {{ compareCustomDisc.mainStat?.value }}
+                                                    {{ compareCustomDisc.mainStat.value }}
                                                   </span>
                                                 }
                                               </div>
@@ -1833,7 +1833,7 @@
                                                     <label [attr.for]="'compare-substat-' + i" class="substat-label">Substat {{ i + 1 }}</label>
                                                     <select
                                                       [id]="'compare-substat-' + i"
-                                                      [value]="compareCustomDisc.subStats?.[i]?.type || ''"
+                                                      [value]="compareSubStatRows()[i]?.type || ''"
                                                       (change)="updateCompareCustomDisc('subStat-' + i + '-type', $any($event.target).value)"
                                                       class="substat-type-select"
                                                       >
@@ -1851,7 +1851,7 @@
                                                       [attr.aria-label]="'Substat ' + (i + 1) + ' value'"
                                                       type="text"
                                                       inputmode="decimal"
-                                                      [value]="compareValueText[i] ?? (compareCustomDisc.subStats?.[i]?.value || '')"
+                                                      [value]="compareValueText[i] ?? (compareSubStatRows()[i]?.value || '')"
                                                       (input)="onCompareSubstatValueInput(i, $any($event.target).value)"
                                                       (blur)="onCompareSubstatValueBlur(i)"
                                                       placeholder="Value"

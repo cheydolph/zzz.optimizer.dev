@@ -19,7 +19,6 @@ import { DataMappingService } from './data-mapping.service';
 import { DataTransformerService } from './data-transformer.service';
 import { DiscSetDataService } from './disc-set-data.service';
 import { ScoringService } from './scoring.service';
-import { SkillParserService } from './skill-parser.service';
 import { StatCalculatorService } from './stat-calculator.service';
 
 // Characterization tests: the same fixtures, goldens, case runner, and bit-exact comparator as
@@ -44,7 +43,6 @@ async function createContext() {
   const transformer = TestBed.inject(DataTransformerService);
   TestBed.inject(DataFileService);
   const discSet = TestBed.inject(DiscSetDataService);
-  TestBed.inject(SkillParserService);
   const statCalc = TestBed.inject(StatCalculatorService);
   const scoring = TestBed.inject(ScoringService);
   return prepareContext({ transformer, discSet, statCalc, scoring }, SRC_DIR);

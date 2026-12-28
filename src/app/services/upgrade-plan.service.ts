@@ -3,6 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { UpgradePlan } from '../models/upgrade-plan.model';
 import { hasStoredBackup, readStoredArray, storageReadNotice } from '../utils/stored-array';
 import { UPGRADE_PLANS_STORAGE_KEY as PLANS_STORAGE_KEY } from '../constants/storage-keys';
+import { BREAKPOINT_STAT_KEYS } from '../constants/stat-keys';
 import { NotificationService } from './notification.service';
 import { DataFileService } from './data-file.service';
 import { BuildService } from './build.service';
@@ -119,20 +120,7 @@ export class UpgradePlanService {
       });
     } else {
       // No agent breakpoints available, initialize with zeros
-      const defaultStats = [
-        'hp',
-        'atk',
-        'def',
-        'impact',
-        'anomalyMastery',
-        'critRate',
-        'critDmg',
-        'anomalyProficiency',
-        'pen',
-        'penRatio',
-        'energyRegen',
-      ];
-      defaultStats.forEach((stat) => {
+      BREAKPOINT_STAT_KEYS.forEach((stat) => {
         customBreakpoints[stat] = { min: 0, optimal: 0 };
       });
     }

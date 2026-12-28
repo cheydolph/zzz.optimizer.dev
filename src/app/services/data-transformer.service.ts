@@ -663,7 +663,9 @@ export class DataTransformerService {
     }
 
     // Use rarity directly if available (agents.json), otherwise map from rank
-    const rarity = (basicAgent.rarity || this.mappingService.getRarity(basicAgent.rank)) as 'A' | 'S';
+    // Agents are A or S rank (every entry in agents.json today); anything else is read as A, never stored raw (TS-08)
+    const rawRarity = basicAgent.rarity || this.mappingService.getRarity(basicAgent.rank);
+    const rarity: 'A' | 'S' = rawRarity === 'S' ? 'S' : 'A';
     // Use element/specialty directly or map from ID
     const element = this.mappingService.getElement(basicAgent.element?.id || basicAgent.element);
     const specialty = this.mappingService.getSpecialty(basicAgent.specialty?.id || basicAgent.type);

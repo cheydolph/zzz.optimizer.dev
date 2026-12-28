@@ -24,6 +24,17 @@ import { DiscSet } from '../../services/disc-set.service';
 import { MAIN_STAT_BY_SLOT } from '../../constants/main-stat-possibilities';
 import { ModalDialogDirective } from '../../directives/modal-dialog.directive';
 
+/** The slots with a main stat choice (Drive 4 to 6). */
+type MainStatSlot = keyof UpgradePlan['mainStatPreferences'];
+
+/** One substat priority level of a plan. */
+type SubstatPriority = UpgradePlan['substatPriorities'][string][string];
+const SUBSTAT_PRIORITIES: readonly string[] = ['Essential', 'Important', 'Nice', 'Ignore'] satisfies SubstatPriority[];
+
+function isSubstatPriority(value: string): value is SubstatPriority {
+  return SUBSTAT_PRIORITIES.includes(value);
+}
+
 @Component({
   selector: 'app-upgrade-plans',
   imports: [NgIcon, FormsModule, ModalDialogDirective],
@@ -262,22 +273,20 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
 
   // Main stat preferences
 
-  getMainStatPreference(slot: string, stat: string): 'Acceptable' | 'Not Acceptable' {
+  getMainStatPreference(slot: MainStatSlot, stat: string): 'Acceptable' | 'Not Acceptable' {
     if (!this.selectedPlan) return 'Acceptable';
-    const validSlot = slot as 'Drive4' | 'Drive5' | 'Drive6';
-    return this.selectedPlan.mainStatPreferences[validSlot]?.[stat] || 'Acceptable';
+    return this.selectedPlan.mainStatPreferences[slot]?.[stat] || 'Acceptable';
   }
 
-  toggleMainStatPreference(slot: string, stat: string) {
+  toggleMainStatPreference(slot: MainStatSlot, stat: string) {
     if (!this.selectedPlan) return;
 
-    const validSlot = slot as 'Drive4' | 'Drive5' | 'Drive6';
-    if (!this.selectedPlan.mainStatPreferences[validSlot]) {
-      this.selectedPlan.mainStatPreferences[validSlot] = {};
+    if (!this.selectedPlan.mainStatPreferences[slot]) {
+      this.selectedPlan.mainStatPreferences[slot] = {};
     }
 
-    const current = this.selectedPlan.mainStatPreferences[validSlot][stat] || 'Acceptable';
-    this.selectedPlan.mainStatPreferences[validSlot][stat] = current === 'Acceptable' ? 'Not Acceptable' : 'Acceptable';
+    const current = this.selectedPlan.mainStatPreferences[slot][stat] || 'Acceptable';
+    this.selectedPlan.mainStatPreferences[slot][stat] = current === 'Acceptable' ? 'Not Acceptable' : 'Acceptable';
     this.markEdited();
   }
 
@@ -289,13 +298,14 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
   }
 
   setSubstatPriority(slot: string, stat: string, priority: string) {
-    if (!this.selectedPlan) return;
+    // The select offers only the four levels; anything else is ignored (TS-08)
+    if (!this.selectedPlan || !isSubstatPriority(priority)) return;
 
     if (!this.selectedPlan.substatPriorities[slot]) {
       this.selectedPlan.substatPriorities[slot] = {};
     }
 
-    this.selectedPlan.substatPriorities[slot][stat] = priority as any;
+    this.selectedPlan.substatPriorities[slot][stat] = priority;
     this.markEdited();
   }
 
@@ -343,8 +353,8 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
   }
 
   importPlans(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (!input.files || input.files.length === 0) return;
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.files || input.files.length === 0) return;
 
     const file = input.files[0];
     const reader = new FileReader();
@@ -389,6 +399,9 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
     this.cachedPlansByAgent = grouped;
     return grouped;
   }
+
+  /** The Drive 4 to 6 rows of Main Stat Preferences, in order. */
+  protected readonly mainStatSlots: readonly MainStatSlot[] = ['Drive4', 'Drive5', 'Drive6'];
 
   getMainStatsForSlot(slot: string): string[] {
     switch (slot) {

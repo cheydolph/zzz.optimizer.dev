@@ -131,16 +131,6 @@ export function calculateDMGModifier(dmgBonuses: number[]): number {
 }
 
 /**
- * Calculate stun bonus modifier
- *
- * @param stunBonus - Stun bonus as decimal (0.20 = 20%)
- * @returns Stun modifier
- */
-export function calculateStunModifier(stunBonus: number): number {
-  return 1 + stunBonus;
-}
-
-/**
  * Calculate final damage output
  *
  * Formula: Base DMG × DMG% Mod × CRIT Mod × RES Mod × DEF Mod × Stun Mod × Dmg Taken

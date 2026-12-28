@@ -5,8 +5,11 @@
  * These are used to calculate damage against different enemy types.
  */
 
+/** The enemy types scored against; ENEMY_WEIGHTS has a weight for each (TS-08). */
+export type EnemyName = 'Trash Mob' | 'Elite' | 'Boss' | 'Miasma Boss';
+
 export interface EnemyProfile {
-  name: string;
+  name: EnemyName;
   def: number;
   res: number;
   hp: number;
@@ -56,7 +59,7 @@ export const ENEMY_PROFILES: EnemyProfile[] = [
  * Weighted importance of each enemy type for scoring
  * Bosses weighted higher since optimization matters most for endgame content
  */
-export const ENEMY_WEIGHTS = {
+export const ENEMY_WEIGHTS: Record<EnemyName, number> = {
   'Trash Mob': 0.1, // 10% - Easy content, less important
   Elite: 0.25, // 25% - Moderate content
   Boss: 0.4, // 40% - Most important (Shiyu Defense, etc.)

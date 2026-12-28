@@ -22,7 +22,6 @@ import { DataTransformerService } from '../../services/data-transformer.service'
 import { DataFileService } from '../../services/data-file.service';
 import { DiscSetDataService } from '../../services/disc-set-data.service';
 import { ScoringService } from '../../services/scoring.service';
-import { SkillParserService } from '../../services/skill-parser.service';
 import { StatCalculatorService } from '../../services/stat-calculator.service';
 import { CharacterTabComponent } from './character-tab.component';
 
@@ -44,12 +43,11 @@ type Fixture = {
   cases: Array<{ id: string; build: Omit<AgentBuild, 'equippedWEngine'> & { equippedWEngineId?: string } }>;
 };
 /**
- * The displayed values under test (computed() signals over the compute functions since NG-07a) and the cache reset
- * the app runs when a build changes, reached through a cast.
+ * The displayed values under test (computed() signals over the compute functions since NG-07a), reached through a
+ * cast.
  */
 type Internals = {
   mindscapeData: unknown;
-  clearScoreCaches(): void;
   substatBreakdown(): unknown;
   passiveBonuses(): unknown;
   mindscapeBonuses(): unknown;
@@ -60,7 +58,6 @@ function readDisplay(component: CharacterTabComponent, build: AgentBuild, agent:
   const internals = component as unknown as Internals;
   component.referenceAgents = [agent];
   component.selectedBuild = build;
-  internals.clearScoreCaches();
   return {
     substats: internals.substatBreakdown(),
     passives: internals.passiveBonuses(),
@@ -116,7 +113,6 @@ describe('CharacterTabComponent display checks', () => {
       const transformer = TestBed.inject(DataTransformerService);
       TestBed.inject(DataFileService);
       const discSet = TestBed.inject(DiscSetDataService);
-      TestBed.inject(SkillParserService);
       const statCalc = TestBed.inject(StatCalculatorService);
       const scoring = TestBed.inject(ScoringService);
       const ctx = await prepareContext({ transformer, discSet, statCalc, scoring }, SRC_DIR);

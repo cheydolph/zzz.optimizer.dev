@@ -109,7 +109,7 @@ const drive4Max = new Map(Object.entries(DISC_MAIN_STAT_MAX.Drive4));
 describe('CharacterTabComponent form state (NG-07b)', () => {
   let component: CharacterTabComponent;
   let http: HttpTestingController;
-  const emptyRows = () => [0, 1, 2, 3].map(() => ({ type: '', value: '' as string | number }));
+  const emptyRows = () => [0, 1, 2, 3].map(() => ({ type: '' as const, value: '' as string | number }));
   const disc = (uid: string, slot: DiscSlot) =>
     ({
       uid,
@@ -221,6 +221,53 @@ describe('CharacterTabComponent form state (NG-07b)', () => {
     expect(component.compareCustomDisc?.set).toBe('Swing Jazz');
   });
 
+  it('blocks saving a Drive 4 to 6 disc with no main stat (TS-08 A2)', () => {
+    const rows = [
+      { type: 'CRIT_Rate' as const, value: 9.6 },
+      { type: 'CRIT_DMG' as const, value: 19.2 },
+      { type: 'ATK%' as const, value: 3 },
+      { type: 'PEN' as const, value: 9 },
+    ];
+    component.selectedDiscSlot = 'Drive4';
+    component.discFormData = { mainStatType: '', mainStatValue: '', subStats: rows };
+    expect(component.getDiscFormError()).toBe('Choose a main stat.');
+    component.onMainStatTypeChange('CRIT_DMG');
+    expect(component.getDiscFormError()).not.toBe('Choose a main stat.');
+
+    // Drive 1 to 3 have a fixed main stat: the form never asks for one
+    component.selectedDiscSlot = 'Drive1';
+    component.discFormData = { mainStatType: '', mainStatValue: '', subStats: rows };
+    expect(component.getDiscFormError()).not.toBe('Choose a main stat.');
+  });
+
+  it('counts a Compare substat row only once it has a type (TS-08 A7)', () => {
+    const scored = vi
+      .spyOn(component, 'getDiscScore')
+      .mockReturnValue({ score: 1 } as ReturnType<CharacterTabComponent['getDiscScore']>);
+    const score = () => (component as unknown as { customDiscScore(): unknown }).customDiscScore();
+    component.compareDiscSlot = 'Drive4';
+    const base = {
+      slot: 'Drive4' as const,
+      set: 'Woodpecker Electro',
+      rarity: 'S' as const,
+      level: 15,
+      mainStat: { type: 'CRIT_DMG' as const, value: 48 },
+      lock: false,
+    };
+    const typed = [
+      { type: 'CRIT_Rate' as const, value: 9.6 },
+      { type: 'ATK%' as const, value: 3 },
+      { type: 'PEN' as const, value: 9 },
+    ];
+    component.compareCustomDisc = { ...base, subStats: [...typed, { type: '', value: 4.8 }] };
+    expect(score()).toBeNull();
+    expect(scored).not.toHaveBeenCalled();
+
+    component.compareCustomDisc = { ...base, subStats: [...typed, { type: 'HP%', value: 4.8 }] };
+    expect(score()).toEqual({ score: 1 });
+    expect(scored.mock.calls[0][0].subStats.map((s) => s.type)).toEqual(['CRIT_Rate', 'ATK%', 'PEN', 'HP%']);
+  });
+
   it('reads a comma as the decimal point in the disc and compare forms, and keeps the typed compare text (BUG-32)', () => {
     component.discFormData = { ...component.discFormData, subStats: emptyRows() };
     component.setDiscFormSubStat(0, { type: 'ATK', value: '4,8' });
@@ -305,7 +352,9 @@ describe('CharacterTabComponent form state (NG-07b)', () => {
     it('from Compare, returns to Compare with its values; once Compare closes, the next set opens the disc form', () => {
       component.selectedBuild = withDisc();
       component.openCompareModal('Drive4');
-      component.compareCustomDisc = { ...component.compareCustomDisc, level: 12 };
+      const opened = component.compareCustomDisc;
+      if (!opened) throw new Error('Compare should hold a custom disc');
+      component.compareCustomDisc = { ...opened, level: 12 };
       component.openCompareDiscPicker();
       component.closeDiscPicker();
       expect(component.showCompareModal).toBe(true);

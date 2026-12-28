@@ -392,7 +392,6 @@ export class BuildService {
       'preferredBuildType' in updates ||
       updates.enabledDiscs !== undefined
     ) {
-      this.statCalculator.clearCache();
       const calculated = await this.recalculateStats(updated);
       // A later update that started during the await replaced `updated` already; keep that one
       this.builds = this.builds.map((b) => (b === updated ? calculated : b));

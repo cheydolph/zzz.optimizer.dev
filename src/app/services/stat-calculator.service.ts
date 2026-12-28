@@ -6,14 +6,12 @@ import { WEngine, RefinementProperty } from '../models/wengine.model';
 // DISC_SETS import removed - now using equipment data from DiscSetDataService
 import { DiscSetDataService } from './disc-set-data.service';
 import { DataFileService } from './data-file.service';
+import { isBreakpointStatKey } from '../constants/stat-keys';
 
 @Injectable({
   providedIn: 'root',
 })
 export class StatCalculatorService {
-  private statCache = new Map<string, BaseStats>();
-  private readonly CACHE_SIZE_LIMIT = 10000; // Up from 1000 for 20-30% speedup
-
   // Mindscape data loaded from mindscape-stats.json (manually curated source of truth)
   private mindscapeData: MindscapeData | null = null;
   private mindscapeDataPromise: Promise<void> | null = null;
@@ -54,7 +52,7 @@ export class StatCalculatorService {
 
   calculateFinalStats(
     agent: Agent,
-    level: number,
+    _level: number, // stats assume level 60; only the removed cache key read it (LOGIC-08)
     wEngine: WEngine | null,
     discs: { [key in DiscSlot]?: Disc },
     mindscapeLevel: number = 0,
@@ -66,20 +64,6 @@ export class StatCalculatorService {
     includeSetBonuses: boolean = true,
     include4pcBonuses: boolean = true,
   ): BaseStats {
-    // Generate cache key (include all bonus flags and enabled discs in cache)
-    const enabledDiscsKey = Object.keys(discs)
-      .map((slot) => `${slot}:${enabledDiscs[slot] ?? true}`)
-      .join(',');
-    const cacheKey =
-      this.generateCacheKey(agent.id, level, wEngine?.id, discs, mindscapeLevel, wEngineRefinement) +
-      `:${includeWEngineBonuses}:${includeMindscapeBonuses}:${includePassiveBonuses}:${includeSetBonuses}:${include4pcBonuses}:${enabledDiscsKey}`;
-
-    // Check cache
-    const cached = this.statCache.get(cacheKey);
-    if (cached) {
-      return cached;
-    }
-
     // Start with base stats at level 60
     // Initialize percent bonuses and sheerForce to 0 since they may not exist in older data
     const stats: BaseStats = {
@@ -253,46 +237,7 @@ export class StatCalculatorService {
       sharpnessAutoAccumulation: stats.sharpnessAutoAccumulation,
     };
 
-    // Store in cache
-    this.addToCache(cacheKey, finalStats);
-
     return finalStats;
-  }
-
-  private generateCacheKey(
-    agentId: string,
-    level: number,
-    wEngineId: string | undefined,
-    discs: { [key in DiscSlot]?: Disc },
-    mindscapeLevel: number,
-    wEngineRefinement: number,
-  ): string {
-    // Create a deterministic key from disc UIDs, main stats, and substats
-    // All stat fields must be included so cache invalidates when any disc stat is edited
-    const discInfo = Object.entries(discs)
-      .filter(([_, disc]) => disc !== undefined)
-      .map(([slot, disc]) => {
-        const subKey = disc.subStats.map((s) => `${s.type}:${s.value}`).join(',');
-        return `${slot}:${disc.uid}:${disc.mainStat.type}:${disc.mainStat.value}:${subKey}`;
-      })
-      .sort()
-      .join('|');
-
-    return `${agentId}:${level}:${wEngineId || 'none'}:${mindscapeLevel}:${wEngineRefinement}:${discInfo}`;
-  }
-
-  private addToCache(key: string, stats: BaseStats): void {
-    // At the limit, evict the oldest 10%
-    if (this.statCache.size >= this.CACHE_SIZE_LIMIT) {
-      const deleteCount = Math.floor(this.CACHE_SIZE_LIMIT * 0.1);
-      const keysToDelete = Array.from(this.statCache.keys()).slice(0, deleteCount);
-      keysToDelete.forEach((k) => this.statCache.delete(k));
-    }
-    this.statCache.set(key, stats);
-  }
-
-  clearCache(): void {
-    this.statCache.clear();
   }
 
   /**
@@ -525,24 +470,8 @@ export class StatCalculatorService {
    * Helper to get stat value by string key
    */
   private getStatValue(stats: BaseStats, statKey: string): number {
-    const statMap: { [key: string]: keyof BaseStats } = {
-      hp: 'hp',
-      atk: 'atk',
-      def: 'def',
-      impact: 'impact',
-      anomalyMastery: 'anomalyMastery',
-      critRate: 'critRate',
-      critDmg: 'critDmg',
-      anomalyProficiency: 'anomalyProficiency',
-      pen: 'pen',
-      penRatio: 'penRatio',
-      energyRegen: 'energyRegen',
-    };
-
-    // Every key in statMap points at a required numeric field; the ?? 0 is only
-    // to satisfy the optional Armorer display fields now present on BaseStats.
-    const mappedKey = statMap[statKey];
-    return mappedKey ? (stats[mappedKey] ?? 0) : 0;
+    // Every breakpoint key names a required number field; the ?? 0 is the old lookup's, kept as it was
+    return isBreakpointStatKey(statKey) ? (stats[statKey] ?? 0) : 0;
   }
 
   /**
@@ -980,23 +909,25 @@ export class StatCalculatorService {
     // Handle StatThreshold condition (e.g., King of the Summit - CRIT_RATE >= 50)
     if (condition.Type === 'StatThreshold' && condition.Stat && condition.Operator) {
       // Map condition stat names to BaseStats properties
-      const statMapping: { [key: string]: keyof BaseStats } = {
-        Anomaly_Mastery: 'anomalyMastery',
-        Anomaly_Proficiency: 'anomalyProficiency',
-        CRIT_Rate: 'critRate',
-        CRIT_RATE: 'critRate',
-        CRIT_DMG: 'critDmg',
-        ATK: 'atk',
-        'ATK%': 'atkpercent',
-        HP: 'hp',
-        'HP%': 'hppercent',
-        DEF: 'def',
-        'DEF%': 'defpercent',
-        Impact: 'impact',
-        PEN: 'pen',
-        PEN_Ratio: 'penRatio',
-        Energy_Regen: 'energyRegen',
-      };
+      // Only the required number fields of BaseStats, so the lookup below is a number
+      const statMapping: { [key: string]: Exclude<keyof BaseStats, 'lacerationDamage' | 'sharpnessAutoAccumulation'> } =
+        {
+          Anomaly_Mastery: 'anomalyMastery',
+          Anomaly_Proficiency: 'anomalyProficiency',
+          CRIT_Rate: 'critRate',
+          CRIT_RATE: 'critRate',
+          CRIT_DMG: 'critDmg',
+          ATK: 'atk',
+          'ATK%': 'atkpercent',
+          HP: 'hp',
+          'HP%': 'hppercent',
+          DEF: 'def',
+          'DEF%': 'defpercent',
+          Impact: 'impact',
+          PEN: 'pen',
+          PEN_Ratio: 'penRatio',
+          Energy_Regen: 'energyRegen',
+        };
 
       const statKey = statMapping[condition.Stat];
       if (!statKey) {
@@ -1004,8 +935,12 @@ export class StatCalculatorService {
         return false;
       }
 
-      const currentValue = stats[statKey] as number;
-      const thresholdValue = condition.Value as number;
+      if (typeof condition.Value !== 'number') {
+        console.warn(`Non-numeric threshold in condition: ${condition.Stat}`);
+        return false;
+      }
+      const currentValue = stats[statKey];
+      const thresholdValue = condition.Value;
 
       switch (condition.Operator) {
         case '>=':
@@ -1148,13 +1083,25 @@ export class StatCalculatorService {
     }
   }
 
-  getSetBonuses(discs: { [key in DiscSlot]?: Disc }): string[] {
+  /**
+   * The disc sets counted for the bonus lists: only discs the build has enabled (enabledDiscs[slot], default on),
+   * as calculateFinalStats counts them.
+   */
+  private countEnabledSets(
+    discs: { [key in DiscSlot]?: Disc },
+    enabledDiscs: { [slot: string]: boolean },
+  ): Map<string, number> {
     const setCounts = new Map<string, number>();
-    Object.values(discs).forEach((disc) => {
-      if (!disc) return;
+    Object.entries(discs).forEach(([slot, disc]) => {
+      if (!disc || !(enabledDiscs[slot] ?? true)) return;
       const count = setCounts.get(disc.set) || 0;
       setCounts.set(disc.set, count + 1);
     });
+    return setCounts;
+  }
+
+  getSetBonuses(discs: { [key in DiscSlot]?: Disc }, enabledDiscs: { [slot: string]: boolean } = {}): string[] {
+    const setCounts = this.countEnabledSets(discs, enabledDiscs);
 
     const activeBonuses: string[] = [];
     setCounts.forEach((count, setName) => {
@@ -1173,7 +1120,8 @@ export class StatCalculatorService {
   /**
    * Get active 4pc effect stat bonuses for UI display
    * Returns formatted strings similar to 2pc bonuses
-   * Only includes conditional bonuses when conditions are met
+   * Only includes conditional bonuses when conditions are met, checked against the stats the build's own toggles and
+   * enabled discs give (LOGIC-09); the defaults are every toggle on and every disc enabled.
    */
   get4pcEffectBonuses(
     discs: { [key in DiscSlot]?: Disc },
@@ -1181,16 +1129,30 @@ export class StatCalculatorService {
     wEngine: WEngine | null,
     mindscapeLevel: number = 0,
     wEngineRefinement: number = 1,
+    includeWEngineBonuses: boolean = true,
+    includeMindscapeBonuses: boolean = true,
+    includePassiveBonuses: boolean = true,
+    enabledDiscs: { [slot: string]: boolean } = {},
+    includeSetBonuses: boolean = true,
+    include4pcBonuses: boolean = true,
   ): string[] {
-    const setCounts = new Map<string, number>();
-    Object.values(discs).forEach((disc) => {
-      if (!disc) return;
-      const count = setCounts.get(disc.set) || 0;
-      setCounts.set(disc.set, count + 1);
-    });
+    const setCounts = this.countEnabledSets(discs, enabledDiscs);
 
     // Calculate current stats to check conditions
-    const currentStats = this.calculateFinalStats(agent, 60, wEngine, discs, mindscapeLevel, wEngineRefinement);
+    const currentStats = this.calculateFinalStats(
+      agent,
+      60,
+      wEngine,
+      discs,
+      mindscapeLevel,
+      wEngineRefinement,
+      includeWEngineBonuses,
+      includeMindscapeBonuses,
+      includePassiveBonuses,
+      enabledDiscs,
+      includeSetBonuses,
+      include4pcBonuses,
+    );
 
     const active4pcBonuses: string[] = [];
 
@@ -1199,51 +1161,38 @@ export class StatCalculatorService {
         const equipmentData = this.discSetDataService.getDiscSet(setName);
         if (equipmentData && equipmentData['4pcEffect']) {
           const effect = equipmentData['4pcEffect'];
-          // Use a map to consolidate duplicate stats
-          const statMap = new Map<string, number>();
+          // Consolidates duplicate stats; a stat is shown with % when its Format says so (LOGIC-09)
+          const statMap = new Map<string, { value: number; isPercent: boolean }>();
+          const addProperty = (prop: { Name2: string; Format: string; Value: number }): void => {
+            // Format contains '%' for percentage stats (e.g., "2800" with Format "%" → 28%)
+            const isPercentage = !!prop.Format && prop.Format.includes('%');
+            const value = isPercentage ? prop.Value / 100 : prop.Value;
+            const formattedStatName = prop.Name2.replace(/_/g, ' ');
+            const existing = statMap.get(formattedStatName);
+            statMap.set(formattedStatName, {
+              value: (existing?.value || 0) + value,
+              isPercent: (existing?.isPercent ?? false) || isPercentage,
+            });
+          };
 
           // Handle simple format (unconditional)
           if (!Array.isArray(effect)) {
-            effect.Properties.forEach((prop) => {
-              // Use the Format field to determine if this is a percentage stat
-              // Format contains '%' for percentage stats (e.g., "2800" with Format "%" → 28%)
-              const isPercentage = prop.Format && prop.Format.includes('%');
-              const value = isPercentage ? prop.Value / 100 : prop.Value;
-              const formattedStatName = prop.Name2.replace(/_/g, ' ');
-
-              // Add to existing value if stat already exists
-              const existing = statMap.get(formattedStatName) || 0;
-              statMap.set(formattedStatName, existing + value);
-            });
+            effect.Properties.forEach(addProperty);
           }
           // Handle conditional format
           else {
             effect.forEach((effectPart) => {
               // Only include stats if there's no condition OR condition is met
               if (!effectPart.Condition || this.evaluateCondition(effectPart.Condition, currentStats, agent)) {
-                effectPart.Properties.forEach((prop) => {
-                  // Use the Format field to determine if this is a percentage stat
-                  // Format contains '%' for percentage stats (e.g., "2800" with Format "%" → 28%)
-                  const isPercentage = prop.Format && prop.Format.includes('%');
-                  const value = isPercentage ? prop.Value / 100 : prop.Value;
-                  const formattedStatName = prop.Name2.replace(/_/g, ' ');
-
-                  // Add to existing value if stat already exists
-                  const existing = statMap.get(formattedStatName) || 0;
-                  statMap.set(formattedStatName, existing + value);
-                });
+                effectPart.Properties.forEach(addProperty);
               }
             });
           }
 
           // Convert map to display strings
           const statParts: string[] = [];
-          statMap.forEach((value, statName) => {
-            // Assume percentage if the stat name contains these keywords or value is small
-            const isPercentStat =
-              statName.includes('RATE') || statName.includes('DMG') || statName.includes('%') || value < 100;
-            const formattedValue = isPercentStat ? `${value}%` : `${value}`;
-            statParts.push(`${statName}: +${formattedValue}`);
+          statMap.forEach(({ value, isPercent }, statName) => {
+            statParts.push(`${statName}: +${value}${isPercent ? '%' : ''}`);
           });
 
           if (statParts.length > 0) {

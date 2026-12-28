@@ -28,8 +28,8 @@ import {
 } from '../constants/damage-formulas';
 import { ENEMY_PROFILES, ENEMY_WEIGHTS } from '../constants/enemy-profiles';
 import { getAgentSkillMultiplier, getStatusEffectType } from '../constants/agent-skills';
-import { SkillParserService } from './skill-parser.service';
 import { hasValidationErrors } from '../utils/disc-validation';
+import { BREAKPOINT_TO_WEIGHT_KEYS, isBreakpointStatKey } from '../constants/stat-keys';
 
 interface AgentBreakpoint {
   min: number;
@@ -164,7 +164,6 @@ export class ScoringService {
   // Disc set data comes from the shared DiscSetDataService
   constructor(
     private dataFiles: DataFileService,
-    private skillParserService: SkillParserService,
     private discSetDataService: DiscSetDataService,
   ) {
     // Each loader logs its own failure; only the disc set loader rethrows, and callers that
@@ -175,8 +174,8 @@ export class ScoringService {
   }
 
   /**
-   * Resolves once the startup loads (breakpoints, stat weights, mindscape data, skill
-   * multipliers) have settled, so a score computed afterwards does not miss them.
+   * Resolves once the startup loads (breakpoints, stat weights, disc sets, mindscape data)
+   * have settled, so a score computed afterwards does not miss them.
    */
   ensureDataLoaded(): Promise<void> {
     return this.dataLoaded;
@@ -191,48 +190,7 @@ export class ScoringService {
       this.loadAgentStatWeights(),
       this.discSetDataService.loadDiscSetData(),
       this.loadMindscapeData(),
-      this.loadSkillMultipliers(),
     ]);
-  }
-
-  /**
-   * Load skill multipliers for damage estimation
-   */
-  private async loadSkillMultipliers() {
-    try {
-      // Get all agent IDs from breakpoints
-      const agentIds = Object.keys(this.agentBreakpoints);
-      if (agentIds.length === 0) {
-        // If breakpoints not loaded yet, use common agent IDs
-        const commonAgentIds = [
-          '1011',
-          '1021',
-          '1031',
-          '1041',
-          '1081',
-          '1091',
-          '1101',
-          '1111',
-          '1121',
-          '1131',
-          '1141',
-          '1151',
-          '1161',
-          '1181',
-          '1191',
-          '1211',
-          '1241',
-          '1251',
-          '1281',
-        ];
-        await this.skillParserService.loadSkillMultipliers(commonAgentIds);
-      } else {
-        await this.skillParserService.loadSkillMultipliers(agentIds);
-      }
-    } catch (error) {
-      // Silently ignore - skill multipliers are optional fallback data
-      // The app works fine without them
-    }
   }
 
   /**
@@ -930,28 +888,13 @@ export class ScoringService {
       statDetails: [],
     };
 
-    // Map BaseStats to breakpoint keys
-    const statMapping: { [key: string]: number } = {
-      hp: stats.hp,
-      atk: stats.atk,
-      def: stats.def,
-      impact: stats.impact,
-      anomalyMastery: stats.anomalyMastery,
-      critRate: stats.critRate,
-      critDmg: stats.critDmg,
-      anomalyProficiency: stats.anomalyProficiency,
-      pen: stats.pen,
-      penRatio: stats.penRatio,
-      energyRegen: stats.energyRegen,
-    };
-
     let totalPenaltyMultiplier = 1.0; // Start with no penalty
     const penaltyDetails: Array<{ stat: string; penalty: number }> = [];
 
     // Check each breakpoint with diminishing returns and penalties
     Object.keys(breakpoints.breakpoints).forEach((statKey) => {
       const breakpoint = breakpoints.breakpoints[statKey as keyof typeof breakpoints.breakpoints];
-      const rawValue = statMapping[statKey] || 0;
+      const rawValue = (isBreakpointStatKey(statKey) ? stats[statKey] : 0) || 0;
       const isPriority = this.isPriorityStat(statKey, agentId, buildType, breakpoints);
 
       // Only count breakpoints where optimal > 0 (meaning this stat matters)
@@ -1096,13 +1039,8 @@ export class ScoringService {
     wengineScoring?: ScoringModifiers,
     wEngineRefinement?: number,
   ): DamageEstimate {
-    // Get skill multiplier for this agent (from parsed JSON or fallback)
-    let skillMultiplier = this.skillParserService.getAgentMultiplier(agentId);
-
-    // If skill parser didn't find it, use fallback
-    if (!skillMultiplier || skillMultiplier === 2.5) {
-      skillMultiplier = getAgentSkillMultiplier(agentName);
-    }
+    // Motion value for this agent from the name table (2.5 for agents not listed)
+    const skillMultiplier = getAgentSkillMultiplier(agentName);
 
     // Common damage bonuses (elemental DMG%, etc.)
     const dmgBonuses = elementalDMGBonus > 0 ? [elementalDMGBonus] : [];
@@ -1221,7 +1159,7 @@ export class ScoringService {
 
     // Calculate damage against each enemy type
     for (const enemy of ENEMY_PROFILES) {
-      const weight = ENEMY_WEIGHTS[enemy.name as keyof typeof ENEMY_WEIGHTS];
+      const weight = ENEMY_WEIGHTS[enemy.name];
       let directDamage = 0;
       let statusDamage = 0;
       let sheerForceDamage = 0;
@@ -1632,20 +1570,6 @@ export class ScoringService {
   ): number {
     let efficiencyScore = 50; // Start at 50 (neutral)
 
-    const statMapping: { [key: string]: number } = {
-      hp: stats.hp,
-      atk: stats.atk,
-      def: stats.def,
-      impact: stats.impact,
-      anomalyMastery: stats.anomalyMastery,
-      critRate: stats.critRate,
-      critDmg: stats.critDmg,
-      anomalyProficiency: stats.anomalyProficiency,
-      pen: stats.pen,
-      penRatio: stats.penRatio,
-      energyRegen: stats.energyRegen,
-    };
-
     // Use build-specific stat weights if available (for agents with multiple builds)
     // This allows efficiency scoring to adapt based on detected build type (CRIT, Anomaly, Support)
     const buildSpecificStatWeights: { [stat: string]: number } = {};
@@ -1669,26 +1593,13 @@ export class ScoringService {
 
     Object.keys(breakpoints.breakpoints).forEach((statKey) => {
       const breakpoint = breakpoints.breakpoints[statKey as keyof typeof breakpoints.breakpoints];
-      const currentValue = statMapping[statKey] || 0;
+      const currentValue = (isBreakpointStatKey(statKey) ? stats[statKey] : 0) || 0;
 
       // Check if stat is priority using build-specific weights if available
       let isPriority = false;
       if (Object.keys(buildSpecificStatWeights).length > 0) {
         // Use build-specific weights from agent-stat-weights.json
-        const statTypeMap: { [key: string]: string[] } = {
-          critRate: ['CRIT_Rate'],
-          critDmg: ['CRIT_DMG'],
-          atk: ['ATK%', 'ATK'],
-          hp: ['HP%', 'HP'],
-          def: ['DEF%', 'DEF'],
-          anomalyProficiency: ['Anomaly_Proficiency'],
-          anomalyMastery: ['Anomaly_Mastery'],
-          pen: ['PEN'],
-          penRatio: ['PEN_Ratio'],
-          impact: ['Impact'],
-          energyRegen: ['Energy_Regen'],
-        };
-        const possibleStatNames = statTypeMap[statKey] || [];
+        const possibleStatNames = BREAKPOINT_TO_WEIGHT_KEYS[statKey] || [];
         isPriority = possibleStatNames.some((statName) => (buildSpecificStatWeights[statName] || 0) >= 1.0);
       } else {
         // Fallback to original logic using breakpoints
@@ -1740,20 +1651,7 @@ export class ScoringService {
     // Helper to check if stat is priority (reuse logic from above)
     const isStatPriority = (statKey: string): boolean => {
       if (Object.keys(buildSpecificStatWeights).length > 0) {
-        const statTypeMap: { [key: string]: string[] } = {
-          critRate: ['CRIT_Rate'],
-          critDmg: ['CRIT_DMG'],
-          atk: ['ATK%', 'ATK'],
-          hp: ['HP%', 'HP'],
-          def: ['DEF%', 'DEF'],
-          anomalyProficiency: ['Anomaly_Proficiency'],
-          anomalyMastery: ['Anomaly_Mastery'],
-          pen: ['PEN'],
-          penRatio: ['PEN_Ratio'],
-          impact: ['Impact'],
-          energyRegen: ['Energy_Regen'],
-        };
-        const possibleStatNames = statTypeMap[statKey] || [];
+        const possibleStatNames = BREAKPOINT_TO_WEIGHT_KEYS[statKey] || [];
         return possibleStatNames.some((statName) => (buildSpecificStatWeights[statName] || 0) >= 1.0);
       } else {
         return this.isPriorityStat(statKey, agentId, detectedBuildType, breakpoints);
@@ -1771,7 +1669,7 @@ export class ScoringService {
     const priorityStatCount = Object.keys(breakpoints.breakpoints).filter((statKey) => {
       const breakpoint = breakpoints.breakpoints[statKey as keyof typeof breakpoints.breakpoints];
       const isPriority = isStatPriority(statKey);
-      const currentValue = statMapping[statKey] || 0;
+      const currentValue = (isBreakpointStatKey(statKey) ? stats[statKey] : 0) || 0;
       return isPriority && breakpoint.optimal > 0 && currentValue > breakpoint.min;
     }).length;
 
@@ -1812,21 +1710,6 @@ export class ScoringService {
     buildType?: string,
     breakpoints?: AgentBreakpoints,
   ): boolean {
-    // Map breakpoint key to stat type name for checking weights
-    const statTypeMap: { [key: string]: string[] } = {
-      critRate: ['CRIT_Rate'],
-      critDmg: ['CRIT_DMG'],
-      atk: ['ATK%', 'ATK'],
-      hp: ['HP%', 'HP'],
-      def: ['DEF%', 'DEF'],
-      anomalyProficiency: ['Anomaly_Proficiency'],
-      anomalyMastery: ['Anomaly_Mastery'],
-      pen: ['PEN'],
-      penRatio: ['PEN_Ratio'],
-      impact: ['Impact'],
-      energyRegen: ['Energy_Regen'],
-    };
-
     // Special case: Miyabi (1091) - always treat Anomaly_Proficiency as priority
     if (agentId === '1091' && statKey === 'anomalyProficiency') {
       return true;
@@ -1845,7 +1728,7 @@ export class ScoringService {
           let maxWeight = 0;
           Object.values(buildData.contextualWeights || {}).forEach((slotData) => {
             Object.values(slotData || {}).forEach((mainStatData) => {
-              const possibleStatNames = statTypeMap[statKey] || [];
+              const possibleStatNames = BREAKPOINT_TO_WEIGHT_KEYS[statKey] || [];
               possibleStatNames.forEach((statName) => {
                 const weight = mainStatData.substatWeights?.[statName] || 0;
                 maxWeight = Math.max(maxWeight, weight);
@@ -2491,14 +2374,8 @@ export class ScoringService {
       // Find which priority stats (weight >= 1.0) are missing from this disc
       const missingPriorityStats: string[] = [];
 
-      // Map main stat type to weight key for comparison
-      const mainStatWeightKey = disc.mainStat.type
-        .replace('CRIT_Rate', 'CRIT_Rate')
-        .replace('CRIT_DMG', 'CRIT_DMG')
-        .replace('Anomaly_Proficiency', 'Anomaly_Proficiency')
-        .replace('Anomaly_Mastery', 'Anomaly_Mastery')
-        .replace('Energy_Regen', 'Energy_Regen')
-        .replace('Pen_Ratio', 'PEN_Ratio');
+      // Main stat types and weight keys use the same names
+      const mainStatWeightKey: string = disc.mainStat.type;
 
       // OPTIMIZED: Combine two sequential filters into single pass
       Object.entries(statWeightsToUse)

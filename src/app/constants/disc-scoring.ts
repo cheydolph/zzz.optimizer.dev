@@ -57,36 +57,6 @@ export const BUILD_SCORE_WEIGHTS = {
 };
 
 /**
- * Main stat point bonuses
- * Gets bonus points for having optimal main stat for the slot
- * All viable main stats weighted equally at 3 points
- */
-export const MAIN_STAT_BONUS: { [slot: string]: { [stat: string]: number } } = {
-  Drive4: {
-    CRIT_Rate: 3,
-    CRIT_DMG: 3,
-    'ATK%': 3,
-    Anomaly_Proficiency: 3,
-    Impact: 3,
-    PEN_Ratio: 3,
-  },
-  Drive5: {
-    'ATK%': 3,
-    'HP%': 3,
-    'DEF%': 3,
-    PEN_Ratio: 3,
-    Element_DMG: 3,
-  },
-  Drive6: {
-    'ATK%': 3,
-    Anomaly_Proficiency: 3,
-    Anomaly_Mastery: 3,
-    Energy_Regen: 3,
-    Impact: 3,
-  },
-};
-
-/**
  * Disc rating thresholds based on total points
  * Updated with normalized grading (relative to realistic benchmarks)
  */

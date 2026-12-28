@@ -70,7 +70,6 @@ describe('BuildService immutable updates (BUG-17)', () => {
     // Stand-ins: the arguments of the stat and score calls are covered by the goldens; here only the copies matter
     const stats = {
       ensureDataLoaded: async () => undefined,
-      clearCache: () => undefined,
       calculateFinalStats: () => ({ hp: 10, atk: 20 + calc.calls++ }),
     } as unknown as StatCalculatorService;
     const scoring = {
@@ -338,7 +337,6 @@ describe('BuildService disc persistence', () => {
           provide: StatCalculatorService,
           useValue: {
             ensureDataLoaded: async () => undefined,
-            clearCache: () => undefined,
             calculateFinalStats: (_a: unknown, _l: unknown, _w: unknown, discs: Record<string, Disc>) => {
               ratedDiscs.push(discs);
               return {};

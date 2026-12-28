@@ -2,7 +2,6 @@
 import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Disc } from '../models/disc.model';
-import { DiscSlot } from '../models/agent.model';
 import { DbService } from './db.service';
 
 @Injectable({
@@ -14,11 +13,8 @@ export class DiscService {
   private discsSubject = new BehaviorSubject<Disc[]>([]);
   public discs$: Observable<Disc[]> = this.discsSubject.asObservable();
 
-  // Indexes so lookups are O(1)
-  private discsBySlot = new Map<DiscSlot, Disc[]>();
-  private discsBySet = new Map<string, Disc[]>();
+  // Every disc by uid, so lookups are O(1)
   private discsByUid = new Map<string, Disc>();
-  private unequippedDiscs: Disc[] = [];
 
   // The first load, started by the constructor
   private readonly loaded: Promise<void>;
@@ -40,38 +36,13 @@ export class DiscService {
     return this.discsByUid;
   }
 
-  // Rebuild indexes when discs change
+  // Rebuild the uid index when discs change
   private rebuildIndexes(discs: Disc[]): void {
-    // Clear existing indexes
-    this.discsBySlot.clear();
-    this.discsBySet.clear();
     this.discsByUid.clear();
-    this.unequippedDiscs = [];
-
-    // Rebuild indexes
     for (const disc of discs) {
-      // Index by uid - builds resolve their equipped discs through this on
-      // every inventory change, so a linear scan per slot adds up.
+      // Builds resolve their equipped discs through this on every inventory
+      // change, so a linear scan per slot adds up.
       this.discsByUid.set(disc.uid, disc);
-
-      // Index by slot
-      if (!this.discsBySlot.has(disc.slot)) {
-        this.discsBySlot.set(disc.slot, []);
-      }
-      // Set just above if it was missing
-      this.discsBySlot.get(disc.slot)!.push(disc);
-
-      // Index by set
-      if (!this.discsBySet.has(disc.set)) {
-        this.discsBySet.set(disc.set, []);
-      }
-      // Set just above if it was missing
-      this.discsBySet.get(disc.set)!.push(disc);
-
-      // Index unequipped
-      if (!disc.equippedBy) {
-        this.unequippedDiscs.push(disc);
-      }
     }
   }
 
@@ -162,21 +133,6 @@ export class DiscService {
       this.rebuildIndexes(updated);
       this.discsSubject.next(updated);
     }
-  }
-
-  // Indexed lookup, O(1)
-  getDiscsBySlot(slot: DiscSlot): Disc[] {
-    return this.discsBySlot.get(slot) || [];
-  }
-
-  // Indexed lookup, O(1)
-  getDiscsBySet(setName: string): Disc[] {
-    return this.discsBySet.get(setName) || [];
-  }
-
-  // Uses the pre-filtered unequipped list
-  getUnequippedDiscs(): Disc[] {
-    return this.unequippedDiscs;
   }
 
   async unequipDisc(uid: string): Promise<void> {

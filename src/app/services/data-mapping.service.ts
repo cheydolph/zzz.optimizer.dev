@@ -107,6 +107,9 @@ export class DataMappingService {
       Ether: 'IconEther.webp',
       Lumen: 'IconLumen.webp',
     };
-    return `assets/data/images/elements/${iconMap[element as Element]}`;
+    // Every caller passes a special icon name, handled above; an unknown name gets the Physical icon, as getElement
+    // falls back to Physical (TS-08)
+    const isElement = (value: string): value is Element => Object.hasOwn(iconMap, value);
+    return `assets/data/images/elements/${isElement(element) ? iconMap[element] : iconMap.Physical}`;
   }
 }

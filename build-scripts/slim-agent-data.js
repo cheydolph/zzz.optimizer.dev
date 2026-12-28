@@ -42,9 +42,8 @@ const BACKUP = path.join(DATA_DIR, 'agents.full.json');
  * records anywhere in src/app, and not required by validate-agent-data.js.
  */
 const DROP_FIELDS = [
-  'skills', // ~51% of the file. Skill multipliers come from
-  // skill-parser.service.ts, which reads assets/data/character/*.json
-  // (a disabled feature), never this field.
+  'skills', // ~51% of the file. Skill multipliers come from the name table in
+  // constants/agent-skills.ts, never this field.
   'passive', // ~27% of the file. Passive *bonuses* are read from
   // extra_ascension, which is kept.
   'potentials', // No reference anywhere.

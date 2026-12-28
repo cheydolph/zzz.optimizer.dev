@@ -378,7 +378,7 @@ export class EnkaApiService {
       }
 
       // Mindscape level from TalentLevel field
-      const mindscapeLevel = (character.TalentLevel || 0) as 0 | 1 | 2 | 3 | 4 | 5 | 6;
+      const mindscapeLevel = character.TalentLevel || 0;
 
       builds.push({
         agentId,
@@ -575,7 +575,7 @@ export interface EnkaImportResult {
 export interface EnkaBuildData {
   agentId: string;
   level: number;
-  mindscapeLevel: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  mindscapeLevel: number; // 0 to 6 from Enka, stored as AgentBuild.mindscapeLevel (number)
   wEngine?: WEngine;
   wEngineLevel?: number;
   wEngineRefinement?: number;

@@ -50,16 +50,6 @@ export const AGENT_SKILL_MULTIPLIERS: { [agentName: string]: number } = {
 };
 
 /**
- * Agent elemental damage bonus availability
- * Some agents have built-in elemental damage in their kit
- */
-export const AGENT_ELEMENTAL_BONUS: { [agentName: string]: number } = {
-  // Most agents don't have built-in elemental DMG (comes from discs)
-  // These are just examples if needed in the future
-  default: 0.0,
-};
-
-/**
  * Get skill multiplier for an agent
  *
  * @param agentName - Name of the agent
@@ -67,16 +57,6 @@ export const AGENT_ELEMENTAL_BONUS: { [agentName: string]: number } = {
  */
 export function getAgentSkillMultiplier(agentName: string): number {
   return AGENT_SKILL_MULTIPLIERS[agentName] || AGENT_SKILL_MULTIPLIERS['default'];
-}
-
-/**
- * Get agent's built-in elemental damage bonus (if any)
- *
- * @param agentName - Name of the agent
- * @returns Elemental damage bonus as decimal (0.30 = 30%)
- */
-export function getAgentElementalBonus(agentName: string): number {
-  return AGENT_ELEMENTAL_BONUS[agentName] || AGENT_ELEMENTAL_BONUS['default'];
 }
 
 /**

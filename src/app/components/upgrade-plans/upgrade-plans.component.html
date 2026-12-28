@@ -158,7 +158,7 @@
           <p class="section-description">
             Mark each main stat as Acceptable or Not Acceptable for each slot.
           </p>
-          @for (slot of ['Drive4', 'Drive5', 'Drive6']; track slot) {
+          @for (slot of mainStatSlots; track slot) {
             <div class="main-stat-slot">
               <h4>Drive {{ slot.replace('Drive', '') }}</h4>
               <div class="main-stat-grid">

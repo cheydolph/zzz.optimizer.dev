@@ -10,10 +10,9 @@ import { StatCalculatorService } from './stat-calculator.service';
 /**
  * Baseline specs for final-stat computation.
  *
- * The memoisation here (statCache) is the main thing to protect: a wrong cache
- * key silently returns another build's stats, which is invisible until a user
- * notices their numbers are wrong. The cache specs below are the point of this
- * file.
+ * Results must follow every input: a stale value (as the removed stat cache
+ * could return, LOGIC-08) is invisible until a user notices their numbers are
+ * wrong.
  */
 
 function baseStats(overrides: Partial<BaseStats> = {}): BaseStats {
@@ -91,7 +90,6 @@ describe('StatCalculatorService', () => {
 
   afterEach(() => {
     flushAll();
-    service.clearCache();
     vi.restoreAllMocks();
   });
 
@@ -185,38 +183,34 @@ describe('StatCalculatorService', () => {
     it('is deterministic across repeated calls', () => {
       const discs = { Drive1: disc('Drive1') };
       const a = service.calculateFinalStats(agent(), 60, null, discs);
-      service.clearCache();
       const b = service.calculateFinalStats(agent(), 60, null, discs);
       expect(b).toEqual(a);
     });
   });
 
-  describe('stat cache correctness', () => {
-    it('returns equal results from cache hit and fresh computation', () => {
+  describe('fresh results for every input', () => {
+    it('returns equal results for the same inputs', () => {
       const discs = { Drive1: disc('Drive1') };
       const first = service.calculateFinalStats(agent(), 60, null, discs);
-      const cached = service.calculateFinalStats(agent(), 60, null, discs);
-      expect(cached).toEqual(first);
+      const second = service.calculateFinalStats(agent(), 60, null, discs);
+      expect(second).toEqual(first);
     });
 
-    it('does not reuse a cache entry across different agents', () => {
+    it('follows the agent', () => {
       const discs = { Drive1: disc('Drive1') };
       const a1 = service.calculateFinalStats(agent({ id: 'a1', lvl60Stats: baseStats({ atk: 700 }) }), 60, null, discs);
       const a2 = service.calculateFinalStats(agent({ id: 'a2', lvl60Stats: baseStats({ atk: 900 }) }), 60, null, discs);
       expect(a2.atk).not.toBe(a1.atk);
     });
 
-    it('does not reuse a cache entry across mindscape levels', () => {
+    it('completes for different mindscape levels', () => {
       const discs = { Drive1: disc('Drive1') };
-      const m0 = service.calculateFinalStats(agent(), 60, null, discs, 0);
-      const m6 = service.calculateFinalStats(agent(), 60, null, discs, 6);
-      // Values may legitimately match without mindscape data loaded; the point
-      // is that both calls complete and are keyed separately.
-      expect(m0).toBeTruthy();
-      expect(m6).toBeTruthy();
+      // Values may legitimately match without mindscape data loaded; both calls must complete.
+      expect(service.calculateFinalStats(agent(), 60, null, discs, 0)).toBeTruthy();
+      expect(service.calculateFinalStats(agent(), 60, null, discs, 6)).toBeTruthy();
     });
 
-    it('does not reuse a cache entry when a disc changes', () => {
+    it('follows a changed disc', () => {
       const weak = { Drive1: disc('Drive1', { mainStat: { type: 'ATK', value: 100 } }) };
       const strong = { Drive1: disc('Drive1', { mainStat: { type: 'ATK', value: 316 } }) };
       const a = service.calculateFinalStats(agent(), 60, null, weak);
@@ -224,23 +218,28 @@ describe('StatCalculatorService', () => {
       expect(b.atk).toBeGreaterThan(a.atk);
     });
 
-    it('does not reuse a cache entry when the enabled-disc mask changes', () => {
+    it('follows the enabled-disc mask', () => {
       const discs = { Drive1: disc('Drive1') };
       const on = service.calculateFinalStats(agent(), 60, null, discs, 0, 1, true, true, true, { Drive1: true });
       const off = service.calculateFinalStats(agent(), 60, null, discs, 0, 1, true, true, true, { Drive1: false });
       expect(off.atk).not.toBe(on.atk);
     });
 
-    it('recomputes after clearCache()', () => {
-      const discs = { Drive1: disc('Drive1') };
-      const before = service.calculateFinalStats(agent(), 60, null, discs);
-      service.clearCache();
-      const after = service.calculateFinalStats(agent(), 60, null, discs);
-      expect(after).toEqual(before);
-    });
-
-    it('clearCache() is safe to call when the cache is empty', () => {
-      expect(() => service.clearCache()).not.toThrow();
+    // LOGIC-08: the removed cache keyed discs by uid and stats but not by set, so swapping every disc's set with the
+    // same uids returned the old set's bonuses (harness: Corin CRIT Rate 56.2 and PEN Ratio 0 instead of 48.2 and 8).
+    it('follows a set change on discs that keep their uids', () => {
+      const known: { [name: string]: DiscSetEquipmentData | undefined } = {
+        'Woodpecker Electro': { Name: 'Woodpecker Electro', Desc2: 'CRIT Rate +8%' } as DiscSetEquipmentData,
+        'Puffer Electro': { Name: 'Puffer Electro', Desc2: 'PEN Ratio +8%' } as DiscSetEquipmentData,
+      };
+      vi.spyOn(TestBed.inject(DiscSetDataService), 'getDiscSet').mockImplementation((name: string) => known[name]);
+      const inSet = (set: string) => ({ Drive1: disc('Drive1', { set }), Drive2: disc('Drive2', { set }) });
+      const woodpecker = service.calculateFinalStats(agent(), 60, null, inSet('Woodpecker Electro'));
+      const puffer = service.calculateFinalStats(agent(), 60, null, inSet('Puffer Electro'));
+      expect(woodpecker.critRate).toBe(13);
+      expect(woodpecker.penRatio).toBe(0);
+      expect(puffer.critRate).toBe(5);
+      expect(puffer.penRatio).toBe(8);
     });
   });
 
@@ -299,6 +298,75 @@ describe('StatCalculatorService', () => {
         Drive2: disc('Drive2', { set: 'Unknown Set' }),
       });
       expect(bonuses).toEqual([]);
+    });
+
+    it('counts only enabled discs (LOGIC-09)', () => {
+      const discs = {
+        Drive1: disc('Drive1', { set: 'Woodpecker Electro' }),
+        Drive2: disc('Drive2', { set: 'Woodpecker Electro' }),
+      };
+      expect(service.getSetBonuses(discs, { Drive1: true, Drive2: true }).length).toBe(1);
+      expect(service.getSetBonuses(discs, { Drive2: false })).toEqual([]);
+    });
+  });
+
+  describe('get4pcEffectBonuses (LOGIC-09)', () => {
+    // Partial records: the display reads Name, Desc2 and the 4pc effect; the stat calculation reads Desc2 and the effect.
+    const known: { [name: string]: DiscSetEquipmentData | undefined } = {
+      'Flat Set': {
+        Name: 'Flat Set',
+        '4pcEffect': {
+          Properties: [{ Name: 'Anomaly_Proficiency', Name2: 'Anomaly_Proficiency', Format: '{0:0}', Value: 36 }],
+        },
+      } as unknown as DiscSetEquipmentData,
+      'Percent Set': {
+        Name: 'Percent Set',
+        '4pcEffect': { Properties: [{ Name: 'ATK%', Name2: 'ATK', Format: '{0:0.#}%', Value: 2700 }] },
+      } as unknown as DiscSetEquipmentData,
+      'Crit Set': {
+        Name: 'Crit Set',
+        Desc2: 'CRIT Rate +8%',
+        '4pcEffect': [
+          {
+            Condition: { Type: 'StatThreshold', Stat: 'CRIT_RATE', Operator: '>=', Value: 10 },
+            Properties: [{ Name: 'CRIT_DMG', Name2: 'CRIT_DMG', Format: '{0:0.#}%', Value: 1500 }],
+          },
+        ],
+      } as unknown as DiscSetEquipmentData,
+    };
+    const fourOf = (set: string) => {
+      const discs: { [k in DiscSlot]?: Disc } = {};
+      for (const s of ['Drive1', 'Drive2', 'Drive3', 'Drive4'] as const) discs[s] = disc(s, { set });
+      return discs;
+    };
+
+    beforeEach(() => {
+      vi.spyOn(TestBed.inject(DiscSetDataService), 'getDiscSet').mockImplementation((name: string) => known[name]);
+    });
+
+    it('shows a % only for properties whose Format has one', () => {
+      expect(service.get4pcEffectBonuses(fourOf('Flat Set'), agent(), null)).toEqual([
+        'Flat Set (4pc): Anomaly Proficiency: +36',
+      ]);
+      expect(service.get4pcEffectBonuses(fourOf('Percent Set'), agent(), null)).toEqual([
+        'Percent Set (4pc): ATK: +27%',
+      ]);
+    });
+
+    it('counts only enabled discs', () => {
+      const lines = service.get4pcEffectBonuses(fourOf('Percent Set'), agent(), null, 0, 1, true, true, true, {
+        Drive4: false,
+      });
+      expect(lines).toEqual([]);
+    });
+
+    it("checks conditions against the stats the build's toggles give", () => {
+      // Base CRIT Rate 5 + the set's 2pc 8 = 13 meets the threshold of 10; without set bonuses it is 5
+      expect(service.get4pcEffectBonuses(fourOf('Crit Set'), agent(), null)).toEqual([
+        'Crit Set (4pc): CRIT DMG: +15%',
+      ]);
+      const setsOff = service.get4pcEffectBonuses(fourOf('Crit Set'), agent(), null, 0, 1, true, true, true, {}, false);
+      expect(setsOff).toEqual([]);
     });
   });
 
@@ -367,7 +435,6 @@ describe('StatCalculatorService', () => {
     }
 
     function statsAt(a: Agent, wEngine: WEngine, refinement: number): BaseStats {
-      service.clearCache();
       return service.calculateFinalStats(a, 60, wEngine, sixDiscs(), 0, refinement);
     }
 

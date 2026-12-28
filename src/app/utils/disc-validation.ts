@@ -1,4 +1,4 @@
-import { Disc, MainStatType, SubStatType } from '../models/disc.model';
+import { Disc, SubStatType } from '../models/disc.model';
 import { calculateRollCount } from '../constants/substat-rolls';
 
 /**
@@ -99,7 +99,7 @@ export function getDiscFormSubstatError(subStats: readonly DiscFormSubStat[]): s
     const rolls = calculateRollCount(row.type, row.value);
     if (rolls < 1 || rolls > 6) {
       // formatStatType returns any name it does not know unchanged
-      return `${formatStatType(row.type as SubStatType)} has ${rolls} rolls. Each substat has 1 to 6 rolls on an S-rank +15 disc.`;
+      return `${formatStatType(row.type)} has ${rolls} rolls. Each substat has 1 to 6 rolls on an S-rank +15 disc.`;
     }
     total += rolls;
   }
@@ -113,7 +113,7 @@ export function getDiscFormSubstatError(subStats: readonly DiscFormSubStat[]): s
 /**
  * Format a stat type for display (e.g., "CRIT_Rate" → "CRIT Rate")
  */
-function formatStatType(statType: MainStatType | SubStatType): string {
+function formatStatType(statType: string): string {
   const typeMap: { [key: string]: string } = {
     HP: 'HP',
     'HP%': 'HP%',
