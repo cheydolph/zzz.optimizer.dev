@@ -4,23 +4,27 @@
 //        node test-harness/generate-fixtures.mjs --only <agentId> [--wengine <wEngineId>] [--out <dir>]
 //
 // The full run draws every case from one seeded stream over all agents and W-Engines, so it reproduces
-// the committed fixtures only with the reference data they were generated from. Since Severian (1631)
-// and Incarcerating Grip (14163) were added, a full run rewrites all 61 earlier fixtures, so it refuses
-// to write into the committed folder without --regenerate-all (which needs the user's approval).
+// the committed fixtures only with the reference data they were generated from (all 64 were regenerated
+// from the full run at the trunk 7.1.22 merge). A change to the data the draws read (for example an added
+// or removed agent, W-Engine, disc set or breakpoint stat) shifts the stream for every later draw and
+// changes most fixtures, so the full run refuses to write into the committed folder without
+// --regenerate-all (which needs the user's approval); with --out <dir> it empties that folder and writes
+// there instead, for a byte comparison with the committed fixtures.
 // --only adds one agent's fixture and leaves every other file alone: it uses its own seed, writes only
 // <agentId>.json, and skips the cross-agent set and condition cases. --wengine equips that W-Engine on
 // the agent's cases and adds R1 to R5 cases for it.
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { SRC_DIR, SYNTHETIC_DIR, readJson, runCase, setup, withQuietConsole } from './lib.mjs';
 
 const committedDir = join(SYNTHETIC_DIR, 'fixtures');
 const outDir = argValue('--out') ?? committedDir;
 const only = argValue('--only');
 const onlyWEngine = argValue('--wengine');
-if (!only && outDir === committedDir && !process.argv.includes('--regenerate-all')) {
+if (!only && overlapsCommittedFolder(outDir) && !process.argv.includes('--regenerate-all')) {
   console.error(
-    'Refusing to rewrite every committed fixture. Use --only <agentId> to add one agent, --out <dir> to ' +
+    'Refusing to rewrite every committed fixture (the output folder is the committed fixtures folder, a folder above ' +
+      'it, or a path inside it). Use --only <agentId> to add one agent, --out <dir> to ' +
       'write elsewhere, or --regenerate-all (needs approval: it changes all fixtures and their goldens).',
   );
   process.exit(1);
@@ -73,6 +77,48 @@ const TEMPLATE_BY_SPECIALTY = {
 function argValue(name) {
   const i = process.argv.indexOf(name);
   return i === -1 ? undefined : process.argv[i + 1];
+}
+
+// A full run empties --out first, so --out must not be the committed folder, a folder above it, or a path
+// inside it. Folders are compared by device and inode, and --out by its real path (the OS follows a symlink
+// before a ".."), to catch relative paths, "..", symlinks and another letter case on a case-insensitive drive.
+function overlapsCommittedFolder(dir) {
+  const real = realPathOfLongestExisting(dir);
+  return (
+    pathAndParents(committedDir).some((p) => sameFolder(p, dir)) ||
+    pathAndParents(real).some((p) => sameFolder(p, committedDir))
+  );
+}
+
+// The longest existing prefix of the path as given, resolved by the OS (realpathSync.native: the JS realpathSync
+// drops ".." before following links), with the components that do not exist yet appended.
+function realPathOfLongestExisting(path) {
+  const parts = path.split('/');
+  for (let n = parts.length; n > 0; n--) {
+    const head = parts.slice(0, n).join('/') || '/';
+    if (existsSync(head)) return join(realpathSync.native(head), ...parts.slice(n));
+  }
+  return path;
+}
+
+function pathAndParents(path) {
+  const list = [];
+  for (let p = resolve(path); ; p = dirname(p)) {
+    list.push(p);
+    if (dirname(p) === p) return list;
+  }
+}
+
+function sameFolder(a, b) {
+  if (resolve(a) === resolve(b)) return true; // also when the committed folder does not exist
+  try {
+    // bigint: inode numbers on /mnt/c pass 2^53, where a Number would round them
+    const x = statSync(a, { bigint: true });
+    const y = statSync(b, { bigint: true });
+    return x.dev === y.dev && x.ino === y.ino;
+  } catch {
+    return false; // a path that cannot be read (missing, no permission) is not the same folder
+  }
 }
 
 // mulberry32 (Tommy Ettinger's public-domain 32-bit PRNG)
@@ -189,36 +235,17 @@ function makeBuild(agent, caseId, equippedDiscs, fields = {}) {
   };
 }
 
+// Keep the random draws in this order (substat cells, then main-stat preferences, then the raised
+// breakpoints): every later case takes its values from the same seeded stream.
 function makePlan(agent, profile, caseId, impossibleCells) {
-  const substatPriorities = {};
-  for (const slot of SLOTS) {
-    const cells = {};
-    for (const stat of SUBSTATS) {
-      if (profile.template.subs.includes(stat)) cells[stat] = pick(PRIORITIES);
-      else if (rng() < 0.5) cells[stat] = 'Ignore';
-    }
-    substatPriorities[slot] = cells;
-  }
+  const substatPriorities = makeSubstatPriorities(profile);
   if (impossibleCells) {
     substatPriorities.Drive1.HP = 'Essential';
     substatPriorities.Drive2.ATK = 'Important';
     substatPriorities.Drive3.DEF = 'Essential';
   }
-  const mainStatPreferences = {};
-  for (const slot of ['Drive4', 'Drive5', 'Drive6']) {
-    const prefs = {};
-    for (const stat of B.MAIN_STAT_BY_SLOT[slot]) {
-      prefs[stat] = stat === profile.mains[slot] || rng() < 0.3 ? 'Acceptable' : 'Not Acceptable';
-    }
-    mainStatPreferences[slot] = prefs;
-  }
-  // Starts from agent-breakpoints.json as UpgradePlanService.createPlan does, then raises two targets.
-  const customBreakpoints = {};
-  const source = breakpoints[agent.id]?.breakpoints ?? {};
-  for (const [stat, bp] of Object.entries(source)) customBreakpoints[stat] = { min: bp.min, optimal: bp.optimal };
-  for (const stat of shuffled(Object.keys(customBreakpoints)).slice(0, 2)) {
-    customBreakpoints[stat].optimal = Math.round(customBreakpoints[stat].optimal * 1.2);
-  }
+  const mainStatPreferences = makeMainStatPreferences(profile);
+  const customBreakpoints = makeCustomBreakpoints(agent);
   return {
     id: `plan-${agent.id}-${caseId}`,
     name: `Synthetic ${caseId}`,
@@ -231,6 +258,42 @@ function makePlan(agent, profile, caseId, impossibleCells) {
     createdAt: FIXED_DATE,
     updatedAt: FIXED_DATE,
   };
+}
+
+function makeSubstatPriorities(profile) {
+  const substatPriorities = {};
+  for (const slot of SLOTS) {
+    const cells = {};
+    for (const stat of SUBSTATS) {
+      if (profile.template.subs.includes(stat)) cells[stat] = pick(PRIORITIES);
+      else if (rng() < 0.5) cells[stat] = 'Ignore';
+    }
+    substatPriorities[slot] = cells;
+  }
+  return substatPriorities;
+}
+
+function makeMainStatPreferences(profile) {
+  const mainStatPreferences = {};
+  for (const slot of ['Drive4', 'Drive5', 'Drive6']) {
+    const prefs = {};
+    for (const stat of B.MAIN_STAT_BY_SLOT[slot]) {
+      prefs[stat] = stat === profile.mains[slot] || rng() < 0.3 ? 'Acceptable' : 'Not Acceptable';
+    }
+    mainStatPreferences[slot] = prefs;
+  }
+  return mainStatPreferences;
+}
+
+// Starts from agent-breakpoints.json as UpgradePlanService.createPlan does, then raises two targets.
+function makeCustomBreakpoints(agent) {
+  const customBreakpoints = {};
+  const source = breakpoints[agent.id]?.breakpoints ?? {};
+  for (const [stat, bp] of Object.entries(source)) customBreakpoints[stat] = { min: bp.min, optimal: bp.optimal };
+  for (const stat of shuffled(Object.keys(customBreakpoints)).slice(0, 2)) {
+    customBreakpoints[stat].optimal = Math.round(customBreakpoints[stat].optimal * 1.2);
+  }
+  return customBreakpoints;
 }
 
 const fixtures = new Map();

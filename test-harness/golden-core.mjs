@@ -4,7 +4,7 @@
 // import.meta.url points at the test bundle when this file runs under Vitest.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { of } from 'rxjs';
+import { defer, of } from 'rxjs';
 
 export const WENGINES_FILE = 'wengines.json';
 
@@ -12,25 +12,35 @@ export function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 
-/** Replaces HttpClient: serves `assets/data/...` URLs from `srcDir`, ignoring the `?v=` query. */
+/**
+ * Replaces HttpClient: serves `assets/data/...` URLs from `srcDir`, ignoring the `?v=` query. The file is read
+ * when the observable is subscribed, so a missing or broken file reaches the services as an observable error, as
+ * an HttpClient failure would, instead of a synchronous throw from get().
+ */
 export class AssetHttp {
   constructor(srcDir) {
     this.srcDir = srcDir;
   }
 
   get(url) {
-    return of(readJson(join(this.srcDir, url.split('?')[0])));
+    return defer(() => of(readJson(join(this.srcDir, url.split('?')[0]))));
   }
 }
 
 /**
- * Waits for the services' constructor loads and transforms the reference data. ScoringService has
- * no "data ready" promise (TEST-02), so this awaits StatCalculatorService.ensureDataLoaded() plus
- * one macrotask, then checks the loaded state. The services must already be constructed, in the
- * order the app's injector creates them.
+ * Waits for the loads the services start in their constructors, checks the loaded state, and transforms
+ * the reference data. StatCalculatorService.ensureDataLoaded() covers the disc sets (it rejects if they
+ * fail) and its mindscape data; ScoringService.ensureDataLoaded() resolves once its breakpoint,
+ * stat-weight, disc-set and mindscape loads have settled (early when one rejects) and never rejects, so
+ * assertReady is what reports missing breakpoints or stat weights. The services must already be
+ * constructed, in the order the app's injector creates them.
  */
 export async function prepareContext({ transformer, discSet, statCalc, scoring }, srcDir) {
   await statCalc.ensureDataLoaded();
+  await scoring.ensureDataLoaded();
+  // Nothing is pending by now; the macrotask keeps the Vitest failure output as it was. Resumed from a
+  // timer task, a failing goldens spec reports its assertion once; resumed from zone.js's microtask
+  // queue, it also prints the assertion to stderr with a zone stack (slice 4.10a step 5, TEST-02 row).
   await new Promise((resolve) => setTimeout(resolve, 0));
   assertReady(scoring, discSet, srcDir);
 
@@ -183,20 +193,30 @@ export function computeSyntheticOutputs(ctx, fixturesDir) {
     if (!agent) throw new Error(`${file}: agent ${fixture.agentId} is not in agents.json`);
     const cases = {};
     for (const c of fixture.cases) {
-      // Fresh copies per case: the app reads the agent from IndexedDB and the build from localStorage JSON.
-      const wEngine = c.build.equippedWEngineId ? ctx.wEnginesById.get(c.build.equippedWEngineId) : undefined;
-      if (c.build.equippedWEngineId && !wEngine)
-        throw new Error(`${file} ${c.id}: unknown W-Engine ${c.build.equippedWEngineId}`);
-      const { equippedWEngineId, ...build } = c.build;
-      build.equippedWEngine = wEngine ? toGoldenForm(wEngine) : undefined;
-      const { result, counts } = withQuietConsole(() => runCase(ctx, structuredClone(agent), build, c.plan));
-      for (const [level, n] of Object.entries(counts)) consoleCounts[level] = (consoleCounts[level] ?? 0) + n;
+      const { result, counts } = runFixtureCase(ctx, agent, file, c);
+      addCounts(consoleCounts, counts);
       cases[c.id] = result;
       caseCount++;
     }
     computed.set(file, { agentId: fixture.agentId, agent, cases });
   }
   return { computed, caseCount, consoleCounts };
+}
+
+/** Runs one fixture case with its console quieted; returns withQuietConsole's `{ result, counts }`. */
+function runFixtureCase(ctx, agent, file, c) {
+  // Fresh copies per case: the app reads the agent from IndexedDB and the build from localStorage JSON.
+  const wEngine = c.build.equippedWEngineId ? ctx.wEnginesById.get(c.build.equippedWEngineId) : undefined;
+  if (c.build.equippedWEngineId && !wEngine)
+    throw new Error(`${file} ${c.id}: unknown W-Engine ${c.build.equippedWEngineId}`);
+  const { equippedWEngineId, ...build } = c.build;
+  build.equippedWEngine = wEngine ? toGoldenForm(wEngine) : undefined;
+  return withQuietConsole(() => runCase(ctx, structuredClone(agent), build, c.plan));
+}
+
+/** Adds one case's suppressed console counts into the running totals, per level. */
+function addCounts(totals, counts) {
+  for (const [level, n] of Object.entries(counts)) totals[level] = (totals[level] ?? 0) + n;
 }
 
 /** Every difference between `computed` (from computeSyntheticOutputs) and the golden files in `goldensDir`. */
@@ -274,7 +294,7 @@ export function findUnrepresentable(value, path = '$', found = []) {
   if (typeof value === 'number') {
     if (!Number.isFinite(value) || Object.is(value, -0)) found.push(`${path} = ${Object.is(value, -0) ? '-0' : value}`);
   } else if (Array.isArray(value)) {
-    value.forEach((v, i) => findUnrepresentable(v, `${path}[${i}]`, found));
+    for (const [i, v] of value.entries()) findUnrepresentable(v, `${path}[${i}]`, found);
   } else if (value !== null && typeof value === 'object') {
     for (const [k, v] of Object.entries(value)) findUnrepresentable(v, `${path}.${k}`, found);
   }
@@ -288,37 +308,45 @@ export function toGoldenForm(value) {
 
 /**
  * Bit-exact comparison of two JSON-form trees: Object.is per number, === for everything else,
- * same key sets and array lengths. Returns every differing path.
+ * same own key sets and array lengths. Returns every differing path.
  */
 export function compareTrees(expected, actual, path = '$', diffs = []) {
-  if (typeof expected === 'number' && typeof actual === 'number') {
-    if (!Object.is(expected, actual))
-      diffs.push(`${path}: expected ${numberText(expected)}, got ${numberText(actual)}`);
-    return diffs;
-  }
-  if (Array.isArray(expected) || Array.isArray(actual)) {
-    if (!Array.isArray(expected) || !Array.isArray(actual)) {
-      diffs.push(`${path}: expected ${describe(expected)}, got ${describe(actual)}`);
-      return diffs;
-    }
-    if (expected.length !== actual.length)
-      diffs.push(`${path}: expected length ${expected.length}, got ${actual.length}`);
-    const n = Math.min(expected.length, actual.length);
-    for (let i = 0; i < n; i++) compareTrees(expected[i], actual[i], `${path}[${i}]`, diffs);
-    return diffs;
-  }
-  if (isObject(expected) && isObject(actual)) {
-    for (const k of Object.keys(expected)) {
-      if (!(k in actual)) diffs.push(`${path}.${k}: missing`);
-      else compareTrees(expected[k], actual[k], `${path}.${k}`, diffs);
-    }
-    for (const k of Object.keys(actual)) {
-      if (!(k in expected)) diffs.push(`${path}.${k}: unexpected (${describe(actual[k])})`);
-    }
-    return diffs;
-  }
-  if (expected !== actual) diffs.push(`${path}: expected ${describe(expected)}, got ${describe(actual)}`);
+  if (typeof expected === 'number' && typeof actual === 'number') compareNumbers(expected, actual, path, diffs);
+  else if (Array.isArray(expected) || Array.isArray(actual)) compareArrays(expected, actual, path, diffs);
+  else if (isObject(expected) && isObject(actual)) compareObjects(expected, actual, path, diffs);
+  else if (expected !== actual) diffs.push(`${path}: expected ${describe(expected)}, got ${describe(actual)}`);
   return diffs;
+}
+
+/** Both sides are numbers: Object.is, so -0 differs from 0 and NaN equals NaN. */
+function compareNumbers(expected, actual, path, diffs) {
+  if (!Object.is(expected, actual)) diffs.push(`${path}: expected ${numberText(expected)}, got ${numberText(actual)}`);
+}
+
+/** At least one side is an array; a non-array on the other side is a type difference. */
+function compareArrays(expected, actual, path, diffs) {
+  if (!Array.isArray(expected) || !Array.isArray(actual)) {
+    diffs.push(`${path}: expected ${describe(expected)}, got ${describe(actual)}`);
+    return;
+  }
+  if (expected.length !== actual.length)
+    diffs.push(`${path}: expected length ${expected.length}, got ${actual.length}`);
+  const n = Math.min(expected.length, actual.length);
+  for (let i = 0; i < n; i++) compareTrees(expected[i], actual[i], `${path}[${i}]`, diffs);
+}
+
+/**
+ * Expected keys first (missing or compared), then the keys only `actual` has, so the diff lines come in the
+ * same order on every run.
+ */
+function compareObjects(expected, actual, path, diffs) {
+  for (const k of Object.keys(expected)) {
+    if (!Object.hasOwn(actual, k)) diffs.push(`${path}.${k}: missing`);
+    else compareTrees(expected[k], actual[k], `${path}.${k}`, diffs);
+  }
+  for (const k of Object.keys(actual)) {
+    if (!Object.hasOwn(expected, k)) diffs.push(`${path}.${k}: unexpected (${describe(actual[k])})`);
+  }
 }
 
 function isObject(v) {
