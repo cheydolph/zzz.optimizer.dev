@@ -23,6 +23,7 @@ import { Agent } from '../../models/agent.model';
 import { DiscSet } from '../../services/disc-set.service';
 import { MAIN_STAT_BY_SLOT } from '../../constants/main-stat-possibilities';
 import { ModalDialogDirective } from '../../directives/modal-dialog.directive';
+import { isFixedMainStatCell } from '../../utils/fixed-main-stat-cells';
 
 /** The slots with a main stat choice (Drive 4 to 6). */
 type MainStatSlot = keyof UpgradePlan['mainStatPreferences'];
@@ -292,14 +293,18 @@ export class UpgradePlansComponent implements OnInit, OnDestroy {
 
   // Substat priorities
 
+  /** For the template: a drive's fixed main stat has no priority to set, since no disc there can roll it (BUG-26). */
+  protected readonly isFixedMainStatCell = isFixedMainStatCell;
+
   getSubstatPriority(slot: string, stat: string): string {
     if (!this.selectedPlan) return 'Ignore';
     return this.selectedPlan.substatPriorities[slot]?.[stat] || 'Ignore';
   }
 
   setSubstatPriority(slot: string, stat: string, priority: string) {
-    // The select offers only the four levels; anything else is ignored (TS-08)
-    if (!this.selectedPlan || !isSubstatPriority(priority)) return;
+    // The select offers only the four levels; anything else is ignored (TS-08). A drive's fixed main stat has no
+    // priority: no disc in that slot can roll it as a substat (BUG-26)
+    if (!this.selectedPlan || !isSubstatPriority(priority) || isFixedMainStatCell(slot, stat)) return;
 
     if (!this.selectedPlan.substatPriorities[slot]) {
       this.selectedPlan.substatPriorities[slot] = {};

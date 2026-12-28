@@ -18,7 +18,8 @@
         "Banyue's rating now counts his core passive correctly. Before, it overstated his damage.",
         "If saving builds imported from a UID fails, the import window now shows why instead of reopening empty",
         "If you have more than one build for an agent, a UID import now lets you choose which build to update, starting with the one you edited most recently",
-        "From the next update on, the app keeps working offline right after an update, and Update Now no longer downloads the whole app again"
+        "From the next update on, the app keeps working offline right after an update, and Update Now no longer downloads the whole app again",
+        "Upgrade plans no longer offer priorities for flat HP on Drive 1, flat ATK on Drive 2 or flat DEF on Drive 3, substats those discs can't roll; saved and imported plans drop them, which can change some disc scores"
       ],
       "improvements": [
         "Updated the app's framework and removed unused code",

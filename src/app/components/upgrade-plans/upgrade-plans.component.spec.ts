@@ -187,4 +187,83 @@ describe('UpgradePlansComponent copy-on-edit (BUG-14)', () => {
       Reflect.deleteProperty(window, 'matchMedia');
     }
   });
+
+  // BUG-26 (slice 4.9e): no disc in Drives 1 to 3 can roll its fixed main stat (flat HP, ATK, DEF) as a substat
+  it('shows Main stat in place of a select for Drive 1 HP, Drive 2 ATK and Drive 3 DEF', async () => {
+    const plan = await plans.createPlan('1011', 'Cells');
+    const fixture = TestBed.createComponent(UpgradePlansComponent);
+    try {
+      fixture.componentInstance.selectPlan(plan);
+      fixture.detectChanges();
+      const section = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.editor-section')].find((s) =>
+        s.querySelector('h3')?.textContent?.includes('Substat Priorities'),
+      );
+      if (!section) throw new Error('no Substat Priorities section');
+      expect(section.querySelector('.section-description')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+        'Set priority level for each substat on each disc slot. Drives 1 to 3 always have flat HP, ATK or DEF as their main stat, and a disc never rolls its main stat as a substat, so those cells show Main stat.',
+      );
+      expect(section.querySelectorAll('select.substat-select').length).toBe(57);
+
+      const fixed = [...section.querySelectorAll('.substat-fixed')];
+      expect(fixed.map((f) => f.textContent?.trim())).toEqual([
+        "Main stat: Drive 1 discs can't roll flat HP as a substat",
+        "Main stat: Drive 2 discs can't roll flat ATK as a substat",
+        "Main stat: Drive 3 discs can't roll flat DEF as a substat",
+      ]);
+      // Only the explanation is visually hidden; "Main stat" is the visible text
+      expect(fixed.map((f) => f.querySelector('.sr-only')?.textContent?.trim().startsWith(': Drive'))).toEqual([
+        true,
+        true,
+        true,
+      ]);
+      expect(
+        fixed.map((f) => f.closest('.substat-item')?.querySelector('.substat-label')?.textContent?.trim()),
+      ).toEqual(['HP', 'ATK', 'DEF']);
+      // Each keeps its place among the ten cells of its drive, so the stats line up across the six drives
+      const slots = [...section.querySelectorAll('.substat-slot')];
+      expect(slots.map((s) => s.querySelectorAll('.substat-item').length)).toEqual([10, 10, 10, 10, 10, 10]);
+      expect(
+        slots.map((s) =>
+          [...s.querySelectorAll('.substat-item')].findIndex((item) => item.querySelector('.substat-fixed')),
+        ),
+      ).toEqual([3, 4, 5, -1, -1, -1]);
+      expect(section.querySelector('select[aria-label="Drive 1 HP priority"]')).toBeNull();
+      expect(section.querySelector('select[aria-label="Drive 1 HP% priority"]')).not.toBeNull();
+      expect(section.querySelector('select[aria-label="Drive 4 HP priority"]')).not.toBeNull();
+      // Static text: no box is, holds or sits in a control, a focus stop or a role
+      for (const f of fixed) {
+        expect(f.matches('[tabindex], [role]')).toBe(false);
+        expect(f.querySelector('[tabindex], [role], button, select, input, a[href]')).toBeNull();
+        expect(f.closest('button, select, input, label, a[href]')).toBeNull();
+      }
+    } finally {
+      fixture.destroy();
+    }
+  });
+
+  it('refuses a priority for those three cells and keeps setting every other cell', async () => {
+    const created = await plans.createPlan('1011', 'Plan');
+    component.selectPlan(plans.getPlanById(created.id) as UpgradePlan);
+
+    component.setSubstatPriority('Drive1', 'HP', 'Essential');
+    component.setSubstatPriority('Drive2', 'ATK', 'Important');
+    component.setSubstatPriority('Drive3', 'DEF', 'Nice');
+    expect(component.hasUnsavedEdits(created.id)).toBe(false);
+    expect(component.selectedPlan?.substatPriorities).toEqual({
+      Drive1: {},
+      Drive2: {},
+      Drive3: {},
+      Drive4: {},
+      Drive5: {},
+      Drive6: {},
+    });
+
+    component.setSubstatPriority('Drive1', 'HP%', 'Essential');
+    component.setSubstatPriority('Drive2', 'HP', 'Nice');
+    component.setSubstatPriority('Drive4', 'HP', 'Important');
+    expect(component.selectedPlan?.substatPriorities).toEqual(
+      expect.objectContaining({ Drive1: { 'HP%': 'Essential' }, Drive2: { HP: 'Nice' }, Drive4: { HP: 'Important' } }),
+    );
+    expect(component.hasUnsavedEdits(created.id)).toBe(true);
+  });
 });

@@ -281,6 +281,57 @@ describe('BuildImportExportService export 3.2, checksum, and loadouts', () => {
     });
   });
 
+  describe('upgrade plans with a fixed main-stat priority (BUG-26)', () => {
+    it('imports a 3.2 backup without Drive 1 HP, Drive 2 ATK and Drive 3 DEF priorities, keeping the rest', async () => {
+      const plan = {
+        id: 'plan_cells',
+        name: 'Cells',
+        agentId: '1601',
+        description: '',
+        setPreferences: { type: '4pc+2pc', preferredSets: [] },
+        mainStatPreferences: { Drive4: {}, Drive5: {}, Drive6: {} },
+        substatPriorities: {
+          Drive1: { HP: 'Essential', 'HP%': 'Nice' },
+          Drive2: { ATK: 'Important' },
+          Drive3: { DEF: 'Essential', CRIT_Rate: 'Important' },
+          Drive4: { HP: 'Nice' },
+          Drive5: {},
+          Drive6: {},
+        },
+        customBreakpoints: {},
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-02T00:00:00.000Z',
+      };
+      const payload = {
+        version: '3.2',
+        exportDate: '2026-12-01T00:00:00.000Z',
+        builds: [build()],
+        discs: [disc()],
+        loadouts: [],
+        upgradePlans: [plan],
+        shareCustomizations: [],
+      };
+      const checksum = (service as unknown as WithChecksum).computeChecksum(payload);
+
+      const result = await service.importBuilds(JSON.stringify({ ...payload, checksum }), true);
+
+      expect(result.success).toBe(true);
+      expect(result.plansImported).toBe(1);
+      const [stored] = JSON.parse(localStorage.getItem('zzz-optimizer-upgrade-plans') ?? '[]');
+      expect(stored).toEqual({
+        ...plan,
+        substatPriorities: {
+          Drive1: { 'HP%': 'Nice' },
+          Drive2: {},
+          Drive3: { CRIT_Rate: 'Important' },
+          Drive4: { HP: 'Nice' },
+          Drive5: {},
+          Drive6: {},
+        },
+      });
+    });
+  });
+
   describe('broken files', () => {
     it('refuses text that is not JSON', async () => {
       const result = await service.importBuilds('{ not json');

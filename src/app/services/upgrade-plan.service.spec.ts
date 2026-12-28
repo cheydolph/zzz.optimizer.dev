@@ -208,3 +208,157 @@ describe('UpgradePlanService resets builds of removed plans (BUG-30)', () => {
     expect(calls).toEqual([]);
   });
 });
+
+describe('UpgradePlanService removes the fixed main-stat cells (BUG-26)', () => {
+  const KEY = 'zzz-optimizer-upgrade-plans';
+  // A plan as stored or exported: dates as JSON text
+  const base = {
+    agentId: '1011',
+    description: '',
+    setPreferences: { type: '4pc+2pc', preferredSets: ['Woodpecker Electro'] },
+    mainStatPreferences: { Drive4: { 'ATK%': 'Acceptable' }, Drive5: {}, Drive6: {} },
+    customBreakpoints: { atk: { min: 1000, optimal: 2000 } },
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-02T00:00:00.000Z',
+  };
+  const cleanPriorities = {
+    Drive1: { 'HP%': 'Nice', CRIT_Rate: 'Important' },
+    Drive2: {},
+    Drive3: { PEN: 'Nice' },
+    Drive4: { HP: 'Essential' },
+    Drive5: {},
+    Drive6: {},
+  };
+  const withCells = {
+    id: 'plan_cells',
+    name: 'Cells',
+    ...base,
+    substatPriorities: {
+      Drive1: { 'HP%': 'Nice', HP: 'Essential', CRIT_Rate: 'Important' },
+      Drive2: { ATK: 'Ignore' },
+      Drive3: { DEF: 'Important', PEN: 'Nice' },
+      Drive4: { HP: 'Essential' },
+      Drive5: {},
+      Drive6: {},
+    },
+  };
+  const cleared = { ...withCells, substatPriorities: cleanPriorities };
+  const without = { id: 'plan_none', name: 'None', ...base, substatPriorities: cleanPriorities };
+
+  const stored = (): unknown[] => JSON.parse(localStorage.getItem(KEY) ?? '[]');
+  const create = () => {
+    const dataFiles = { load: async () => ({ agents: {} }) } as unknown as DataFileService;
+    const notifications = { error: vi.fn(), warning: vi.fn(), success: vi.fn() };
+    const service = createService(dataFiles, notifications as unknown as NotificationService, noBuilds);
+    service.plans$.subscribe(deepFreeze);
+    return { service, notifications };
+  };
+
+  beforeEach(() => localStorage.clear());
+
+  it('removes the cells from stored plans when they load, and stores the result', () => {
+    localStorage.setItem(KEY, JSON.stringify([withCells, without]));
+    const { service } = create();
+
+    expect(service.getPlans()).toEqual([cleared, without]);
+    expect(localStorage.getItem(KEY)).toBe(JSON.stringify([cleared, without]));
+  });
+
+  it('never rewrites stored plans that have none of the cells', () => {
+    // Indented, which the app never writes: any rewrite would show
+    const raw = JSON.stringify([without, { id: 'plan_bare', name: 'Bare', agentId: '1011' }], null, 2);
+    localStorage.setItem(KEY, raw);
+    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+    try {
+      const { service } = create();
+      expect(service.getPlans()).toEqual(JSON.parse(raw));
+      expect(setItem).not.toHaveBeenCalled();
+      expect(localStorage.getItem(KEY)).toBe(raw);
+    } finally {
+      setItem.mockRestore();
+    }
+  });
+
+  it('keeps the cleaned plans in memory when the stored copy cannot be written, and stores them at the next save', async () => {
+    localStorage.setItem(KEY, JSON.stringify([withCells]));
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw Object.assign(new Error('Storage full'), { name: 'QuotaExceededError' });
+    });
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    let service: UpgradePlanService;
+    try {
+      ({ service } = create());
+      expect(setItem).toHaveBeenCalledWith(KEY, JSON.stringify([cleared]));
+      expect(error).toHaveBeenCalledTimes(1);
+      expect(service.getPlans()).toEqual([cleared]);
+    } finally {
+      setItem.mockRestore();
+      error.mockRestore();
+    }
+    expect(stored()).toEqual([withCells]);
+    await service.createPlan('1011', 'Next');
+    expect(stored()[0]).toEqual(cleared);
+  });
+
+  it('cleans the plans among malformed stored entries and leaves those entries as they are', () => {
+    const entries = [null, 'text', { id: 'plan_bare', name: 'Bare', agentId: '1011' }, withCells];
+    localStorage.setItem(KEY, JSON.stringify(entries));
+    const { service } = create();
+    expect(service.getPlans()).toEqual([null, 'text', entries[2], cleared]);
+    expect(stored()).toEqual([null, 'text', entries[2], cleared]);
+  });
+
+  it('removes the cells from an Upgrade Plans import of an old export file', () => {
+    const { service } = create();
+    const oldFile = JSON.stringify(
+      { version: '1.0', exportDate: '2025-06-01T00:00:00.000Z', upgradePlans: [withCells, without] },
+      null,
+      2,
+    );
+
+    expect(service.importPlans(oldFile)).toBe(2);
+
+    const [first, second] = stored() as (typeof withCells)[];
+    expect(first.substatPriorities).toEqual(cleanPriorities);
+    expect(second.substatPriorities).toEqual(cleanPriorities);
+    // New IDs as before; everything else as in the file
+    expect({ ...first, id: cleared.id }).toEqual(cleared);
+    expect({ ...second, id: without.id }).toEqual(without);
+  });
+
+  it('removes the cells from a Data Manager restore, merged and replacing', () => {
+    const { service } = create();
+    service.importPlanList([structuredClone(withCells)] as unknown as UpgradePlan[], false);
+    expect(stored()).toEqual([cleared]);
+
+    service.importPlanList(
+      [{ ...structuredClone(withCells), id: 'plan_r' }, structuredClone(without)] as unknown as UpgradePlan[],
+      true,
+    );
+    expect(stored()).toEqual([{ ...cleared, id: 'plan_r' }, without]);
+  });
+
+  it('does not store the cells through updatePlan, and emits the stored plan as the selected one', async () => {
+    const { service } = create();
+    const plan = await service.createPlan('1011', 'Plan');
+    service.selectPlan(plan);
+    const selected: (UpgradePlan | null)[] = [];
+    service.selectedPlan$.subscribe((p) => selected.push(p));
+    service.updatePlan(plan.id, {
+      substatPriorities: structuredClone(withCells.substatPriorities) as UpgradePlan['substatPriorities'],
+    });
+    expect(service.getPlanById(plan.id)?.substatPriorities).toEqual(cleanPriorities);
+    expect((stored() as UpgradePlan[])[0].substatPriorities).toEqual(cleanPriorities);
+    expect(selected.at(-1)).toBe(service.getPlanById(plan.id));
+  });
+
+  it('keeps every other plan object as it is when it saves', async () => {
+    const { service } = create();
+    const a = await service.createPlan('1011', 'A');
+    const b = await service.createPlan('1011', 'B');
+    const before = service.getPlans();
+    service.updatePlan(a.id, { name: 'A2' });
+    expect(service.getPlans()[1]).toBe(before[1]);
+    expect(service.getPlanById(b.id)).toBe(before[1]);
+  });
+});

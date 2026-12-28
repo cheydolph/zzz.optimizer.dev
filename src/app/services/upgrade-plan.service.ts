@@ -4,6 +4,7 @@ import { UpgradePlan } from '../models/upgrade-plan.model';
 import { hasStoredBackup, readStoredArray, storageReadNotice } from '../utils/stored-array';
 import { UPGRADE_PLANS_STORAGE_KEY as PLANS_STORAGE_KEY } from '../constants/storage-keys';
 import { BREAKPOINT_STAT_KEYS } from '../constants/stat-keys';
+import { withoutFixedMainStatCells } from '../utils/fixed-main-stat-cells';
 import { NotificationService } from './notification.service';
 import { DataFileService } from './data-file.service';
 import { BuildService } from './build.service';
@@ -62,13 +63,30 @@ export class UpgradePlanService {
     if (notice) {
       this.notificationService.error(notice, 10000);
     }
-    this.plansSubject.next(read.items);
+    // BUG-26: older versions stored priorities for Drive 1 HP, Drive 2 ATK and Drive 3 DEF, which scoring counted.
+    // They are dropped here and written back once; stored text with none of them is never rewritten.
+    const plans = read.items.map((plan) => withoutFixedMainStatCells(plan));
+    if (plans.some((plan, i) => plan !== read.items[i])) {
+      try {
+        localStorage.setItem(PLANS_STORAGE_KEY, JSON.stringify(plans));
+      } catch (error: unknown) {
+        // The cleaned plans are still used; the next save stores them
+        console.error(
+          'Could not store the upgrade plans after removing their Drive 1 HP, Drive 2 ATK and Drive 3 DEF priorities:',
+          error,
+        );
+      }
+    }
+    this.plansSubject.next(plans);
   }
 
   /**
    * Save plans to localStorage
    */
-  private savePlans(plans: UpgradePlan[]) {
+  private savePlans(saved: UpgradePlan[]) {
+    // Every write after the load goes through here (create, update, duplicate, both imports, restore), so no path can
+    // store a priority for a drive's fixed main stat again (BUG-26). Plans without one keep their identity.
+    const plans = saved.map((plan) => withoutFixedMainStatCells(plan));
     if (this.saveBlocked) {
       console.error('Upgrade plans were not saved: the stored plans could not be read or backed up');
       this.plansSubject.next(plans);
@@ -169,11 +187,12 @@ export class UpgradePlanService {
       throw new Error(`Upgrade plan ${id} not found`);
     }
 
-    const updated: UpgradePlan = {
+    // Cleaned here too, so the selected plan emitted below is the object savePlans stores (BUG-26)
+    const updated: UpgradePlan = withoutFixedMainStatCells({
       ...plans[index],
       ...updates,
       updatedAt: new Date(),
-    };
+    });
 
     this.savePlans(plans.map((p, i) => (i === index ? updated : p)));
 

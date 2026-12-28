@@ -610,6 +610,24 @@
   color: var(--txt);
 }
 
+/* BUG-26: a drive's fixed main stat (Drive 1 HP, Drive 2 ATK, Drive 3 DEF) in place of a select. It stretches to the
+   height of the selects in its row (40 to 50 px by engine); alone in a row (one column) it is 40 px. --muted on --bg is
+   5.58:1. */
+.substat-fixed {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 40px;
+  background: var(--bg);
+  border: 2px dashed var(--bord);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 0.9em;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
 /* Custom Breakpoints */
 .breakpoints-table {
   display: flex;

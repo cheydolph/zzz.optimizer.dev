@@ -190,7 +190,8 @@
         <div class="editor-section">
           <h3>Substat Priorities (All 6 Drives)</h3>
           <p class="section-description">
-            Set priority level for each substat on each disc slot.
+            Set priority level for each substat on each disc slot. Drives 1 to 3 always have flat HP, ATK or DEF as their
+            main stat, and a disc never rolls its main stat as a substat, so those cells show Main stat.
           </p>
           @for (slot of discSlots; track trackByString($index, slot)) {
             <div class="substat-slot">
@@ -201,24 +202,36 @@
               <div class="substat-grid">
                 @for (stat of allSubstats; track trackByString($index, stat)) {
                   @let statName = formatStatName(stat);
-                  <div class="substat-item">
-                    <label class="substat-label">{{ statName }}</label>
-                    <select
-                      [attr.aria-label]="'Drive ' + slot.replace('Drive', '') + ' ' + statName + ' priority'"
-                      [value]="getSubstatPriority(slot, stat)"
-                      (change)="setSubstatPriority(slot, stat, $any($event.target).value)"
-                      class="substat-select"
-                      [class.essential]="getSubstatPriority(slot, stat) === 'Essential'"
-                      [class.important]="getSubstatPriority(slot, stat) === 'Important'"
-                      [class.nice]="getSubstatPriority(slot, stat) === 'Nice'"
-                      [class.ignore]="getSubstatPriority(slot, stat) === 'Ignore'"
+                  @if (isFixedMainStatCell(slot, stat)) {
+                    <!-- BUG-26: the drive's fixed main stat, which no disc in this slot can roll -->
+                    <div class="substat-item">
+                      <span class="substat-label">{{ statName }}</span>
+                      <span class="substat-fixed"
+                        >Main stat<span class="sr-only"
+                          >: Drive {{ slot.replace('Drive', '') }} discs can't roll flat {{ statName }} as a substat</span
+                        ></span
                       >
-                      <option value="Essential">Essential</option>
-                      <option value="Important">Important</option>
-                      <option value="Nice">Nice</option>
-                      <option value="Ignore">Ignore</option>
-                    </select>
-                  </div>
+                    </div>
+                  } @else {
+                    <div class="substat-item">
+                      <label class="substat-label">{{ statName }}</label>
+                      <select
+                        [attr.aria-label]="'Drive ' + slot.replace('Drive', '') + ' ' + statName + ' priority'"
+                        [value]="getSubstatPriority(slot, stat)"
+                        (change)="setSubstatPriority(slot, stat, $any($event.target).value)"
+                        class="substat-select"
+                        [class.essential]="getSubstatPriority(slot, stat) === 'Essential'"
+                        [class.important]="getSubstatPriority(slot, stat) === 'Important'"
+                        [class.nice]="getSubstatPriority(slot, stat) === 'Nice'"
+                        [class.ignore]="getSubstatPriority(slot, stat) === 'Ignore'"
+                        >
+                        <option value="Essential">Essential</option>
+                        <option value="Important">Important</option>
+                        <option value="Nice">Nice</option>
+                        <option value="Ignore">Ignore</option>
+                      </select>
+                    </div>
+                  }
                 }
               </div>
             </div>
