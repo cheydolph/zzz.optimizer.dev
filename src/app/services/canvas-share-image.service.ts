@@ -130,13 +130,28 @@ export class CanvasShareImageService {
       urls.add(data.customBarImageUrl);
     }
 
-    // Agent art
+    // Agent art, element and specialty icons
+    this.addAgentImageUrls(urls, data);
+
+    // Equipment menu background
+    urls.add('assets/data/images/share-image/Equipment_Menu_Screen.webp');
+
+    // Stat icons and the W-Engine icon
+    this.addStatIconUrls(urls, data);
+
+    // Disc set icons, one per equipped slot
+    this.addDiscSetIconUrls(urls, data);
+
+    await Promise.allSettled([...urls].map((src) => this.loadImage(src).catch(() => {})));
+  }
+
+  /** prefetchImages: the agent art (custom or default), then the element and specialty icons. */
+  private addAgentImageUrls(urls: Set<string>, data: ShareImageData): void {
     const agentImageUrl = data.customAgentImageUrl || data.agent.icon;
     if (agentImageUrl) {
       urls.add(agentImageUrl);
     }
 
-    // Element + specialty icons
     if (data.agent.elementIcon || data.agent.specialElementIcon) {
       const elementIconPath = data.agent.specialElementIcon
         ? this.getElementIconPath(data.agent.specialElementIcon)
@@ -148,12 +163,13 @@ export class CanvasShareImageService {
     if (data.agent.specialty) {
       urls.add(this.getSpecialtyIcon(data.agent.specialty));
     }
+  }
 
-    // Equipment menu background
-    urls.add('assets/data/images/share-image/Equipment_Menu_Screen.webp');
-
-    // Stat icons - these are the ones that otherwise load one-at-a-time inside
-    // their draw loops.
+  /**
+   * prefetchImages: the stat icons (these are the ones that otherwise load one-at-a-time inside
+   * their draw loops), then the W-Engine's stat icons and its own icon.
+   */
+  private addStatIconUrls(urls: Set<string>, data: ShareImageData): void {
     for (const stat of data.mainStats) {
       urls.add(`assets/data/images/share-image/Icon_Stat_${stat.iconName}.webp`);
     }
@@ -165,8 +181,10 @@ export class CanvasShareImageService {
         urls.add(data.build.equippedWEngine.icon);
       }
     }
+  }
 
-    // Disc set icons, one per equipped slot
+  /** prefetchImages: one disc set icon per equipped slot, in slot order. */
+  private addDiscSetIconUrls(urls: Set<string>, data: ShareImageData): void {
     const slots: DiscSlot[] = ['Drive1', 'Drive2', 'Drive3', 'Drive4', 'Drive5', 'Drive6'];
     for (const slot of slots) {
       const disc = data.build.equippedDiscs[slot];
@@ -176,8 +194,6 @@ export class CanvasShareImageService {
         urls.add(this.getAbsoluteUrl(discSet.icon));
       }
     }
-
-    await Promise.allSettled([...urls].map((src) => this.loadImage(src).catch(() => {})));
   }
 
   /**
@@ -231,7 +247,7 @@ export class CanvasShareImageService {
       const imgRatio = bgImage.width / bgImage.height;
       const canvasRatio = this.WIDTH / this.HEIGHT;
 
-      let drawWidth, drawHeight, drawX, drawY;
+      let drawWidth: number, drawHeight: number, drawX: number, drawY: number;
 
       if (imgRatio > canvasRatio) {
         // Image is wider than canvas - fit to height
@@ -291,7 +307,7 @@ export class CanvasShareImageService {
         const imgRatio = barImg.width / barImg.height;
         const barRatio = barWidth / barHeight;
 
-        let drawWidth, drawHeight, drawX, drawY;
+        let drawWidth: number, drawHeight: number, drawX: number, drawY: number;
 
         if (imgRatio > barRatio) {
           // Image is wider than bar - fit to height
@@ -344,86 +360,11 @@ export class CanvasShareImageService {
     const accentColor = data.accentColor || '#f4b942';
 
     // Draw agent image (use custom image if provided, otherwise use default)
-    const agentImageUrl = data.customAgentImageUrl || data.agent.icon;
-
-    if (agentImageUrl) {
-      try {
-        const agentImg = await this.loadImage(agentImageUrl);
-
-        ctx.save();
-
-        // Calculate dimensions to maintain aspect ratio
-        const agentHeight = this.HEIGHT;
-        const agentWidth = (agentImg.width / agentImg.height) * agentHeight;
-
-        // Position: left: 50%, transform: translateX(-40%) translateY(80px)
-        const x = 350 / 2 - agentWidth * 0.4;
-        const y = 80;
-
-        ctx.drawImage(agentImg, x, y, agentWidth, agentHeight);
-        ctx.restore();
-      } catch (error) {
-        console.warn('[Canvas] Agent image failed to load:', data.agent.name, error);
-      }
-    } else {
-      console.warn('[Canvas] No agent icon available');
-    }
+    await this.drawAgentImage(ctx, data);
 
     // Draw build rating container (top-left) - only if showBuildRating is true
     if (data.showBuildRating !== false) {
-      const ratingX = 30 + 15; // padding + margin-left
-      const ratingY = 10 + 10; // padding + margin-top
-
-      // Draw rating label
-      ctx.save();
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
-      ctx.beginPath();
-      this.roundRect(ctx, ratingX, ratingY, 200, 24, 4);
-      ctx.fill();
-
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 16px Arial';
-      ctx.textBaseline = 'top';
-      ctx.shadowColor = 'rgba(100, 100, 100, 0.9)';
-      ctx.shadowBlur = 4;
-      ctx.shadowOffsetX = 2;
-      ctx.shadowOffsetY = 2;
-      const scoreText = `BUILD RATING: ${data.buildScore?.score || 'N/A'}%`;
-      ctx.fillText(scoreText, ratingX + 12, ratingY + 4);
-      ctx.restore();
-
-      // Draw rating badge
-      if (data.buildScore) {
-        const badgeY = ratingY + 24 + 8; // gap of 8px
-        const grade = data.buildScore.rating.grade;
-        const badgeWidth = this.measureTextWidth(ctx, grade, 'bold 28px Arial') + 90;
-
-        ctx.save();
-
-        // Draw badge background with color or gradient
-        const badgeColor = this.createBuildRatingGradient(ctx, grade, ratingX, badgeY, badgeWidth, 48);
-        ctx.fillStyle = badgeColor;
-        this.roundRect(ctx, ratingX, badgeY, badgeWidth, 48, 8);
-        ctx.fill();
-
-        // Gloss sits over the fill but under the border and the grade text.
-        this.drawBadgeGloss(ctx, ratingX, badgeY, badgeWidth, 48, 8);
-
-        // Draw accent-colored border
-        ctx.strokeStyle = accentColor;
-        ctx.lineWidth = 3;
-        this.roundRect(ctx, ratingX, badgeY, badgeWidth, 48, 8);
-        ctx.stroke();
-
-        // Draw grade text
-        ctx.fillStyle = this.getRatingTextColor(grade);
-        ctx.font = 'bold 28px Arial';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(grade, ratingX + badgeWidth / 2, badgeY + 24);
-
-        ctx.restore();
-      }
+      this.drawBuildRating(ctx, data, accentColor);
     }
 
     // Draw agent info (bottom of agent section)
@@ -467,6 +408,102 @@ export class CanvasShareImageService {
     }
 
     // Draw element and role icons
+    await this.drawElementIcon(ctx, data, infoX, iconY);
+    await this.drawRoleIcon(ctx, data, infoX, iconY);
+  }
+
+  /** drawAgentSection: the agent art (custom or default), scaled to the canvas height. */
+  private async drawAgentImage(ctx: CanvasRenderingContext2D, data: ShareImageData): Promise<void> {
+    const agentImageUrl = data.customAgentImageUrl || data.agent.icon;
+
+    if (agentImageUrl) {
+      try {
+        const agentImg = await this.loadImage(agentImageUrl);
+
+        ctx.save();
+
+        // Calculate dimensions to maintain aspect ratio
+        const agentHeight = this.HEIGHT;
+        const agentWidth = (agentImg.width / agentImg.height) * agentHeight;
+
+        // Position: left: 50%, transform: translateX(-40%) translateY(80px)
+        const x = 350 / 2 - agentWidth * 0.4;
+        const y = 80;
+
+        ctx.drawImage(agentImg, x, y, agentWidth, agentHeight);
+        ctx.restore();
+      } catch (error) {
+        console.warn('[Canvas] Agent image failed to load:', data.agent.name, error);
+      }
+    } else {
+      console.warn('[Canvas] No agent icon available');
+    }
+  }
+
+  /** drawAgentSection: the build rating label and, with a score, the grade badge (top left). */
+  private drawBuildRating(ctx: CanvasRenderingContext2D, data: ShareImageData, accentColor: string): void {
+    const ratingX = 30 + 15; // padding + margin-left
+    const ratingY = 10 + 10; // padding + margin-top
+
+    // Draw rating label
+    ctx.save();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+    ctx.beginPath();
+    this.roundRect(ctx, ratingX, ratingY, 200, 24, 4);
+    ctx.fill();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 16px Arial';
+    ctx.textBaseline = 'top';
+    ctx.shadowColor = 'rgba(100, 100, 100, 0.9)';
+    ctx.shadowBlur = 4;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 2;
+    const scoreText = `BUILD RATING: ${data.buildScore?.score || 'N/A'}%`;
+    ctx.fillText(scoreText, ratingX + 12, ratingY + 4);
+    ctx.restore();
+
+    // Draw rating badge
+    if (data.buildScore) {
+      const badgeY = ratingY + 24 + 8; // gap of 8px
+      const grade = data.buildScore.rating.grade;
+      const badgeWidth = this.measureTextWidth(ctx, grade, 'bold 28px Arial') + 90;
+
+      ctx.save();
+
+      // Draw badge background with color or gradient
+      const badgeColor = this.createBuildRatingGradient(ctx, grade, ratingX, badgeY, badgeWidth, 48);
+      ctx.fillStyle = badgeColor;
+      this.roundRect(ctx, ratingX, badgeY, badgeWidth, 48, 8);
+      ctx.fill();
+
+      // Gloss sits over the fill but under the border and the grade text.
+      this.drawBadgeGloss(ctx, ratingX, badgeY, badgeWidth, 48, 8);
+
+      // Draw accent-colored border
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 3;
+      this.roundRect(ctx, ratingX, badgeY, badgeWidth, 48, 8);
+      ctx.stroke();
+
+      // Draw grade text
+      ctx.fillStyle = this.getRatingTextColor(grade);
+      ctx.font = 'bold 28px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(grade, ratingX + badgeWidth / 2, badgeY + 24);
+
+      ctx.restore();
+    }
+  }
+
+  /** drawAgentSection: the element icon in a circle at (infoX, iconY). */
+  private async drawElementIcon(
+    ctx: CanvasRenderingContext2D,
+    data: ShareImageData,
+    infoX: number,
+    iconY: number,
+  ): Promise<void> {
     if (data.agent.elementIcon || data.agent.specialElementIcon) {
       try {
         const elementIconPath = data.agent.specialElementIcon
@@ -503,7 +540,15 @@ export class CanvasShareImageService {
     } else {
       console.warn('[Canvas] No element icon data available');
     }
+  }
 
+  /** drawAgentSection: the specialty icon in a circle right of the element icon. */
+  private async drawRoleIcon(
+    ctx: CanvasRenderingContext2D,
+    data: ShareImageData,
+    infoX: number,
+    iconY: number,
+  ): Promise<void> {
     if (data.agent.specialty) {
       try {
         const roleIconPath = this.getSpecialtyIcon(data.agent.specialty);
@@ -822,15 +867,7 @@ export class CanvasShareImageService {
     const color = accentColor || '#f4b942';
 
     // Create a set of priority substats for quick lookup (normalized for matching)
-    const priorityStats = new Set<string>();
-    if (priorityStatsList) {
-      priorityStatsList.forEach((stat) => {
-        // Add multiple normalized formats to ensure matching
-        priorityStats.add(stat.toLowerCase().replace(/ /g, '_'));
-        priorityStats.add(stat.toLowerCase().replace(/_/g, ' '));
-        priorityStats.add(stat.toLowerCase());
-      });
-    }
+    const priorityStats = this.priorityStatSet(priorityStatsList);
 
     ctx.save();
 
@@ -847,25 +884,7 @@ export class CanvasShareImageService {
 
     // Rating badge - only if showDiscRatings is true
     if (discScore && showDiscRatings !== false) {
-      const grade = discScore.rating.grade;
-      const badgeWidth = this.measureTextWidth(ctx, grade, 'bold 12px Arial') + 20;
-      const badgeX = x + 55 - badgeWidth / 2;
-      const badgeY = y + 3;
-
-      // Use gradient for VH/PHT, solid color for others
-      const badgeColor = this.createDiscRatingGradient(ctx, grade, badgeX, badgeY, badgeWidth, 18);
-      ctx.fillStyle = badgeColor;
-      this.roundRect(ctx, badgeX, badgeY, badgeWidth, 18, 4);
-      ctx.fill();
-
-      // Gloss sits over the fill but under the grade text.
-      this.drawBadgeGloss(ctx, badgeX, badgeY, badgeWidth, 18, 4);
-
-      ctx.fillStyle = this.getRatingTextColor(grade);
-      ctx.font = 'bold 12px Arial';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(grade, badgeX + badgeWidth / 2, badgeY + 9);
+      this.drawDiscRatingBadge(ctx, discScore, x, y);
     }
 
     // Main stat
@@ -897,6 +916,20 @@ export class CanvasShareImageService {
 
     // Substats
     textY += 4;
+    this.drawDiscSubstats(ctx, disc, priorityStats, color, x, textY);
+
+    ctx.restore();
+  }
+
+  /** drawDisc: one line per substat (type, roll count, value), priority stats in the accent color, from textY down. */
+  private drawDiscSubstats(
+    ctx: CanvasRenderingContext2D,
+    disc: Disc,
+    priorityStats: Set<string>,
+    color: string,
+    x: number,
+    textY: number,
+  ): void {
     for (const subStat of disc.subStats) {
       // Check if this substat is a priority stat
       // Try multiple formats to match against priority stats
@@ -937,8 +970,48 @@ export class CanvasShareImageService {
 
       textY += 10;
     }
+  }
 
-    ctx.restore();
+  /** drawDisc: the priority substats in the lower-case, underscore and space forms they are matched in. */
+  private priorityStatSet(priorityStatsList?: string[]): Set<string> {
+    const priorityStats = new Set<string>();
+    if (priorityStatsList) {
+      priorityStatsList.forEach((stat) => {
+        // Add multiple normalized formats to ensure matching
+        priorityStats.add(stat.toLowerCase().replace(/ /g, '_'));
+        priorityStats.add(stat.toLowerCase().replace(/_/g, ' '));
+        priorityStats.add(stat.toLowerCase());
+      });
+    }
+    return priorityStats;
+  }
+
+  /** drawDisc: the disc's grade badge, centered at the top of its card. */
+  private drawDiscRatingBadge(
+    ctx: CanvasRenderingContext2D,
+    discScore: { score: number; rating: DiscRating },
+    x: number,
+    y: number,
+  ): void {
+    const grade = discScore.rating.grade;
+    const badgeWidth = this.measureTextWidth(ctx, grade, 'bold 12px Arial') + 20;
+    const badgeX = x + 55 - badgeWidth / 2;
+    const badgeY = y + 3;
+
+    // Use gradient for VH/PHT, solid color for others
+    const badgeColor = this.createDiscRatingGradient(ctx, grade, badgeX, badgeY, badgeWidth, 18);
+    ctx.fillStyle = badgeColor;
+    this.roundRect(ctx, badgeX, badgeY, badgeWidth, 18, 4);
+    ctx.fill();
+
+    // Gloss sits over the fill but under the grade text.
+    this.drawBadgeGloss(ctx, badgeX, badgeY, badgeWidth, 18, 4);
+
+    ctx.fillStyle = this.getRatingTextColor(grade);
+    ctx.font = 'bold 12px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(grade, badgeX + badgeWidth / 2, badgeY + 9);
   }
 
   /**
@@ -1376,6 +1449,43 @@ export class CanvasShareImageService {
     const availableWidth = this.WIDTH - leftPadding - rightPadding - creditsWidth - 20; // 20px gap between stats and credits
 
     // Calculate required width for all stats + total effective substats at base font size
+    const requiredWidth = this.measureFooterStatsWidth(ctx, data, baseFontSize);
+
+    // Calculate scale factor
+    let fontSize = baseFontSize;
+    if (requiredWidth > availableWidth) {
+      const scaleFactor = availableWidth / requiredWidth;
+      fontSize = Math.max(minFontSize, Math.floor(baseFontSize * scaleFactor));
+    }
+
+    // Draw substats breakdown (left side)
+    ctx.fillStyle = '#eee';
+    ctx.font = `400 ${fontSize}px Arial`;
+    ctx.textBaseline = 'middle';
+
+    const textY = footerY + footerHeight / 2;
+    const textX = this.drawFooterStats(ctx, data, fontSize, accentColor, leftPadding, textY);
+
+    // Draw total effective substats at the end (if available)
+    if (data.totalEffectiveSubstats !== undefined && data.totalEffectiveSubstats > 0) {
+      const effectiveText = `Total Effective Substats: ${data.totalEffectiveSubstats}`;
+      ctx.fillStyle = accentColor;
+      ctx.font = `bold ${fontSize}px Arial`;
+      ctx.textAlign = 'left';
+      ctx.fillText(effectiveText, textX, textY);
+    }
+
+    // Draw credits (right side, vertically centered)
+    ctx.fillStyle = '#aaa';
+    ctx.font = 'italic 9px Arial';
+    ctx.textAlign = 'right';
+    ctx.fillText(creditsText, this.WIDTH - rightPadding, textY);
+
+    ctx.restore();
+  }
+
+  /** drawFooter: the width of every stat and separator, plus the total-effective text, at baseFontSize. */
+  private measureFooterStatsWidth(ctx: CanvasRenderingContext2D, data: ShareImageData, baseFontSize: number): number {
     let requiredWidth = 0;
 
     for (let i = 0; i < data.substatBreakdown.length; i++) {
@@ -1391,22 +1501,18 @@ export class CanvasShareImageService {
       const effectiveText = `Total Effective Substats: ${data.totalEffectiveSubstats}`;
       requiredWidth += this.measureTextWidth(ctx, effectiveText, `bold ${baseFontSize}px Arial`);
     }
+    return requiredWidth;
+  }
 
-    // Calculate scale factor
-    let fontSize = baseFontSize;
-    if (requiredWidth > availableWidth) {
-      const scaleFactor = availableWidth / requiredWidth;
-      fontSize = Math.max(minFontSize, Math.floor(baseFontSize * scaleFactor));
-    }
-
-    // Draw substats breakdown (left side)
-    ctx.fillStyle = '#eee';
-    ctx.font = `400 ${fontSize}px Arial`;
-    ctx.textBaseline = 'middle';
-
-    let textX = leftPadding;
-    const textY = footerY + footerHeight / 2;
-
+  /** drawFooter: each stat (priority ones in the accent color) and its separator, from textX; returns the next textX. */
+  private drawFooterStats(
+    ctx: CanvasRenderingContext2D,
+    data: ShareImageData,
+    fontSize: number,
+    accentColor: string,
+    textX: number,
+    textY: number,
+  ): number {
     for (let i = 0; i < data.substatBreakdown.length; i++) {
       const stat = data.substatBreakdown[i];
 
@@ -1428,23 +1534,7 @@ export class CanvasShareImageService {
       ctx.fillText(' | ', textX, textY);
       textX += this.measureTextWidth(ctx, ' | ', `bold ${fontSize}px Arial`);
     }
-
-    // Draw total effective substats at the end (if available)
-    if (data.totalEffectiveSubstats !== undefined && data.totalEffectiveSubstats > 0) {
-      const effectiveText = `Total Effective Substats: ${data.totalEffectiveSubstats}`;
-      ctx.fillStyle = accentColor;
-      ctx.font = `bold ${fontSize}px Arial`;
-      ctx.textAlign = 'left';
-      ctx.fillText(effectiveText, textX, textY);
-    }
-
-    // Draw credits (right side, vertically centered)
-    ctx.fillStyle = '#aaa';
-    ctx.font = 'italic 9px Arial';
-    ctx.textAlign = 'right';
-    ctx.fillText(creditsText, this.WIDTH - rightPadding, textY);
-
-    ctx.restore();
+    return textX;
   }
 
   /**

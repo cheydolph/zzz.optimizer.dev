@@ -175,6 +175,50 @@ function duplicateIdErrors(agents) {
   return errors;
 }
 
+/** Problems in one AGENT_KEYED_FILES entry, in this order: parse error, missing container, strays, missing, orphans. */
+function agentKeyedFileErrors({ file, container, requireFullCoverage }, agentIds, agentNames) {
+  const errors = [];
+  let data;
+  try {
+    data = readJson(file);
+  } catch (err) {
+    errors.push(`${file}: could not be parsed - ${err.message}`);
+    return errors;
+  }
+
+  const entries = data[container];
+  if (!entries || typeof entries !== 'object') {
+    errors.push(`${file}: missing the "${container}" object.`);
+    return errors;
+  }
+
+  // 1. Entries sitting outside the container object.
+  const strays = Object.keys(data).filter((key) => /^\d+$/.test(key));
+  for (const stray of strays) {
+    const name = agentNames.get(stray) || 'unknown agent';
+    errors.push(
+      `${file}: entry "${stray}" (${name}) is at the top level of the file ` +
+        `instead of inside "${container}", so it will be ignored at runtime. ` +
+        `Move it inside the "${container}" object.`,
+    );
+  }
+
+  // 2. Agents with no entry at all.
+  if (requireFullCoverage) {
+    const missing = agentIds.filter((id) => !entries[id] && !strays.includes(id));
+    for (const id of missing) {
+      errors.push(`${file}: no entry for agent ${id} (${agentNames.get(id)}).`);
+    }
+  }
+
+  // 3. Entries for agents that no longer exist.
+  const orphans = Object.keys(entries).filter((id) => !agentIds.includes(id));
+  for (const orphan of orphans) {
+    errors.push(`${file}: entry "${orphan}" does not match any agent in agents.json.`);
+  }
+  return errors;
+}
+
 function validate() {
   const errors = [];
 
@@ -196,45 +240,8 @@ function validate() {
   const agentIds = agents.map((a) => String(a.id));
   const agentNames = new Map(agents.map((a) => [String(a.id), a.name]));
 
-  for (const { file, container, requireFullCoverage } of AGENT_KEYED_FILES) {
-    let data;
-    try {
-      data = readJson(file);
-    } catch (err) {
-      errors.push(`${file}: could not be parsed - ${err.message}`);
-      continue;
-    }
-
-    const entries = data[container];
-    if (!entries || typeof entries !== 'object') {
-      errors.push(`${file}: missing the "${container}" object.`);
-      continue;
-    }
-
-    // 1. Entries sitting outside the container object.
-    const strays = Object.keys(data).filter((key) => /^\d+$/.test(key));
-    for (const stray of strays) {
-      const name = agentNames.get(stray) || 'unknown agent';
-      errors.push(
-        `${file}: entry "${stray}" (${name}) is at the top level of the file ` +
-          `instead of inside "${container}", so it will be ignored at runtime. ` +
-          `Move it inside the "${container}" object.`,
-      );
-    }
-
-    // 2. Agents with no entry at all.
-    if (requireFullCoverage) {
-      const missing = agentIds.filter((id) => !entries[id] && !strays.includes(id));
-      for (const id of missing) {
-        errors.push(`${file}: no entry for agent ${id} (${agentNames.get(id)}).`);
-      }
-    }
-
-    // 3. Entries for agents that no longer exist.
-    const orphans = Object.keys(entries).filter((id) => !agentIds.includes(id));
-    for (const orphan of orphans) {
-      errors.push(`${file}: entry "${orphan}" does not match any agent in agents.json.`);
-    }
+  for (const keyedFile of AGENT_KEYED_FILES) {
+    errors.push(...agentKeyedFileErrors(keyedFile, agentIds, agentNames));
   }
 
   return errors;

@@ -342,40 +342,10 @@ export class EnkaApiService {
       }
 
       // Transform W-Engine
-      let wEngine: WEngine | undefined;
-      let wEngineLevel: number | undefined;
-      let wEngineRefinement: number = 1;
-
-      if (character.Weapon) {
-        const wEngineId = character.Weapon.Id.toString();
-        wEngine = wEnginesById.get(wEngineId);
-
-        if (!wEngine) {
-          console.warn(`Unknown W-Engine ID from Enka: ${wEngineId}`);
-        } else {
-          wEngineLevel = character.Weapon.Level;
-          // UpgradeLevel is the W-Engine Phase Level which represents refinement (W1-W5)
-          // UpgradeLevel 1 = W1, UpgradeLevel 5 = W5
-          wEngineRefinement = Math.max(1, Math.min(character.Weapon.UpgradeLevel || 1, 5));
-        }
-      }
+      const { wEngine, wEngineLevel, wEngineRefinement } = this.transformWeapon(character, wEnginesById);
 
       // Transform Discs
-      const characterDiscs: { [key in DiscSlot]?: Disc } = {};
-
-      if (character.EquippedList) {
-        for (const equipped of character.EquippedList) {
-          const disc = this.transformDisc(equipped, agentId);
-          if (disc) {
-            characterDiscs[disc.slot] = disc;
-            discs.push(disc);
-          } else {
-            console.warn(`  Failed to transform disc in slot ${equipped.Slot}`);
-          }
-        }
-      } else {
-        console.warn(`Character ${agentId} has no EquippedList!`);
-      }
+      const characterDiscs = this.transformCharacterDiscs(character, agentId, discs);
 
       // Mindscape level from TalentLevel field
       const mindscapeLevel = character.TalentLevel || 0;
@@ -403,6 +373,55 @@ export class EnkaApiService {
       showcaseCount: avatarList.length,
       timestamp: new Date().toISOString(),
     };
+  }
+
+  /** The showcased W-Engine, if the app knows it; refinement 1 unless a known W-Engine is equipped. */
+  private transformWeapon(
+    character: EnkaCharacter,
+    wEnginesById: Map<string, WEngine>,
+  ): { wEngine: WEngine | undefined; wEngineLevel: number | undefined; wEngineRefinement: number } {
+    let wEngine: WEngine | undefined;
+    let wEngineLevel: number | undefined;
+    let wEngineRefinement: number = 1;
+
+    if (character.Weapon) {
+      const wEngineId = character.Weapon.Id.toString();
+      wEngine = wEnginesById.get(wEngineId);
+
+      if (!wEngine) {
+        console.warn(`Unknown W-Engine ID from Enka: ${wEngineId}`);
+      } else {
+        wEngineLevel = character.Weapon.Level;
+        // UpgradeLevel is the W-Engine Phase Level which represents refinement (W1-W5)
+        // UpgradeLevel 1 = W1, UpgradeLevel 5 = W5
+        wEngineRefinement = Math.max(1, Math.min(character.Weapon.UpgradeLevel || 1, 5));
+      }
+    }
+    return { wEngine, wEngineLevel, wEngineRefinement };
+  }
+
+  /** The character's discs by slot; each transformed disc is also appended to `discs`, in Enka's order. */
+  private transformCharacterDiscs(
+    character: EnkaCharacter,
+    agentId: string,
+    discs: Disc[],
+  ): { [key in DiscSlot]?: Disc } {
+    const characterDiscs: { [key in DiscSlot]?: Disc } = {};
+
+    if (character.EquippedList) {
+      for (const equipped of character.EquippedList) {
+        const disc = this.transformDisc(equipped, agentId);
+        if (disc) {
+          characterDiscs[disc.slot] = disc;
+          discs.push(disc);
+        } else {
+          console.warn(`  Failed to transform disc in slot ${equipped.Slot}`);
+        }
+      }
+    } else {
+      console.warn(`Character ${agentId} has no EquippedList!`);
+    }
+    return characterDiscs;
   }
 
   /**
@@ -442,6 +461,29 @@ export class EnkaApiService {
     }
 
     // Calculate main stat value from app constants
+    const mainStatValue = this.mainStatValueFor(slot, mainStatType);
+
+    // Parse substats
+    const subStats = this.transformSubstats(disc.RandomPropertyList);
+
+    return {
+      uid: `enka-${crypto.randomUUID()}`,
+      slot,
+      set: setName,
+      rarity,
+      level: disc.Level,
+      mainStat: {
+        type: mainStatType,
+        value: mainStatValue,
+      },
+      subStats,
+      equippedBy: agentId,
+      lock: false,
+    };
+  }
+
+  /** Main stat value of an S-rank +15 disc: fixed on Drives 1-3, DISC_MAIN_STAT_MAX on Drives 4-6. */
+  private mainStatValueFor(slot: DiscSlot, mainStatType: MainStatType): number {
     let mainStatValue = 0;
     const slotNum = parseInt(slot.replace('Drive', ''));
     if (slotNum >= 1 && slotNum <= 3) {
@@ -461,11 +503,14 @@ export class EnkaApiService {
         mainStatValue = maxValues[mainStatType];
       }
     }
+    return mainStatValue;
+  }
 
-    // Parse substats
+  /** Enka substats as app substats; unknown ones and Impact/Energy_Regen are skipped with a warning. */
+  private transformSubstats(randomPropertyList: EnkaEquipment['Equipment']['RandomPropertyList']): SubStat[] {
     const subStats: SubStat[] = [];
-    if (disc.RandomPropertyList) {
-      for (const subStatData of disc.RandomPropertyList) {
+    if (randomPropertyList) {
+      for (const subStatData of randomPropertyList) {
         const subStatType = SUBSTAT_PROPERTY_MAP[subStatData.PropertyId];
         if (!subStatType) {
           console.warn(`Unknown substat property ID: ${subStatData.PropertyId}`);
@@ -492,21 +537,7 @@ export class EnkaApiService {
         });
       }
     }
-
-    return {
-      uid: `enka-${crypto.randomUUID()}`,
-      slot,
-      set: setName,
-      rarity,
-      level: disc.Level,
-      mainStat: {
-        type: mainStatType,
-        value: mainStatValue,
-      },
-      subStats,
-      equippedBy: agentId,
-      lock: false,
-    };
+    return subStats;
   }
 
   /**
