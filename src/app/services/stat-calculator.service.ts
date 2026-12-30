@@ -121,31 +121,7 @@ export class StatCalculatorService {
     // Recalculate stats as if mindscape/passive bonuses were never applied
     if (includeMindscapeBonuses && mindscapeLevel > 0) {
       // Mindscape was applied - need to recalculate without it for Sheer Force
-      // Create a temporary stats object without mindscape bonuses
-      const tempStats: BaseStats = {
-        ...agent.lvl60Stats,
-        impactpercent: 0,
-        flatImpact: 0,
-        anomalyMasteryPercent: 0,
-        energyRegenPercent: 0,
-        sheerForce: 0,
-      };
-
-      // Apply W-Engine (always applied for in-game screen stats)
-      if (wEngine) {
-        this.applyWEngineBaseStats(tempStats, wEngine);
-      }
-
-      // Apply discs
-      this.applyDiscMainStats(tempStats, enabledDiscsOnly);
-      this.applyDiscSubStats(tempStats, enabledDiscsOnly);
-
-      // Apply set bonuses and percentage formula
-      if (includeSetBonuses) {
-        this.applySetBonuses(tempStats, enabledDiscsOnly, agent, wEngine, include4pcBonuses);
-      } else {
-        this.applyPercentageFormula(tempStats, agent, wEngine, enabledDiscsOnly);
-      }
+      const tempStats = this.inGameScreenStats(agent, wEngine, enabledDiscsOnly, includeSetBonuses, include4pcBonuses);
 
       inGameScreenATK = tempStats.atk;
       inGameScreenHP = tempStats.hp;
@@ -172,26 +148,17 @@ export class StatCalculatorService {
       energyRegen: finalEnergyRegenBeforePassives, // Use final calculated Energy Regen for passive conditions
     };
 
-    // Apply passive scoring bonuses BEFORE refinement bonuses (using pre-refinement stats)
-    if (includePassiveBonuses && agent.scoring?.buffs) {
-      this.applyPassiveScoringBonuses(stats, agent, statsBeforeRefinement);
-    } else {
-    }
-
-    // NOW apply W-Engine refinement bonuses (effect bonuses based on specialty)
-    // These should NOT be included in passive conversions
-    if (wEngine && includeWEngineBonuses && wEngine.specialty === agent.specialty && wEngine.effect.properties) {
-      this.applyRefinementBonuses(stats, wEngine.effect.properties, wEngineRefinement);
-    }
-
-    // Re-apply percentage formula after passive bonuses and refinement bonuses
-    // This ensures passive flatImpact bonuses are included in the final Impact calculation
-    if (
-      (includePassiveBonuses && agent.scoring?.buffs) ||
-      (wEngine && includeWEngineBonuses && wEngine.specialty === agent.specialty && wEngine.effect.properties)
-    ) {
-      this.applyPercentageFormula(stats, agent, wEngine, enabledDiscsOnly);
-    }
+    // Passive bonuses (using pre-refinement stats), then W-Engine refinement bonuses, then the percentage formula again
+    this.applyPassiveAndRefinementBonuses(
+      stats,
+      agent,
+      wEngine,
+      enabledDiscsOnly,
+      statsBeforeRefinement,
+      includePassiveBonuses,
+      includeWEngineBonuses,
+      wEngineRefinement,
+    );
 
     // Calculate final energy regen using correct formula:
     // Energy/sec = Base × (1 + Σ %bonuses/100)
@@ -238,6 +205,88 @@ export class StatCalculatorService {
     };
 
     return finalStats;
+  }
+
+  /**
+   * The in-game character screen stats without mindscape bonuses (base + W-Engine + discs + sets),
+   * which the Sheer Force calculation uses when mindscape bonuses were applied to the build's stats.
+   */
+  private inGameScreenStats(
+    agent: Agent,
+    wEngine: WEngine | null,
+    enabledDiscsOnly: { [key in DiscSlot]?: Disc },
+    includeSetBonuses: boolean,
+    include4pcBonuses: boolean,
+  ): BaseStats {
+    // Create a temporary stats object without mindscape bonuses
+    const tempStats: BaseStats = {
+      ...agent.lvl60Stats,
+      impactpercent: 0,
+      flatImpact: 0,
+      anomalyMasteryPercent: 0,
+      energyRegenPercent: 0,
+      sheerForce: 0,
+    };
+
+    // Apply W-Engine (always applied for in-game screen stats)
+    if (wEngine) {
+      this.applyWEngineBaseStats(tempStats, wEngine);
+    }
+
+    // Apply discs
+    this.applyDiscMainStats(tempStats, enabledDiscsOnly);
+    this.applyDiscSubStats(tempStats, enabledDiscsOnly);
+
+    // Apply set bonuses and percentage formula
+    if (includeSetBonuses) {
+      this.applySetBonuses(tempStats, enabledDiscsOnly, agent, wEngine, include4pcBonuses);
+    } else {
+      this.applyPercentageFormula(tempStats, agent, wEngine, enabledDiscsOnly);
+    }
+
+    return tempStats;
+  }
+
+  /**
+   * Passive scoring bonuses, then W-Engine refinement bonuses, then the percentage formula again, in that order.
+   */
+  private applyPassiveAndRefinementBonuses(
+    stats: BaseStats,
+    agent: Agent,
+    wEngine: WEngine | null,
+    enabledDiscsOnly: { [key in DiscSlot]?: Disc },
+    statsBeforeRefinement: {
+      hp: number;
+      atk: number;
+      def: number;
+      impact: number;
+      anomalyMastery: number;
+      energyRegen: number;
+    },
+    includePassiveBonuses: boolean,
+    includeWEngineBonuses: boolean,
+    wEngineRefinement: number,
+  ): void {
+    // Apply passive scoring bonuses BEFORE refinement bonuses (using pre-refinement stats)
+    if (includePassiveBonuses && agent.scoring?.buffs) {
+      this.applyPassiveScoringBonuses(stats, agent, statsBeforeRefinement);
+    } else {
+    }
+
+    // NOW apply W-Engine refinement bonuses (effect bonuses based on specialty)
+    // These should NOT be included in passive conversions
+    if (wEngine && includeWEngineBonuses && wEngine.specialty === agent.specialty && wEngine.effect.properties) {
+      this.applyRefinementBonuses(stats, wEngine.effect.properties, wEngineRefinement);
+    }
+
+    // Re-apply percentage formula after passive bonuses and refinement bonuses
+    // This ensures passive flatImpact bonuses are included in the final Impact calculation
+    if (
+      (includePassiveBonuses && agent.scoring?.buffs) ||
+      (wEngine && includeWEngineBonuses && wEngine.specialty === agent.specialty && wEngine.effect.properties)
+    ) {
+      this.applyPercentageFormula(stats, agent, wEngine, enabledDiscsOnly);
+    }
   }
 
   /**
@@ -381,19 +430,7 @@ export class StatCalculatorService {
 
       // Handle conditional stat conversion
       if (buff.condition) {
-        // For stats affected by W-Engine refinement bonuses (HP, ATK, DEF, Impact, AM),
-        // use values before refinement bonuses to avoid including W-Engine effect stats
-        let sourceStat = this.getStatValue(stats, buff.condition.sourceStat);
-
-        if (statsBeforeRefinement) {
-          const sourceStatKey = buff.condition.sourceStat;
-          if (sourceStatKey === 'hp') sourceStat = statsBeforeRefinement.hp;
-          else if (sourceStatKey === 'atk') sourceStat = statsBeforeRefinement.atk;
-          else if (sourceStatKey === 'def') sourceStat = statsBeforeRefinement.def;
-          else if (sourceStatKey === 'impact') sourceStat = statsBeforeRefinement.impact;
-          else if (sourceStatKey === 'anomalyMastery') sourceStat = statsBeforeRefinement.anomalyMastery;
-          else if (sourceStatKey === 'energyRegen') sourceStat = statsBeforeRefinement.energyRegen;
-        }
+        const sourceStat = this.passiveSourceStat(stats, buff.condition.sourceStat, statsBeforeRefinement);
 
         const excess = Math.max(0, sourceStat - buff.condition.threshold);
         value = excess * buff.condition.ratio;
@@ -405,65 +442,116 @@ export class StatCalculatorService {
       }
 
       // Map buff types to stat fields
-      switch (buff.type) {
-        case 'ATKBonus':
-          if (isPercentage) {
-            stats.atkpercent += value;
-          } else {
-            stats.atk += value;
-          }
-          break;
-        case 'HPBonus':
-          if (isPercentage) {
-            stats.hppercent += value;
-          } else {
-            stats.hp += value;
-          }
-          break;
-        case 'DEFBonus':
-          if (isPercentage) {
-            stats.defpercent += value;
-          } else {
-            stats.def += value;
-          }
-          break;
-        case 'CRITRateBonus':
-          stats.critRate += value;
-          break;
-        case 'CRITDMGBonus':
-          stats.critDmg += value;
-          break;
-        case 'PENRatioBonus':
-          stats.penRatio += value;
-          break;
-        case 'AnomalyProficiencyBonus':
-        case 'AnomalyProficiency':
-          stats.anomalyProficiency += value;
-          break;
-        case 'AnomalyMasteryBonus':
-        case 'AnomalyMastery':
-          if (isPercentage) {
-            stats.anomalyMasteryPercent += value;
-          } else {
-            stats.anomalyMastery += value;
-          }
-          break;
-        case 'ImpactBonus':
-          if (isPercentage) {
-            stats.impactpercent += value;
-          } else {
-            stats.flatImpact += value;
-          }
-          break;
-        case 'EnergyRegenBonus':
-          if (isPercentage) {
-            stats.energyRegenPercent += value;
-          } else {
-            stats.energyRegen += value;
-          }
-          break;
-      }
+      this.applyPassiveBuff(stats, buff.type, value, isPercentage);
     });
+  }
+
+  /**
+   * The source stat value a conditional passive buff reads
+   */
+  private passiveSourceStat(
+    stats: BaseStats,
+    sourceStatKey: string,
+    statsBeforeRefinement?: {
+      hp: number;
+      atk: number;
+      def: number;
+      impact: number;
+      anomalyMastery: number;
+      energyRegen: number;
+    },
+  ): number {
+    // For stats affected by W-Engine refinement bonuses (HP, ATK, DEF, Impact, AM),
+    // use values before refinement bonuses to avoid including W-Engine effect stats
+    let sourceStat = this.getStatValue(stats, sourceStatKey);
+
+    if (statsBeforeRefinement) {
+      if (sourceStatKey === 'hp') sourceStat = statsBeforeRefinement.hp;
+      else if (sourceStatKey === 'atk') sourceStat = statsBeforeRefinement.atk;
+      else if (sourceStatKey === 'def') sourceStat = statsBeforeRefinement.def;
+      else if (sourceStatKey === 'impact') sourceStat = statsBeforeRefinement.impact;
+      else if (sourceStatKey === 'anomalyMastery') sourceStat = statsBeforeRefinement.anomalyMastery;
+      else if (sourceStatKey === 'energyRegen') sourceStat = statsBeforeRefinement.energyRegen;
+    }
+
+    return sourceStat;
+  }
+
+  /**
+   * Map a passive buff type to its stat field. The Anomaly Mastery, Impact and Energy Regen types continue in
+   * applyPassiveMasteryImpactRegenBuff; a type neither switch lists changes nothing.
+   */
+  private applyPassiveBuff(stats: BaseStats, buffType: string, value: number, isPercentage: boolean): void {
+    switch (buffType) {
+      case 'ATKBonus':
+        if (isPercentage) {
+          stats.atkpercent += value;
+        } else {
+          stats.atk += value;
+        }
+        break;
+      case 'HPBonus':
+        if (isPercentage) {
+          stats.hppercent += value;
+        } else {
+          stats.hp += value;
+        }
+        break;
+      case 'DEFBonus':
+        if (isPercentage) {
+          stats.defpercent += value;
+        } else {
+          stats.def += value;
+        }
+        break;
+      case 'CRITRateBonus':
+        stats.critRate += value;
+        break;
+      case 'CRITDMGBonus':
+        stats.critDmg += value;
+        break;
+      case 'PENRatioBonus':
+        stats.penRatio += value;
+        break;
+      case 'AnomalyProficiencyBonus':
+      case 'AnomalyProficiency':
+        stats.anomalyProficiency += value;
+        break;
+      default:
+        this.applyPassiveMasteryImpactRegenBuff(stats, buffType, value, isPercentage);
+    }
+  }
+
+  private applyPassiveMasteryImpactRegenBuff(
+    stats: BaseStats,
+    buffType: string,
+    value: number,
+    isPercentage: boolean,
+  ): void {
+    switch (buffType) {
+      case 'AnomalyMasteryBonus':
+      case 'AnomalyMastery':
+        if (isPercentage) {
+          stats.anomalyMasteryPercent += value;
+        } else {
+          stats.anomalyMastery += value;
+        }
+        break;
+      case 'ImpactBonus':
+        if (isPercentage) {
+          stats.impactpercent += value;
+        } else {
+          stats.flatImpact += value;
+        }
+        break;
+      case 'EnergyRegenBonus':
+        if (isPercentage) {
+          stats.energyRegenPercent += value;
+        } else {
+          stats.energyRegen += value;
+        }
+        break;
+    }
   }
 
   /**

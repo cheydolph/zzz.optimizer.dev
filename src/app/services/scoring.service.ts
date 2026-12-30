@@ -26,7 +26,7 @@ import {
   calculateAnomalyBuildup,
   ARMORER_CRIT_RATE_CAP,
 } from '../constants/damage-formulas';
-import { ENEMY_PROFILES, ENEMY_WEIGHTS } from '../constants/enemy-profiles';
+import { ENEMY_PROFILES, ENEMY_WEIGHTS, EnemyProfile } from '../constants/enemy-profiles';
 import { getAgentSkillMultiplier, getStatusEffectType } from '../constants/agent-skills';
 import { hasValidationErrors } from '../utils/disc-validation';
 import { BREAKPOINT_TO_WEIGHT_KEYS, isBreakpointStatKey } from '../constants/stat-keys';
@@ -95,6 +95,35 @@ interface DamageEstimate {
   dazeContribution?: number;
   totalDamage: number;
   damageType: string;
+}
+
+type DamageEstimateStats = Parameters<ScoringService['estimateBuildDamage']>[0];
+
+/** What estimateBuildDamage computes each enemy's damage from. */
+interface EnemyDamageInputs {
+  stats: DamageEstimateStats;
+  agentId: string;
+  agentName: string;
+  agentRole: string;
+  agentElement: string;
+  skillMultiplier: number;
+  dmgBonuses: number[];
+  defShred: number;
+  resShred: number;
+  damageTaken: number;
+  dazeBonus: number;
+  lacerationBonus: number;
+  flatSheerForce: number;
+}
+
+/** One enemy's damage from estimateBuildDamage, before the enemy weights. */
+interface EnemyDamage {
+  damageType: string;
+  directDamage: number;
+  statusDamage: number;
+  sheerForceDamage: number;
+  sharpDamage: number;
+  dazeContribution: number;
 }
 
 // Returned in place of a breakdown when no score could be computed.
@@ -446,71 +475,17 @@ export class ScoringService {
 
     if (upgradePlan) {
       // USE UPGRADE PLAN - complete replacement of default weight system
-      // Convert user's priority levels to weights
-      const priorityToWeight: { [key: string]: number } = {
-        Essential: 1.3, // Highest priority
-        Important: 1.0, // Normal priority
-        Nice: 0.7, // Lower priority
-        Ignore: 0.17, // BLACK tier - wasted stat
-      };
-
-      // Get substat priorities for this disc slot
-      const slotPriorities = upgradePlan.substatPriorities[disc.slot] || {};
-
-      // Convert priorities to weights
-      Object.keys(slotPriorities).forEach((stat) => {
-        const priority = slotPriorities[stat];
-        statWeights[stat] = priorityToWeight[priority] || 0.17; // Default to Ignore if undefined
-      });
-
-      // Get main stat points based on user's preferences
-      if (disc.slot === 'Drive1' || disc.slot === 'Drive2' || disc.slot === 'Drive3') {
-        // Fixed main stat slots always get 3 points
-        mainStatPoints = 3;
-      } else {
-        // Drive 4/5/6: Check user's main stat preferences
-        const slotPrefs = upgradePlan.mainStatPreferences[disc.slot];
-        if (slotPrefs && slotPrefs[disc.mainStat.type]) {
-          mainStatPoints = slotPrefs[disc.mainStat.type] === 'Acceptable' ? 3 : 0;
-        } else {
-          // Not set by user - default to Acceptable (3 points)
-          mainStatPoints = 3;
-        }
-      }
+      ({ statWeights, mainStatPoints } = this.upgradePlanWeights(disc, upgradePlan));
 
       breakdown.detectedBuild = 'Custom Plan';
     } else if (agentId && this.agentStatWeights[agentId]) {
       // Use new contextual weight system from agent-stat-weights.json
-      const agentData = this.agentStatWeights[agentId];
-
-      // Select the appropriate build (CRIT, Anomaly, or Support)
-      // If buildType not provided, default to first available build
-      let selectedBuildType = buildType;
-      if (!selectedBuildType && agentData.builds) {
-        selectedBuildType = Object.keys(agentData.builds)[0] || 'CRIT';
-      }
-
-      // Get the build's contextual weights
-      const buildWeights = agentData.builds?.[selectedBuildType || 'CRIT'];
-      if (buildWeights) {
-        const contextualData = buildWeights.contextualWeights?.[disc.slot]?.[disc.mainStat.type];
-
-        if (contextualData) {
-          // Found contextual weights for this slot + main stat combination
-          mainStatPoints = contextualData.mainStatPoints;
-          statWeights = contextualData.substatWeights;
-          breakdown.detectedBuild = selectedBuildType || null;
-        } else {
-          // No contextual data for this main stat - this is an off-meta main stat
-          // Award default points for Drive 1-3 (fixed slots), 0 for Drive 4-6
-          mainStatPoints = disc.slot === 'Drive1' || disc.slot === 'Drive2' || disc.slot === 'Drive3' ? 3 : 0;
-          statWeights = {}; // No substats will have weights (off-meta build)
-        }
-      } else {
-        // Build type not found, use default points
-        mainStatPoints = disc.slot === 'Drive1' || disc.slot === 'Drive2' || disc.slot === 'Drive3' ? 3 : 0;
-        statWeights = {};
-      }
+      ({ statWeights, mainStatPoints } = this.agentDataWeights(
+        disc,
+        this.agentStatWeights[agentId],
+        buildType,
+        breakdown,
+      ));
     } else {
       // No agent specified or no stat weights data available
       // Use generic scoring: all stats weighted equally at 1.0
@@ -646,41 +621,7 @@ export class ScoringService {
 
       // Only apply to priority stats (weight >= 1.0)
       if (weight >= 1.0) {
-        let bonus = 0;
-        if (upgradeRolls >= 5) {
-          // 5 upgrade rolls (6 total rolls) - absolutely maxed stat
-          // Apply same coverage requirements as 4 upgrade rolls for CRIT builds
-          if (tierSStatsAvailable >= 3) {
-            // CRIT build - require good stat coverage
-            if (priorityStatsOnDisc >= 3) {
-              bonus = 15; // Maxed stat with good coverage
-            }
-          } else {
-            // Anomaly build - allow bonus with single stat concentration
-            bonus = 15; // Maxed stat
-          }
-        } else if (upgradeRolls >= 4) {
-          // For CRIT builds (3+ priority stats), require at least 3 priority stats PRESENT on disc
-          // to prevent rewarding discs that hyper-rolled one stat but lack other critical stats
-          // The god-roll bonus rewards: high concentration in one stat + other good stats existing
-          // CRIT builds have way more stats to roll into, so we need stricter requirements
-          if (tierSStatsAvailable >= 3) {
-            // CRIT build - stricter requirements
-            if (priorityStatsOnDisc >= 3) {
-              bonus = 12; // 4 upgrade rolls - true god-roll (with good stat coverage)
-            }
-            // If less than 3 priority stats present, no god-roll bonus (disc lacks stat coverage)
-          } else {
-            // Anomaly build - allow god-roll bonus with single stat concentration
-            bonus = 12; // 4 upgrade rolls - true god-roll
-          }
-        } else if (upgradeRolls >= 3 && tierSStatsAvailable === 1) {
-          // Special case: If only 1 Tier-S stat available (e.g., D4 AP main for Anomaly),
-          // give partial credit for 3 upgrade rolls to avoid harsh cliff from SS to VH
-          // This helps discs that got 75% of possible upgrades into the right stat
-          bonus = 9; // Partial god-roll - bridges the gap to PHT tier
-        }
-        // Standard case: upgradeRolls < 3 gets no bonus (balanced rolls already rewarded by base system)
+        const bonus = this.godRollBonusFor(upgradeRolls, tierSStatsAvailable, priorityStatsOnDisc);
 
         if (bonus > godRollBonus) {
           godRollBonus = bonus;
@@ -707,75 +648,7 @@ export class ScoringService {
     let qualifiesForBonus = false;
 
     if (priorityStatCount <= 2) {
-      // Anomaly builds (≤2 priority stats): More nuanced evaluation
-      // Problem: Anomaly builds have limited useful substats (typically AP, ATK%, Flat ATK)
-      // When main stat removes one of these (e.g., D2 has Flat ATK main), only 2 Tier-S stats remain
-      // CRIT stats become unavoidable filler, not true "wasted" stats
-
-      const wastedStatCount = disc.subStats.filter((substat) => {
-        const weight = statWeights[substat.type] || 0;
-        return weight === 0;
-      }).length;
-
-      // Check if disc has god-roll concentration (for special exception)
-      const hasGodRollConcentration = disc.subStats.some((substat) => {
-        const totalRolls = calculateRollCount(substat.type, substat.value);
-        const upgradeRolls = totalRolls - 1;
-        const weight = statWeights[substat.type] || 0;
-        return weight >= 1.0 && upgradeRolls >= 4; // Tier-S stat with 4+ upgrade rolls
-      });
-
-      // Count how many Tier-S stats (weight >= 1.0) are present on disc
-      const tierSStatsPresent = disc.subStats.filter((substat) => {
-        const weight = statWeights[substat.type] || 0;
-        return weight >= 1.0;
-      }).length;
-
-      // Calculate total upgrade rolls in Tier-S stats
-      const tierSUpgradeRolls = disc.subStats.reduce((sum, substat) => {
-        const weight = statWeights[substat.type] || 0;
-        if (weight >= 1.0) {
-          const totalRolls = calculateRollCount(substat.type, substat.value);
-          const upgradeRolls = totalRolls - 1; // Subtract initial roll
-          return sum + upgradeRolls;
-        }
-        return sum;
-      }, 0);
-
-      // Special case: If disc has god-roll concentration AND has both available Tier-S stats,
-      // allow 2 wasted stats (recognizing that with only 2 Tier-S options, filler is unavoidable)
-      if (hasGodRollConcentration && tierSStatsPresent >= 2 && tierSUpgradeRolls >= 4 && wastedStatCount === 2) {
-        qualifiesForBonus = true;
-        allGoodBonus = 5;
-      } else if (tierSStatsPresent >= 2 && tierSUpgradeRolls >= 3 && wastedStatCount === 2) {
-        // Softer version of the above: strong (3 upgrade rolls) but not maxed concentration in a
-        // Tier-S stat, with both Tier-S stats present. Still charged the 2-wasted-stat penalty
-        // via base substatPoints, but no longer denied the coverage bonus outright - a 2-Tier-S
-        // Anomaly disc with 3 rolls into one of them is a strong outcome, not a middling one.
-        qualifiesForBonus = true;
-        allGoodBonus = 3;
-      } else if (
-        tierSStatsAvailable === 1 &&
-        tierSStatsPresent === 1 &&
-        tierSUpgradeRolls >= 2 &&
-        wastedStatCount === 2
-      ) {
-        // Contexts where the main stat itself removes one of the two normal Tier-S options (e.g.
-        // AP main on a slot that would otherwise roll AP, or ATK% main leaving only AP) collapse
-        // to a single Tier-S substat. Landing 3+ total rolls (2+ upgrades) in it plus any secondary
-        // investment (flat ATK/PEN) is close to the ceiling for these discs - 2 wasted stats are
-        // structurally unavoidable, not a player mistake, so don't deny coverage credit outright.
-        qualifiesForBonus = true;
-        allGoodBonus = 2;
-      } else if (wastedStatCount === 0) {
-        // Perfect Anomaly disc - no wasted stats
-        qualifiesForBonus = true;
-        allGoodBonus = 5;
-      } else if (wastedStatCount === 1) {
-        // Good Anomaly disc - 1 wasted stat is acceptable but gets reduced bonus
-        qualifiesForBonus = true;
-        allGoodBonus = 3;
-      }
+      ({ qualifiesForBonus, allGoodBonus } = this.anomalyAllGoodBonus(disc, statWeights, tierSStatsAvailable));
     } else {
       // CRIT builds (≥3 priority stats): Strict - all substats must be useful (≥ 0.17)
       qualifiesForBonus = disc.subStats.every((substat) => {
@@ -842,6 +715,240 @@ export class ScoringService {
       rating: rating,
       breakdown: breakdown,
     };
+  }
+
+  /**
+   * calculateDiscScore STEP 0 with an upgrade plan: the plan's priority levels as weights and its main stat
+   * preferences as main stat points.
+   */
+  private upgradePlanWeights(
+    disc: Disc,
+    upgradePlan: UpgradePlan,
+  ): { statWeights: { [stat: string]: number }; mainStatPoints: number } {
+    const statWeights: { [stat: string]: number } = {};
+    let mainStatPoints = 0;
+
+    // Convert user's priority levels to weights
+    const priorityToWeight: { [key: string]: number } = {
+      Essential: 1.3, // Highest priority
+      Important: 1.0, // Normal priority
+      Nice: 0.7, // Lower priority
+      Ignore: 0.17, // BLACK tier - wasted stat
+    };
+
+    // Get substat priorities for this disc slot
+    const slotPriorities = upgradePlan.substatPriorities[disc.slot] || {};
+
+    // Convert priorities to weights
+    Object.keys(slotPriorities).forEach((stat) => {
+      const priority = slotPriorities[stat];
+      statWeights[stat] = priorityToWeight[priority] || 0.17; // Default to Ignore if undefined
+    });
+
+    // Get main stat points based on user's preferences
+    if (disc.slot === 'Drive1' || disc.slot === 'Drive2' || disc.slot === 'Drive3') {
+      // Fixed main stat slots always get 3 points
+      mainStatPoints = 3;
+    } else {
+      // Drive 4/5/6: Check user's main stat preferences
+      const slotPrefs = upgradePlan.mainStatPreferences[disc.slot];
+      if (slotPrefs && slotPrefs[disc.mainStat.type]) {
+        mainStatPoints = slotPrefs[disc.mainStat.type] === 'Acceptable' ? 3 : 0;
+      } else {
+        // Not set by user - default to Acceptable (3 points)
+        mainStatPoints = 3;
+      }
+    }
+
+    return { statWeights, mainStatPoints };
+  }
+
+  /**
+   * calculateDiscScore STEP 0 from agent-stat-weights.json: the contextual weights for the disc's slot and main
+   * stat in the selected build. Sets breakdown.detectedBuild when the contextual weights exist.
+   */
+  private agentDataWeights(
+    disc: Disc,
+    agentData: AgentStatWeights,
+    buildType: string | undefined,
+    breakdown: DiscScoreBreakdown,
+  ): { statWeights: { [stat: string]: number }; mainStatPoints: number } {
+    let statWeights: { [stat: string]: number } = {};
+    let mainStatPoints = 0;
+
+    // Select the appropriate build (CRIT, Anomaly, or Support)
+    // If buildType not provided, default to first available build
+    let selectedBuildType = buildType;
+    if (!selectedBuildType && agentData.builds) {
+      selectedBuildType = Object.keys(agentData.builds)[0] || 'CRIT';
+    }
+
+    // Get the build's contextual weights
+    const buildWeights = agentData.builds?.[selectedBuildType || 'CRIT'];
+    if (!buildWeights) {
+      // Build type not found, use default points
+      mainStatPoints = disc.slot === 'Drive1' || disc.slot === 'Drive2' || disc.slot === 'Drive3' ? 3 : 0;
+      statWeights = {};
+      return { statWeights, mainStatPoints };
+    }
+
+    const contextualData = buildWeights.contextualWeights?.[disc.slot]?.[disc.mainStat.type];
+
+    if (contextualData) {
+      // Found contextual weights for this slot + main stat combination
+      mainStatPoints = contextualData.mainStatPoints;
+      statWeights = contextualData.substatWeights;
+      breakdown.detectedBuild = selectedBuildType || null;
+    } else {
+      // No contextual data for this main stat - this is an off-meta main stat
+      // Award default points for Drive 1-3 (fixed slots), 0 for Drive 4-6
+      mainStatPoints = disc.slot === 'Drive1' || disc.slot === 'Drive2' || disc.slot === 'Drive3' ? 3 : 0;
+      statWeights = {}; // No substats will have weights (off-meta build)
+    }
+
+    return { statWeights, mainStatPoints };
+  }
+
+  /**
+   * calculateDiscScore STEP 3: the god roll bonus one priority substat earns from its upgrade rolls.
+   */
+  private godRollBonusFor(upgradeRolls: number, tierSStatsAvailable: number, priorityStatsOnDisc: number): number {
+    let bonus = 0;
+    if (upgradeRolls >= 5) {
+      bonus = this.fiveRollGodBonus(tierSStatsAvailable, priorityStatsOnDisc);
+    } else if (upgradeRolls >= 4) {
+      bonus = this.fourRollGodBonus(tierSStatsAvailable, priorityStatsOnDisc);
+    } else if (upgradeRolls >= 3 && tierSStatsAvailable === 1) {
+      // Special case: If only 1 Tier-S stat available (e.g., D4 AP main for Anomaly),
+      // give partial credit for 3 upgrade rolls to avoid harsh cliff from SS to VH
+      // This helps discs that got 75% of possible upgrades into the right stat
+      bonus = 9; // Partial god-roll - bridges the gap to PHT tier
+    }
+    // Standard case: upgradeRolls < 3 gets no bonus (balanced rolls already rewarded by base system)
+
+    return bonus;
+  }
+
+  /** godRollBonusFor with 5 upgrade rolls: 15, or 0 for a CRIT build without good stat coverage. */
+  private fiveRollGodBonus(tierSStatsAvailable: number, priorityStatsOnDisc: number): number {
+    let bonus = 0;
+    // 5 upgrade rolls (6 total rolls) - absolutely maxed stat
+    // Apply same coverage requirements as 4 upgrade rolls for CRIT builds
+    if (tierSStatsAvailable >= 3) {
+      // CRIT build - require good stat coverage
+      if (priorityStatsOnDisc >= 3) {
+        bonus = 15; // Maxed stat with good coverage
+      }
+    } else {
+      // Anomaly build - allow bonus with single stat concentration
+      bonus = 15; // Maxed stat
+    }
+    return bonus;
+  }
+
+  /** godRollBonusFor with 4 upgrade rolls: 12, or 0 for a CRIT build without good stat coverage. */
+  private fourRollGodBonus(tierSStatsAvailable: number, priorityStatsOnDisc: number): number {
+    let bonus = 0;
+    // For CRIT builds (3+ priority stats), require at least 3 priority stats PRESENT on disc
+    // to prevent rewarding discs that hyper-rolled one stat but lack other critical stats
+    // The god-roll bonus rewards: high concentration in one stat + other good stats existing
+    // CRIT builds have way more stats to roll into, so we need stricter requirements
+    if (tierSStatsAvailable >= 3) {
+      // CRIT build - stricter requirements
+      if (priorityStatsOnDisc >= 3) {
+        bonus = 12; // 4 upgrade rolls - true god-roll (with good stat coverage)
+      }
+      // If less than 3 priority stats present, no god-roll bonus (disc lacks stat coverage)
+    } else {
+      // Anomaly build - allow god-roll bonus with single stat concentration
+      bonus = 12; // 4 upgrade rolls - true god-roll
+    }
+    return bonus;
+  }
+
+  /**
+   * calculateDiscScore STEP 4 for Anomaly builds (2 or fewer priority stats): whether the disc qualifies for the
+   * all good substats bonus, and the bonus.
+   */
+  private anomalyAllGoodBonus(
+    disc: Disc,
+    statWeights: { [stat: string]: number },
+    tierSStatsAvailable: number,
+  ): { qualifiesForBonus: boolean; allGoodBonus: number } {
+    let allGoodBonus = 0;
+    let qualifiesForBonus = false;
+
+    // Anomaly builds (≤2 priority stats): More nuanced evaluation
+    // Problem: Anomaly builds have limited useful substats (typically AP, ATK%, Flat ATK)
+    // When main stat removes one of these (e.g., D2 has Flat ATK main), only 2 Tier-S stats remain
+    // CRIT stats become unavoidable filler, not true "wasted" stats
+
+    const wastedStatCount = disc.subStats.filter((substat) => {
+      const weight = statWeights[substat.type] || 0;
+      return weight === 0;
+    }).length;
+
+    // Check if disc has god-roll concentration (for special exception)
+    const hasGodRollConcentration = disc.subStats.some((substat) => {
+      const totalRolls = calculateRollCount(substat.type, substat.value);
+      const upgradeRolls = totalRolls - 1;
+      const weight = statWeights[substat.type] || 0;
+      return weight >= 1.0 && upgradeRolls >= 4; // Tier-S stat with 4+ upgrade rolls
+    });
+
+    // Count how many Tier-S stats (weight >= 1.0) are present on disc
+    const tierSStatsPresent = disc.subStats.filter((substat) => {
+      const weight = statWeights[substat.type] || 0;
+      return weight >= 1.0;
+    }).length;
+
+    // Calculate total upgrade rolls in Tier-S stats
+    const tierSUpgradeRolls = disc.subStats.reduce((sum, substat) => {
+      const weight = statWeights[substat.type] || 0;
+      if (weight >= 1.0) {
+        const totalRolls = calculateRollCount(substat.type, substat.value);
+        const upgradeRolls = totalRolls - 1; // Subtract initial roll
+        return sum + upgradeRolls;
+      }
+      return sum;
+    }, 0);
+
+    // Special case: If disc has god-roll concentration AND has both available Tier-S stats,
+    // allow 2 wasted stats (recognizing that with only 2 Tier-S options, filler is unavoidable)
+    if (hasGodRollConcentration && tierSStatsPresent >= 2 && tierSUpgradeRolls >= 4 && wastedStatCount === 2) {
+      qualifiesForBonus = true;
+      allGoodBonus = 5;
+    } else if (tierSStatsPresent >= 2 && tierSUpgradeRolls >= 3 && wastedStatCount === 2) {
+      // Softer version of the above: strong (3 upgrade rolls) but not maxed concentration in a
+      // Tier-S stat, with both Tier-S stats present. Still charged the 2-wasted-stat penalty
+      // via base substatPoints, but no longer denied the coverage bonus outright - a 2-Tier-S
+      // Anomaly disc with 3 rolls into one of them is a strong outcome, not a middling one.
+      qualifiesForBonus = true;
+      allGoodBonus = 3;
+    } else if (
+      tierSStatsAvailable === 1 &&
+      tierSStatsPresent === 1 &&
+      tierSUpgradeRolls >= 2 &&
+      wastedStatCount === 2
+    ) {
+      // Contexts where the main stat itself removes one of the two normal Tier-S options (e.g.
+      // AP main on a slot that would otherwise roll AP, or ATK% main leaving only AP) collapse
+      // to a single Tier-S substat. Landing 3+ total rolls (2+ upgrades) in it plus any secondary
+      // investment (flat ATK/PEN) is close to the ceiling for these discs - 2 wasted stats are
+      // structurally unavoidable, not a player mistake, so don't deny coverage credit outright.
+      qualifiesForBonus = true;
+      allGoodBonus = 2;
+    } else if (wastedStatCount === 0) {
+      // Perfect Anomaly disc - no wasted stats
+      qualifiesForBonus = true;
+      allGoodBonus = 5;
+    } else if (wastedStatCount === 1) {
+      // Good Anomaly disc - 1 wasted stat is acceptable but gets reduced bonus
+      qualifiesForBonus = true;
+      allGoodBonus = 3;
+    }
+
+    return { qualifiesForBonus, allGoodBonus };
   }
 
   /**
@@ -921,30 +1028,7 @@ export class ScoringService {
         }
 
         // Award points based on meeting breakpoints with progressive scoring
-        // This gives partial credit for being between min and optimal
-        let points = 0;
-
-        if (adjustedValue >= breakpoint.optimal) {
-          // Met optimal - full points
-          points = isPriority ? 1.5 : 1.0;
-        } else if (adjustedValue >= breakpoint.min) {
-          // Between min and optimal - progressive scaling
-          // Calculate how far between min and optimal (0.0 to 1.0)
-          const range = breakpoint.optimal - breakpoint.min;
-          const progress = range > 0 ? (adjustedValue - breakpoint.min) / range : 0;
-
-          // Scale from 50% to 100% of full points based on progress
-          // Hitting the minimum gives 50% credit, rising to 100% at optimal
-          const scaleFactor = 0.5 + progress * 0.5; // 0.5 to 1.0
-          points = (isPriority ? 1.5 : 1.0) * scaleFactor;
-        } else {
-          // Below min - small credit for having ANY value in priority stats
-          if (isPriority && adjustedValue > 0) {
-            // Give up to 25% credit for priority stats even below min
-            const percentOfMin = Math.min(adjustedValue / breakpoint.min, 1.0);
-            points = (isPriority ? 1.5 : 1.0) * 0.25 * percentOfMin;
-          }
-        }
+        const points = this.breakpointPoints(adjustedValue, breakpoint, isPriority);
 
         breakdown.metBreakpoints += points;
 
@@ -979,6 +1063,39 @@ export class ScoringService {
         penalties: penaltyDetails,
       },
     };
+  }
+
+  /**
+   * calculateBuildScore's points for one breakpoint stat: full points at optimal, 50% to 100% between min and
+   * optimal, and up to 25% below min for priority stats.
+   */
+  private breakpointPoints(adjustedValue: number, breakpoint: AgentBreakpoint, isPriority: boolean): number {
+    // This gives partial credit for being between min and optimal
+    let points = 0;
+
+    if (adjustedValue >= breakpoint.optimal) {
+      // Met optimal - full points
+      points = isPriority ? 1.5 : 1.0;
+    } else if (adjustedValue >= breakpoint.min) {
+      // Between min and optimal - progressive scaling
+      // Calculate how far between min and optimal (0.0 to 1.0)
+      const range = breakpoint.optimal - breakpoint.min;
+      const progress = range > 0 ? (adjustedValue - breakpoint.min) / range : 0;
+
+      // Scale from 50% to 100% of full points based on progress
+      // Hitting the minimum gives 50% credit, rising to 100% at optimal
+      const scaleFactor = 0.5 + progress * 0.5; // 0.5 to 1.0
+      points = (isPriority ? 1.5 : 1.0) * scaleFactor;
+    } else {
+      // Below min - small credit for having ANY value in priority stats
+      if (isPriority && adjustedValue > 0) {
+        // Give up to 25% credit for priority stats even below min
+        const percentOfMin = Math.min(adjustedValue / breakpoint.min, 1.0);
+        points = (isPriority ? 1.5 : 1.0) * 0.25 * percentOfMin;
+      }
+    }
+
+    return points;
   }
 
   /**
@@ -1066,61 +1183,16 @@ export class ScoringService {
       // Apply buffs (DMG bonuses, stat bonuses, etc.)
       if (scoring.buffs) {
         scoring.buffs.forEach((buff) => {
-          const value = parseFloat(buff.value) / 100; // Convert % to decimal
-
-          switch (buff.type) {
-            case 'DMGBonus':
-            case 'ElementDMG':
-              // A DMG% buff may be conditional on a stat threshold rather than
-              // flat (e.g. Bloodmarrow Coffer: every 1% CRIT Rate above 100%
-              // grants DMG%, up to a cap). Unlike the conditional buffs handled
-              // in stat-calculator.service.ts, this one multiplies final damage
-              // rather than feeding a stat field, so it is resolved here.
-              if (buff.condition) {
-                // W-Engine conditionals may scale with Overclock; agent conditionals
-                // never do, so isWEngineBuff gates which refinement applies.
-                const { ratio, cap } = this.resolveConditionScaling(
-                  buff.condition,
-                  isWEngineBuff ? wEngineRefinement : undefined,
-                );
-                const sourceStat = this.getConditionSourceStat(stats, buff.condition.sourceStat);
-                const excess = Math.max(0, sourceStat - (buff.condition.threshold ?? 0));
-                let conditionalValue = excess * ratio;
-                if (cap !== undefined) {
-                  conditionalValue = Math.min(conditionalValue, cap);
-                }
-                if (conditionalValue > 0) {
-                  dmgBonuses.push(conditionalValue / 100);
-                }
-              } else {
-                dmgBonuses.push(value);
-              }
-              break;
-            case 'SheerForceBonus':
-              // A flat bonus adds Sheer Force to the base (Banyue's core passive: +300);
-              // a % bonus stays a DMG% bonus.
-              if (agentRole === 'Rupture') {
-                if (buff.format === 'flat') {
-                  flatSheerForce += parseFloat(buff.value);
-                } else {
-                  dmgBonuses.push(value);
-                }
-              }
-              break;
-            case 'LacerationBonus':
-              // Armorer-only: raises the Laceration multiplier rather than DMG%
-              if (agentRole === 'Armorer') {
-                lacerationBonus += value;
-              }
-              break;
-            case 'ATKBonus':
-              // ATK% buffs are already in stats, don't double-apply
-              break;
-            case 'CRITRateBonus':
-            case 'CRITDMGBonus':
-              // CRIT buffs are already in stats, don't double-apply
-              break;
-          }
+          ({ flatSheerForce, lacerationBonus } = this.applyDamageBuff(
+            buff,
+            isWEngineBuff,
+            wEngineRefinement,
+            stats,
+            agentRole,
+            dmgBonuses,
+            flatSheerForce,
+            lacerationBonus,
+          ));
         });
       }
 
@@ -1157,188 +1229,35 @@ export class ScoringService {
     let weightedDazeContribution = 0;
     let damageType = 'direct';
 
+    // The values every enemy's damage is computed from (all final once the scoring data is applied)
+    const inputs: EnemyDamageInputs = {
+      stats,
+      agentId,
+      agentName,
+      agentRole,
+      agentElement,
+      skillMultiplier,
+      dmgBonuses,
+      defShred,
+      resShred,
+      damageTaken,
+      dazeBonus,
+      lacerationBonus,
+      flatSheerForce,
+    };
+
     // Calculate damage against each enemy type
     for (const enemy of ENEMY_PROFILES) {
       const weight = ENEMY_WEIGHTS[enemy.name];
-      let directDamage = 0;
-      let statusDamage = 0;
-      let sheerForceDamage = 0;
-      let sharpDamage = 0;
-      let dazeContribution = 0;
-
-      // Role-specific damage calculations
-      switch (agentRole) {
-        case 'Armorer':
-          // Armorer agents deal Sharp DMG, which scales off DEF instead of ATK
-          // and uses Laceration in place of CRIT DMG.
-          damageType = 'sharp';
-          sharpDamage = calculateSharpDamage(
-            stats.DEF || 0,
-            skillMultiplier,
-            stats.critRate / 100,
-            dmgBonuses,
-            defShred,
-            (stats.penRatio || 0) / 100,
-            stats.flatPEN || 0,
-            lacerationBonus,
-            enemy.def,
-            enemy.res,
-            resShred,
-            stats.lacerationDamage !== undefined ? stats.lacerationDamage / 100 : undefined,
-          );
-          break;
-
-        case 'Rupture':
-          // Rupture agents use Sheer Force - ignores DEF entirely
-          // Formula: (ATK × 0.30) + (HP × 0.10)
-          damageType = 'sheer_force';
-          sheerForceDamage = calculateSheerForce(stats.ATK, stats.HP || 0, dmgBonuses, 0, flatSheerForce);
-          break;
-
-        case 'Anomaly': {
-          // Anomaly agents focus on status effect damage
-          // Their effectiveness depends on both damage per proc and buildup rate
-          damageType = 'status';
-          const statusType = getStatusEffectType(agentElement);
-
-          // Special case for Miyabi: She's a hybrid Anomaly/CRIT agent
-          // Her Frostburn damage scales with both Anomaly Proficiency AND CRIT stats
-          if (agentId === '1091' || agentName === 'Miyabi') {
-            // Calculate both status damage and crit-scaled direct damage
-            const baseStatusDamagePerProc = calculateStatusDamage(
-              statusType,
-              stats.ATK,
-              dmgBonuses,
-              resShred,
-              enemy.res,
-            );
-
-            // Calculate anomaly buildup rate
-            const baseAnomalyBuildup = 1.0;
-            const anomalyProficiency = (stats.anomalyProficiency || 0) / 100;
-            const buildupRate = calculateAnomalyBuildup(baseAnomalyBuildup, anomalyProficiency);
-
-            // Status damage scaled by buildup rate
-            statusDamage = baseStatusDamagePerProc * buildupRate;
-
-            // Also calculate CRIT-based damage (she benefits from both)
-            directDamage = estimateDamage(
-              {
-                ATK: stats.ATK,
-                critRate: stats.critRate / 100,
-                critDMG: stats.critDMG / 100,
-                penRatio: (stats.penRatio || 0) / 100,
-                flatPEN: stats.flatPEN || 0,
-              },
-              skillMultiplier,
-              dmgBonuses,
-              defShred,
-              resShred,
-              enemy.def,
-              enemy.res,
-            );
-
-            // Miyabi's damage is a mix of both types
-            damageType = 'hybrid';
-          } else {
-            // Standard anomaly agent calculation
-            // Calculate base status damage per proc
-            const baseStatusDamagePerProc = calculateStatusDamage(
-              statusType,
-              stats.ATK,
-              dmgBonuses,
-              resShred,
-              enemy.res,
-            );
-
-            // Calculate anomaly buildup rate
-            const baseAnomalyBuildup = 1.0;
-            const anomalyProficiency = (stats.anomalyProficiency || 0) / 100;
-            const buildupRate = calculateAnomalyBuildup(baseAnomalyBuildup, anomalyProficiency);
-
-            // Higher buildup rate = more frequent procs = more total damage
-            statusDamage = baseStatusDamagePerProc * buildupRate;
-          }
-          break;
-        }
-
-        case 'Stun':
-          // Stun agents focus on Daze contribution
-          // Also calculate some direct damage as they do moderate damage
-          damageType = 'daze';
-          dazeContribution = calculateDazeContribution(
-            1.0 * (1 + dazeBonus), // Apply daze bonus from agent/w-engine scoring
-            stats.impact || 0,
-            enemy.dazeGauge,
-          );
-          // Stun agents also deal direct damage
-          directDamage = estimateDamage(
-            {
-              ATK: stats.ATK,
-              critRate: stats.critRate / 100,
-              critDMG: stats.critDMG / 100,
-              penRatio: (stats.penRatio || 0) / 100,
-              flatPEN: stats.flatPEN || 0,
-            },
-            skillMultiplier,
-            dmgBonuses,
-            defShred,
-            resShred,
-            enemy.def,
-            enemy.res,
-          );
-          break;
-
-        case 'Attack':
-          // Attack agents focus on direct CRIT damage
-          damageType = 'direct';
-          directDamage = estimateDamage(
-            {
-              ATK: stats.ATK,
-              critRate: stats.critRate / 100,
-              critDMG: stats.critDMG / 100,
-              penRatio: (stats.penRatio || 0) / 100,
-              flatPEN: stats.flatPEN || 0,
-            },
-            skillMultiplier,
-            dmgBonuses,
-            defShred,
-            resShred,
-            enemy.def,
-            enemy.res,
-          );
-          break;
-
-        case 'Support':
-        case 'Defense':
-        default:
-          // Support/Defense agents do lower direct damage
-          damageType = 'direct';
-          directDamage = estimateDamage(
-            {
-              ATK: stats.ATK,
-              critRate: stats.critRate / 100,
-              critDMG: stats.critDMG / 100,
-              penRatio: (stats.penRatio || 0) / 100,
-              flatPEN: stats.flatPEN || 0,
-            },
-            skillMultiplier,
-            dmgBonuses,
-            defShred,
-            resShred,
-            enemy.def,
-            enemy.res,
-          );
-          break;
-      }
-
-      // Apply DamageTaken multiplier from agent/w-engine scoring (final multiplier)
-      if (damageTaken > 0) {
-        directDamage *= 1 + damageTaken;
-        if (statusDamage > 0) statusDamage *= 1 + damageTaken;
-        if (sheerForceDamage > 0) sheerForceDamage *= 1 + damageTaken;
-        if (sharpDamage > 0) sharpDamage *= 1 + damageTaken;
-      }
+      const {
+        damageType: enemyDamageType,
+        directDamage,
+        statusDamage,
+        sheerForceDamage,
+        sharpDamage,
+        dazeContribution,
+      } = this.enemyDamage(enemy, inputs);
+      damageType = enemyDamageType;
 
       // Accumulate weighted damage
       weightedDirectDamage += directDamage * weight;
@@ -1370,6 +1289,270 @@ export class ScoringService {
       totalDamage: Math.round(totalDamage),
       damageType: damageType,
     };
+  }
+
+  /**
+   * estimateBuildDamage: one enemy's damage for the agent's role, with the DamageTaken multiplier applied.
+   */
+  private enemyDamage(enemy: EnemyProfile, inputs: EnemyDamageInputs): EnemyDamage {
+    const { damageTaken } = inputs;
+    let { damageType, directDamage, statusDamage, sheerForceDamage, sharpDamage, dazeContribution } = this.roleDamage(
+      enemy,
+      inputs,
+    );
+
+    // Apply DamageTaken multiplier from agent/w-engine scoring (final multiplier)
+    if (damageTaken > 0) {
+      directDamage *= 1 + damageTaken;
+      if (statusDamage > 0) statusDamage *= 1 + damageTaken;
+      if (sheerForceDamage > 0) sheerForceDamage *= 1 + damageTaken;
+      if (sharpDamage > 0) sharpDamage *= 1 + damageTaken;
+    }
+
+    return { damageType, directDamage, statusDamage, sheerForceDamage, sharpDamage, dazeContribution };
+  }
+
+  /**
+   * estimateBuildDamage: one enemy's damage by role, before the DamageTaken multiplier.
+   */
+  private roleDamage(
+    enemy: EnemyProfile,
+    {
+      stats,
+      agentId,
+      agentName,
+      agentRole,
+      agentElement,
+      skillMultiplier,
+      dmgBonuses,
+      defShred,
+      resShred,
+      dazeBonus,
+      lacerationBonus,
+      flatSheerForce,
+    }: EnemyDamageInputs,
+  ): EnemyDamage {
+    let damageType = 'direct';
+    let directDamage = 0;
+    let statusDamage = 0;
+    let sheerForceDamage = 0;
+    let sharpDamage = 0;
+    let dazeContribution = 0;
+
+    // Role-specific damage calculations
+    switch (agentRole) {
+      case 'Armorer':
+        // Armorer agents deal Sharp DMG, which scales off DEF instead of ATK
+        // and uses Laceration in place of CRIT DMG.
+        damageType = 'sharp';
+        sharpDamage = calculateSharpDamage(
+          stats.DEF || 0,
+          skillMultiplier,
+          stats.critRate / 100,
+          dmgBonuses,
+          defShred,
+          (stats.penRatio || 0) / 100,
+          stats.flatPEN || 0,
+          lacerationBonus,
+          enemy.def,
+          enemy.res,
+          resShred,
+          stats.lacerationDamage !== undefined ? stats.lacerationDamage / 100 : undefined,
+        );
+        break;
+
+      case 'Rupture':
+        // Rupture agents use Sheer Force - ignores DEF entirely
+        // Formula: (ATK × 0.30) + (HP × 0.10)
+        damageType = 'sheer_force';
+        sheerForceDamage = calculateSheerForce(stats.ATK, stats.HP || 0, dmgBonuses, 0, flatSheerForce);
+        break;
+
+      case 'Anomaly': {
+        // Anomaly agents focus on status effect damage
+        // Their effectiveness depends on both damage per proc and buildup rate
+        damageType = 'status';
+        const statusType = getStatusEffectType(agentElement);
+
+        // Special case for Miyabi: She's a hybrid Anomaly/CRIT agent
+        // Her Frostburn damage scales with both Anomaly Proficiency AND CRIT stats
+        if (agentId === '1091' || agentName === 'Miyabi') {
+          // Calculate both status damage and crit-scaled direct damage
+          const baseStatusDamagePerProc = calculateStatusDamage(statusType, stats.ATK, dmgBonuses, resShred, enemy.res);
+
+          // Calculate anomaly buildup rate
+          const baseAnomalyBuildup = 1.0;
+          const anomalyProficiency = (stats.anomalyProficiency || 0) / 100;
+          const buildupRate = calculateAnomalyBuildup(baseAnomalyBuildup, anomalyProficiency);
+
+          // Status damage scaled by buildup rate
+          statusDamage = baseStatusDamagePerProc * buildupRate;
+
+          // Also calculate CRIT-based damage (she benefits from both)
+          directDamage = this.estimateDirectDamage(stats, skillMultiplier, dmgBonuses, defShred, resShred, enemy);
+
+          // Miyabi's damage is a mix of both types
+          damageType = 'hybrid';
+        } else {
+          // Standard anomaly agent calculation
+          // Calculate base status damage per proc
+          const baseStatusDamagePerProc = calculateStatusDamage(statusType, stats.ATK, dmgBonuses, resShred, enemy.res);
+
+          // Calculate anomaly buildup rate
+          const baseAnomalyBuildup = 1.0;
+          const anomalyProficiency = (stats.anomalyProficiency || 0) / 100;
+          const buildupRate = calculateAnomalyBuildup(baseAnomalyBuildup, anomalyProficiency);
+
+          // Higher buildup rate = more frequent procs = more total damage
+          statusDamage = baseStatusDamagePerProc * buildupRate;
+        }
+        break;
+      }
+
+      case 'Stun':
+        // Stun agents focus on Daze contribution
+        // Also calculate some direct damage as they do moderate damage
+        damageType = 'daze';
+        dazeContribution = calculateDazeContribution(
+          1.0 * (1 + dazeBonus), // Apply daze bonus from agent/w-engine scoring
+          stats.impact || 0,
+          enemy.dazeGauge,
+        );
+        // Stun agents also deal direct damage
+        directDamage = this.estimateDirectDamage(stats, skillMultiplier, dmgBonuses, defShred, resShred, enemy);
+        break;
+
+      case 'Attack':
+        // Attack agents focus on direct CRIT damage
+        damageType = 'direct';
+        directDamage = this.estimateDirectDamage(stats, skillMultiplier, dmgBonuses, defShred, resShred, enemy);
+        break;
+
+      case 'Support':
+      case 'Defense':
+      default:
+        // Support/Defense agents do lower direct damage
+        damageType = 'direct';
+        directDamage = this.estimateDirectDamage(stats, skillMultiplier, dmgBonuses, defShred, resShred, enemy);
+        break;
+    }
+
+    return { damageType, directDamage, statusDamage, sheerForceDamage, sharpDamage, dazeContribution };
+  }
+
+  /**
+   * estimateBuildDamage: CRIT-based direct damage against one enemy.
+   */
+  private estimateDirectDamage(
+    stats: DamageEstimateStats,
+    skillMultiplier: number,
+    dmgBonuses: number[],
+    defShred: number,
+    resShred: number,
+    enemy: EnemyProfile,
+  ): number {
+    return estimateDamage(
+      {
+        ATK: stats.ATK,
+        critRate: stats.critRate / 100,
+        critDMG: stats.critDMG / 100,
+        penRatio: (stats.penRatio || 0) / 100,
+        flatPEN: stats.flatPEN || 0,
+      },
+      skillMultiplier,
+      dmgBonuses,
+      defShred,
+      resShred,
+      enemy.def,
+      enemy.res,
+    );
+  }
+
+  /**
+   * estimateBuildDamage: applies one scoring buff. DMG% bonuses go into dmgBonuses; the Sheer Force and Laceration
+   * totals come in as arguments and go back with this buff added.
+   */
+  private applyDamageBuff(
+    buff: AgentBuff,
+    isWEngineBuff: boolean,
+    wEngineRefinement: number | undefined,
+    stats: DamageEstimateStats,
+    agentRole: string,
+    dmgBonuses: number[],
+    flatSheerForce: number,
+    lacerationBonus: number,
+  ): { flatSheerForce: number; lacerationBonus: number } {
+    const value = parseFloat(buff.value) / 100; // Convert % to decimal
+
+    switch (buff.type) {
+      case 'DMGBonus':
+      case 'ElementDMG':
+        this.pushDmgBonus(buff, value, isWEngineBuff, wEngineRefinement, stats, dmgBonuses);
+        break;
+      case 'SheerForceBonus':
+        // A flat bonus adds Sheer Force to the base (Banyue's core passive: +300);
+        // a % bonus stays a DMG% bonus.
+        if (agentRole === 'Rupture') {
+          if (buff.format === 'flat') {
+            flatSheerForce += parseFloat(buff.value);
+          } else {
+            dmgBonuses.push(value);
+          }
+        }
+        break;
+      case 'LacerationBonus':
+        // Armorer-only: raises the Laceration multiplier rather than DMG%
+        if (agentRole === 'Armorer') {
+          lacerationBonus += value;
+        }
+        break;
+      case 'ATKBonus':
+        // ATK% buffs are already in stats, don't double-apply
+        break;
+      case 'CRITRateBonus':
+      case 'CRITDMGBonus':
+        // CRIT buffs are already in stats, don't double-apply
+        break;
+    }
+
+    return { flatSheerForce, lacerationBonus };
+  }
+
+  /**
+   * estimateBuildDamage: a DMGBonus or ElementDMG buff's DMG% entry, flat or resolved from its condition.
+   */
+  private pushDmgBonus(
+    buff: AgentBuff,
+    value: number,
+    isWEngineBuff: boolean,
+    wEngineRefinement: number | undefined,
+    stats: DamageEstimateStats,
+    dmgBonuses: number[],
+  ): void {
+    // A DMG% buff may be conditional on a stat threshold rather than
+    // flat (e.g. Bloodmarrow Coffer: every 1% CRIT Rate above 100%
+    // grants DMG%, up to a cap). Unlike the conditional buffs handled
+    // in stat-calculator.service.ts, this one multiplies final damage
+    // rather than feeding a stat field, so it is resolved here.
+    if (buff.condition) {
+      // W-Engine conditionals may scale with Overclock; agent conditionals
+      // never do, so isWEngineBuff gates which refinement applies.
+      const { ratio, cap } = this.resolveConditionScaling(
+        buff.condition,
+        isWEngineBuff ? wEngineRefinement : undefined,
+      );
+      const sourceStat = this.getConditionSourceStat(stats, buff.condition.sourceStat);
+      const excess = Math.max(0, sourceStat - (buff.condition.threshold ?? 0));
+      let conditionalValue = excess * ratio;
+      if (cap !== undefined) {
+        conditionalValue = Math.min(conditionalValue, cap);
+      }
+      if (conditionalValue > 0) {
+        dmgBonuses.push(conditionalValue / 100);
+      }
+    } else {
+      dmgBonuses.push(value);
+    }
   }
 
   /**
@@ -1574,17 +1757,7 @@ export class ScoringService {
     // This allows efficiency scoring to adapt based on detected build type (CRIT, Anomaly, Support)
     const buildSpecificStatWeights: { [stat: string]: number } = {};
     if (agentId && detectedBuildType && this.agentStatWeights[agentId]) {
-      const buildData = this.agentStatWeights[agentId].builds?.[detectedBuildType];
-      if (buildData) {
-        // Aggregate max weight for each stat across all disc slots/main stats
-        Object.values(buildData.contextualWeights || {}).forEach((slotData) => {
-          Object.values(slotData || {}).forEach((mainStatData) => {
-            Object.entries(mainStatData.substatWeights || {}).forEach(([stat, weight]) => {
-              buildSpecificStatWeights[stat] = Math.max(buildSpecificStatWeights[stat] || 0, weight);
-            });
-          });
-        });
-      }
+      this.maxSubstatWeights(agentId, detectedBuildType, buildSpecificStatWeights);
     }
 
     let totalPriorityStatValue = 0;
@@ -1612,15 +1785,7 @@ export class ScoringService {
 
         // Reward exceeding optimal with diminishing returns
         if (currentValue > breakpoint.optimal) {
-          const excessPercentage = ((currentValue - breakpoint.optimal) / breakpoint.optimal) * 100;
-          // Diminishing returns: first 10% excess = +3 points, next 10% = +2, next 10% = +1
-          if (excessPercentage <= 10) {
-            efficiencyScore += excessPercentage * 0.3;
-          } else if (excessPercentage <= 20) {
-            efficiencyScore += 3 + (excessPercentage - 10) * 0.2;
-          } else {
-            efficiencyScore += 3 + 2 + (excessPercentage - 20) * 0.1;
-          }
+          efficiencyScore += this.excessOptimalBonus(currentValue, breakpoint.optimal);
         }
       } else if (!isPriority && breakpoint.optimal === 0 && currentValue > 0) {
         // Penalize investment in non-priority stats (e.g., DEF% on DPS, ATK% on support)
@@ -1692,6 +1857,39 @@ export class ScoringService {
 
     // Clamp between 0-100
     return Math.max(0, Math.min(100, efficiencyScore));
+  }
+
+  /**
+   * Adds the max weight of each substat across all disc slots and main stats of the agent's build to statWeights.
+   */
+  private maxSubstatWeights(agentId: string, buildType: string, statWeights: { [stat: string]: number }): void {
+    const buildData = this.agentStatWeights[agentId].builds?.[buildType];
+    if (buildData) {
+      // Aggregate max weight for each stat across all disc slots/main stats
+      Object.values(buildData.contextualWeights || {}).forEach((slotData) => {
+        Object.values(slotData || {}).forEach((mainStatData) => {
+          Object.entries(mainStatData.substatWeights || {}).forEach(([stat, weight]) => {
+            statWeights[stat] = Math.max(statWeights[stat] || 0, weight);
+          });
+        });
+      });
+    }
+  }
+
+  /**
+   * calculateStatEfficiencyScore: what a priority stat above its optimal adds to the efficiency score, with
+   * diminishing returns (the increment, which the caller adds to the score once).
+   */
+  private excessOptimalBonus(currentValue: number, optimal: number): number {
+    const excessPercentage = ((currentValue - optimal) / optimal) * 100;
+    // Diminishing returns: first 10% excess = +3 points, next 10% = +2, next 10% = +1
+    if (excessPercentage <= 10) {
+      return excessPercentage * 0.3;
+    } else if (excessPercentage <= 20) {
+      return 3 + (excessPercentage - 10) * 0.2;
+    } else {
+      return 3 + 2 + (excessPercentage - 20) * 0.1;
+    }
   }
 
   /**
@@ -1966,29 +2164,10 @@ export class ScoringService {
     upgradePlan?: UpgradePlan, // NEW: Use upgrade plan if provided
     preferredBuildType?: string,
   ): { score: number; rating: BuildRating; breakdown: CompositeScoreBreakdown | ScoreMessage } {
-    // Check if build has all 6 discs equipped
-    if (!equippedDiscs || equippedDiscs.length < 6) {
-      const incompleteRating = BUILD_RATING_THRESHOLDS.find((r) => r.grade === 'INCOMPLETE');
-      return {
-        score: 0,
-        rating: incompleteRating || BUILD_RATING_THRESHOLDS[BUILD_RATING_THRESHOLDS.length - 1],
-        breakdown: {
-          message: `Incomplete build - ${equippedDiscs?.length || 0}/6 disc slots filled. Equip all 6 discs to receive a rating.`,
-        },
-      };
-    }
-
-    // Check if any disc has validation errors (duplicate substats or main=sub conflicts)
-    const invalidDiscs = equippedDiscs.filter((disc) => hasValidationErrors(disc));
-    if (invalidDiscs.length > 0) {
-      const incompleteRating = BUILD_RATING_THRESHOLDS.find((r) => r.grade === 'INCOMPLETE');
-      return {
-        score: 0,
-        rating: incompleteRating || BUILD_RATING_THRESHOLDS[BUILD_RATING_THRESHOLDS.length - 1],
-        breakdown: {
-          message: `Incomplete build - ${invalidDiscs.length} disc${invalidDiscs.length > 1 ? 's have' : ' has'} validation errors. Fix invalid discs to receive a rating.`,
-        },
-      };
+    // Incomplete builds (fewer than 6 discs, or a disc with validation errors) get no rating
+    const incompleteResult = this.incompleteBuildResult(equippedDiscs);
+    if (incompleteResult) {
+      return incompleteResult;
     }
 
     // Use custom breakpoints from upgrade plan if provided, otherwise use default
@@ -2100,6 +2279,61 @@ export class ScoringService {
         mindscapeContribution: mindscapeContribution,
         componentWeights: BUILD_SCORE_WEIGHTS,
       },
+    };
+  }
+
+  /**
+   * calculateCompositeBuildScore's INCOMPLETE result for a build with fewer than 6 discs or a disc with validation
+   * errors; null for a complete build.
+   */
+  private incompleteBuildResult(
+    equippedDiscs: Disc[],
+  ): { score: number; rating: BuildRating; breakdown: ScoreMessage } | null {
+    // Check if build has all 6 discs equipped
+    if (!equippedDiscs || equippedDiscs.length < 6) {
+      const incompleteRating = BUILD_RATING_THRESHOLDS.find((r) => r.grade === 'INCOMPLETE');
+      return {
+        score: 0,
+        rating: incompleteRating || BUILD_RATING_THRESHOLDS[BUILD_RATING_THRESHOLDS.length - 1],
+        breakdown: {
+          message: `Incomplete build - ${equippedDiscs?.length || 0}/6 disc slots filled. Equip all 6 discs to receive a rating.`,
+        },
+      };
+    }
+
+    // Check if any disc has validation errors (duplicate substats or main=sub conflicts)
+    const invalidDiscs = equippedDiscs.filter((disc) => hasValidationErrors(disc));
+    if (invalidDiscs.length > 0) {
+      const incompleteRating = BUILD_RATING_THRESHOLDS.find((r) => r.grade === 'INCOMPLETE');
+      return {
+        score: 0,
+        rating: incompleteRating || BUILD_RATING_THRESHOLDS[BUILD_RATING_THRESHOLDS.length - 1],
+        breakdown: {
+          message: `Incomplete build - ${invalidDiscs.length} disc${invalidDiscs.length > 1 ? 's have' : ' has'} validation errors. Fix invalid discs to receive a rating.`,
+        },
+      };
+    }
+
+    return null;
+  }
+
+  /**
+   * generateBuildFeedback's CRIT Rate overcap item (CRIT Rate above the agent's ceiling).
+   */
+  private critRateOvercapFeedback(stats: BaseStats, critRateCeiling: number): FeedbackItem {
+    const overcap = stats.critRate - critRateCeiling;
+    // Only show the specific overcap value once it rounds to at least 1%.
+    const message =
+      stats.critRate >= critRateCeiling + 1
+        ? `CRIT Rate overcapped by ${overcap.toFixed(1)}% (${stats.critRate.toFixed(1)}% total)`
+        : `CRIT Rate is overcapped - watch out for rolling more crit rate substats`;
+    return {
+      priority: 'medium',
+      category: 'stat',
+      message,
+      stat: 'critRate',
+      currentValue: stats.critRate,
+      targetValue: 100,
     };
   }
 
@@ -2221,37 +2455,14 @@ export class ScoringService {
     // Check for CRIT Rate overcap. The ceiling is 100% for most agents and
     // 200% for Armorers, whose excess rolls a second Laceration check.
     if (stats.critRate > critRateCeiling) {
-      const overcap = stats.critRate - critRateCeiling;
-      // Only show the specific overcap value once it rounds to at least 1%.
-      const message =
-        stats.critRate >= critRateCeiling + 1
-          ? `CRIT Rate overcapped by ${overcap.toFixed(1)}% (${stats.critRate.toFixed(1)}% total)`
-          : `CRIT Rate is overcapped - watch out for rolling more crit rate substats`;
-      feedback.push({
-        priority: 'medium',
-        category: 'stat',
-        message,
-        stat: 'critRate',
-        currentValue: stats.critRate,
-        targetValue: 100,
-      });
+      feedback.push(this.critRateOvercapFeedback(stats, critRateCeiling));
     }
 
     // Build-aware weights first, so feedback only suggests stats that matter
     // for the detected build type
     const buildStatWeights: { [stat: string]: number } = {};
     if (detectedBuildType && this.agentStatWeights[agentId]) {
-      const buildData = this.agentStatWeights[agentId].builds?.[detectedBuildType];
-      if (buildData) {
-        // Aggregate max weight for each stat across all disc slots/main stats
-        Object.values(buildData.contextualWeights || {}).forEach((slotData) => {
-          Object.values(slotData || {}).forEach((mainStatData) => {
-            Object.entries(mainStatData.substatWeights || {}).forEach(([stat, weight]) => {
-              buildStatWeights[stat] = Math.max(buildStatWeights[stat] || 0, weight);
-            });
-          });
-        });
-      }
+      this.maxSubstatWeights(agentId, detectedBuildType, buildStatWeights);
     }
     // Use build-aware stat weights (from agent-stat-weights.json)
     // Fallback to priorityStats array if no stat weights available
