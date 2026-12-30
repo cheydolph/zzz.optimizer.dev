@@ -12,6 +12,7 @@ import {
 import {
   RawWEngine,
   RawWEngineEffectProperty,
+  RawWEngineProperty,
   RawWEngineTalent,
   RefinementProperty,
   WEngine,
@@ -20,6 +21,12 @@ import type { RawDiscSet } from '../models/disc.model';
 import type { DiscSet, DiscSetBonus } from './disc-set.service';
 import { DataMappingService } from './data-mapping.service';
 import { getSpecialElementIcon } from '../constants/special-element-icons';
+
+/**
+ * Raw game data JSON as read from src/assets/data, untyped like the public transform methods' parameters. The
+ * private helpers that receive raw records use this name.
+ */
+type RawGameJson = any;
 
 /**
  * Service to transform raw game data JSON into app-compatible format
@@ -39,31 +46,10 @@ export class DataTransformerService {
     // Handle both array format (agents.json) and object format (legacy)
     if (Array.isArray(rawData)) {
       // Array format: agents.json has array of agent objects
-      for (const [index, rawAgent] of rawData.entries()) {
-        try {
-          const id = String(rawAgent.id);
-          const agent = this.transformSingleAgent(id, rawAgent);
-          if (agent) {
-            agents.push(agent);
-          }
-        } catch (error) {
-          // Report the index, not rawAgent.id: for a null entry the id lookup would throw again
-          // inside this handler and abort the whole import instead of skipping one record.
-          console.warn(`Failed to transform agent at index ${index}:`, error);
-        }
-      }
+      this.transformAgentArray(rawData, agents);
     } else {
       // Object format: legacy format with numeric keys
-      for (const [id, rawAgent] of Object.entries(rawData)) {
-        try {
-          const agent = this.transformSingleAgent(id, rawAgent);
-          if (agent) {
-            agents.push(agent);
-          }
-        } catch (error) {
-          console.warn(`Failed to transform agent ${id}:`, error);
-        }
-      }
+      this.transformAgentEntries(rawData, agents);
     }
 
     return agents;
@@ -85,28 +71,7 @@ export class DataTransformerService {
     }
 
     // Check for HP ascension bonus (property 11102) FIRST
-    let hasHPAscension = false;
-    let hpAscensionPercent = 0;
-
-    // Check extra_ascension first (agents.json format)
-    if (rawAgent.extra_ascension) {
-      const level60Phase = rawAgent.extra_ascension.find((phase: RawAgentAscensionPhase) => phase.max_level === 60);
-      if (level60Phase && level60Phase.props) {
-        const hpProp = level60Phase.props.find((prop: RawAgentAscensionProp) => prop.id === 11102);
-        if (hpProp) {
-          hasHPAscension = true;
-          hpAscensionPercent = hpProp.value / 100; // 1800 -> 18
-        }
-      }
-    }
-    // Fallback to ExtraLevel (character/{id}.json format)
-    else if (rawAgent.ExtraLevel) {
-      const finalPhase = rawAgent.ExtraLevel['6'];
-      if (finalPhase && finalPhase.Extra && finalPhase.Extra['11102']) {
-        hasHPAscension = true;
-        hpAscensionPercent = finalPhase.Extra['11102'].Value / 100; // 1800 -> 18
-      }
-    }
+    const { hasHPAscension, hpAscensionPercent } = this.hpAscensionOf(rawAgent);
 
     // Get level 60 stats (passing HP ascension info)
     const lvl60Stats = this.extractLevel60Stats(rawAgent, hasHPAscension, hpAscensionPercent);
@@ -120,16 +85,7 @@ export class DataTransformerService {
     const mappedSpecialty = this.mappingService.getSpecialty(specialty);
 
     // Extract icon - prefer Icon field if available, fallback to normalized name
-    let icon: string;
-    if (rawAgent.Icon && !rawAgent.Icon.startsWith('IconRole')) {
-      // Icon field exists and is not the old IconRole format - use it directly
-      const iconFileName = rawAgent.Icon.endsWith('.webp') ? rawAgent.Icon : `${rawAgent.Icon}.webp`;
-      icon = `assets/data/images/agents/${iconFileName}`;
-    } else {
-      // Fallback: normalize agent name to match icon filename format
-      const iconFileName = this.normalizeAgentNameForIcon(name);
-      icon = `assets/data/images/agents/${iconFileName}.webp`;
-    }
+    const icon = this.agentIconPath(rawAgent, name);
 
     // Thumbnail path for list/grid views, derived from the full-size path.
     // Thumbnails are always .webp even when the source is not (one portrait is a
@@ -164,6 +120,90 @@ export class DataTransformerService {
   }
 
   /**
+   * Transform the agents of an agents.json array, skipping (and reporting) any entry that fails
+   */
+  private transformAgentArray(rawData: RawGameJson[], agents: Agent[]): void {
+    for (const [index, rawAgent] of rawData.entries()) {
+      try {
+        const id = String(rawAgent.id);
+        const agent = this.transformSingleAgent(id, rawAgent);
+        if (agent) {
+          agents.push(agent);
+        }
+      } catch (error) {
+        // Report the index, not rawAgent.id: for a null entry the id lookup would throw again
+        // inside this handler and abort the whole import instead of skipping one record.
+        console.warn(`Failed to transform agent at index ${index}:`, error);
+      }
+    }
+  }
+
+  /**
+   * Transform the agents of a legacy object keyed by id, skipping (and reporting) any entry that fails
+   */
+  private transformAgentEntries(rawData: RawGameJson, agents: Agent[]): void {
+    for (const [id, rawAgent] of Object.entries(rawData)) {
+      try {
+        const agent = this.transformSingleAgent(id, rawAgent);
+        if (agent) {
+          agents.push(agent);
+        }
+      } catch (error) {
+        console.warn(`Failed to transform agent ${id}:`, error);
+      }
+    }
+  }
+
+  /**
+   * HP ascension bonus (property 11102) from extra_ascension (agents.json format) or ExtraLevel
+   * (character/{id}.json format)
+   */
+  private hpAscensionOf(basicAgent: RawGameJson): { hasHPAscension: boolean; hpAscensionPercent: number } {
+    let hasHPAscension = false;
+    let hpAscensionPercent = 0;
+
+    // Check extra_ascension first (agents.json format)
+    if (basicAgent.extra_ascension) {
+      const level60Phase = basicAgent.extra_ascension.find((phase: RawAgentAscensionPhase) => phase.max_level === 60);
+      if (level60Phase && level60Phase.props) {
+        const hpProp = level60Phase.props.find((prop: RawAgentAscensionProp) => prop.id === 11102);
+        if (hpProp) {
+          hasHPAscension = true;
+          hpAscensionPercent = hpProp.value / 100; // 1800 -> 18
+        }
+      }
+    }
+    // Fallback to ExtraLevel (character/{id}.json format)
+    else if (basicAgent.ExtraLevel) {
+      const finalPhase = basicAgent.ExtraLevel['6'];
+      if (finalPhase && finalPhase.Extra && finalPhase.Extra['11102']) {
+        hasHPAscension = true;
+        hpAscensionPercent = finalPhase.Extra['11102'].Value / 100; // 1800 -> 18
+      }
+    }
+
+    return { hasHPAscension, hpAscensionPercent };
+  }
+
+  /**
+   * Agent icon path - prefer the Icon field if available, fallback to the normalized name
+   */
+  private agentIconPath(basicAgent: RawGameJson, name: string): string {
+    let icon: string;
+    if (basicAgent.Icon && !basicAgent.Icon.startsWith('IconRole')) {
+      // Icon field exists and is not the old IconRole format - use it directly
+      const iconFileName = basicAgent.Icon.endsWith('.webp') ? basicAgent.Icon : `${basicAgent.Icon}.webp`;
+      icon = `assets/data/images/agents/${iconFileName}`;
+    } else {
+      // Fallback: normalize agent name to match icon filename format
+      const iconFileName = this.normalizeAgentNameForIcon(name);
+      icon = `assets/data/images/agents/${iconFileName}.webp`;
+    }
+
+    return icon;
+  }
+
+  /**
    * Extract level 60 base stats from raw agent data
    */
   private extractLevel60Stats(
@@ -173,127 +213,189 @@ export class DataTransformerService {
   ): BaseStats | null {
     // PREFERRED: Use pre-calculated lvl60_stats from agents.json if available
     if (rawAgent.lvl60_stats) {
-      const lvl60 = rawAgent.lvl60_stats;
-      const stats = rawAgent.stats || rawAgent.Stats;
-
-      // For agents with HP ascension, lvl60_stats.HpMax is the pre-ascension base
-      // We need to add the ascension bonus to get the naked HP for display
-      let displayHP = Math.round(lvl60.HpMax || 0);
-      if (hasHPAscension && hpAscensionPercent > 0) {
-        displayHP = Math.round(displayHP * (1 + hpAscensionPercent / 100));
-      }
-
-      return {
-        hp: displayHP,
-        hppercent: 0,
-        // Armorer agents (e.g. Claret) have no ATK stat at all - the game shows
-        // Laceration DMG in its place. A 0 here is intentional, not missing data:
-        // their Sharp DMG scales off DEF instead. See calculateSharpDamage().
-        atk: Math.round(lvl60.Attack || 0),
-        atkpercent: 0,
-        def: Math.round(lvl60.Defence || 0),
-        defpercent: 0,
-        impact: Math.round(lvl60.BreakStun || stats?.BreakStun || 0),
-        impactpercent: 0,
-        flatImpact: 0,
-        anomalyMastery: Math.round(lvl60.ElementAbnormalPower || stats?.ElementAbnormalPower || 0),
-        anomalyMasteryPercent: 0,
-        critRate: (lvl60.Crit || 500) / 100,
-        critDmg: (lvl60.CritDamage || 5000) / 100,
-        anomalyProficiency: Math.round(lvl60.ElementMystery || stats?.ElementMystery || 0),
-        pen: Math.round(lvl60.PenDelta || 0),
-        penRatio: (lvl60.PenRate || 0) / 100,
-        energyRegen: (lvl60.SpBarPoint || 12) / 10, // 12 / 10 = 1.2
-        energyRegenPercent: 0,
-        sheerForce: 0,
-        // Armorer display stats - static per agent, absent for non-Armorers
-        lacerationDamage:
-          lvl60.LacerationDamage !== undefined
-            ? lvl60.LacerationDamage / 100 // 15000 -> 150%
-            : undefined,
-        sharpnessAutoAccumulation:
-          lvl60.SharpnessAutoAccumulation !== undefined
-            ? lvl60.SharpnessAutoAccumulation / 10 // 15 -> 1.5
-            : undefined,
-      };
+      return this.statsFromLvl60(rawAgent, hasHPAscension, hpAscensionPercent);
     }
 
     // FALLBACK: Calculate from Stats and Level fields (character/{id}.json format)
     const stats = rawAgent.Stats;
 
     if (stats && rawAgent.Level) {
-      // Full stat data available - use actual values
-      const level6 = rawAgent.Level?.['6'];
-
-      const baseHp = stats.HpMax || 0;
-      const baseAtk = stats.Attack || 0;
-      const baseDef = stats.Defence || 0;
-
-      const critRate = (stats.Crit || 500) / 100;
-      const critDmg = (stats.CritDamage || 5000) / 100;
-      let impact = stats.BreakStun || 0;
-      const anomalyMastery = stats.ElementAbnormalPower || 0;
-      const anomalyProficiency = stats.ElementMystery || 0;
-      const penRatio = (stats.PenRate || stats.PenDelta || 0) / 100;
-      const energyRegen = (stats.SpRecover || stats.SpBarPoint || 120) / 100;
-
-      // Add ExtraLevel bonuses (ascension bonuses)
-      // ExtraLevel contains cumulative totals at each phase, so we only need the FINAL value (phase 6)
-      let extraAtk = 0;
-      let extraImpact = 0;
-      if (rawAgent.ExtraLevel) {
-        // Get the final ascension phase (level 6)
-        const finalPhase = rawAgent.ExtraLevel['6'];
-        if (finalPhase && finalPhase.Extra) {
-          const extra = finalPhase.Extra;
-          // 12101 is the property code for Base ATK
-          if (extra['12101']) {
-            extraAtk = extra['12101'].Value || 0;
-          }
-          // 12201 is the property code for Impact
-          if (extra['12201']) {
-            extraImpact = extra['12201'].Value || 0;
-          }
-        }
-      }
-
-      // Add the final ExtraLevel bonuses
-      impact += extraImpact;
-
-      // Calculate final stats at level 60
-      // The formula is: (baseStat + level6Stat) × rarity_multiplier + extraBonus
-      // A-rank (Rarity 3): 2.2x multiplier
-      // S-rank (Rarity 4+): 2.32x multiplier
-      const rarity = rawAgent.Rarity || 3;
-      const statMultiplier = rarity >= 4 ? 2.32 : 2.2;
-
-      const finalHp = Math.round((baseHp + (level6?.HpMax || 0)) * statMultiplier);
-      const finalAtk = Math.round((baseAtk + (level6?.Attack || 0)) * statMultiplier + extraAtk);
-      const finalDef = Math.round((baseDef + (level6?.Defence || 0)) * statMultiplier);
-
-      return {
-        hp: Math.round(finalHp),
-        hppercent: 0,
-        atk: Math.round(finalAtk),
-        atkpercent: 0,
-        def: Math.round(finalDef),
-        defpercent: 0,
-        impact: Math.round(impact),
-        impactpercent: 0,
-        flatImpact: 0,
-        anomalyMastery: Math.round(anomalyMastery),
-        anomalyMasteryPercent: 0,
-        critRate: critRate,
-        critDmg: critDmg,
-        anomalyProficiency: Math.round(anomalyProficiency),
-        pen: Math.round(stats.PenDelta || 0),
-        penRatio: penRatio,
-        energyRegen: energyRegen,
-        energyRegenPercent: 0,
-        sheerForce: 0,
-      };
+      return this.statsFromStatsAndLevel(rawAgent, stats);
     }
 
+    return this.placeholderStats(rawAgent);
+  }
+
+  /**
+   * Level 60 stats from the pre-calculated lvl60_stats of agents.json
+   */
+  private statsFromLvl60(rawAgent: RawGameJson, hasHPAscension: boolean, hpAscensionPercent: number): BaseStats {
+    const lvl60 = rawAgent.lvl60_stats;
+    const stats = rawAgent.stats || rawAgent.Stats;
+
+    const displayHP = this.lvl60DisplayHP(lvl60, hasHPAscension, hpAscensionPercent);
+
+    return {
+      hp: displayHP,
+      hppercent: 0,
+      // Armorer agents (e.g. Claret) have no ATK stat at all - the game shows
+      // Laceration DMG in its place. A 0 here is intentional, not missing data:
+      // their Sharp DMG scales off DEF instead. See calculateSharpDamage().
+      atk: Math.round(lvl60.Attack || 0),
+      atkpercent: 0,
+      def: Math.round(lvl60.Defence || 0),
+      defpercent: 0,
+      impact: Math.round(lvl60.BreakStun || stats?.BreakStun || 0),
+      impactpercent: 0,
+      flatImpact: 0,
+      anomalyMastery: Math.round(lvl60.ElementAbnormalPower || stats?.ElementAbnormalPower || 0),
+      anomalyMasteryPercent: 0,
+      critRate: (lvl60.Crit || 500) / 100,
+      critDmg: (lvl60.CritDamage || 5000) / 100,
+      anomalyProficiency: Math.round(lvl60.ElementMystery || stats?.ElementMystery || 0),
+      pen: Math.round(lvl60.PenDelta || 0),
+      penRatio: (lvl60.PenRate || 0) / 100,
+      energyRegen: (lvl60.SpBarPoint || 12) / 10, // 12 / 10 = 1.2
+      energyRegenPercent: 0,
+      sheerForce: 0,
+      // Armorer display stats - static per agent, absent for non-Armorers
+      lacerationDamage:
+        lvl60.LacerationDamage !== undefined
+          ? lvl60.LacerationDamage / 100 // 15000 -> 150%
+          : undefined,
+      sharpnessAutoAccumulation:
+        lvl60.SharpnessAutoAccumulation !== undefined
+          ? lvl60.SharpnessAutoAccumulation / 10 // 15 -> 1.5
+          : undefined,
+    };
+  }
+
+  /**
+   * Display HP from lvl60_stats.HpMax, with the HP ascension bonus added when the agent has one
+   */
+  private lvl60DisplayHP(lvl60: RawGameJson, hasHPAscension: boolean, hpAscensionPercent: number): number {
+    // For agents with HP ascension, lvl60_stats.HpMax is the pre-ascension base
+    // We need to add the ascension bonus to get the naked HP for display
+    let displayHP = Math.round(lvl60.HpMax || 0);
+    if (hasHPAscension && hpAscensionPercent > 0) {
+      displayHP = Math.round(displayHP * (1 + hpAscensionPercent / 100));
+    }
+
+    return displayHP;
+  }
+
+  /**
+   * Level 60 stats calculated from the Stats and Level fields (character/{id}.json format)
+   */
+  private statsFromStatsAndLevel(rawAgent: RawGameJson, stats: RawGameJson): BaseStats {
+    // Full stat data available - use actual values
+    const level6 = rawAgent.Level?.['6'];
+
+    const baseHp = stats.HpMax || 0;
+    const baseAtk = stats.Attack || 0;
+    const baseDef = stats.Defence || 0;
+
+    const critRate = (stats.Crit || 500) / 100;
+    const critDmg = (stats.CritDamage || 5000) / 100;
+    let impact = stats.BreakStun || 0;
+    const anomalyMastery = stats.ElementAbnormalPower || 0;
+    const anomalyProficiency = stats.ElementMystery || 0;
+    const penRatio = (stats.PenRate || stats.PenDelta || 0) / 100;
+    const energyRegen = (stats.SpRecover || stats.SpBarPoint || 120) / 100;
+
+    // Add ExtraLevel bonuses (ascension bonuses)
+    // ExtraLevel contains cumulative totals at each phase, so we only need the FINAL value (phase 6)
+    const { extraAtk, extraImpact } = this.extraLevelBonuses(rawAgent);
+
+    // Add the final ExtraLevel bonuses
+    impact += extraImpact;
+
+    // Calculate final stats at level 60
+    const { finalHp, finalAtk, finalDef } = this.rarityScaledStats(
+      rawAgent,
+      level6,
+      baseHp,
+      baseAtk,
+      baseDef,
+      extraAtk,
+    );
+
+    return {
+      hp: Math.round(finalHp),
+      hppercent: 0,
+      atk: Math.round(finalAtk),
+      atkpercent: 0,
+      def: Math.round(finalDef),
+      defpercent: 0,
+      impact: Math.round(impact),
+      impactpercent: 0,
+      flatImpact: 0,
+      anomalyMastery: Math.round(anomalyMastery),
+      anomalyMasteryPercent: 0,
+      critRate: critRate,
+      critDmg: critDmg,
+      anomalyProficiency: Math.round(anomalyProficiency),
+      pen: Math.round(stats.PenDelta || 0),
+      penRatio: penRatio,
+      energyRegen: energyRegen,
+      energyRegenPercent: 0,
+      sheerForce: 0,
+    };
+  }
+
+  /**
+   * Final HP, ATK and DEF at level 60 from the Stats and Level fields
+   */
+  private rarityScaledStats(
+    rawAgent: RawGameJson,
+    level6: RawGameJson,
+    baseHp: number,
+    baseAtk: number,
+    baseDef: number,
+    extraAtk: number,
+  ): { finalHp: number; finalAtk: number; finalDef: number } {
+    // The formula is: (baseStat + level6Stat) × rarity_multiplier + extraBonus
+    // A-rank (Rarity 3): 2.2x multiplier
+    // S-rank (Rarity 4+): 2.32x multiplier
+    const rarity = rawAgent.Rarity || 3;
+    const statMultiplier = rarity >= 4 ? 2.32 : 2.2;
+
+    const finalHp = Math.round((baseHp + (level6?.HpMax || 0)) * statMultiplier);
+    const finalAtk = Math.round((baseAtk + (level6?.Attack || 0)) * statMultiplier + extraAtk);
+    const finalDef = Math.round((baseDef + (level6?.Defence || 0)) * statMultiplier);
+
+    return { finalHp, finalAtk, finalDef };
+  }
+
+  /**
+   * Final (phase 6) ExtraLevel bonuses: Base ATK (12101) and Impact (12201)
+   */
+  private extraLevelBonuses(rawAgent: RawGameJson): { extraAtk: number; extraImpact: number } {
+    let extraAtk = 0;
+    let extraImpact = 0;
+    if (rawAgent.ExtraLevel) {
+      // Get the final ascension phase (level 6)
+      const finalPhase = rawAgent.ExtraLevel['6'];
+      if (finalPhase && finalPhase.Extra) {
+        const extra = finalPhase.Extra;
+        // 12101 is the property code for Base ATK
+        if (extra['12101']) {
+          extraAtk = extra['12101'].Value || 0;
+        }
+        // 12201 is the property code for Impact
+        if (extra['12201']) {
+          extraImpact = extra['12201'].Value || 0;
+        }
+      }
+    }
+
+    return { extraAtk, extraImpact };
+  }
+
+  /**
+   * Placeholder stats based on rarity and specialty, for raw data without Stats
+   */
+  private placeholderStats(rawAgent: RawGameJson): BaseStats {
     // No Stats field - generate placeholder stats based on rarity and specialty
     const rarity = rawAgent.rank >= 4 ? 'S' : 'A';
     const specialty = rawAgent.type;
@@ -428,52 +530,14 @@ export class DataTransformerService {
       : this.mappingService.getRarity(rawWEngine.rank);
 
     // Map specialty from WeaponType if available
-    let specialty: Specialty;
-    if (rawWEngine.WeaponType) {
-      const weaponTypeObj: RawWEngine['WeaponType'] = rawWEngine.WeaponType;
-      const weaponTypeValue = Object.values(weaponTypeObj)[0];
-      specialty = this.mappingService.getSpecialtyFromName(weaponTypeValue || 'Attack');
-    } else {
-      specialty = this.mappingService.getSpecialty(rawWEngine.type);
-    }
+    const specialty = this.legacyWEngineSpecialty(rawWEngine);
 
     // Extract base stat from BaseProperty (already at level 60)
     // Armorer W-Engines carry Base DEF here instead of Base ATK
-    const baseAtk = rawWEngine.BaseProperty?.Value || (rarity === 'S' ? 713 : rarity === 'A' ? 594 : 475);
-    const baseStatType: 'ATK' | 'DEF' = (rawWEngine.BaseProperty?.Name || '').includes('DEF') ? 'DEF' : 'ATK';
+    const { baseAtk, baseStatType } = this.legacyWEngineBase(rawWEngine, rarity);
 
     // Extract substat from RandProperty (already at level 60)
-    const randProp = rawWEngine.RandProperty || {};
-    const subStatName = randProp.Name || 'ATK';
-    // Convert from basis points to percentage ONLY for percentage stats
-    // Check Format field: if it contains '%', it's a percentage stat that needs division
-    const format = randProp.Format || '';
-    const isPercentageStat = format.includes('%');
-    const subStatValue = isPercentageStat ? (randProp.Value || 0) / 100 : randProp.Value || 0;
-
-    // Map substat name to our StatType
-    let subStatType: WEngine['subStat']['type'] = 'ATK%';
-    if (subStatName === 'CRIT Rate') {
-      subStatType = 'CRIT_Rate';
-    } else if (subStatName === 'CRIT DMG') {
-      subStatType = 'CRIT_DMG';
-    } else if (subStatName.includes('ATK')) {
-      subStatType = 'ATK%';
-    } else if (subStatName.includes('DEF')) {
-      subStatType = 'DEF%';
-    } else if (subStatName.includes('HP')) {
-      subStatType = 'HP%';
-    } else if (subStatName.includes('Anomaly Mastery')) {
-      subStatType = 'Anomaly_Mastery';
-    } else if (subStatName.includes('Anomaly Proficiency')) {
-      subStatType = 'Anomaly_Proficiency';
-    } else if (subStatName.includes('Impact')) {
-      subStatType = 'Impact';
-    } else if (subStatName.includes('Energy')) {
-      subStatType = 'Energy_Regen';
-    } else if (subStatName.includes('PEN')) {
-      subStatType = 'PEN_Ratio';
-    }
+    const { subStatType, subStatValue } = this.wEngineSubStat(rawWEngine.RandProperty);
 
     // Get effect description from Effect field
     const effectDesc = rawWEngine.Effect?.Desc || rawWEngine.desc || 'No description available';
@@ -485,21 +549,7 @@ export class DataTransformerService {
     const refinementProperties = this.extractRefinementProperties(rawWEngine.Effect?.Properties || []);
 
     // Map icon path from Icon field or construct from rarity/id
-    let icon: string;
-    if (rawWEngine.Icon) {
-      // Icon field might be just filename or might need .webp extension
-      const iconFile = typeof rawWEngine.Icon === 'string' ? rawWEngine.Icon : '';
-      icon = iconFile.endsWith('.webp')
-        ? `assets/data/images/wengines/${iconFile}`
-        : `assets/data/images/wengines/${iconFile}.webp`;
-    } else if (rawWEngine.icon) {
-      // Fallback to lowercase icon field
-      icon = `assets/data/images/wengines/${rawWEngine.icon}.webp`;
-    } else {
-      // Fallback to rarity/id format
-      const rarityLetter = rarity === 'S' ? 'S' : rarity === 'A' ? 'A' : 'B';
-      icon = `assets/data/images/wengines/Weapon_${rarityLetter}_${id}.webp`;
-    }
+    const icon = this.legacyWEngineIcon(rawWEngine, rarity, id);
 
     return {
       id: id,
@@ -522,33 +572,13 @@ export class DataTransformerService {
   }
 
   /**
-   * Transform new format W-Engine (from weapon/{id}.json files)
+   * W-Engine substat type and value from its RandProperty (already at level 60)
    */
-  private transformNewFormatWEngine(id: string, raw: RawWEngine): WEngine | null {
-    // Extract weapon type - it's an object like { "1": "Attack" }
-    const weaponTypeObj = raw.WeaponType || {};
-    const weaponTypeKey = Object.keys(weaponTypeObj)[0];
-    const weaponTypeValue = weaponTypeObj[weaponTypeKey];
-
-    // Map rarity: 2 = B, 3 = A, 4+ = S
-    const rarity = this.mappingService.getRarity(raw.Rarity || 2);
-
-    // Map specialty from weapon type
-    const specialty = this.mappingService.getSpecialtyFromName(weaponTypeValue || 'Attack');
-
-    // Extract base ATK from BaseProperty at level 60
-    // BaseProperty.Value is base value, need to add Level["60"].Rate
-    const baseValue = raw.BaseProperty?.Value || 0;
-    const level60 = raw.Level?.['60'];
-    const rateMultiplier = level60 ? level60.Rate / 10000 : 0;
-    const baseAtk = Math.round(baseValue * (1 + rateMultiplier));
-    // Armorer W-Engines carry Base DEF here instead of Base ATK
-    const baseStatType: 'ATK' | 'DEF' = (raw.BaseProperty?.Name || '').includes('DEF') ? 'DEF' : 'ATK';
-
-    // Extract substat from RandProperty
-    // RandProperty.Name is like "ATK" or "CRIT Rate"
-    // RandProperty.Value is in basis points for % stats (e.g., 800 = 8.00%), but flat values for Anomaly Proficiency/Impact
-    const randProp = raw.RandProperty || {};
+  private wEngineSubStat(randProperty: RawWEngineProperty): {
+    subStatType: WEngine['subStat']['type'];
+    subStatValue: number;
+  } {
+    const randProp = randProperty || {};
     const subStatName = randProp.Name || 'ATK';
     // Convert from basis points to percentage ONLY for percentage stats
     // Check Format field: if it contains '%', it's a percentage stat that needs division
@@ -557,6 +587,44 @@ export class DataTransformerService {
     const subStatValue = isPercentageStat ? (randProp.Value || 0) / 100 : randProp.Value || 0;
 
     // Map substat name to our StatType
+    const subStatType = this.wEngineSubStatType(subStatName);
+
+    return { subStatType, subStatValue };
+  }
+
+  /**
+   * Specialty of an old-format W-Engine: from WeaponType if available, otherwise from type
+   */
+  private legacyWEngineSpecialty(rawWEngine: RawGameJson): Specialty {
+    let specialty: Specialty;
+    if (rawWEngine.WeaponType) {
+      const weaponTypeObj: RawWEngine['WeaponType'] = rawWEngine.WeaponType;
+      const weaponTypeValue = Object.values(weaponTypeObj)[0];
+      specialty = this.mappingService.getSpecialtyFromName(weaponTypeValue || 'Attack');
+    } else {
+      specialty = this.mappingService.getSpecialty(rawWEngine.type);
+    }
+
+    return specialty;
+  }
+
+  /**
+   * Base stat of an old-format W-Engine from BaseProperty (already at level 60); Armorer W-Engines carry Base DEF
+   */
+  private legacyWEngineBase(
+    rawWEngine: RawGameJson,
+    rarity: WEngine['rarity'],
+  ): { baseAtk: number; baseStatType: 'ATK' | 'DEF' } {
+    const baseAtk = rawWEngine.BaseProperty?.Value || (rarity === 'S' ? 713 : rarity === 'A' ? 594 : 475);
+    const baseStatType: 'ATK' | 'DEF' = (rawWEngine.BaseProperty?.Name || '').includes('DEF') ? 'DEF' : 'ATK';
+
+    return { baseAtk, baseStatType };
+  }
+
+  /**
+   * W-Engine substat type from its RandProperty name
+   */
+  private wEngineSubStatType(subStatName: string): WEngine['subStat']['type'] {
     let subStatType: WEngine['subStat']['type'] = 'ATK%';
     if (subStatName === 'CRIT Rate') {
       subStatType = 'CRIT_Rate';
@@ -580,12 +648,51 @@ export class DataTransformerService {
       subStatType = 'PEN_Ratio';
     }
 
-    // Get effect description from Effect.Desc first, then fallback to Talents (first talent)
-    const talents: { [talentId: string]: RawWEngineTalent } = raw.Talents || {};
-    const firstTalent: RawWEngineTalent = talents['1'] || {};
-    const effectDesc = raw.Effect?.Desc || firstTalent.Desc || raw.Desc || 'No description available';
+    return subStatType;
+  }
 
-    // Extract icon from Icon field or construct from rarity/id
+  /**
+   * Icon path of an old-format W-Engine: the Icon field, the lowercase icon field, or the rarity/id name
+   */
+  private legacyWEngineIcon(rawWEngine: RawGameJson, rarity: WEngine['rarity'], id: string): string {
+    let icon: string;
+    if (rawWEngine.Icon) {
+      // Icon field might be just filename or might need .webp extension
+      const iconFile = typeof rawWEngine.Icon === 'string' ? rawWEngine.Icon : '';
+      icon = iconFile.endsWith('.webp')
+        ? `assets/data/images/wengines/${iconFile}`
+        : `assets/data/images/wengines/${iconFile}.webp`;
+    } else if (rawWEngine.icon) {
+      // Fallback to lowercase icon field
+      icon = `assets/data/images/wengines/${rawWEngine.icon}.webp`;
+    } else {
+      // Fallback to rarity/id format
+      const rarityLetter = rarity === 'S' ? 'S' : rarity === 'A' ? 'A' : 'B';
+      icon = `assets/data/images/wengines/Weapon_${rarityLetter}_${id}.webp`;
+    }
+
+    return icon;
+  }
+
+  /**
+   * Base stat of a new-format W-Engine at level 60 (BaseProperty.Value plus Level["60"].Rate); Armorer W-Engines
+   * carry Base DEF
+   */
+  private weaponFileBase(raw: RawWEngine): { baseAtk: number; baseStatType: 'ATK' | 'DEF' } {
+    const baseValue = raw.BaseProperty?.Value || 0;
+    const level60 = raw.Level?.['60'];
+    const rateMultiplier = level60 ? level60.Rate / 10000 : 0;
+    const baseAtk = Math.round(baseValue * (1 + rateMultiplier));
+    // Armorer W-Engines carry Base DEF here instead of Base ATK
+    const baseStatType: 'ATK' | 'DEF' = (raw.BaseProperty?.Name || '').includes('DEF') ? 'DEF' : 'ATK';
+
+    return { baseAtk, baseStatType };
+  }
+
+  /**
+   * Icon path of a new-format W-Engine: the file name of its Icon path as .webp, or the rarity/id name
+   */
+  private weaponFileIcon(raw: RawWEngine, rarity: WEngine['rarity'], id: string): string {
     let icon: string;
     if (raw.Icon && typeof raw.Icon === 'string') {
       // Icon format: "Assets/.../UnPacker/Weapon_B_Common_01.png"
@@ -599,6 +706,41 @@ export class DataTransformerService {
       const rarityLetter = rarity === 'S' ? 'S' : rarity === 'A' ? 'A' : 'B';
       icon = `assets/data/images/wengines/Weapon_${rarityLetter}_${id}.webp`;
     }
+
+    return icon;
+  }
+
+  /**
+   * Transform new format W-Engine (from weapon/{id}.json files)
+   */
+  private transformNewFormatWEngine(id: string, raw: RawWEngine): WEngine | null {
+    // Extract weapon type - it's an object like { "1": "Attack" }
+    const weaponTypeObj = raw.WeaponType || {};
+    const weaponTypeKey = Object.keys(weaponTypeObj)[0];
+    const weaponTypeValue = weaponTypeObj[weaponTypeKey];
+
+    // Map rarity: 2 = B, 3 = A, 4+ = S
+    const rarity = this.mappingService.getRarity(raw.Rarity || 2);
+
+    // Map specialty from weapon type
+    const specialty = this.mappingService.getSpecialtyFromName(weaponTypeValue || 'Attack');
+
+    // Extract base ATK from BaseProperty at level 60
+    // BaseProperty.Value is base value, need to add Level["60"].Rate
+    const { baseAtk, baseStatType } = this.weaponFileBase(raw);
+
+    // Extract substat from RandProperty
+    // RandProperty.Name is like "ATK" or "CRIT Rate"
+    // RandProperty.Value is in basis points for % stats (e.g., 800 = 8.00%), but flat values for Anomaly Proficiency/Impact
+    const { subStatType, subStatValue } = this.wEngineSubStat(raw.RandProperty);
+
+    // Get effect description from Effect.Desc first, then fallback to Talents (first talent)
+    const talents: { [talentId: string]: RawWEngineTalent } = raw.Talents || {};
+    const firstTalent: RawWEngineTalent = talents['1'] || {};
+    const effectDesc = raw.Effect?.Desc || firstTalent.Desc || raw.Desc || 'No description available';
+
+    // Extract icon from Icon field or construct from rarity/id
+    const icon = this.weaponFileIcon(raw, rarity, id);
 
     // Extract refinement properties if available - prefer Effect.Properties over Talents
     let refinementProperties: RefinementProperty[] = [];
@@ -635,25 +777,7 @@ export class DataTransformerService {
    */
   transformAgentWithDetailedStats(id: string, basicAgent: any): Agent {
     // Check for HP ascension bonus FIRST (same logic as transformSingleAgent)
-    let hasHPAscension = false;
-    let hpAscensionPercent = 0;
-
-    if (basicAgent.extra_ascension) {
-      const level60Phase = basicAgent.extra_ascension.find((phase: RawAgentAscensionPhase) => phase.max_level === 60);
-      if (level60Phase && level60Phase.props) {
-        const hpProp = level60Phase.props.find((prop: RawAgentAscensionProp) => prop.id === 11102);
-        if (hpProp) {
-          hasHPAscension = true;
-          hpAscensionPercent = hpProp.value / 100; // 1800 -> 18
-        }
-      }
-    } else if (basicAgent.ExtraLevel) {
-      const finalPhase = basicAgent.ExtraLevel['6'];
-      if (finalPhase && finalPhase.Extra && finalPhase.Extra['11102']) {
-        hasHPAscension = true;
-        hpAscensionPercent = finalPhase.Extra['11102'].Value / 100; // 1800 -> 18
-      }
-    }
+    const { hasHPAscension, hpAscensionPercent } = this.hpAscensionOf(basicAgent);
 
     // Use detailed stats if available, otherwise fall back to extractLevel60Stats
     const lvl60Stats = this.extractLevel60Stats(basicAgent, hasHPAscension, hpAscensionPercent);
@@ -672,16 +796,7 @@ export class DataTransformerService {
 
     // Extract icon - prefer Icon field if available, fallback to normalized name
     const agentName = basicAgent.name || basicAgent.EN || basicAgent.Name || 'Unknown';
-    let icon: string;
-    if (basicAgent.Icon && !basicAgent.Icon.startsWith('IconRole')) {
-      // Icon field exists and is not the old IconRole format - use it directly
-      const iconFileName = basicAgent.Icon.endsWith('.webp') ? basicAgent.Icon : `${basicAgent.Icon}.webp`;
-      icon = `assets/data/images/agents/${iconFileName}`;
-    } else {
-      // Fallback: normalize agent name to match icon filename format
-      const iconFileName = this.normalizeAgentNameForIcon(agentName);
-      icon = `assets/data/images/agents/${iconFileName}.webp`;
-    }
+    const icon = this.agentIconPath(basicAgent, agentName);
 
     // Thumbnail path for list/grid views - see the note in transformAgent above.
     const iconThumb = icon.replace('/images/agents/', '/images/agents/thumbs/').replace(/\.(png|jpg|jpeg)$/i, '.webp');
@@ -868,30 +983,7 @@ export class DataTransformerService {
       const format = prop.Format || '';
 
       // Map property name to our stat type
-      let type: RefinementProperty['type'] = 'ATK%';
-      if (name === 'CRIT Rate') {
-        type = 'CRIT_Rate';
-      } else if (name === 'CRIT DMG') {
-        type = 'CRIT_DMG';
-      } else if (name.includes('Sheer Force')) {
-        type = 'Sheer Force';
-      } else if (name.includes('ATK')) {
-        type = 'ATK%';
-      } else if (name.includes('DEF')) {
-        type = 'DEF%';
-      } else if (name.includes('HP')) {
-        type = 'HP%';
-      } else if (name.includes('Anomaly Mastery')) {
-        type = 'Anomaly_Mastery';
-      } else if (name.includes('Anomaly Proficiency')) {
-        type = 'Anomaly_Proficiency';
-      } else if (name.includes('Impact')) {
-        type = 'Impact';
-      } else if (name.includes('Energy')) {
-        type = 'Energy_Regen';
-      } else if (name.includes('PEN')) {
-        type = 'PEN_Ratio';
-      }
+      const type = this.refinementPropertyType(name);
 
       // Convert from basis points to percentage ONLY for percentage stats
       // Check Format field: if it contains '%', it's a percentage stat that needs division
@@ -910,6 +1002,38 @@ export class DataTransformerService {
         },
       };
     });
+  }
+
+  /**
+   * Refinement property stat type from its Name
+   */
+  private refinementPropertyType(name: string): RefinementProperty['type'] {
+    let type: RefinementProperty['type'] = 'ATK%';
+    if (name === 'CRIT Rate') {
+      type = 'CRIT_Rate';
+    } else if (name === 'CRIT DMG') {
+      type = 'CRIT_DMG';
+    } else if (name.includes('Sheer Force')) {
+      type = 'Sheer Force';
+    } else if (name.includes('ATK')) {
+      type = 'ATK%';
+    } else if (name.includes('DEF')) {
+      type = 'DEF%';
+    } else if (name.includes('HP')) {
+      type = 'HP%';
+    } else if (name.includes('Anomaly Mastery')) {
+      type = 'Anomaly_Mastery';
+    } else if (name.includes('Anomaly Proficiency')) {
+      type = 'Anomaly_Proficiency';
+    } else if (name.includes('Impact')) {
+      type = 'Impact';
+    } else if (name.includes('Energy')) {
+      type = 'Energy_Regen';
+    } else if (name.includes('PEN')) {
+      type = 'PEN_Ratio';
+    }
+
+    return type;
   }
 
   /**

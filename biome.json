@@ -29,10 +29,7 @@
   },
   "overrides": [
     {
-      "includes": [
-        "src/app/components/character-tab/character-tab.component.ts",
-        "src/app/services/data-transformer.service.ts"
-      ],
+      "includes": ["src/app/components/character-tab/character-tab.component.ts"],
       "linter": {
         "rules": {
           "complexity": {
