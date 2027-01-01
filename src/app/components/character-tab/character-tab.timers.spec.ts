@@ -10,13 +10,18 @@ import { DbService } from '../../services/db.service';
 import type { EnkaApiService, EnkaImportResult } from '../../services/enka-api.service';
 import type { EnkaImportService } from '../../services/enka-import.service';
 import { CharacterTabComponent } from './character-tab.component';
+import { DiscDialogsComponent } from './disc-dialogs.component';
+import { ShareDialogComponent } from './share-dialog.component';
 
 /** Private state read by the tests, reached through a cast. */
 type Internals = {
+  loadEnkaServices(): Promise<{ api: EnkaApiService; importer: EnkaImportService }>;
+};
+/** The share dialog's private state (a child component since slice 4.10d), reached through a cast. */
+type ShareInternals = {
   isShareOptionUpdating: boolean;
   isColorUpdating: boolean;
   saveCustomizations: () => void;
-  loadEnkaServices(): Promise<{ api: EnkaApiService; importer: EnkaImportService }>;
 };
 
 // NG-18 (slice 4.7b): character-tab's timeouts run through deferDom(), so they keep their delays and are cancelled
@@ -25,6 +30,9 @@ describe('CharacterTabComponent deferred timeouts', () => {
   let fixture: ComponentFixture<CharacterTabComponent>;
   let component: CharacterTabComponent;
   let internals: Internals;
+  let shareFixture: ComponentFixture<ShareDialogComponent>;
+  let share: ShareDialogComponent;
+  let shareInternals: ShareInternals;
   let http: HttpTestingController;
   let generate: ReturnType<typeof vi.spyOn>;
 
@@ -54,9 +62,25 @@ describe('CharacterTabComponent deferred timeouts', () => {
     fixture = TestBed.createComponent(CharacterTabComponent);
     component = fixture.componentInstance;
     internals = component as unknown as Internals;
+    // The share dialog, created on its own with neutral inputs (none of these tests reads them before setting its own)
+    shareFixture = TestBed.createComponent(ShareDialogComponent);
+    share = shareFixture.componentInstance;
+    shareInternals = share as unknown as ShareInternals;
+    const shareInputs: Record<string, unknown> = {
+      selectedBuild: null,
+      referenceAgents: [],
+      referenceDiscSets: [],
+      inGameStatsMode: false,
+      buildScore: () => null,
+      substatBreakdown: () => ({ breakdown: [], totalEffectiveSubstats: 0 }),
+      isArmorerAgent: () => false,
+      isRuptureAgent: () => false,
+      getDiscScore: () => null,
+    };
+    for (const [name, value] of Object.entries(shareInputs)) shareFixture.componentRef.setInput(name, value);
     // The renderer and the storage write are not under test
-    generate = vi.spyOn(component, 'generateShareImage').mockResolvedValue(undefined);
-    vi.spyOn(internals, 'saveCustomizations').mockImplementation(() => undefined);
+    generate = vi.spyOn(share, 'generateShareImage').mockResolvedValue(undefined);
+    vi.spyOn(shareInternals, 'saveCustomizations').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
@@ -67,76 +91,91 @@ describe('CharacterTabComponent deferred timeouts', () => {
   });
 
   it('regenerates the share image after 50 ms and releases the option guard 100 ms later', () => {
-    component.onShareOptionChange();
-    expect(internals.isShareOptionUpdating).toBe(true);
+    share.onShareOptionChange();
+    expect(shareInternals.isShareOptionUpdating).toBe(true);
     vi.advanceTimersByTime(49);
     expect(generate).not.toHaveBeenCalled();
     vi.advanceTimersByTime(1);
     expect(generate).toHaveBeenCalledTimes(1);
     vi.advanceTimersByTime(99);
-    expect(internals.isShareOptionUpdating).toBe(true);
+    expect(shareInternals.isShareOptionUpdating).toBe(true);
     vi.advanceTimersByTime(1);
-    expect(internals.isShareOptionUpdating).toBe(false);
+    expect(shareInternals.isShareOptionUpdating).toBe(false);
   });
 
   it('releases the accent color guard after 100 ms', () => {
-    component.selectAccentColor('#FF0000');
-    expect(internals.isColorUpdating).toBe(true);
+    share.selectAccentColor('#FF0000');
+    expect(shareInternals.isColorUpdating).toBe(true);
     vi.advanceTimersByTime(99);
-    expect(internals.isColorUpdating).toBe(true);
+    expect(shareInternals.isColorUpdating).toBe(true);
     vi.advanceTimersByTime(1);
-    expect(internals.isColorUpdating).toBe(false);
+    expect(shareInternals.isColorUpdating).toBe(false);
   });
 
   it('runs none of them after the component is destroyed', () => {
-    component.selectAccentColor('#00FF00');
-    fixture.destroy();
+    share.selectAccentColor('#00FF00');
+    shareFixture.destroy();
     vi.advanceTimersByTime(10_000);
     expect(generate).not.toHaveBeenCalled();
-    expect(internals.isColorUpdating).toBe(true);
-    expect(internals.isShareOptionUpdating).toBe(true);
+    expect(shareInternals.isColorUpdating).toBe(true);
+    expect(shareInternals.isShareOptionUpdating).toBe(true);
   });
 
   // Found in the slice 4.8b review: Reset All set '#F4B942', so the Gold swatch and Reset All read it as a custom color.
   it('resets the accent color to the Gold preset as the swatches compare it', async () => {
-    vi.spyOn(component, 'selectedBuild', 'get').mockReturnValue({ agentId: '1011' } as AgentBuild); // only agentId is read
+    vi.spyOn(share, 'selectedBuild', 'get').mockReturnValue({ agentId: '1011' } as AgentBuild); // only agentId is read
     vi.spyOn(TestBed.inject(DbService), 'deleteShareCustomization').mockResolvedValue(undefined);
-    component.accentColor = '#ff0000';
-    component.hexInputValue = '#ff0000';
-    await component.resetAllCustomizations();
-    expect(component.accentColor).toBe('#f4b942');
-    expect(component.hexInputValue).toBe('#f4b942');
-    expect(component.isCustomColor()).toBe(false);
-    expect(component.hasAnyCustomizations()).toBe(false);
+    share.accentColor = '#ff0000';
+    share.hexInputValue = '#ff0000';
+    await share.resetAllCustomizations();
+    expect(share.accentColor).toBe('#f4b942');
+    expect(share.hexInputValue).toBe('#f4b942');
+    expect(share.isCustomColor()).toBe(false);
+    expect(share.hasAnyCustomizations()).toBe(false);
   });
 
   // A typed hex is stored in upper case ("Convert to uppercase for consistency"), so colors compare without regard to case.
   it('reads a preset typed in upper case as that preset, not as a custom color', () => {
-    component.accentColor = '#F4B942';
-    expect(component.isCustomColor()).toBe(false);
-    expect(component.hasAnyCustomizations()).toBe(false);
-    component.accentColor = '#FF4444';
-    expect(component.isCustomColor()).toBe(false);
-    expect(component.hasAnyCustomizations()).toBe(true);
-    component.accentColor = '#123456';
-    expect(component.isCustomColor()).toBe(true);
+    share.accentColor = '#F4B942';
+    expect(share.isCustomColor()).toBe(false);
+    expect(share.hasAnyCustomizations()).toBe(false);
+    share.accentColor = '#FF4444';
+    expect(share.isCustomColor()).toBe(false);
+    expect(share.hasAnyCustomizations()).toBe(true);
+    share.accentColor = '#123456';
+    expect(share.isCustomColor()).toBe(true);
   });
 
   it('resets the hex field together with the color when an incomplete hex loses focus', () => {
-    component.onHexInputChange('#f4');
-    expect(component.accentColor).toBe('#F4');
-    component.validateHexInput();
-    expect(component.accentColor).toBe('#f4b942');
-    expect(component.hexInputValue).toBe('#f4b942');
+    share.onHexInputChange('#f4');
+    expect(share.accentColor).toBe('#F4');
+    share.validateHexInput();
+    expect(share.accentColor).toBe('#f4b942');
+    expect(share.hexInputValue).toBe('#f4b942');
   });
 
   it('clears the loadout name error when its form is cancelled, so a reopened form starts clean', () => {
-    component.errorFields.add('newLoadoutName');
-    component.cancelSaveCurrentLoadout();
-    expect(component.errorFields.has('newLoadoutName')).toBe(false);
-    component.errorFields.add('newLoadoutName');
-    component.cancelCreateEmptyLoadout();
-    expect(component.errorFields.has('newLoadoutName')).toBe(false);
+    // Loadouts is in the disc dialogs child component since slice 4.10d, created here on its own
+    const discsFixture = TestBed.createComponent(DiscDialogsComponent);
+    const discsInputs: Record<string, unknown> = {
+      selectedBuild: null,
+      referenceDiscSets: [],
+      referenceAgents: [],
+      allDiscs: [],
+      equippedDiscScores: () => ({}),
+      getDiscScore: () => null,
+      isPrioritySubstat: () => false,
+      isArmorerAgent: () => false,
+      isRuptureAgent: () => false,
+    };
+    for (const [name, value] of Object.entries(discsInputs)) discsFixture.componentRef.setInput(name, value);
+    const discs = discsFixture.componentInstance;
+    discs.errorFields.add('newLoadoutName');
+    discs.cancelSaveCurrentLoadout();
+    expect(discs.errorFields.has('newLoadoutName')).toBe(false);
+    discs.errorFields.add('newLoadoutName');
+    discs.cancelCreateEmptyLoadout();
+    expect(discs.errorFields.has('newLoadoutName')).toBe(false);
   });
 
   describe('UID import "nothing changed" auto-close', () => {
@@ -167,6 +206,17 @@ describe('CharacterTabComponent deferred timeouts', () => {
       expect(component.showEnkaImportModal).toBe(true);
       vi.advanceTimersByTime(1);
       expect(component.showEnkaImportModal).toBe(false);
+    });
+
+    // The tab cancels its own deferred timers when it is destroyed (the share dialog's are tested above)
+    it('does not close the modal after the tab is destroyed', async () => {
+      component.openEnkaImportModal();
+      component.enkaUid = '200';
+      await component.importFromEnka();
+      const close = vi.spyOn(component, 'closeEnkaImportModal');
+      fixture.destroy();
+      vi.advanceTimersByTime(60_000);
+      expect(close).not.toHaveBeenCalled();
     });
 
     it('does not close the modal when it was closed and opened again before the delay ran out', async () => {

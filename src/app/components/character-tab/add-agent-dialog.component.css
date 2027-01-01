@@ -1,0 +1,794 @@
+:host {
+  display: contents;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: var(--gold2);
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    color 0.1s,
+    transform 0.1s,
+    outline 0.1s,
+    outline-offset 0.1s;
+}
+.close-btn {
+  font-size: 28px;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+.close-btn:hover {
+  background: rgba(244, 185, 66, 0.2);
+  transform: scale(1.1);
+}
+.close-btn:hover {
+  color: var(--gold);
+}
+.btn-primary,
+.btn-secondary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: bold;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    transform 0.2s,
+    outline 0.2s,
+    outline-offset 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), #ca8a04);
+  color: var(--bg);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(244, 185, 66, 0.2);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(244, 185, 66, 0.5),
+    0 0 30px rgba(244, 185, 66, 0.3);
+}
+.btn-secondary {
+  background: var(--card);
+  color: var(--txt);
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 0 10px rgba(244, 185, 66, 0.1);
+}
+.btn-secondary:hover {
+  background: var(--bord2);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(244, 185, 66, 0.3),
+    inset 0 0 20px rgba(244, 185, 66, 0.15);
+  border-color: var(--gold2);
+}
+.build-card.s-rank,
+.agent-select-card.s-rank,
+.wengine-list-item.s-rank {
+  background: linear-gradient(135deg, #eab308, #ca8a04);
+  border-color: #fde047;
+  position: relative;
+  overflow: hidden;
+}
+.build-card.s-rank::after,
+.agent-select-card.s-rank::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+.build-card.a-rank,
+.agent-select-card.a-rank,
+.wengine-list-item.a-rank {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  border-color: #a78bfa;
+}
+.agent-portrait {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  background: transparent;
+}
+.build-name,
+.agent-name {
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+.agent-name {
+  font-size: 0.9em;
+}
+.agent-info {
+  flex: 1 0 auto;
+  background: rgba(15, 52, 96, 0.6);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.85em;
+  gap: 4px;
+}
+.agent-info .agent-name {
+  flex: 1 0 auto;
+  color: var(--gold);
+  font-size: 0.95em;
+  margin-bottom: 4px;
+  text-shadow: none;
+}
+.search-input,
+.filter-select,
+.substat-type-select,
+.substat-value-input {
+  background: #151515;
+  color: #eee;
+  border: 2px solid var(--card);
+  border-radius: 6px;
+  font-size: 0.9em;
+  padding: 8px 12px;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    outline 0.2s,
+    outline-offset 0.2s;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(244, 185, 66, 0.05);
+}
+.search-input:focus,
+.filter-select:focus,
+.substat-type-select:focus,
+.substat-value-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 3px rgba(244, 185, 66, 0.2),
+    0 0 15px rgba(244, 185, 66, 0.4),
+    inset 0 1px 0 rgba(244, 185, 66, 0.1);
+}
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  /* The modals are native <dialog> elements (slice 4.8a step 4); these undo the browser's dialog defaults so they
+     look as the former div overlays did */
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+.modal-overlay::backdrop {
+  background: transparent;
+}
+.modal-content {
+  background: rgba(26, 26, 26, 0.95);
+  border-radius: 12px;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90svh;
+  overflow: hidden;
+  box-shadow:
+    0 8px 32px rgba(244, 185, 66, 0.3),
+    0 0 60px rgba(244, 185, 66, 0.15),
+    inset 0 1px 0 rgba(244, 185, 66, 0.1);
+  border: 1px solid rgba(244, 185, 66, 0.2);
+  position: relative;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 2px solid #151515;
+  position: relative;
+}
+.modal-header::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(244, 185, 66, 0.6);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 12px 0 0 0;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 6px rgba(244, 185, 66, 0.6));
+}
+.modal-header::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(244, 185, 66, 0.6);
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 12px 0 0;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 6px rgba(244, 185, 66, 0.6));
+}
+.modal-header h2 {
+  color: var(--gold);
+  margin: 0;
+  text-shadow: 0 0 10px rgba(244, 185, 66, 0.5);
+}
+.modal-body {
+  padding: 20px;
+  max-height: calc(90svh - 140px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-body p {
+  color: var(--light);
+  margin-bottom: 15px;
+}
+.agent-picker-controls,
+.disc-picker-controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #151515;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.filter-group label {
+  color: var(--gold2);
+  font-size: 0.9em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.filter-group.search-group {
+  flex: 1;
+  min-width: 200px;
+}
+.filter-input {
+  flex: 1;
+  background: #151515;
+  color: #eee;
+  border: 2px solid var(--card);
+  border-radius: 6px;
+  font-size: 0.9em;
+  padding: 8px 12px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    outline 0.2s,
+    outline-offset 0.2s;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(244, 185, 66, 0.05);
+}
+.filter-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 3px rgba(244, 185, 66, 0.2),
+    0 0 15px rgba(244, 185, 66, 0.4),
+    inset 0 1px 0 rgba(244, 185, 66, 0.1);
+}
+.filter-input::placeholder {
+  color: #999;
+}
+.agent-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #151515;
+  border-radius: 8px;
+}
+.agent-select-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden;
+  transition:
+    background 0.1s,
+    border-color 0.1s,
+    border-width 0.1s,
+    box-shadow 0.1s,
+    transform 0.1s;
+  border: 2px solid transparent;
+  background: var(--card);
+}
+.agent-select-card:hover {
+  border-color: var(--gold);
+}
+.agent-select-card.selected {
+  border-color: var(--cyan) !important;
+  border-width: 3px !important;
+  box-shadow:
+    0 0 20px rgba(0, 217, 255, 0.8),
+    0 0 40px rgba(0, 217, 255, 0.4) !important;
+  position: relative;
+}
+.agent-select-card.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--cyan);
+  color: #000;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.agent-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  flex-shrink: 0;
+  height: 36px;
+}
+.element-badge,
+.specialty-badge {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  padding: 4px;
+  transition: transform 0.1s;
+}
+.element-badge:hover,
+.specialty-badge:hover {
+  transform: scale(1.1);
+}
+.modal-actions,
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 20px;
+  border-top: 1px solid var(--bord2);
+}
+.modal-actions {
+  margin-top: 0;
+}
+
+/* Desktop icon filters for Add Agent modal - Dynamic single-row layout */
+.agent-icon-filters {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #151515;
+  border-radius: 8px;
+}
+
+/* Inline filter section - sits on same row */
+.filter-section-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Legacy vertical filter section (kept for compatibility) */
+
+.filter-section-label {
+  color: var(--gold);
+  font-size: 0.9em;
+  font-weight: bold;
+  min-width: 80px;
+}
+
+/* Icon filter group - wraps icons if there are many */
+.icon-filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Visual divider between filter sections */
+.filter-divider {
+  width: 2px;
+  height: 48px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(244, 185, 66, 0.3) 25%,
+    rgba(244, 185, 66, 0.5) 50%,
+    rgba(244, 185, 66, 0.3) 75%,
+    transparent 100%
+  );
+  margin: 0 4px;
+}
+
+/* Search section - make it wider */
+.search-section {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+}
+
+/* Agent search input styling */
+.agent-search-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: rgba(26, 26, 26, 0.9);
+  border: 2px solid rgba(244, 185, 66, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.9em;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    outline 0.2s,
+    outline-offset 0.2s;
+}
+
+.agent-search-input::placeholder {
+  color: #999;
+}
+
+.agent-search-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(244, 185, 66, 0.05);
+  box-shadow: 0 0 10px rgba(244, 185, 66, 0.3);
+}
+
+.agent-search-input:hover {
+  border-color: rgba(244, 185, 66, 0.4);
+}
+
+.icon-filter-btn {
+  background: rgba(26, 26, 26, 0.9);
+  border: 2px solid rgba(244, 185, 66, 0.2);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s,
+    outline 0.2s,
+    outline-offset 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+
+.icon-filter-btn:hover {
+  border-color: var(--gold);
+  background: rgba(244, 185, 66, 0.1);
+  transform: translateY(-2px);
+}
+
+.icon-filter-btn.active {
+  border-color: var(--cyan);
+  background: rgba(0, 217, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+}
+
+.icon-filter-btn img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.filter-select.compact {
+  min-width: 140px;
+  max-width: 200px;
+}
+
+/* Make select dropdowns in inline sections work properly */
+.filter-section-inline .filter-select.compact {
+  min-width: 140px;
+  max-width: 200px;
+}
+
+/* Hide desktop filters on mobile, show mobile filters */
+
+/* Desktop: Make modal bigger and grid larger */
+@media (min-width: 769px) {
+  .modal-content {
+    max-width: 1200px !important;
+    width: 95%;
+  }
+
+  .agent-select-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    max-height: 500px;
+  }
+}
+@media (max-width: 768px) {
+  /* Mobile: Hide desktop icon filters, show mobile dropdowns */
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: flex !important;
+  }
+  .agent-select-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    max-height: 55svh;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-content {
+    width: 95%;
+  }
+  .modal-header {
+    padding: 16px;
+  }
+  .close-btn {
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-body {
+    padding: 16px;
+  }
+  .search-input,
+  .filter-select,
+  .substat-type-select,
+  .substat-value-input {
+    padding: 10px 14px;
+  }
+  /* Mobile: Optimize touch interactions */
+  .build-card,
+  .disc-slot,
+  .delete-btn,
+  .btn-acknowledge,
+  button {
+    touch-action: manipulation;
+  }
+}
+@media (max-width: 480px) {
+  .agent-select-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    max-height: 50svh;
+    gap: 10px;
+  }
+  .modal-header {
+    padding: 14px 16px;
+  }
+  .close-btn {
+    font-size: 26px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .modal-body {
+    padding: 14px;
+  }
+}
+.agent-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 8px;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  -ms-interpolation-mode: bicubic;
+}
+
+/* Show/Hide logic for desktop vs mobile */
+.desktop-only {
+  display: flex;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: flex;
+  }
+
+  /* Mobile-specific enhancements (keep existing mobile styles) */
+  /* Make buttons more touch-friendly */
+  .btn-primary,
+  .btn-secondary,
+  .btn-import-uid {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 1em;
+  }
+
+  /* Improve modal experience on mobile */
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-content {
+    max-width: 100%;
+    max-height: calc(100svh - 20px);
+  }
+
+  /* Better visual feedback for touch interactions */
+  .build-card:active,
+  .agent-select-card:active,
+  .disc-set-card:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+
+  /* Fix modal actions with multiple buttons on tablet */
+  .modal-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .modal-actions button {
+    flex: 1 1 auto;
+    min-width: calc(50% - 5px); /* Two buttons per row with gap */
+  }
+}
+
+/* Additional Mobile & Tablet UX Enhancements */
+@media (max-width: 1024px) {
+  /* Improve scrolling performance on mobile and tablet */
+  .section.build-content,
+  .section.summary-panel,
+  .builds-grid,
+  .modal-body {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Extra enhancements for very small screens */
+@media (max-width: 480px) {
+  /* Better modal sizing for small screens */
+  .modal-content {
+    width: 100%;
+    max-height: calc(100svh - 16px);
+  }
+
+  /* Ensure scrollable areas are easily accessible */
+  .builds-grid,
+  .agent-select-grid {
+    padding-bottom: 80px; /* Extra space to prevent scroll-to-top button overlap */
+  }
+
+  /* Fix modal actions with multiple buttons on mobile */
+  .modal-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .modal-actions button {
+    flex: 1 1 auto;
+    min-width: calc(50% - 4px); /* Two buttons per row with gap */
+    font-size: 0.9em;
+  }
+
+  /* Ensure single primary button takes full width */
+  .modal-actions button.btn-primary:only-of-type {
+    width: 100%;
+    min-width: 100%;
+  }
+}
+
+/* MOB-01 (slice 4.8a step 5): clickable cards that are now native buttons. :where() keeps these selectors at zero
+   specificity (Angular puts its scoping attribute inside the :where()), so every class rule above still wins. They
+   only replace the UA button defaults that Tailwind preflight leaves with what the former div or span had: inherited
+   text properties, the inherited cursor, the div's stretch alignment, and block display at full width (a button's
+   auto width is fit-content). Font family, weight and letter-spacing need nothing: the base layer sets the same
+   values on * and on button. The card-hit buttons take the font of the element around them. */
+:where(button.uid-history-item),
+:where(button.empty-disc-slot),
+:where(button.wengine-list-item),
+:where(button.agent-select-card),
+:where(button.disc-set-card),
+:where(button.card-hit) {
+  cursor: inherit;
+  text-align: inherit;
+  text-indent: inherit;
+  text-shadow: inherit;
+  text-transform: inherit;
+  word-spacing: inherit;
+  align-items: normal;
+}
+:where(button.uid-history-item),
+:where(button.empty-disc-slot),
+:where(button.wengine-list-item),
+:where(button.agent-select-card),
+:where(button.disc-set-card),
+:where(button.agent-name-label),
+:where(button.slot-number) {
+  width: 100%;
+}
+
+/* Keyboard focus (slice 4.8a, MOB-19): these controls drop the outline in their :focus rules,
+   which outrank the global *:focus-visible ring, so the ring is restored here for keyboard focus. */
+.plan-select:focus-visible,
+.search-input:focus-visible,
+.filter-select:focus-visible,
+.substat-type-select:focus-visible,
+.substat-value-input:focus-visible,
+.filter-input:focus-visible,
+.agent-search-input:focus-visible,
+.form-control:focus-visible,
+.artist-credit-input:focus-visible,
+.hex-input:focus-visible,
+.loadout-name-input:focus-visible,
+.color-swatch:focus-visible {
+  outline: 2px solid #f4b942;
+  outline-offset: 2px;
+}

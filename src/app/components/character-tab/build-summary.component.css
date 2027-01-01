@@ -1,0 +1,642 @@
+:host {
+  display: contents;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(244, 185, 66, 0.1);
+  border: 1px solid var(--bord2);
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+.section::before,
+.section::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #f4b942;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+.section::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 12px;
+}
+.section::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 12px;
+}
+.section:hover {
+  box-shadow: 0 0 25px rgba(244, 185, 66, 0.2);
+}
+.section:hover::before,
+.section:hover::after {
+  opacity: 0.8;
+}
+.section.build-content,
+.section.summary-panel {
+  overflow-y: auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+/* Hide bottom-right corner decoration for scrollable sections */
+/* Unfortunately pseudo-elements don't work well with overflow: auto */
+.section.build-content::after,
+.section.summary-panel::after {
+  display: none;
+}
+.section h3 {
+  color: var(--gold2);
+  margin-top: 20px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px rgba(244, 185, 66, 0.3);
+}
+.wengine-details,
+.summary-item {
+  padding: 10px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.05) 100%),
+    linear-gradient(135deg, rgba(244, 185, 66, 0.15), rgba(0, 217, 255, 0.15)), rgba(21, 21, 21, 0.6);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+}
+.summary-item strong {
+  color: var(--gold2);
+  display: block;
+  margin-bottom: 4px;
+}
+.set-bonuses,
+.passive-bonuses,
+.substat-breakdown,
+.wengine-active-effect,
+.mindscape-active-effect {
+  margin-top: 20px;
+  padding: 15px;
+  background: #151515;
+  border-radius: 8px;
+  border-left: 4px solid var(--gold);
+}
+.set-bonuses h4,
+.passive-bonuses h4,
+.substat-breakdown h4,
+.wengine-active-effect h4 {
+  color: var(--gold);
+  margin: 0 0 10px;
+  font-size: 1em;
+}
+.set-bonus {
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 4px;
+  margin-bottom: 8px;
+  color: #eee;
+  font-size: 0.9em;
+}
+.set-bonus:last-child {
+  margin-bottom: 0;
+}
+.passive-bonus-box,
+.substat-breakdown-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.passive-bonus-box .bonus-stat,
+.substat-breakdown-box .bonus-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 4px;
+  color: #eee;
+  font-size: 0.9em;
+}
+.passive-bonus-box .bonus-label,
+.substat-breakdown-box .bonus-label {
+  color: var(--gold2);
+}
+.passive-bonus-box .bonus-value,
+.substat-breakdown-box .bonus-value {
+  color: #ffd700;
+  font-weight: bold;
+}
+@media (max-width: 1200px) {
+  .section.build-content,
+  .section.summary-panel {
+    overflow-y: visible;
+    height: auto;
+  }
+}
+@media (max-width: 768px) {
+  /* New: Delete button on mobile - removed, using more specific rules below */
+  /* Mobile: Faster transitions for snappier feel */
+  .build-card,
+  .disc-slot,
+  .wengine-list-item,
+  .disc-set-card,
+  .refinement-btn,
+  .toggle-switch,
+  .toggle-switch::after {
+    transition-duration: 0.15s;
+  }
+  /* Mobile: Optimize touch interactions */
+  .build-card,
+  .disc-slot,
+  .delete-btn,
+  .btn-acknowledge,
+  button {
+    touch-action: manipulation;
+  }
+}
+@media (max-width: 480px) {
+  .build-rating-badge .rating-grade-large {
+    font-size: 2em;
+  }
+  .build-rating-badge .rating-score-large {
+    font-size: 1em;
+  }
+}
+.wengine-active-effect {
+  background: rgba(15, 52, 96, 0.3);
+  margin-bottom: 20px;
+}
+.wengine-effect-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.effect-name {
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 0.95em;
+  margin: 0;
+}
+.effect-match,
+.effect-note {
+  color: #4ade80;
+  font-size: 0.85em;
+  font-weight: 500;
+  margin: 0;
+}
+.effect-match {
+  margin-bottom: 8px;
+}
+.effect-mismatch {
+  color: #fbbf24;
+  font-size: 0.85em;
+  font-weight: 500;
+  margin: 0;
+}
+.effect-match ng-icon,
+.effect-note ng-icon,
+.effect-mismatch ng-icon {
+  vertical-align: -0.125em;
+  margin-right: 2px;
+}
+.bonus-stat {
+  color: #ffd700;
+  font-size: 0.9em;
+  margin: 4px 0;
+  padding-left: 16px;
+}
+.mindscape-active-effect {
+  background: rgba(156, 39, 176, 0.15);
+  border-left-color: #9c27b0;
+  margin-bottom: 20px;
+}
+.mindscape-active-effect h4 {
+  color: #e1bee7;
+}
+.mindscape-effect-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mindscape-label {
+  color: #e1bee7;
+  font-weight: 500;
+  font-size: 0.85em;
+}
+.mindscape-stats {
+  color: #ffd700;
+  font-size: 0.85em;
+  margin-left: 8px;
+}
+.bonus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.bonus-header h4 {
+  margin: 0;
+  color: var(--gold);
+  font-size: 1em;
+}
+.bonus-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.enable-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  color: var(--txt);
+  font-size: 0.85em;
+  user-select: none;
+  cursor: pointer;
+}
+/* Visually hidden, not display: none, so the keyboard and screen readers reach it (MOB-22); the ring goes on the switch */
+.enable-toggle input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.enable-toggle:has(input:focus-visible) .toggle-switch {
+  outline: 2px solid #f4b942;
+  outline-offset: 2px;
+}
+.toggle-switch {
+  position: relative;
+  width: 42px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    opacity 0.2s,
+    box-shadow 0.2s;
+  border: 1px solid var(--card);
+}
+.toggle-switch:hover {
+  border-color: var(--gold);
+}
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--card);
+  border-radius: 50%;
+  transition:
+    background 0.2s,
+    left 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.enable-toggle input[type="checkbox"]:checked + .toggle-switch {
+  background: rgba(255, 215, 0, 0.3);
+  border-color: var(--gold);
+}
+.enable-toggle input[type="checkbox"]:checked + .toggle-switch::after {
+  left: 22px;
+  background: var(--gold);
+}
+.enable-toggle input[type="checkbox"]:disabled + .toggle-switch {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+.enable-toggle input[type="checkbox"]:disabled + .toggle-switch:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.enable-toggle input[type="checkbox"]:disabled ~ .toggle-label {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.toggle-label {
+  font-weight: 500;
+  opacity: 0.9;
+}
+.build-rating-display {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.build-rating-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  gap: 4px;
+}
+.build-rating-badge .rating-grade-large {
+  font-size: 2.5em;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+}
+.build-rating-badge .rating-score-large {
+  font-size: 1.2em;
+  opacity: 0.95;
+  position: relative;
+  z-index: 1;
+}
+.rating-description {
+  color: var(--light);
+  font-size: 0.9em;
+  margin: 4px 0 0;
+  text-align: center;
+  font-style: italic;
+}
+.disabled-ingame-mode {
+  opacity: 0.4;
+  pointer-events: none;
+  filter: grayscale(0.5);
+}
+.disabled-ingame-mode .build-rating-badge {
+  box-shadow: none;
+}
+.ingame-notice {
+  color: var(--gold);
+  opacity: 1;
+  font-style: normal;
+}
+.rating-vh,
+.rating-void-hunter {
+  background: linear-gradient(135deg, #e0bbe4, #957dad 25%, #d291bc 50%, #fec8d8 75%, #ffdfd3);
+  color: var(--bg);
+  box-shadow: 0 4px 12px rgba(224, 187, 228, 0.6);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.rating-pht,
+.rating-phaethon {
+  background: linear-gradient(135deg, #ffd700, #e5e4e2 33%, #b9f2ff 66%, #ffd700);
+  color: var(--bg);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.6);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+/* SSS and below were flat fills next to the gradient-backed VH/PHT badges,
+   which made them read as dull by comparison. Each now uses a light-to-deep
+   sweep of its own hue plus an inset top highlight and bottom shade, so the
+   badge catches light like enamel while keeping its original identity color.
+   Placeholder polish until the illustrated badges are ready. */
+.rating-sss,
+.rating-ss,
+.rating-s,
+.rating-a,
+.rating-b,
+.rating-c,
+.rating-d,
+.rating-f {
+  position: relative;
+  overflow: hidden;
+  font-weight: 700;
+  box-shadow:
+    0 4px 12px var(--badge-glow, rgba(0, 0, 0, 0.4)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.22);
+}
+/* Diagonal gloss across the upper half - the "shine" itself. */
+.rating-sss::after,
+.rating-ss::after,
+.rating-s::after,
+.rating-a::after,
+.rating-b::after,
+.rating-c::after,
+.rating-d::after,
+.rating-f::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.1) 42%, transparent 55%);
+  pointer-events: none;
+}
+.rating-sss {
+  background: linear-gradient(160deg, #ff9dbe 0%, #ff6b9d 52%, #e14c7e 100%);
+  color: var(--bg);
+  --badge-glow: rgba(255, 107, 157, 0.55);
+}
+.rating-ss {
+  background: linear-gradient(160deg, #ffb06b 0%, #ff8c42 52%, #e06a1e 100%);
+  color: var(--bg);
+  --badge-glow: rgba(255, 140, 66, 0.55);
+}
+.rating-s {
+  background: linear-gradient(160deg, #ffe87a 0%, #ffd93d 52%, #e0b415 100%);
+  color: var(--bg);
+  --badge-glow: rgba(255, 217, 61, 0.55);
+}
+.rating-a {
+  background: linear-gradient(160deg, #98e3a8 0%, #6bcf7f 52%, #44a857 100%);
+  color: var(--bg);
+  --badge-glow: rgba(107, 207, 127, 0.55);
+}
+.rating-b {
+  background: linear-gradient(160deg, #84b6ff 0%, #4d96ff 52%, #2a6fd6 100%);
+  color: var(--bg);
+  --badge-glow: rgba(77, 150, 255, 0.55);
+}
+.rating-c,
+.rating-d,
+.rating-f,
+.rating-incomplete {
+  color: #fff;
+}
+.rating-c {
+  background: linear-gradient(160deg, #4a50f0 0%, #1920e6 52%, #0e13a8 100%);
+  --badge-glow: rgba(25, 32, 230, 0.5);
+}
+.rating-d {
+  background: linear-gradient(160deg, #b93bee 0%, #9c00de 52%, #6d009c 100%);
+  --badge-glow: rgba(156, 0, 222, 0.5);
+}
+.rating-f {
+  background: linear-gradient(160deg, #9a4020 0%, #6b1f00 52%, #431300 100%);
+  --badge-glow: rgba(107, 31, 0, 0.5);
+}
+.rating-incomplete {
+  background: #808080;
+  box-shadow: 0 4px 12px rgba(128, 128, 128, 0.5);
+  opacity: 0.7;
+}
+.build-feedback-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bord2);
+}
+.build-feedback-section h4 {
+  color: var(--gold);
+  margin: 0 0 12px;
+  font-size: 1em;
+}
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.feedback-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  line-height: 1.4;
+  transition:
+    background 0.15s,
+    border-left 0.15s;
+}
+.feedback-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+.feedback-icon {
+  font-size: 1.1em;
+  flex-shrink: 0;
+  width: 18px;
+  text-align: center;
+}
+.feedback-message {
+  flex: 1;
+  color: var(--txt);
+}
+.feedback-item.priority-high {
+  background: rgba(255, 68, 68, 0.15);
+  border-left: 3px solid #ff4444;
+}
+.feedback-item.priority-high .feedback-icon {
+  color: #ff4444;
+}
+.feedback-item.priority-medium {
+  background: rgba(255, 165, 0, 0.12);
+  border-left: 3px solid #ffa500;
+}
+.feedback-item.priority-medium .feedback-icon {
+  color: #ffa500;
+}
+.feedback-item.priority-low {
+  background: rgba(77, 150, 255, 0.12);
+  border-left: 3px solid #4d96ff;
+}
+.feedback-item.priority-low .feedback-icon {
+  color: #4d96ff;
+}
+
+/* Additional Mobile & Tablet UX Enhancements */
+@media (max-width: 1024px) {
+  /* Improve scrolling performance on mobile and tablet */
+  .section.build-content,
+  .section.summary-panel,
+  .builds-grid,
+  .modal-body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Ensure content doesn't overflow horizontally. Kept (slice 4.8c, your decision 2026-12-23): removing it slowed
+     the build switch and the plan tab at 360 px by 20 to 35 ms (Chromium 4x) */
+  .character-tab,
+  .content-grid,
+  .section {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+}
+
+/* Extra enhancements for very small screens */
+@media (max-width: 480px) {
+  /* Reduce padding to maximize content area */
+  .section {
+    padding: 10px;
+  }
+
+  .section h3 {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+  }
+}
+
+.build-type-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--gold);
+  font-size: 0.9em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: help;
+}
+
+.build-type-hint {
+  margin: 8px 0 0;
+  color: var(--txt);
+  opacity: 0.75;
+  font-size: 0.78em;
+  line-height: 1.4;
+}
+
+.build-type-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 5px;
+  border: 1px solid rgba(244, 185, 66, 0.5);
+  border-radius: 50%;
+  font-size: 0.75em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Build type pin - touch sizing.
+   Keyed off pointer capability rather than width so tablets are covered too:
+   they sit in the 769-1200px range where the phone breakpoint never applies,
+   but still have no hover and need 44px targets. The width query below handles
+   narrow non-touch windows. `title` tooltips do not fire without hover, so the
+   hint is tap-revealed instead (see .build-type-hint in the template). */
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+  .build-type-label {
+    min-height: 44px;
+    font-size: 0.95em;
+  }
+
+  /* Touch targets that do not sit inside another target (MOB-11, slice 4.8c). Delete, compare and the disc checkbox
+     stay at 24 px: they sit inside clickable cards, so a bigger area would take the card's taps. */
+  .enable-toggle {
+    min-height: 44px;
+    margin-block: -10px;
+  }
+
+  .build-type-info {
+    width: 18px;
+    height: 18px;
+    margin-left: 7px;
+  }
+
+  .build-type-hint {
+    font-size: 0.85em;
+  }
+}

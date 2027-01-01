@@ -220,11 +220,12 @@ describe('Accessible names and states', () => {
     });
 
     it('marks the agent filter icons as pressed while they filter', () => {
-      tab.showAddAgentModal = true;
+      // The Add Agent dialog is a child component since slice 4.10d
+      tab.addAgentDialog().showAddAgentModal = true;
       refresh(fixture);
       const fire = el.querySelector('.icon-filter-btn[title="Fire"]');
       expect(fire?.getAttribute('aria-pressed')).toBe('false');
-      tab.toggleElementFilter('Fire');
+      tab.addAgentDialog().toggleElementFilter('Fire');
       refresh(fixture);
       expect(fire?.getAttribute('aria-pressed')).toBe('true');
     });

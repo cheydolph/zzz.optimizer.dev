@@ -1,0 +1,280 @@
+@if (showShareModal) {
+  <dialog
+    class="modal-overlay"
+    appModalDialog
+    (dismissed)="closeShareModal()"
+    (click)="closeShareModal()"
+    animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
+    aria-labelledby="share-modal-title"
+    aria-describedby="share-image-status"
+    >
+    <div class="modal-content share-modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="share-modal-title">Share Build</h2>
+        <button
+          class="close-btn"
+          (click)="closeShareModal()"
+          aria-label="Close"
+          >
+          <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
+        </button>
+      </div>
+      <div class="modal-body share-modal-body">
+        <!-- Preview canvas (where the image will be shown) -->
+        <div id="share-image-status" class="share-image-preview" role="status">
+          <!-- Loading indicator -->
+          @if (isGeneratingShareImage) {
+            <div class="share-loading">
+              <div class="loading-spinner"></div>
+              <p>Generating image...</p>
+            </div>
+          }
+          <canvas #shareCanvas [style.display]="isGeneratingShareImage ? 'none' : 'block'"></canvas>
+        </div>
+      </div>
+      <div class="modal-actions share-modal-actions">
+        <!-- Customization Options Header -->
+        <div class="customization-header">
+          <button
+            [attr.aria-expanded]="customizationOptionsExpanded"
+            class="btn-secondary btn-compact toggle-customization-btn"
+            (click)="toggleCustomizationOptions()"
+            [disabled]="isGeneratingShareImage"
+            title="{{customizationOptionsExpanded ? 'Hide' : 'Show'}} customization options">
+            <ng-icon [name]="customizationOptionsExpanded ? 'phosphorCaretDownBold' : 'phosphorCaretRightBold'" size="16px" aria-hidden="true"></ng-icon>
+            Customization Options
+          </button>
+        </div>
+        <!-- Customization Options -->
+        @if (customizationOptionsExpanded) {
+          <div class="share-customization-options">
+            <div class="custom-image-option">
+              <label class="file-upload-label">
+                <span class="label-text" title="Suggested: 400x630px or similar tall portrait. Character image on the left side">Replace Character Portrait</span>
+                <input
+                  type="file"
+                  #agentImageInput
+                  accept="image/*"
+                  (change)="onCustomAgentImageSelected($event)"
+                  [disabled]="isGeneratingShareImage"
+                  style="display: none"
+                  />
+                <button
+                  class="btn-secondary btn-compact"
+                  (click)="agentImageInput.click()"
+                  [disabled]="isGeneratingShareImage"
+                  title="Suggested: 400x630px or similar tall portrait. Character image on the left side"
+                  >
+                  {{ customAgentImageUrl ? 'Change Image' : 'Upload Image' }}
+                </button>
+                @if (customAgentImageUrl) {
+                  <button
+                    class="btn-secondary btn-compact btn-clear"
+                    (click)="clearCustomAgentImage()"
+                    [disabled]="isGeneratingShareImage"
+                    title="Reset to default character portrait"
+                    >
+                    Clear
+                  </button>
+                }
+              </label>
+              @if (customAgentImageUrl) {
+                <input
+                  aria-label="Character portrait artist credit"
+                  type="text"
+                  class="artist-credit-input"
+                  [(ngModel)]="agentImageArtist"
+                  (ngModelChange)="onArtistCreditChange()"
+                  placeholder="Artist credit"
+                  [disabled]="isGeneratingShareImage"
+                  title="Credit the artist who created this image"
+                  />
+              }
+            </div>
+            <div class="custom-image-option">
+              <label class="file-upload-label">
+                <span class="label-text" title="Suggested: 1180x630px. Background image behind all elements">Replace Main Background</span>
+                <input
+                  type="file"
+                  #backgroundImageInput
+                  accept="image/*"
+                  (change)="onCustomBackgroundImageSelected($event)"
+                  [disabled]="isGeneratingShareImage"
+                  style="display: none"
+                  />
+                <button
+                  class="btn-secondary btn-compact"
+                  (click)="backgroundImageInput.click()"
+                  [disabled]="isGeneratingShareImage"
+                  title="Suggested: 1180x630px. Background image behind all elements"
+                  >
+                  {{ customBackgroundImageUrl ? 'Change Image' : 'Upload Image' }}
+                </button>
+                @if (customBackgroundImageUrl) {
+                  <button
+                    class="btn-secondary btn-compact btn-clear"
+                    (click)="clearCustomBackgroundImage()"
+                    [disabled]="isGeneratingShareImage"
+                    title="Reset to default background"
+                    >
+                    Clear
+                  </button>
+                }
+              </label>
+              @if (customBackgroundImageUrl) {
+                <input
+                  aria-label="Background artist credit"
+                  type="text"
+                  class="artist-credit-input"
+                  [(ngModel)]="backgroundImageArtist"
+                  (ngModelChange)="onArtistCreditChange()"
+                  placeholder="Artist credit"
+                  [disabled]="isGeneratingShareImage"
+                  title="Credit the artist who created this image"
+                  />
+              }
+            </div>
+            <div class="custom-image-option">
+              <label class="file-upload-label">
+                <span class="label-text" title="Suggested: 1000x1500px. Angled bar on the right side">Replace Diagonal Bar</span>
+                <input
+                  type="file"
+                  #barImageInput
+                  accept="image/*"
+                  (change)="onCustomBarImageSelected($event)"
+                  [disabled]="isGeneratingShareImage"
+                  style="display: none"
+                  />
+                <button
+                  class="btn-secondary btn-compact"
+                  (click)="barImageInput.click()"
+                  [disabled]="isGeneratingShareImage"
+                  title="Suggested: 1000x1500px. Angled bar on the right side"
+                  >
+                  {{ customBarImageUrl ? 'Change Image' : 'Upload Image' }}
+                </button>
+                @if (customBarImageUrl) {
+                  <button
+                    class="btn-secondary btn-compact btn-clear"
+                    (click)="clearCustomBarImage()"
+                    [disabled]="isGeneratingShareImage"
+                    title="Reset to default diagonal bar"
+                    >
+                    Clear
+                  </button>
+                }
+              </label>
+              @if (customBarImageUrl) {
+                <input
+                  aria-label="Diagonal bar artist credit"
+                  type="text"
+                  class="artist-credit-input"
+                  [(ngModel)]="barImageArtist"
+                  (ngModelChange)="onArtistCreditChange()"
+                  placeholder="Artist credit"
+                  [disabled]="isGeneratingShareImage"
+                  title="Credit the artist who created this image"
+                  />
+              }
+            </div>
+            <!-- Accent Color Picker -->
+            <div class="accent-color-section">
+              <span class="label-text" title="Color used for borders, labels, and accents">Accent Color</span>
+              <div class="accent-color-picker">
+                <!-- Preset color swatches -->
+                <!-- A typed hex is stored in upper case; the presets are lower case -->
+                @let accentKey = accentColor.toLowerCase();
+                @for (preset of presetColors; track preset.name) {
+                  <button
+                    [attr.aria-pressed]="accentKey === preset.color"
+                    class="color-swatch"
+                    [class.active]="accentKey === preset.color"
+                    [style.background-color]="preset.color"
+                    [title]="preset.name"
+                    (click)="selectAccentColor(preset.color)"
+                    [disabled]="isGeneratingShareImage">
+                  </button>
+                }
+                <!-- Custom color button -->
+                <button
+                  [attr.aria-pressed]="isCustomColor()"
+                  class="color-swatch color-swatch-custom"
+                  [class.active]="isCustomColor()"
+                  [class.default-gradient]="!isCustomColor()"
+                  [style.background]="isCustomColor() ? accentColor : null"
+                  title="Choose custom color"
+                  (click)="customColorInput.click()"
+                  [disabled]="isGeneratingShareImage">
+                  @if (!isCustomColor()) {
+                    <span class="custom-color-icon"><ng-icon name="phosphorPaletteBold" aria-hidden="true"></ng-icon></span>
+                  }
+                </button>
+                <!-- Hidden native color picker -->
+                <input
+                  #customColorInput
+                  type="color"
+                  [(ngModel)]="accentColor"
+                  (change)="onCustomColorSelected()"
+                  style="display: none">
+                <!-- Hex input field -->
+                <input
+                  aria-label="Accent color hex code"
+                  type="text"
+                  class="hex-input"
+                  [(ngModel)]="hexInputValue"
+                  (ngModelChange)="onHexInputChange($event)"
+                  (blur)="validateHexInput()"
+                  maxlength="7"
+                  placeholder="#f4b942"
+                  [disabled]="isGeneratingShareImage"
+                  title="Enter hex color code (e.g., #ff0000)">
+              </div>
+            </div>
+            <!-- Reset All Button -->
+            @if (hasAnyCustomizations()) {
+              <div class="reset-all-customizations">
+                <button
+                  class="btn-secondary btn-compact"
+                  (click)="resetAllCustomizations()"
+                  [disabled]="isGeneratingShareImage"
+                  title="Clear all customizations and restore defaults"
+                  >
+                  Reset All Customizations
+                </button>
+              </div>
+            }
+          </div>
+        }
+        <div class="share-action-buttons">
+          <div class="share-options">
+            <label
+              class="checkbox-label"
+              [class.disabled-checkbox]="inGameStatsMode"
+              [title]="inGameStatsMode ? 'Not available in In-Game Stats mode' : ''">
+              <input
+                type="checkbox"
+                [(ngModel)]="showBuildRating"
+                (change)="onShareOptionChange()"
+                [disabled]="isGeneratingShareImage || inGameStatsMode"
+                />
+              <span>Show Build Rating</span>
+            </label>
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="showDiscRatings"
+                (change)="onShareOptionChange()"
+                [disabled]="isGeneratingShareImage"
+                />
+              <span>Show Disc Ratings</span>
+            </label>
+          </div>
+          <div class="share-buttons-group">
+            <button class="btn-secondary" (click)="closeShareModal()">Cancel</button>
+            <button class="btn-primary" (click)="downloadShareImage()" [disabled]="isGeneratingShareImage">Download Image</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+}

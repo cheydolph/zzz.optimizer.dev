@@ -1,0 +1,326 @@
+@if (showAddAgentModal) {
+  <dialog
+    class="modal-overlay"
+    appModalDialog
+    (dismissed)="closeAddAgentModal()"
+    (click)="closeAddAgentModal()"
+    animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
+    aria-labelledby="add-agent-title"
+    >
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="add-agent-title">Add Agent</h2>
+        <button
+          class="close-btn"
+          (click)="closeAddAgentModal()"
+          aria-label="Close"
+          >
+          <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Select an agent to create a new build:</p>
+        <!-- Desktop Icon Filters (hidden on mobile) - Dynamic single-row layout that wraps if needed -->
+        <div class="agent-icon-filters desktop-only">
+          <!-- Element Filters -->
+          <div class="filter-section-inline">
+            <label id="agent-element-group-label" class="filter-section-label">Element</label>
+            <div class="icon-filter-group" role="group" aria-labelledby="agent-element-group-label">
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentElementFilters().has('Fire')"
+                [class.active]="agentElementFilters().has('Fire')"
+                (click)="toggleElementFilter('Fire')"
+                title="Fire">
+                <img src="assets/data/images/elements/IconFire.webp" alt="Fire" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentElementFilters().has('Ice')"
+                [class.active]="agentElementFilters().has('Ice')"
+                (click)="toggleElementFilter('Ice')"
+                title="Ice">
+                <img src="assets/data/images/elements/IconIce.webp" alt="Ice" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentElementFilters().has('Electric')"
+                [class.active]="agentElementFilters().has('Electric')"
+                (click)="toggleElementFilter('Electric')"
+                title="Electric">
+                <img src="assets/data/images/elements/IconElectric.webp" alt="Electric" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentElementFilters().has('Physical')"
+                [class.active]="agentElementFilters().has('Physical')"
+                (click)="toggleElementFilter('Physical')"
+                title="Physical">
+                <img src="assets/data/images/elements/IconPhysical.webp" alt="Physical" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentElementFilters().has('Ether')"
+                [class.active]="agentElementFilters().has('Ether')"
+                (click)="toggleElementFilter('Ether')"
+                title="Ether">
+                <img src="assets/data/images/elements/IconEther.webp" alt="Ether" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentElementFilters().has('Wind')"
+                [class.active]="agentElementFilters().has('Wind')"
+                (click)="toggleElementFilter('Wind')"
+                title="Wind">
+                <img src="assets/data/images/elements/IconWind.webp" alt="Wind" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentElementFilters().has('Lumen')"
+                [class.active]="agentElementFilters().has('Lumen')"
+                (click)="toggleElementFilter('Lumen')"
+                title="Lumen">
+                <img src="assets/data/images/elements/IconLumen.webp" alt="Lumen" width="32" height="32" />
+              </button>
+            </div>
+          </div>
+          <!-- Divider -->
+          <div class="filter-divider"></div>
+          <!-- Specialty Filters -->
+          <div class="filter-section-inline">
+            <label id="agent-specialty-group-label" class="filter-section-label">Specialty</label>
+            <div class="icon-filter-group" role="group" aria-labelledby="agent-specialty-group-label">
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentSpecialtyFilters().has('Attack')"
+                [class.active]="agentSpecialtyFilters().has('Attack')"
+                (click)="toggleSpecialtyFilter('Attack')"
+                title="Attack">
+                <img src="assets/data/images/roles/IconAttackType.webp" alt="Attack" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentSpecialtyFilters().has('Stun')"
+                [class.active]="agentSpecialtyFilters().has('Stun')"
+                (click)="toggleSpecialtyFilter('Stun')"
+                title="Stun">
+                <img src="assets/data/images/roles/IconStun.webp" alt="Stun" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentSpecialtyFilters().has('Anomaly')"
+                [class.active]="agentSpecialtyFilters().has('Anomaly')"
+                (click)="toggleSpecialtyFilter('Anomaly')"
+                title="Anomaly">
+                <img src="assets/data/images/roles/IconAnomaly.webp" alt="Anomaly" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentSpecialtyFilters().has('Support')"
+                [class.active]="agentSpecialtyFilters().has('Support')"
+                (click)="toggleSpecialtyFilter('Support')"
+                title="Support">
+                <img src="assets/data/images/roles/IconSupport.webp" alt="Support" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentSpecialtyFilters().has('Defense')"
+                [class.active]="agentSpecialtyFilters().has('Defense')"
+                (click)="toggleSpecialtyFilter('Defense')"
+                title="Defense">
+                <img src="assets/data/images/roles/IconDefense.webp" alt="Defense" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentSpecialtyFilters().has('Rupture')"
+                [class.active]="agentSpecialtyFilters().has('Rupture')"
+                (click)="toggleSpecialtyFilter('Rupture')"
+                title="Rupture">
+                <img src="assets/data/images/roles/IconRupture.webp" alt="Rupture" width="32" height="32" />
+              </button>
+              <button
+                type="button"
+                class="icon-filter-btn"
+                [attr.aria-pressed]="agentSpecialtyFilters().has('Armorer')"
+                [class.active]="agentSpecialtyFilters().has('Armorer')"
+                (click)="toggleSpecialtyFilter('Armorer')"
+                title="Armorer">
+                <img src="assets/data/images/roles/IconArmorer.webp" alt="Armorer" width="32" height="32" />
+              </button>
+            </div>
+          </div>
+          <!-- Divider -->
+          <div class="filter-divider"></div>
+          <!-- Controls -->
+          <div class="filter-section-inline" role="group" aria-labelledby="agent-filters-label">
+            <label id="agent-filters-label" class="filter-section-label" aria-hidden="true">Filters</label>
+            <select aria-label="Filter agents" [(ngModel)]="agentRarityFilter" class="filter-select compact">
+              <option value="">All Ranks</option>
+              <option value="S">S-Rank</option>
+              <option value="A">A-Rank</option>
+            </select>
+            <select aria-label="Sort agents" [(ngModel)]="agentSortBy" class="filter-select compact">
+              <option value="name">Sort: Name</option>
+              <option value="element">Sort: Element</option>
+              <option value="specialty">Sort: Specialty</option>
+              <option value="rarity">Sort: Rarity</option>
+            </select>
+          </div>
+          <!-- Divider -->
+          <div class="filter-divider"></div>
+          <!-- Search Bar -->
+          <div class="filter-section-inline search-section">
+            <label for="agent-search" class="filter-section-label">Search</label>
+            <input
+              id="agent-search"
+              type="text"
+              [(ngModel)]="agentSearchTerm"
+              placeholder="Search by name, element, or specialty..."
+              class="agent-search-input"
+              />
+          </div>
+        </div>
+        <!-- Mobile Dropdown Filters (hidden on desktop) -->
+        <div class="agent-picker-controls mobile-only">
+          <div class="filter-group">
+            <label for="agent-element-filter">Element</label>
+            <select id="agent-element-filter" [(ngModel)]="agentElementFilter" class="filter-select">
+              <option value="">All Elements</option>
+              <option value="Fire">Fire</option>
+              <option value="Ice">Ice</option>
+              <option value="Electric">Electric</option>
+              <option value="Physical">Physical</option>
+              <option value="Ether">Ether</option>
+              <option value="Wind">Wind</option>
+              <option value="Lumen">Lumen</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="agent-specialty-filter">Specialty</label>
+            <select id="agent-specialty-filter" [(ngModel)]="agentSpecialtyFilter" class="filter-select">
+              <option value="">All Specialties</option>
+              <option value="Attack">Attack</option>
+              <option value="Stun">Stun</option>
+              <option value="Anomaly">Anomaly</option>
+              <option value="Support">Support</option>
+              <option value="Defense">Defense</option>
+              <option value="Rupture">Rupture</option>
+              <option value="Armorer">Armorer</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="agent-rank-filter">Rank</label>
+            <select id="agent-rank-filter" [(ngModel)]="agentRarityFilter" class="filter-select">
+              <option value="">All Ranks</option>
+              <option value="S">S-Rank</option>
+              <option value="A">A-Rank</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="agent-sort">Sort By</label>
+            <select id="agent-sort" [(ngModel)]="agentSortBy" class="filter-select">
+              <option value="name">Name</option>
+              <option value="element">Element</option>
+              <option value="specialty">Specialty</option>
+              <option value="rarity">Rarity</option>
+            </select>
+          </div>
+          <div class="filter-group search-group">
+            <label for="agent-search-mobile">Search</label>
+            <input
+              id="agent-search-mobile"
+              type="text"
+              [(ngModel)]="agentSearchTerm"
+              placeholder="Search agents..."
+              class="filter-input"
+              />
+          </div>
+        </div>
+        <!-- Agent Selection Grid -->
+        <div class="agent-select-grid scrollable">
+          @for (agent of filteredAgents(); track trackByAgentId($index, agent)) {
+            <button
+              type="button"
+              class="agent-select-card"
+              [class.selected]="selectedAgentForAdd?.id === agent.id"
+              [class.s-rank]="agent.rarity === 'S'"
+              [class.a-rank]="agent.rarity === 'A'"
+              (click)="selectAgentForAdd(agent)"
+              >
+              <div class="agent-portrait">
+                @if (agent.icon) {
+                  <img
+                    [src]="agent.iconThumb || agent.icon"
+                    [alt]="agent.name"
+                    class="agent-icon"
+                    width="60"
+                    height="60"
+                    loading="lazy"
+                    decoding="async"
+                    />
+                }
+                @if (!agent.icon) {
+                  <span class="agent-name">{{
+                    agent.name
+                  }}</span>
+                }
+              </div>
+              <div class="agent-info">
+                <div class="agent-name">{{ agent.name }}</div>
+                <div class="agent-badges">
+                  @if (agentElementIcons().get(agent.id)) {
+                    <img
+                      [src]="agentElementIcons().get(agent.id)"
+                      [alt]="agent.element"
+                      class="element-badge"
+                      width="20"
+                      height="20"
+                      [title]="agent.element"
+                      loading="lazy"
+                      />
+                  }
+                  @if (agent.specialtyIcon) {
+                    <img
+                      [src]="agent.specialtyIcon"
+                      [alt]="agent.specialty"
+                      class="specialty-badge"
+                      width="20"
+                      height="20"
+                      [title]="agent.specialty"
+                      loading="lazy"
+                      />
+                  }
+                </div>
+              </div>
+            </button>
+          }
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" (click)="closeAddAgentModal()">
+            Cancel
+          </button>
+          <button
+            class="btn-primary"
+            (click)="addAgentBuild()"
+            [disabled]="!selectedAgentForAdd"
+            >
+            Add Build
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+}

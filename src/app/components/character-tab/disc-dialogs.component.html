@@ -1,0 +1,881 @@
+<!-- Disc Picker Modal -->
+@if (showDiscPicker) {
+  <dialog
+    class="modal-overlay"
+    [class.modal-overlay-high-z]="showLoadoutsModal"
+    appModalDialog
+    (dismissed)="closeDiscPicker()"
+    (click)="closeDiscPicker()"
+    animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
+    aria-labelledby="disc-picker-title"
+    >
+    <div
+      class="modal-content disc-picker-modal"
+      (click)="$event.stopPropagation()"
+      >
+      <div class="modal-header">
+        <h2 id="disc-picker-title">
+          Select Disc Set for {{ formatDiscSlot(selectedDiscSlot!) }}
+        </h2>
+        <button
+          class="close-btn"
+          (click)="closeDiscPicker()"
+          aria-label="Close"
+          >
+          <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="disc-picker-controls">
+          <input
+            aria-label="Search disc sets by name"
+            type="text"
+            [(ngModel)]="discSearchTerm"
+            (ngModelChange)="onDiscSearchChange($event)"
+            placeholder="Search set name..."
+            class="search-input"
+            />
+          <input
+            aria-label="Search disc sets by effect"
+            type="text"
+            [(ngModel)]="discEffectSearchTerm"
+            (ngModelChange)="onDiscEffectSearchChange($event)"
+            placeholder="Search effects (e.g., CRIT, ATK)..."
+            class="search-input"
+            />
+        </div>
+        <div class="disc-set-grid">
+          @for (
+            discSet of filteredDiscSets(); track trackByDiscSetName($index,
+            discSet)) {
+            <button
+              type="button"
+              class="disc-set-card"
+              (click)="selectDiscSet(discSet)"
+              >
+              <div class="disc-set-header">
+                @if (discSet.icon) {
+                  <img
+                    [src]="discSet.icon"
+                    [alt]="discSet.name"
+                    class="disc-set-icon"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    />
+                }
+                <div class="disc-set-name">{{ discSet.name }}</div>
+              </div>
+              <div class="disc-set-bonuses">
+                @for (
+                  bonus of discSet.bonuses; track trackByBonusIndex($index,
+                  bonus)) {
+                  <div
+                    class="bonus-line"
+                    >
+                    <strong>{{ bonus.pieces }}-Piece:</strong>
+                    {{ bonus.description }}
+                  </div>
+                }
+              </div>
+            </button>
+          }
+        </div>
+        @if (filteredDiscSets().length === 0) {
+          <div class="no-discs">
+            <p>No disc sets found matching your search.</p>
+            <p class="hint">Try adjusting your search term.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </dialog>
+}
+
+<!-- Disc Stats Form Modal -->
+@if (showDiscForm) {
+  <dialog
+    class="modal-overlay"
+    [class.modal-overlay-high-z]="showLoadoutsModal"
+    appModalDialog
+    (dismissed)="closeDiscForm()"
+    (click)="closeDiscForm()"
+    animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
+    aria-labelledby="disc-form-title"
+    >
+    <div
+      class="modal-content disc-form-modal"
+      (click)="$event.stopPropagation()"
+      >
+      <div class="modal-header">
+        <h2 id="disc-form-title">{{ isEditMode ? "Edit Disc Stats" : "Configure Disc Stats" }}</h2>
+        <button class="close-btn" (click)="closeDiscForm()" aria-label="Close"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
+      </div>
+      <div class="modal-body">
+        <div class="disc-form-info">
+          <p><strong>Slot:</strong> {{ formatDiscSlot(selectedDiscSlot!) }}</p>
+          <p><strong>Set:</strong> {{ selectedDiscSetForCreation?.name }}</p>
+        </div>
+        <!-- Main Stat Selection for All Slots -->
+        <!-- Main Stat Selection for All Slots -->
+        <div class="form-section">
+          <label for="disc-form-main-stat" class="section-label">Main Stat</label>
+          <div class="substat-row">
+            <!-- Drive 1–3: fixed main stat TYPE -->
+            @if (
+              selectedDiscSlot === 'Drive1' ||
+              selectedDiscSlot === 'Drive2' ||
+              selectedDiscSlot === 'Drive3'
+              ) {
+              <input
+                id="disc-form-main-stat"
+                type="text"
+[value]="
+formatStatType(getDefaultMainStatForSlot(selectedDiscSlot!))
+"
+                class="substat-type-select"
+                readonly
+                title="Main stat is fixed for this slot"
+                />
+            }
+            <!-- Drive 1–3: fixed main stat VALUE -->
+            @if (
+              selectedDiscSlot === 'Drive1' ||
+              selectedDiscSlot === 'Drive2' ||
+              selectedDiscSlot === 'Drive3'
+              ) {
+              <span
+                class="main-stat-value"
+                >
+                {{ getMainStatValueForSlot(selectedDiscSlot!) }}
+              </span>
+            }
+            <!-- Drive 4–6: selectable main stat TYPE -->
+            @if (
+              selectedDiscSlot !== 'Drive1' &&
+              selectedDiscSlot !== 'Drive2' &&
+              selectedDiscSlot !== 'Drive3'
+              ) {
+              <select
+                id="disc-form-main-stat"
+                [ngModel]="discFormData.mainStatType"
+                (ngModelChange)="onMainStatTypeChange($event)"
+                class="substat-type-select"
+                >
+                <option value="">Select main stat...</option>
+                @for (stat of mainStatOptions(); track stat) {
+                  <option
+                    [value]="stat"
+                    >
+                    {{ formatStatType(stat) }}
+                  </option>
+                }
+              </select>
+            }
+            <!-- Drive 4–6: main stat VALUE -->
+            @if (
+              selectedDiscSlot !== 'Drive1' &&
+              selectedDiscSlot !== 'Drive2' &&
+              selectedDiscSlot !== 'Drive3' &&
+              discFormData.mainStatType
+              ) {
+              <span
+                class="main-stat-value"
+                >
+                {{ discFormData.mainStatValue }}
+              </span>
+            }
+          </div>
+        </div>
+        <div class="form-section">
+          <label id="disc-form-substats-label" class="section-label">Sub Stats</label>
+          <div class="substats-list" role="group" aria-labelledby="disc-form-substats-label">
+            @for (
+              subStat of discFormData.subStats; track trackBySubStatIndex(i,
+              subStat); let i = $index) {
+              <div
+                class="substat-row"
+                >
+                <label [attr.for]="'disc-form-substat-' + i" class="substat-label">Substat {{ i + 1 }}</label>
+                <select [id]="'disc-form-substat-' + i" [ngModel]="subStat.type" (ngModelChange)="setDiscFormSubStat(i, { type: $event })" class="substat-type-select">
+                  <option value="">Select substat...</option>
+                  @for (statType of discFormSubstatOptions()[i]; track statType) {
+                    <option
+                      [value]="statType.value"
+                      [class.priority]="isPrioritySubstat(statType.value)"
+                      >
+                      {{ statType.label }}
+                    </option>
+                  }
+                </select>
+                <input
+                  [attr.aria-label]="'Substat ' + (i + 1) + ' value'"
+                  type="text"
+                  inputmode="decimal"
+                  [ngModel]="subStat.value"
+                  (ngModelChange)="setDiscFormSubStat(i, { value: $event })"
+                  (blur)="validateAndFormatSubStat(i)"
+                  placeholder="Value"
+                  class="substat-value-input"
+                  />
+              </div>
+            }
+          </div>
+        </div>
+        @let discFormError = getDiscFormError();
+        @if (discFormError) {
+          <p id="disc-form-error" class="disc-form-error" role="status">{{ discFormError }}</p>
+        }
+        <div class="modal-actions">
+          <button class="btn-secondary" (click)="closeDiscForm()">
+            Cancel
+          </button>
+          <button
+            class="btn-secondary"
+            [attr.autofocus]="pickerReturnFocus ? '' : null"
+            (click)="openDiscPickerWithoutClosingForm()"
+            >
+            Change Set
+          </button>
+          <button
+            class="btn-primary"
+            [disabled]="!!discFormError"
+            [attr.aria-describedby]="discFormError ? 'disc-form-error' : null"
+            (click)="createAndEquipDisc()"
+            >
+            {{ isEditMode ? "Save Changes" : "Create & Equip" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+}
+<!-- End Builds Tab -->
+
+<!-- Compare Discs Modal -->
+@if (showCompareModal) {
+  <dialog
+    class="modal-overlay"
+    appModalDialog
+    (dismissed)="closeCompareModal()"
+    (click)="closeCompareModal()"
+    animate.enter="fx-fade-enter" animate.leave="fx-fade-leave"
+    aria-labelledby="compare-modal-title"
+    >
+    <div
+      class="modal-content compare-modal-content"
+      (click)="$event.stopPropagation()"
+      >
+      <div class="modal-header">
+        <h2 id="compare-modal-title">Compare Discs - {{ formatDiscSlot(compareDiscSlot!) }}</h2>
+        <button class="close-btn" (click)="closeCompareModal()" aria-label="Close"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
+      </div>
+      <div class="modal-body">
+        <div class="comparison-grid">
+          <!-- Left Column: Current Disc -->
+          <div class="comparison-column">
+            <h3 class="comparison-column-title">Current Disc</h3>
+            @if (selectedBuild && compareDiscSlot) {
+              <div class="disc-display">
+                <div class="disc-info-section">
+                  <div class="disc-set-name">
+                    {{ selectedBuild.equippedDiscs[compareDiscSlot]!.set }}
+                    @if (getDiscSetByName(selectedBuild.equippedDiscs[compareDiscSlot]!.set)?.icon) {
+                      <img
+                        [src]="getDiscSetByName(selectedBuild.equippedDiscs[compareDiscSlot]!.set)!.icon"
+                        [alt]="selectedBuild.equippedDiscs[compareDiscSlot]!.set"
+                        class="disc-set-icon-inline"
+                        width="20"
+                        height="20"
+                        loading="lazy"
+                        />
+                    }
+                  </div>
+                  @if (equippedDiscScores()[compareDiscSlot]; as discScore) {
+                    <div
+                      class="disc-rating-badge"
+                      [class]="discScore.ratingClass"
+                      [title]="discScore.rating.description"
+                      >
+                      <span class="rating-grade">{{ discScore.rating.grade }}</span>
+                      <span class="rating-score">{{ discScore.score }}</span>
+                    </div>
+                  }
+                </div>
+                <div class="stat-display">
+                  <div class="stat-row main-stat-row">
+                    <span class="stat-label">Main Stat</span>
+                    <span class="stat-value">
+                      {{ formatStatType(selectedBuild.equippedDiscs[compareDiscSlot]!.mainStat.type) }}
+                      {{ selectedBuild.equippedDiscs[compareDiscSlot]!.mainStat.value }}
+                    </span>
+                  </div>
+                  <div class="stat-section">
+                    <div class="stat-label">Sub Stats</div>
+                    @for (subStat of selectedBuild.equippedDiscs[compareDiscSlot]!.subStats; track trackBySubStatIndex($index, subStat)) {
+                      <div
+                        class="stat-row substat-row"
+                        >
+                        <span class="substat-type">
+                          {{ formatStatType(subStat.type) }}
+                          @if (subStat.rolls && subStat.rolls > 1) {
+                            <span class="roll-count">+{{ subStat.rolls - 1 }}</span>
+                          }
+                        </span>
+                        <span class="substat-value">{{ subStat.value }}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+          <!-- Right Column: Custom Disc Input -->
+          <div class="comparison-column">
+            <h3 class="comparison-column-title">New Disc</h3>
+            @if (compareCustomDisc) {
+              <div class="disc-input-form">
+                <div class="disc-info-section">
+                  <div class="disc-set-name">
+                    {{ compareCustomDisc.set }}
+                    @if (compareCustomDisc.set && getDiscSetByName(compareCustomDisc.set)?.icon) {
+                      <img
+                        [src]="getDiscSetByName(compareCustomDisc.set)!.icon"
+                        [alt]="compareCustomDisc.set"
+                        class="disc-set-icon-inline"
+                        width="20"
+                        height="20"
+                        loading="lazy"
+                        />
+                    }
+                  </div>
+                  <div class="disc-info-right">
+                    <button
+                      class="btn-secondary btn-change-set"
+                      [attr.autofocus]="pickerReturnFocus ? '' : null"
+                      (click)="openCompareDiscPicker()"
+                      title="Change disc set"
+                      >
+                      Change Set
+                    </button>
+                    @if (customDiscScore(); as customScore) {
+                      <div
+                        class="disc-rating-badge"
+                        [class]="customScore.ratingClass"
+                        [title]="customScore.rating.description"
+                        >
+                        <span class="rating-grade">{{ customScore.rating.grade }}</span>
+                        <span class="rating-score">{{ customScore.score }}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="form-section">
+                  <label for="compare-main-stat" class="section-label">Main Stat</label>
+                  <div class="substat-row">
+                    <!-- Drive 1–3: fixed main stat TYPE -->
+                    @if (compareDiscSlot === 'Drive1' || compareDiscSlot === 'Drive2' || compareDiscSlot === 'Drive3') {
+                      <input
+                        id="compare-main-stat"
+                        type="text"
+                        [value]="formatStatType(compareCustomDisc.mainStat.type)"
+                        class="substat-type-select"
+                        readonly
+                        title="Main stat is fixed for this slot"
+                        />
+                    }
+                    <!-- Drive 4–6: selectable main stat TYPE -->
+                    @if (compareDiscSlot !== 'Drive1' && compareDiscSlot !== 'Drive2' && compareDiscSlot !== 'Drive3') {
+                      <select
+                        id="compare-main-stat"
+                        [value]="compareCustomDisc.mainStat.type"
+                        (change)="onCompareMainStatTypeChange($any($event.target).value)"
+                        class="substat-type-select"
+                        >
+                        <option value="">Select main stat...</option>
+                        @for (stat of mainStatOptions(); track stat) {
+                          <option
+                            [value]="stat"
+                            >
+                            {{ formatStatType(stat) }}
+                          </option>
+                        }
+                      </select>
+                    }
+                    <!-- Drive 1–3: fixed main stat VALUE (display only) -->
+                    @if (compareDiscSlot === 'Drive1' || compareDiscSlot === 'Drive2' || compareDiscSlot === 'Drive3') {
+                      <span
+                        class="main-stat-value"
+                        >
+                        {{ getMainStatValueForSlot(compareDiscSlot!) }}
+                      </span>
+                    }
+                    <!-- Drive 4–6: main stat VALUE (auto-calculated, display only) -->
+                    @if (compareDiscSlot !== 'Drive1' && compareDiscSlot !== 'Drive2' && compareDiscSlot !== 'Drive3' && compareCustomDisc.mainStat.type) {
+                      <span
+                        class="main-stat-value"
+                        >
+                        {{ compareCustomDisc.mainStat.value }}
+                      </span>
+                    }
+                  </div>
+                </div>
+                <div class="form-section">
+                  <label id="compare-substats-label" class="section-label">Sub Stats</label>
+                  <div class="substats-list" role="group" aria-labelledby="compare-substats-label">
+                    @for (i of [0, 1, 2, 3]; track i) {
+                      <div class="substat-row">
+                        <label [attr.for]="'compare-substat-' + i" class="substat-label">Substat {{ i + 1 }}</label>
+                        <select
+                          [id]="'compare-substat-' + i"
+                          [value]="compareSubStatRows()[i]?.type || ''"
+                          (change)="updateCompareCustomDisc('subStat-' + i + '-type', $any($event.target).value)"
+                          class="substat-type-select"
+                          >
+                          <option value="">Select substat...</option>
+                          @for (statType of compareSubstatOptions()[i]; track statType) {
+                            <option
+                              [value]="statType.value"
+                              [class.priority]="isPrioritySubstat(statType.value)"
+                              >
+                              {{ statType.label }}
+                            </option>
+                          }
+                        </select>
+                        <input
+                          [attr.aria-label]="'Substat ' + (i + 1) + ' value'"
+                          type="text"
+                          inputmode="decimal"
+                          [value]="compareValueText[i] ?? (compareSubStatRows()[i]?.value || '')"
+                          (input)="onCompareSubstatValueInput(i, $any($event.target).value)"
+                          (blur)="onCompareSubstatValueBlur(i)"
+                          placeholder="Value"
+                          class="substat-value-input"
+                          />
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" (click)="closeCompareModal()">
+            Close
+          </button>
+          <button
+            class="btn-primary"
+            (click)="replaceWithCustomDisc()"
+            [disabled]="!customDiscScore()"
+            title="Replace current disc with new disc"
+            >
+            Replace
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+}
+
+<!-- Disc Loadouts Modal -->
+@if (showLoadoutsModal) {
+  <div class="modal-overlay" role="dialog" aria-labelledby="loadouts-title" (click)="closeLoadoutsModal()" animate.enter="fx-fade-enter" animate.leave="fx-fade-leave">
+    <div class="modal-content loadouts-modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="loadouts-title">Disc Loadouts - {{ selectedBuild?.name }}</h2>
+        <button class="close-btn" (click)="closeLoadoutsModal()" aria-label="Close"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
+      </div>
+      <div class="modal-body">
+        <!-- Action Buttons -->
+        <div class="loadout-actions-section">
+          <button
+            class="btn-primary btn-action"
+            (click)="startSaveCurrentLoadout()"
+            [disabled]="!loadoutLimits().canAdd"
+            title="Save your currently equipped discs as a loadout"
+            >
+            Save Current as Loadout
+          </button>
+          <button
+            class="btn-secondary btn-action"
+            (click)="startCreateEmptyLoadout()"
+            [disabled]="!loadoutLimits().canAdd"
+            title="Create a new loadout by selecting discs"
+            >
+            Create Empty Loadout
+          </button>
+        </div>
+        <div class="loadout-limit-info" role="status">
+          @if (loadoutLimits().canAdd) {
+            <span>
+              {{ loadoutLimits().remaining }} slot(s) remaining. Loadouts are shared across all agents.
+            </span>
+          }
+          @if (!loadoutLimits().canAdd) {
+            <span class="limit-reached">
+              Maximum loadouts reached ({{ agentLoadouts.length }}/{{ maxLoadouts }}). Delete a loadout to save a new one.
+            </span>
+          }
+        </div>
+        <div class="loadouts-divider"></div>
+        <!-- Save Current Flow -->
+        @if (showSaveCurrentForm) {
+          <div class="save-current-form-section" animate.enter="fx-fade-enter" animate.leave="fx-fade-leave">
+            <h3>Save Current Configuration</h3>
+            <p class="form-description">Save your currently equipped discs ({{ getEquippedDiscsCount(selectedBuild!) }}/6) as a loadout</p>
+            <div class="save-loadout-form">
+              <input
+                aria-label="Loadout name"
+                type="text"
+                [(ngModel)]="newLoadoutName"
+                placeholder="Enter loadout name (e.g., 'Crit DPS', 'Energy Regen')"
+                maxlength="50"
+                class="loadout-name-input"
+                [class.error]="errorFields.has('newLoadoutName')"
+                [attr.aria-invalid]="errorFields.has('newLoadoutName') || null"
+                (input)="errorFields.delete('newLoadoutName')"
+                (keyup.enter)="confirmSaveCurrentLoadout()"
+                />
+              <button class="btn-primary" (click)="confirmSaveCurrentLoadout()">
+                Save
+              </button>
+              <button class="btn-secondary" (click)="cancelSaveCurrentLoadout()">
+                Cancel
+              </button>
+            </div>
+          </div>
+        }
+        <!-- Create Empty Flow -->
+        @if (showCreateEmptyForm) {
+          <div class="create-empty-form-section" animate.enter="fx-fade-enter" animate.leave="fx-fade-leave">
+            <h3>Create Empty Loadout</h3>
+            <p class="form-description">Name your loadout, then select discs for each slot</p>
+            <div class="save-loadout-form">
+              <input
+                aria-label="Loadout name"
+                type="text"
+                [(ngModel)]="newLoadoutName"
+                placeholder="Enter loadout name (e.g., 'Crit DPS', 'Energy Regen')"
+                maxlength="50"
+                class="loadout-name-input"
+                [class.error]="errorFields.has('newLoadoutName')"
+                [attr.aria-invalid]="errorFields.has('newLoadoutName') || null"
+                (input)="errorFields.delete('newLoadoutName')"
+                />
+            </div>
+            <!-- Disc Selection Grid for Empty Loadout -->
+            <div class="empty-loadout-disc-grid">
+              @for (slot of discSlots; track slot) {
+                <div
+                  class="empty-loadout-disc-slot"
+                  [class.has-disc]="newLoadoutDiscs[slot]"
+                  (click)="newLoadoutDiscs[slot] ? openLoadoutDiscEdit(slot, $event) : openDiscPickerForLoadout(slot)"
+                  >
+                  @if (newLoadoutDiscs[slot]) {
+                    <div class="loadout-disc-preview">
+                      <div class="disc-header">
+                        <div class="disc-header-left">
+                          <button type="button" class="disc-slot-number card-hit">{{ formatDiscSlot(slot) }}</button>
+                        </div>
+                        <div class="disc-header-right">
+                          @if (newLoadoutDiscScores()[slot]; as discScore) {
+                            <div
+                              class="disc-rating-badge"
+                              [class]="discScore.ratingClass"
+                              [title]="discScore.rating.description"
+                              >
+                              <span class="rating-grade">{{ discScore.rating.grade }}</span>
+                              <span class="rating-score">{{ discScore.score }}</span>
+                            </div>
+                          }
+                          <button class="remove-disc-btn" aria-label="Remove disc" (click)="removeDiscFromNewLoadout(slot, $event)" title="Remove disc"><ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon></button>
+                        </div>
+                      </div>
+                      <div class="disc-set">
+                        <span class="disc-set-name">{{ newLoadoutDiscs[slot].set }}</span>
+                        @if (getDiscSetByName(newLoadoutDiscs[slot].set)?.icon) {
+                          <img
+                            [src]="getDiscSetByName(newLoadoutDiscs[slot].set)!.icon"
+                            [alt]="newLoadoutDiscs[slot].set"
+                            class="disc-set-icon-inline"
+                            width="20"
+                            height="20"
+                            loading="lazy"
+                            />
+                        }
+                      </div>
+                      <div class="disc-main-stat">
+                        <span class="stat-type">{{ formatStatType(newLoadoutDiscs[slot].mainStat.type) }}</span>
+                        <span class="stat-value">{{ newLoadoutDiscs[slot].mainStat.value }}</span>
+                      </div>
+                      <div class="disc-substats">
+                        @for (subStat of newLoadoutDiscs[slot].subStats; track trackBySubStatIndex($index, subStat)) {
+                          <div
+                            class="substat"
+                            [class.priority]="isPrioritySubstat(subStat.type)"
+                            >
+                            <span class="substat-type">
+                              {{ formatStatType(subStat.type) }}
+                              @if (subStat.rolls && subStat.rolls > 1) {
+                                <span class="roll-count">+{{ subStat.rolls - 1 }}</span>
+                              }
+                            </span>
+                            <span class="substat-value">{{ subStat.value }}</span>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  } @else {
+                    <div class="empty-loadout-slot-content">
+                      <button type="button" class="slot-number card-hit">{{ formatDiscSlot(slot) }}</button>
+                      <span class="slot-action">Click to Select</span>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+            <div class="create-empty-actions">
+              <button
+                class="btn-primary"
+                (click)="confirmCreateEmptyLoadout()"
+                >
+                Create Loadout ({{ Object.keys(newLoadoutDiscs).length }}/6 discs)
+              </button>
+              <button class="btn-secondary" (click)="cancelCreateEmptyLoadout()">
+                Cancel
+              </button>
+            </div>
+          </div>
+        }
+        @if (showSaveCurrentForm || showCreateEmptyForm) {
+          <div class="loadouts-divider"></div>
+        }
+        <!-- Saved Loadouts Section -->
+        <div class="saved-loadouts-section">
+          <h3>Saved Loadouts ({{ agentLoadouts.length }}/{{ maxLoadouts }})</h3>
+          <!-- Empty State -->
+          @if (agentLoadouts.length === 0) {
+            <div class="empty-loadouts-state">
+              <p>No saved loadouts yet.</p>
+              <p>Equip discs and save your first configuration above!</p>
+            </div>
+          }
+          <!-- Loadouts Grid -->
+          @if (agentLoadouts.length > 0) {
+            <div class="loadouts-grid">
+              @for (loadout of agentLoadouts; track trackByLoadoutId($index, loadout)) {
+                <div
+                  class="loadout-card"
+                  [class.selected]="selectedLoadoutForPreview?.id === loadout.id"
+                  (click)="previewLoadout(loadout)"
+                  title="Click to preview loadout"
+                  >
+                  <div class="loadout-card-header">
+                    <h4 class="loadout-name"><button type="button" class="card-hit">{{ loadout.name }}</button></h4>
+                    <div class="loadout-actions">
+                      <button class="btn-delete-loadout" aria-label="Delete loadout" (click)="deleteLoadout(loadout); $event.stopPropagation()" title="Delete loadout">
+                        <ng-icon class="icon-x" name="phosphorXBold" aria-hidden="true"></ng-icon>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="loadout-card-body">
+                    <div class="loadout-disc-count">
+                      {{ Object.keys(loadout.equippedDiscs).length }} disc(s)
+                    </div>
+                    <div class="loadout-disc-sets-simplified">
+                      {{ loadoutSetCounts().get(loadout.id) }}
+                    </div>
+                    <div class="loadout-timestamp">
+                      Saved: {{ loadout.createdAt | date:'short' }}
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <!-- Preview Section -->
+        @if (selectedLoadoutForPreview) {
+          <div class="loadout-preview-section" animate.enter="fx-slide-right-enter" animate.leave="fx-slide-right-leave">
+            <div class="preview-header">
+              <h3>Preview: {{ selectedLoadoutForPreview.name }}</h3>
+              <button class="btn-secondary btn-compact" (click)="clearLoadoutPreview()">
+                Clear Preview
+              </button>
+            </div>
+            <!-- Validation Warnings -->
+            @if (loadoutValidation && !loadoutValidation.isValid) {
+              <div class="validation-warning">
+                <strong>Warning:</strong> {{ loadoutValidation.missingSlots.length }} disc(s) missing from inventory
+                <div class="missing-slots">
+                  Missing: {{ loadoutValidation.missingSlots.join(', ') }}
+                </div>
+              </div>
+            }
+            <!-- Two-column layout: Discs + Stats -->
+            <div class="preview-grid">
+              <!-- Left: Disc Grid -->
+              <div class="preview-discs">
+                <h4>Discs</h4>
+                <div class="preview-disc-grid">
+                  @for (slot of discSlots; track slot) {
+                    <div
+                      class="preview-disc-slot"
+                      [class.missing]="loadoutValidation && loadoutValidation.missingSlots.includes(slot)"
+                      [class.available]="loadoutValidation && loadoutValidation.availableSlots.includes(slot)"
+                      >
+                      @if (selectedLoadoutForPreview.equippedDiscs[slot]) {
+                        <div>
+                          <div class="disc-header">
+                            <div class="disc-header-left">
+                              <span class="disc-slot-number">{{ formatDiscSlot(slot) }}</span>
+                            </div>
+                            <div class="disc-header-right">
+                              @if (previewDiscScores()[slot]; as discScore) {
+                                <div
+                                  class="disc-rating-badge"
+                                  [class]="discScore.ratingClass"
+                                  [title]="discScore.rating.description"
+                                  >
+                                  <span class="rating-grade">{{ discScore.rating.grade }}</span>
+                                  <span class="rating-score">{{ discScore.score }}</span>
+                                </div>
+                              }
+                              @if (loadoutValidation && loadoutValidation.missingSlots.includes(slot)) {
+                                <span
+                                  class="missing-badge"
+                                  title="This disc is missing from inventory"
+                                  >
+                                  Missing
+                                </span>
+                              }
+                            </div>
+                          </div>
+                          <div class="disc-set">
+                            <span class="disc-set-name">{{ selectedLoadoutForPreview.equippedDiscs[slot].set }}</span>
+                            @if (getDiscSetByName(selectedLoadoutForPreview.equippedDiscs[slot].set)?.icon) {
+                              <img
+                                [src]="getDiscSetByName(selectedLoadoutForPreview.equippedDiscs[slot].set)!.icon"
+                                [alt]="selectedLoadoutForPreview.equippedDiscs[slot].set"
+                                class="disc-set-icon-inline"
+                                width="20"
+                                height="20"
+                                loading="lazy"
+                                />
+                            }
+                          </div>
+                          <div class="disc-main-stat">
+                            <span class="stat-type">{{ formatStatType(selectedLoadoutForPreview.equippedDiscs[slot].mainStat.type) }}</span>
+                            <span class="stat-value">{{ selectedLoadoutForPreview.equippedDiscs[slot].mainStat.value }}</span>
+                          </div>
+                          <div class="disc-substats">
+                            @for (substat of selectedLoadoutForPreview.equippedDiscs[slot].subStats; track trackBySubStatIndex($index, substat)) {
+                              <div
+                                class="substat"
+                                [class.priority]="isPrioritySubstat(substat.type)"
+                                >
+                                <span class="substat-type">
+                                  {{ formatStatType(substat.type) }}
+                                  @if (substat.rolls && substat.rolls > 1) {
+                                    <span class="roll-count">+{{ substat.rolls - 1 }}</span>
+                                  }
+                                </span>
+                                <span class="substat-value">{{ substat.value }}</span>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      } @else {
+                        <div class="empty-preview-slot">
+                          <span class="slot-number">{{ formatDiscSlot(slot) }}</span>
+                          <span class="slot-label">Empty</span>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+              <!-- Right: Calculated Stats -->
+              <div class="preview-stats">
+                <h4>Calculated Stats</h4>
+                @if (loadoutPreviewStats) {
+                  <div class="stats-display">
+                    <div class="stat-row">
+                      <span class="stat-label">HP</span>
+                      <span class="stat-value">{{ loadoutPreviewStats.hp | number:'1.0-0' }}</span>
+                    </div>
+                    <!-- Armorers show Laceration DMG in place of ATK -->
+                    @if (!isArmorerAgent()) {
+                      <div class="stat-row">
+                        <span class="stat-label">ATK</span>
+                        <span class="stat-value">{{ loadoutPreviewStats.atk | number:'1.0-0' }}</span>
+                      </div>
+                    }
+                    @if (isArmorerAgent()) {
+                      <div class="stat-row">
+                        <span class="stat-label">Laceration DMG</span>
+                        <span class="stat-value">{{ loadoutPreviewStats.lacerationDamage ?? 0 }}%</span>
+                      </div>
+                    }
+                    <div class="stat-row">
+                      <span class="stat-label">DEF</span>
+                      <span class="stat-value">{{ loadoutPreviewStats.def | number:'1.0-0' }}</span>
+                    </div>
+                    <div class="stat-row">
+                      <span class="stat-label">CRIT Rate</span>
+                      <span class="stat-value">{{ loadoutPreviewStats.critRate }}%</span>
+                    </div>
+                    <div class="stat-row">
+                      <span class="stat-label">CRIT DMG</span>
+                      <span class="stat-value">{{ loadoutPreviewStats.critDmg }}%</span>
+                    </div>
+                    <div class="stat-row">
+                      <span class="stat-label">PEN Ratio</span>
+                      <span class="stat-value">{{ loadoutPreviewStats.penRatio }}%</span>
+                    </div>
+                    <div class="stat-row">
+                      <span class="stat-label">Anomaly Proficiency</span>
+                      <span class="stat-value">{{ loadoutPreviewStats.anomalyProficiency | number:'1.0-0' }}</span>
+                    </div>
+                    <!-- Energy Regen for non-Rupture, non-Armorer agents -->
+                    @if (!isRuptureAgent() && !isArmorerAgent()) {
+                      <div class="stat-row">
+                        <span class="stat-label">Energy Regen</span>
+                        <span class="stat-value">{{ loadoutPreviewStats.energyRegen }}</span>
+                      </div>
+                    }
+                    <!-- Sharpness for Armorer agents (auto-accumulates) -->
+                    @if (isArmorerAgent()) {
+                      <div class="stat-row">
+                        <span class="stat-label">Automatic Sharpness Accumulation</span>
+                        <span class="stat-value">{{ loadoutPreviewStats.sharpnessAutoAccumulation ?? 0 }}</span>
+                      </div>
+                    }
+                    <!-- Sheer Force for Rupture agents -->
+                    @if (isRuptureAgent()) {
+                      <div class="stat-row">
+                        <span class="stat-label">Sheer Force</span>
+                        <span class="stat-value">{{ loadoutPreviewStats.sheerForce || 0 }}</span>
+                      </div>
+                    }
+                    <div class="stat-row">
+                      <span class="stat-label">Impact</span>
+                      <span class="stat-value">{{ loadoutPreviewStats.impact }}%</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+            <!-- Apply Button -->
+            <div class="preview-actions">
+              <button class="btn-primary btn-large" (click)="applyLoadout(selectedLoadoutForPreview)">
+                Apply Loadout
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

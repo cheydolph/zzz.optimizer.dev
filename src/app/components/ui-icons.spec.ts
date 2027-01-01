@@ -163,8 +163,9 @@ describe('UI icons and button styles', () => {
       const fixture = TestBed.createComponent(CharacterTabComponent);
       render(fixture);
       const tab = fixture.componentInstance;
-      tab.selectedDiscSlot = 'Drive1';
-      tab.showDiscPicker = true;
+      // The disc picker is in the disc dialogs child component since slice 4.10d
+      tab.discDialogs().selectedDiscSlot = 'Drive1';
+      tab.discDialogs().showDiscPicker = true;
       refresh(fixture);
 
       const close = fixture.nativeElement.querySelector('dialog[aria-labelledby="disc-picker-title"] .close-btn');
@@ -211,7 +212,7 @@ describe('UI icons and button styles', () => {
       const tab = fixture.componentInstance;
       tab.selectedBuild = testBuild();
       const unequipped = vi.spyOn(TestBed.inject(BuildService), 'unequipDisc').mockResolvedValue(undefined);
-      const edit = vi.spyOn(tab, 'openDiscEdit');
+      const edit = vi.spyOn(tab.discDialogs(), 'openDiscEdit');
       refresh(fixture);
 
       const button: HTMLButtonElement | null = fixture.nativeElement.querySelector('.disc-card .unequip-btn');

@@ -1,0 +1,887 @@
+:host {
+  display: contents;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: var(--gold2);
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    color 0.1s,
+    transform 0.1s,
+    outline 0.1s,
+    outline-offset 0.1s;
+}
+.close-btn {
+  font-size: 28px;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+.close-btn:hover {
+  background: rgba(244, 185, 66, 0.2);
+  transform: scale(1.1);
+}
+.close-btn:hover {
+  color: var(--gold);
+}
+.btn-primary,
+.btn-secondary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: bold;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    transform 0.2s,
+    outline 0.2s,
+    outline-offset 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), #ca8a04);
+  color: var(--bg);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(244, 185, 66, 0.2);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(244, 185, 66, 0.5),
+    0 0 30px rgba(244, 185, 66, 0.3);
+}
+.btn-secondary {
+  background: var(--card);
+  color: var(--txt);
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 0 10px rgba(244, 185, 66, 0.1);
+}
+.btn-secondary:hover {
+  background: var(--bord2);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(244, 185, 66, 0.3),
+    inset 0 0 20px rgba(244, 185, 66, 0.15);
+  border-color: var(--gold2);
+}
+.btn-compact,
+.btn-secondary.small {
+  padding: 8px 16px;
+  font-size: 0.9em;
+}
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  /* The modals are native <dialog> elements (slice 4.8a step 4); these undo the browser's dialog defaults so they
+     look as the former div overlays did */
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+.modal-overlay::backdrop {
+  background: transparent;
+}
+.modal-content {
+  background: rgba(26, 26, 26, 0.95);
+  border-radius: 12px;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90svh;
+  overflow: hidden;
+  box-shadow:
+    0 8px 32px rgba(244, 185, 66, 0.3),
+    0 0 60px rgba(244, 185, 66, 0.15),
+    inset 0 1px 0 rgba(244, 185, 66, 0.1);
+  border: 1px solid rgba(244, 185, 66, 0.2);
+  position: relative;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 2px solid #151515;
+  position: relative;
+}
+.modal-header::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(244, 185, 66, 0.6);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 12px 0 0 0;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 6px rgba(244, 185, 66, 0.6));
+}
+.modal-header::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(244, 185, 66, 0.6);
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 12px 0 0;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 6px rgba(244, 185, 66, 0.6));
+}
+.modal-header h2 {
+  color: var(--gold);
+  margin: 0;
+  text-shadow: 0 0 10px rgba(244, 185, 66, 0.5);
+}
+.modal-body {
+  padding: 20px;
+  max-height: calc(90svh - 140px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-body p {
+  color: var(--light);
+  margin-bottom: 15px;
+}
+.modal-actions,
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 20px;
+  border-top: 1px solid var(--bord2);
+}
+.modal-actions {
+  margin-top: 0;
+}
+
+/* Hide desktop filters on mobile, show mobile filters */
+
+/* Desktop: Make modal bigger and grid larger */
+@media (min-width: 769px) {
+  .modal-content {
+    max-width: 1200px !important;
+    width: 95%;
+  }
+}
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+  }
+  .modal-header {
+    padding: 16px;
+  }
+  .close-btn {
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-body {
+    padding: 16px;
+  }
+  /* Mobile: Optimize touch interactions */
+  .build-card,
+  .disc-slot,
+  .delete-btn,
+  .btn-acknowledge,
+  button {
+    touch-action: manipulation;
+  }
+}
+@media (max-width: 480px) {
+  .share-modal-content {
+    max-width: 95vw;
+  }
+  .modal-header {
+    padding: 14px 16px;
+  }
+  .close-btn {
+    font-size: 26px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .modal-body {
+    padding: 14px;
+  }
+}
+.share-modal-content {
+  max-width: min(1400px, 95vw);
+  max-height: 95svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.share-modal-content .modal-header {
+  flex-shrink: 0;
+  padding: 20px;
+  border-bottom: 2px solid var(--bord2);
+}
+.share-modal-content .modal-actions {
+  flex-shrink: 0;
+  padding: 15px;
+  border-top: 2px solid var(--bord2);
+}
+.share-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  display: block;
+  scroll-behavior: smooth;
+}
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: #eee;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 30px 20px;
+  color: var(--txt);
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* progress-pulse is global (styles.css); it overrides the reduced-motion block so spinners still show progress */
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .share-loading .loading-spinner {
+    animation: progress-pulse 1.5s ease-in-out infinite !important;
+  }
+}
+
+/* Preview Canvas */
+.share-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.customization-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-customization-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    outline 0.2s ease,
+    outline-offset 0.2s ease;
+}
+
+.toggle-customization-btn:hover:not(:disabled) {
+  background: rgba(244, 185, 66, 0.15);
+  border-color: var(--gold);
+}
+
+.share-action-buttons {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.share-buttons-group {
+  display: flex;
+  gap: 12px;
+}
+
+.share-options {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.share-options .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--light);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.share-options .checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #f4b942;
+}
+
+.share-options .checkbox-label input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.share-options .checkbox-label.disabled-checkbox {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.share-options .checkbox-label:hover {
+  color: #f4b942;
+}
+
+.share-customization-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+  border: 1px solid var(--bord2);
+}
+
+.custom-image-option {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.artist-credit-input {
+  background: var(--bg);
+  color: var(--txt);
+  border: 2px solid var(--bord);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  width: 200px;
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.artist-credit-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.artist-credit-input::placeholder {
+  color: #999;
+  opacity: 1;
+}
+
+.file-upload-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.file-upload-label .label-text {
+  color: var(--light);
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 140px;
+}
+
+.file-upload-label .btn-compact {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.file-upload-label .btn-clear {
+  padding: 4px 10px;
+  background: rgba(255, 68, 68, 0.1);
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
+.file-upload-label .btn-clear:hover:not(:disabled) {
+  background: rgba(255, 68, 68, 0.2);
+  border-color: #ff6666;
+}
+
+.accent-color-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.accent-color-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    border 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    outline 0.2s ease,
+    outline-offset 0.2s ease;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.color-swatch:hover:not(:disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.color-swatch.active {
+  border: 3px solid #fff;
+  box-shadow:
+    0 0 0 1px #000,
+    0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.color-swatch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.color-swatch-custom {
+  overflow: hidden;
+  position: relative;
+}
+
+.color-swatch-custom.default-gradient {
+  background: linear-gradient(135deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3) !important;
+  background-origin: border-box !important;
+  background-clip: border-box !important;
+  border-color: transparent !important;
+}
+
+.custom-color-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  color: #fff;
+  /* text-shadow doesn't reach the SVG icon, so outline it with a filter */
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+}
+
+.hex-input {
+  padding: 3px 6px;
+  border: 1px solid var(--bord2);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--txt);
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  width: 85px;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease;
+}
+
+.hex-input:focus {
+  outline: none;
+  border-color: #f4b942;
+}
+
+.hex-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hex-input::placeholder {
+  color: #999;
+}
+
+.reset-all-customizations {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px solid var(--bord2);
+}
+
+.reset-all-customizations button {
+  background: rgba(255, 68, 68, 0.1);
+  border-color: #ff4444;
+  color: #ff4444;
+  font-weight: 600;
+}
+
+.reset-all-customizations button:hover:not(:disabled) {
+  background: rgba(255, 68, 68, 0.2);
+  border-color: #ff6666;
+  color: #ff6666;
+}
+
+.share-action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.share-image-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.share-image-preview canvas {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 70svh;
+  border: 2px solid #f4b942;
+  border-radius: 8px;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Share Image Loading Indicator */
+.share-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  /* The finished image's shape (1180 x 630) and cap, so the modal keeps its size when the image replaces this */
+  width: 100%;
+  aspect-ratio: 1180 / 630;
+  max-height: 70svh;
+}
+
+.share-loading p {
+  color: #f4b942;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.share-loading .loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(244, 185, 66, 0.2);
+  border-top: 5px solid #f4b942;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .file-upload-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .file-upload-label .label-text {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .file-upload-label .btn-compact {
+    width: 100%;
+  }
+
+  .accent-color-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .accent-color-picker {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .color-swatch {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .hex-input {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .share-action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .share-options {
+    justify-content: center;
+  }
+
+  .share-buttons-group {
+    width: 100%;
+  }
+
+  .share-buttons-group button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .share-customization-options {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .file-upload-label .label-text {
+    font-size: 13px;
+  }
+
+  .accent-color-section {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .accent-color-section .label-text {
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .accent-color-picker {
+    gap: 8px;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .color-swatch {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .hex-input {
+    font-size: 12px;
+    max-width: 100%;
+    width: 100%;
+    padding: 8px 10px;
+  }
+
+  /* Mobile-friendly toggle button */
+  .toggle-customization-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .customization-header {
+    width: 100%;
+  }
+
+  /* Larger touch targets for mobile */
+  .file-upload-label .btn-compact {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  /* Modal adjustments for mobile */
+  .share-modal-content {
+    max-height: 90svh;
+  }
+
+  .share-modal-content .modal-header {
+    padding: 12px;
+  }
+
+  .share-modal-content .modal-actions {
+    padding: 12px;
+  }
+
+  /* Hide custom color picker on mobile - native color pickers don't work well on mobile */
+  .color-swatch-custom {
+    display: none;
+  }
+
+  /* Hex input stays visible so users can still paste or type custom colors if they want */
+}
+
+/* Additional Mobile & Tablet UX Enhancements */
+@media (max-width: 1024px) {
+  /* Improve scrolling performance on mobile and tablet */
+  .section.build-content,
+  .section.summary-panel,
+  .builds-grid,
+  .modal-body {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Mobile-specific enhancements (keep existing mobile styles) */
+@media (max-width: 768px) {
+  /* Make buttons more touch-friendly */
+  .btn-primary,
+  .btn-secondary,
+  .btn-import-uid {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 1em;
+  }
+
+  /* Improve modal experience on mobile */
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-content {
+    max-width: 100%;
+    max-height: calc(100svh - 20px);
+  }
+
+  /* Fix modal actions with multiple buttons on tablet */
+  .modal-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .modal-actions button {
+    flex: 1 1 auto;
+    min-width: calc(50% - 5px); /* Two buttons per row with gap */
+  }
+}
+
+/* Extra enhancements for very small screens */
+@media (max-width: 480px) {
+  /* Better modal sizing for small screens */
+  .modal-content {
+    width: 100%;
+    max-height: calc(100svh - 16px);
+  }
+
+  /* Fix modal actions with multiple buttons on mobile */
+  .modal-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .modal-actions button {
+    flex: 1 1 auto;
+    min-width: calc(50% - 4px); /* Two buttons per row with gap */
+    font-size: 0.9em;
+  }
+
+  /* Ensure single primary button takes full width */
+  .modal-actions button.btn-primary:only-of-type {
+    width: 100%;
+    min-width: 100%;
+  }
+}
+
+/* Build type pin - touch sizing.
+   Keyed off pointer capability rather than width so tablets are covered too:
+   they sit in the 769-1200px range where the phone breakpoint never applies,
+   but still have no hover and need 44px targets. The width query below handles
+   narrow non-touch windows. `title` tooltips do not fire without hover, so the
+   hint is tap-revealed instead (see .build-type-hint in the template). */
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+  .share-options .checkbox-label {
+    min-height: 44px;
+  }
+}
+
+/* Keyboard focus (slice 4.8a, MOB-19): these controls drop the outline in their :focus rules,
+   which outrank the global *:focus-visible ring, so the ring is restored here for keyboard focus. */
+.plan-select:focus-visible,
+.search-input:focus-visible,
+.filter-select:focus-visible,
+.substat-type-select:focus-visible,
+.substat-value-input:focus-visible,
+.filter-input:focus-visible,
+.agent-search-input:focus-visible,
+.form-control:focus-visible,
+.artist-credit-input:focus-visible,
+.hex-input:focus-visible,
+.loadout-name-input:focus-visible,
+.color-swatch:focus-visible {
+  outline: 2px solid #f4b942;
+  outline-offset: 2px;
+}

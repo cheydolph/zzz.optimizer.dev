@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { TestBed } from '@angular/core/testing';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -23,6 +23,7 @@ import { DataFileService } from '../../services/data-file.service';
 import { DiscSetDataService } from '../../services/disc-set-data.service';
 import { ScoringService } from '../../services/scoring.service';
 import { StatCalculatorService } from '../../services/stat-calculator.service';
+import { BuildSummaryComponent } from './build-summary.component';
 import { CharacterTabComponent } from './character-tab.component';
 
 // Slice 4.6b display checks: what the build view shows from computeSubstatBreakdown(), computePassiveBonuses(),
@@ -44,24 +45,39 @@ type Fixture = {
 };
 /**
  * The displayed values under test (computed() signals over the compute functions since NG-07a), reached through a
- * cast.
+ * cast. Since slice 4.10d the bonus lists are computed in the build summary panel (BuildSummaryComponent), from the
+ * inputs the tab gives it; the Substat Breakdown stays on the tab, which the share image also reads.
  */
 type Internals = {
   mindscapeData: unknown;
+  referenceDataReady(): boolean;
   substatBreakdown(): unknown;
+};
+type SummaryInternals = {
   passiveBonuses(): unknown;
   mindscapeBonuses(): unknown;
 };
 
 /** What the build view shows for one build. The single place to adapt when the state work changes the API. */
-function readDisplay(component: CharacterTabComponent, build: AgentBuild, agent: Agent): unknown {
+function readDisplay(
+  component: CharacterTabComponent,
+  summary: ComponentFixture<BuildSummaryComponent>,
+  build: AgentBuild,
+  agent: Agent,
+): unknown {
   const internals = component as unknown as Internals;
   component.referenceAgents = [agent];
   component.selectedBuild = build;
+  // The inputs the tab's template binds for these lists, with the tab's own values
+  summary.componentRef.setInput('selectedBuild', component.selectedBuild);
+  summary.componentRef.setInput('referenceAgents', component.referenceAgents);
+  summary.componentRef.setInput('mindscapeData', internals.mindscapeData);
+  summary.componentRef.setInput('referenceDataReady', internals.referenceDataReady());
+  const panel = summary.componentInstance as unknown as SummaryInternals;
   return {
     substats: internals.substatBreakdown(),
-    passives: internals.passiveBonuses(),
-    mindscapes: internals.mindscapeBonuses(),
+    passives: panel.passiveBonuses(),
+    mindscapes: panel.mindscapeBonuses(),
   };
 }
 
@@ -122,6 +138,7 @@ describe('CharacterTabComponent display checks', () => {
       const component = TestBed.createComponent(CharacterTabComponent).componentInstance;
       // The constructor loads mindscape-stats.json
       await vi.waitFor(() => expect((component as unknown as Internals).mindscapeData).toBeTruthy());
+      const summary = TestBed.createComponent(BuildSummaryComponent);
 
       const actual: Record<string, Record<string, unknown>> = {};
       for (const file of listJsonFiles(FIXTURES_DIR)) {
@@ -131,7 +148,7 @@ describe('CharacterTabComponent display checks', () => {
         const cases: Record<string, unknown> = {};
         for (const c of fixture.cases) {
           // Fresh copies per case, as in the goldens: the app reads agents from IndexedDB and builds from JSON
-          cases[c.id] = readDisplay(component, toBuild(c, wEngines, file), structuredClone(agent));
+          cases[c.id] = readDisplay(component, summary, toBuild(c, wEngines, file), structuredClone(agent));
         }
         actual[fixture.agentId] = cases;
       }

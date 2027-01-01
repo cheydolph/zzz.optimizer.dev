@@ -1,14 +1,14 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ElementRef, type Signal, signal, type WritableSignal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
 import { EMPTY } from 'rxjs';
 import type { Agent } from '../../models/agent.model';
 import type { AgentBuild } from '../../services/build.service';
 import { ScoringService } from '../../services/scoring.service';
-import { CharacterTabComponent } from './character-tab.component';
+import { ShareDialogComponent } from './share-dialog.component';
 
 /** The share renderer as the component sees it after the lazy import. */
 type ShareService = { warmImageCache: () => void; generateShareImage: () => Promise<HTMLCanvasElement> };
@@ -37,7 +37,9 @@ function renderedCanvas(): HTMLCanvasElement {
 // (BUG-28), and closing the modal while an image is generating stops quietly (BUG-29).
 // Slice 4.6b: the rendered canvas is copied onto the display canvas, with no PNG round trip (PERF-09).
 describe('CharacterTabComponent share image', () => {
-  let component: CharacterTabComponent;
+  // The share dialog is a child component of the character tab since slice 4.10d, created here on its own
+  let fixture: ComponentFixture<ShareDialogComponent>;
+  let component: ShareDialogComponent;
   let internals: Internals;
   let http: HttpTestingController;
   let alertSpy: ReturnType<typeof vi.spyOn>;
@@ -82,21 +84,31 @@ describe('CharacterTabComponent share image', () => {
       ],
     });
     http = TestBed.inject(HttpTestingController);
-    component = TestBed.createComponent(CharacterTabComponent).componentInstance;
+    fixture = TestBed.createComponent(ShareDialogComponent);
+    component = fixture.componentInstance;
     shareCanvas = signal<ElementRef<HTMLCanvasElement> | undefined>(undefined);
     (component as unknown as { shareCanvasRef: Signal<ElementRef<HTMLCanvasElement> | undefined> }).shareCanvasRef =
       shareCanvas;
     internals = component as unknown as Internals;
 
-    component.selectedBuild = { id: 'b1', agentId: '1091', name: 'Test', equippedDiscs: {} } as unknown as AgentBuild; // only these fields are read
-    component.referenceAgents = [{ id: '1091', name: 'Miyabi' } as unknown as Agent]; // only id is read before the renderer
-    // The share data inputs come from scoring code the goldens cover; stub them so the test drives only the flow
-    // computed() values since slice 4.6b's NG-07a: stubbed as the functions they are
-    const derived = component as unknown as { buildScore: () => unknown; substatBreakdown: () => unknown };
-    vi.spyOn(derived, 'buildScore').mockReturnValue(null);
+    const build = { id: 'b1', agentId: '1091', name: 'Test', equippedDiscs: {} } as unknown as AgentBuild; // only these fields are read
+    const agents = [{ id: '1091', name: 'Miyabi' } as unknown as Agent]; // only id is read before the renderer
+    // The share data inputs come from scoring code the goldens cover; stub them so the test drives only the flow.
+    // They are the tab's computed() values, given to the dialog as the functions they are (slice 4.10d)
+    const inputs: Record<string, unknown> = {
+      selectedBuild: build,
+      referenceAgents: agents,
+      referenceDiscSets: [],
+      inGameStatsMode: false,
+      buildScore: () => null,
+      substatBreakdown: () => ({ breakdown: [], totalEffectiveSubstats: 0 }),
+      isArmorerAgent: () => false,
+      isRuptureAgent: () => false,
+      getDiscScore: () => null,
+    };
+    for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);
     vi.spyOn(component, 'getMainStats').mockReturnValue([]);
     vi.spyOn(component, 'getWEngineStats').mockReturnValue([]);
-    vi.spyOn(derived, 'substatBreakdown').mockReturnValue({ breakdown: [], totalEffectiveSubstats: 0 });
     vi.spyOn(TestBed.inject(ScoringService), 'getBuildStatWeights').mockReturnValue({});
   });
 
@@ -125,7 +137,7 @@ describe('CharacterTabComponent share image', () => {
 
   it('resets the spinner when the agent is missing (BUG-28)', async () => {
     openModal();
-    component.referenceAgents = [];
+    fixture.componentRef.setInput('referenceAgents', []);
 
     await component.generateShareImage();
 

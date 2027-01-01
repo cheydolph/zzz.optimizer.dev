@@ -26,21 +26,5 @@
         "noDuplicateProperties": "warn"
       }
     }
-  },
-  "overrides": [
-    {
-      "includes": ["src/app/components/character-tab/character-tab.component.ts"],
-      "linter": {
-        "rules": {
-          "complexity": {
-            "noExcessiveCognitiveComplexity": { "level": "warn", "options": { "maxAllowedComplexity": 15 } }
-          },
-          "suspicious": {
-            "useIterableCallbackReturn": "warn",
-            "noImplicitAnyLet": "warn"
-          }
-        }
-      }
-    }
-  ]
+  }
 }

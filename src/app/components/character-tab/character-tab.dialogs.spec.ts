@@ -54,19 +54,12 @@ describe('CharacterTabComponent native dialogs', () => {
   const cases = [
     { titleId: 'confirm-dialog-title', flag: 'showConfirmDialog' },
     { titleId: 'enka-import-title', flag: 'showEnkaImportModal' },
-    { titleId: 'share-modal-title', flag: 'showShareModal' },
-    { titleId: 'add-agent-title', flag: 'showAddAgentModal' },
-    { titleId: 'disc-picker-title', flag: 'showDiscPicker' },
-    { titleId: 'disc-form-title', flag: 'showDiscForm' },
-    { titleId: 'compare-modal-title', flag: 'showCompareModal' },
   ] as const;
 
   for (const { titleId, flag } of cases) {
     it(`clears ${flag} when the browser closes its dialog`, () => {
       const fixture = TestBed.createComponent(CharacterTabComponent);
       const component = fixture.componentInstance;
-      component.selectedDiscSlot = 'Drive1';
-      component.compareDiscSlot = 'Drive1';
       component[flag] = true;
       fixture.detectChanges();
       // the directive opens the dialog in afterNextRender, which runs on an application tick
@@ -82,4 +75,74 @@ describe('CharacterTabComponent native dialogs', () => {
       expect(component[flag]).toBe(false);
     });
   }
+
+  // The disc picker, disc form and Compare dialogs are a child component since slice 4.10d: their flags live there
+  const discCases = [
+    { titleId: 'disc-picker-title', flag: 'showDiscPicker' },
+    { titleId: 'disc-form-title', flag: 'showDiscForm' },
+    { titleId: 'compare-modal-title', flag: 'showCompareModal' },
+  ] as const;
+
+  for (const { titleId, flag } of discCases) {
+    it(`clears ${flag} when the browser closes its dialog`, () => {
+      const fixture = TestBed.createComponent(CharacterTabComponent);
+      fixture.detectChanges();
+      const discs = fixture.componentInstance.discDialogs();
+      discs.selectedDiscSlot = 'Drive1';
+      discs.compareDiscSlot = 'Drive1';
+      discs[flag] = true;
+      fixture.detectChanges();
+      // the directive opens the dialog in afterNextRender, which runs on an application tick
+      TestBed.tick();
+
+      const dialog: HTMLDialogElement | null = fixture.nativeElement.querySelector(
+        `dialog.modal-overlay[aria-labelledby="${titleId}"]`,
+      );
+      expect(dialog).not.toBeNull();
+      expect(dialog?.hasAttribute('open')).toBe(true);
+
+      dialog?.dispatchEvent(new Event('close'));
+      expect(discs[flag]).toBe(false);
+    });
+  }
+
+  // The Share Build dialog is a child component since slice 4.10d: its flag lives there, so the tab renders first
+  it('clears showShareModal when the browser closes its dialog', () => {
+    const fixture = TestBed.createComponent(CharacterTabComponent);
+    fixture.detectChanges();
+    const share = fixture.componentInstance.shareDialog();
+    share.showShareModal = true;
+    fixture.detectChanges();
+    // the directive opens the dialog in afterNextRender, which runs on an application tick
+    TestBed.tick();
+
+    const dialog: HTMLDialogElement | null = fixture.nativeElement.querySelector(
+      'dialog.modal-overlay[aria-labelledby="share-modal-title"]',
+    );
+    expect(dialog).not.toBeNull();
+    expect(dialog?.hasAttribute('open')).toBe(true);
+
+    dialog?.dispatchEvent(new Event('close'));
+    expect(share.showShareModal).toBe(false);
+  });
+
+  // The Add Agent dialog is a child component since slice 4.10d: its flag lives there, so the tab renders first
+  it('clears showAddAgentModal when the browser closes its dialog', () => {
+    const fixture = TestBed.createComponent(CharacterTabComponent);
+    fixture.detectChanges();
+    const addAgent = fixture.componentInstance.addAgentDialog();
+    addAgent.showAddAgentModal = true;
+    fixture.detectChanges();
+    // the directive opens the dialog in afterNextRender, which runs on an application tick
+    TestBed.tick();
+
+    const dialog: HTMLDialogElement | null = fixture.nativeElement.querySelector(
+      'dialog.modal-overlay[aria-labelledby="add-agent-title"]',
+    );
+    expect(dialog).not.toBeNull();
+    expect(dialog?.hasAttribute('open')).toBe(true);
+
+    dialog?.dispatchEvent(new Event('close'));
+    expect(addAgent.showAddAgentModal).toBe(false);
+  });
 });

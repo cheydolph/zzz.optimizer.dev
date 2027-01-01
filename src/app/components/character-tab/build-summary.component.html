@@ -1,0 +1,301 @@
+<div class="section summary-panel">
+  <!-- Build Summary -->
+  <div class="build-summary-section">
+    @if (buildScore(); as buildScore) {
+      <div
+        class="summary-item build-rating-display"
+        [class.disabled-ingame-mode]="inGameStatsMode"
+        >
+        <strong>
+          <button
+            type="button"
+            class="build-type-label"
+            title="Overall rating of your build based on disc quality and optimization for this agent"
+            [attr.aria-expanded]="showBuildRatingHint"
+            (click)="showBuildRatingHint = !showBuildRatingHint">Build Rating<span class="build-type-info" aria-hidden="true">?</span></button>
+        </strong>
+        @if (showBuildRatingHint) {
+          <p class="build-type-hint">Overall rating of your build based on disc quality and optimization for this agent</p>
+        }
+          <div
+            class="build-rating-badge"
+            [class]="buildScore.ratingClass"
+            [title]="inGameStatsMode ? 'Not available in In-Game Stats mode' : buildScore.rating.description"
+            >
+            <span class="rating-grade-large">{{
+              buildScore.rating.grade
+            }}</span>
+            <span class="rating-score-large"
+              >{{ buildScore.score.toFixed(1) }}%</span
+              >
+            </div>
+            @if (!inGameStatsMode) {
+              <p class="rating-description">
+                {{ buildScore.rating.description }}
+              </p>
+            }
+            @if (inGameStatsMode) {
+              <p class="rating-description ingame-notice">
+                Not available in In-Game Stats mode
+              </p>
+            }
+          </div>
+        }
+        <!-- Build Feedback Section -->
+        @if (buildFeedback().length > 0 && !inGameStatsMode) {
+          <div
+            class="build-feedback-section"
+            >
+            <h4>How to Improve</h4>
+            <div class="feedback-list">
+              @for (
+                item of buildFeedback(); track trackByFeedbackIndex($index,
+                item)) {
+                <div
+                  class="feedback-item"
+                  [class]="'priority-' + item.priority"
+                  >
+                  <span class="feedback-icon">
+                    @switch (item.category) {
+                      @case ('stat') {
+                        &#9650;
+                      }
+                      @case ('disc') {
+                        &#9673;
+                      }
+                      @case ('wengine') {
+                        &#9876;
+                      }
+                      @case ('set') {
+                        &#10022;
+                      }
+                      @default {
+                        &#8226;
+                      }
+                    }
+                  </span>
+                  <span class="feedback-message">{{ item.message }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+      <!-- Bonuses Section -->
+      <h3>Active Bonuses</h3>
+      <div class="bonuses-content">
+        <!-- W-Engine Stat Bonuses -->
+        @if (selectedBuild.equippedWEngine) {
+          <div
+            class="wengine-active-effect"
+            >
+            <div class="bonus-header">
+              <h4 id="wengine-bonuses-heading">W-Engine Bonuses</h4>
+              <label class="enable-toggle" [class.disabled]="inGameStatsMode">
+                <input
+                  type="checkbox"
+                  aria-labelledby="wengine-bonuses-heading wengine-bonuses-enable"
+                  [(ngModel)]="includeWEngineBonuses"
+                  (change)="onWEngineBonusesToggle()"
+                  [disabled]="inGameStatsMode"
+                  />
+                <span class="toggle-switch"></span>
+                <span id="wengine-bonuses-enable" class="toggle-label">Enable</span>
+              </label>
+            </div>
+            <div class="wengine-effect-box">
+              <p class="effect-name">
+                {{ selectedBuild.equippedWEngine.name }} (R{{
+                selectedBuild.wEngineRefinement
+                }})
+              </p>
+              <!-- Show refinement bonuses if specialty matches -->
+              @if (
+                isWEngineSpecialtyMatch() &&
+                selectedBuild.equippedWEngine.effect.properties &&
+                selectedBuild.equippedWEngine.effect.properties.length > 0
+                ) {
+                <div
+                  >
+                  <p class="effect-match">
+                    <ng-icon name="phosphorCheckBold" aria-hidden="true"></ng-icon>
+                    Specialty matches, applying bonuses
+                  </p>
+                  @for (
+                    prop of wEngineRefinementBonuses(); track trackByBonusIndex($index,
+                    prop)) {
+                    <div
+                      class="bonus-stat"
+                      >
+                      {{ prop.name }} +{{ prop.value
+                      }}{{ prop.isPercent ? "%" : "" }}
+                    </div>
+                  }
+                </div>
+              }
+              <!-- Show message if no refinement bonuses -->
+              @if (
+                isWEngineSpecialtyMatch() &&
+                (!selectedBuild.equippedWEngine.effect.properties ||
+                selectedBuild.equippedWEngine.effect.properties.length ===
+                0)
+                ) {
+                <p
+                  class="effect-note"
+                  >
+                  <ng-icon name="phosphorCheckBold" aria-hidden="true"></ng-icon>
+                  Specialty matches (no additional refinement stats)
+                </p>
+              }
+              <!-- Show mismatch warning -->
+              @if (!isWEngineSpecialtyMatch()) {
+                <p class="effect-mismatch">
+                  <ng-icon name="phosphorWarningBold" aria-hidden="true"></ng-icon>
+                  Specialty mismatch, refinement bonuses not applied
+                </p>
+              }
+            </div>
+          </div>
+        }
+        <!-- Mindscape Stat Bonuses -->
+        @if (mindscapeBonuses().length > 0) {
+          <div
+            class="mindscape-active-effect"
+            >
+            <div class="bonus-header">
+              <h4 id="mindscape-bonuses-heading">Mindscape Bonuses</h4>
+              <div class="bonus-header-controls">
+                <label class="enable-toggle" [class.disabled]="inGameStatsMode">
+                  <input
+                    type="checkbox"
+                    aria-labelledby="mindscape-bonuses-heading mindscape-bonuses-enable"
+                    [(ngModel)]="includeMindscapeBonuses"
+                    (change)="onMindscapeBonusesToggle()"
+                    [disabled]="inGameStatsMode"
+                    />
+                  <span class="toggle-switch"></span>
+                  <span id="mindscape-bonuses-enable" class="toggle-label">Enable</span>
+                </label>
+              </div>
+            </div>
+            <div class="mindscape-effect-box">
+              <p class="effect-name">
+                M{{ selectedBuild.mindscapeLevel }} Active
+              </p>
+              @for (
+                bonus of mindscapeBonuses(); track trackByBonusIndex($index,
+                bonus)) {
+                <div
+                  class="bonus-stat"
+                  >
+                  <span class="mindscape-label"
+                    >M{{ bonus.level }} - {{ bonus.name }}</span
+                    >
+                    <span class="mindscape-stats">
+                      @for (
+                        stat of bonus.stats; track trackByBonusIndex($index,
+                        stat); let last = $last) {
+                        <span
+                          >
+                          {{ stat.name }} +{{ stat.value
+                          }}{{ stat.isPercent ? "%" : "" }}{{ !last ? ", " : "" }}
+                        </span>
+                      }
+                    </span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          <!-- Active Passive Bonuses -->
+          @if (passiveBonuses().length > 0) {
+            <div
+              class="passive-bonuses"
+              >
+              <div class="bonus-header">
+                <h4 id="passive-bonuses-heading">Active Passive Bonuses</h4>
+                <label class="enable-toggle" [class.disabled]="inGameStatsMode">
+                  <input
+                    type="checkbox"
+                    aria-labelledby="passive-bonuses-heading passive-bonuses-enable"
+                    [(ngModel)]="includePassiveBonuses"
+                    (change)="onPassiveBonusesToggle()"
+                    [disabled]="inGameStatsMode"
+                    />
+                  <span class="toggle-switch"></span>
+                  <span id="passive-bonuses-enable" class="toggle-label">Enable</span>
+                </label>
+              </div>
+              <div class="passive-bonus-box">
+                @for (bonus of passiveBonuses(); track trackByBonusIndex($index, bonus)) {
+                  <div
+                    class="bonus-stat"
+                    >
+                    <span class="bonus-label">{{ bonus.name }}</span>
+                    <span class="bonus-value">+{{ bonus.value }}{{ bonus.isPercent ? "%" : "" }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          <!-- Disc Set Bonuses (includes 2pc and 4pc effects) -->
+          @if (
+            setBonuses().length > 0 || fourPcEffectBonuses().length > 0
+            ) {
+            <div
+              class="set-bonuses"
+              >
+              <div class="bonus-header">
+                <h4 id="set-bonuses-heading">Active Set Bonuses</h4>
+                <label class="enable-toggle" [class.disabled]="inGameStatsMode">
+                  <input
+                    type="checkbox"
+                    aria-labelledby="set-bonuses-heading set-bonuses-enable"
+                    [(ngModel)]="includeSetBonuses"
+                    (change)="onSetBonusesToggle()"
+                    [disabled]="inGameStatsMode"
+                    />
+                  <span class="toggle-switch"></span>
+                  <span id="set-bonuses-enable" class="toggle-label">Enable</span>
+                </label>
+              </div>
+              <div class="set-bonus-box">
+                @for (bonus of setBonuses(); track trackByBonusIndex($index, bonus)) {
+                  <div
+                    class="set-bonus"
+                    >
+                    {{ bonus }}
+                  </div>
+                }
+                @for (
+                  bonus of fourPcEffectBonuses(); track trackByBonusIndex($index,
+                  bonus)) {
+                  <div
+                    class="set-bonus"
+                    >
+                    {{ bonus }}
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          <!-- Substat Breakdown -->
+          @if (substatBreakdown().breakdown.length > 0) {
+            <div
+              class="substat-breakdown"
+              >
+              <h4>Substat Breakdown</h4>
+              <div class="substat-breakdown-box">
+                @for (stat of substatBreakdown().breakdown; track trackByBonusIndex($index, stat)) {
+                  <div
+                    class="bonus-stat"
+                    >
+                    <span class="bonus-label">{{ stat.name }}</span>
+                    <span class="bonus-value">+{{ stat.value }}{{ stat.isPercent ? "%" : "" }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>

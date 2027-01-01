@@ -4,6 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
 import { EMPTY } from 'rxjs';
+import type { AddAgentDialogComponent } from './add-agent-dialog.component';
+import type { DiscDialogsComponent } from './disc-dialogs.component';
 import { CharacterTabComponent } from './character-tab.component';
 
 // CC-48 (slice 4.8a): Escape closes the first open entry of an ordered list and Enter confirms in its own method.
@@ -12,6 +14,8 @@ import { CharacterTabComponent } from './character-tab.component';
 // inside a native dialog are left to it where it acts. Loadouts (a div) is in the list.
 describe('CharacterTabComponent keyboard shortcuts', () => {
   let component: CharacterTabComponent;
+  let addAgent: AddAgentDialogComponent;
+  let discs: DiscDialogsComponent;
   let http: HttpTestingController;
 
   const press = (key: string, shiftKey = false, repeat = false) => {
@@ -33,6 +37,14 @@ describe('CharacterTabComponent keyboard shortcuts', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    // jsdom has no IntersectionObserver; the component observes a scroll sentinel after its first render
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -51,31 +63,45 @@ describe('CharacterTabComponent keyboard shortcuts', () => {
       ],
     });
     http = TestBed.inject(HttpTestingController);
-    // Not rendered: the host listeners are registered when the component is created
-    component = TestBed.createComponent(CharacterTabComponent).componentInstance;
+    // Rendered (slice 4.10d): the Add Agent and disc dialogs the handler reads and calls are child components, which exist
+    // once the view does; the host listeners are registered when the component is created
+    const fixture = TestBed.createComponent(CharacterTabComponent);
+    fixture.detectChanges();
+    component = fixture.componentInstance;
+    addAgent = component.addAgentDialog();
+    discs = component.discDialogs();
   });
 
   afterEach(() => {
     for (const req of http.match(() => true)) req.flush({}, { status: 404, statusText: 'Not Found' });
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it('closes one open modal per Escape, in the fixed priority order', () => {
     const closed: string[] = [];
     // Each close method is replaced by one that records the call and clears its flag
-    const closer =
-      (flag: 'showConfirmDialog' | 'showAddAgentModal' | 'showCompareModal' | 'showLoadoutsModal') => () => {
-        closed.push(flag);
-        component[flag] = false;
-      };
+    const closer = (flag: 'showConfirmDialog') => () => {
+      closed.push(flag);
+      component[flag] = false;
+    };
     const closeConfirm = vi.spyOn(component, 'closeConfirmDialog').mockImplementation(closer('showConfirmDialog'));
-    const closeAddAgent = vi.spyOn(component, 'closeAddAgentModal').mockImplementation(closer('showAddAgentModal'));
-    const closeCompare = vi.spyOn(component, 'closeCompareModal').mockImplementation(closer('showCompareModal'));
-    vi.spyOn(component, 'closeLoadoutsModal').mockImplementation(closer('showLoadoutsModal'));
+    const closeAddAgent = vi.spyOn(addAgent, 'closeAddAgentModal').mockImplementation(() => {
+      closed.push('showAddAgentModal');
+      addAgent.showAddAgentModal = false;
+    });
+    const closeCompare = vi.spyOn(discs, 'closeCompareModal').mockImplementation(() => {
+      closed.push('showCompareModal');
+      discs.showCompareModal = false;
+    });
+    vi.spyOn(discs, 'closeLoadoutsModal').mockImplementation(() => {
+      closed.push('showLoadoutsModal');
+      discs.showLoadoutsModal = false;
+    });
     component.showConfirmDialog = true;
-    component.showAddAgentModal = true;
-    component.showCompareModal = true;
-    component.showLoadoutsModal = true;
+    addAgent.showAddAgentModal = true;
+    discs.showCompareModal = true;
+    discs.showLoadoutsModal = true;
     component.showWEnginePicker = true;
 
     expect(press('Escape')).toBe(true);
@@ -90,13 +116,13 @@ describe('CharacterTabComponent keyboard shortcuts', () => {
     expect(closeAddAgent).not.toHaveBeenCalled();
     expect(closeCompare).not.toHaveBeenCalled();
     expect(component.showConfirmDialog).toBe(true);
-    expect(component.showAddAgentModal).toBe(true);
+    expect(addAgent.showAddAgentModal).toBe(true);
   });
 
   it('leaves Loadouts open on an Escape from outside an open native dialog over it, and on that key held down', () => {
-    const close = vi.spyOn(component, 'closeLoadoutsModal');
-    component.showLoadoutsModal = true;
-    component.showDiscPicker = true;
+    const close = vi.spyOn(discs, 'closeLoadoutsModal');
+    discs.showLoadoutsModal = true;
+    discs.showDiscPicker = true;
     // the picker as a native dialog; the key event comes from the body (focus fell out of the dialog)
     const dialog = document.body.appendChild(document.createElement('dialog'));
     dialog.setAttribute('open', '');
@@ -133,14 +159,14 @@ describe('CharacterTabComponent keyboard shortcuts', () => {
 
   it('confirms with Enter in the confirm dialog first, then Add Agent with a choice, then the disc form', () => {
     const confirm = vi.spyOn(component, 'confirmAction').mockImplementation(() => undefined);
-    const add = vi.spyOn(component, 'addAgentBuild').mockImplementation(() => Promise.resolve());
-    const save = vi.spyOn(component, 'createAndEquipDisc').mockImplementation(() => Promise.resolve());
+    const add = vi.spyOn(addAgent, 'addAgentBuild').mockImplementation(() => Promise.resolve());
+    const save = vi.spyOn(discs, 'createAndEquipDisc').mockImplementation(() => Promise.resolve());
 
     expect(press('Enter')).toBe(false);
 
     component.showConfirmDialog = true;
-    component.showAddAgentModal = true;
-    component.showDiscForm = true;
+    addAgent.showAddAgentModal = true;
+    discs.showDiscForm = true;
     expect(press('Enter', true)).toBe(false);
     expect(press('Enter')).toBe(true);
     expect([confirm.mock.calls.length, add.mock.calls.length, save.mock.calls.length]).toEqual([1, 0, 0]);
@@ -151,7 +177,7 @@ describe('CharacterTabComponent keyboard shortcuts', () => {
     expect([confirm.mock.calls.length, add.mock.calls.length, save.mock.calls.length]).toEqual([1, 0, 1]);
 
     // the handler only checks that an agent is chosen; addAgentBuild is mocked, so an empty object is enough
-    component.selectedAgentForAdd = {} as CharacterTabComponent['selectedAgentForAdd'];
+    addAgent.selectedAgentForAdd = {} as AddAgentDialogComponent['selectedAgentForAdd'];
     expect(press('Enter')).toBe(true);
     expect([confirm.mock.calls.length, add.mock.calls.length, save.mock.calls.length]).toEqual([1, 1, 1]);
   });
@@ -185,8 +211,8 @@ describe('CharacterTabComponent keyboard shortcuts', () => {
   });
 
   it('ignores an auto-repeated Enter, so a held key cannot save the disc form it just opened', () => {
-    const save = vi.spyOn(component, 'createAndEquipDisc').mockImplementation(() => Promise.resolve());
-    component.showDiscForm = true;
+    const save = vi.spyOn(discs, 'createAndEquipDisc').mockImplementation(() => Promise.resolve());
+    discs.showDiscForm = true;
     expect(press('Enter', false, true)).toBe(false);
     expect(save).not.toHaveBeenCalled();
     expect(press('Enter')).toBe(true);
