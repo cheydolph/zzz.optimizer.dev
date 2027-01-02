@@ -141,8 +141,8 @@ describe('withoutFixedMainStatCells on the synthetic fixture plans', () => {
       expect(JSON.stringify(after)).toBe(JSON.stringify(expected));
       if (after !== stored) changed++;
     }
-    // 86 plan cases, 78 of them with at least one of the cells (slice 4.9e step 1); an approved fixture change
-    // (generate-fixtures.mjs) means updating these counts
-    expect([plans.length, changed]).toEqual([86, 78]);
+    // 88 plan cases, 80 of them with at least one of the cells (86 and 78 in slice 4.9e step 1, plus Kafka's fixture in
+    // the trunk 7.1.25 merge); an approved fixture change (generate-fixtures.mjs) means updating these counts
+    expect([plans.length, changed]).toEqual([88, 80]);
   });
 });

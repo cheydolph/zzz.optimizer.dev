@@ -78,9 +78,9 @@ export class LoadingOverlayComponent implements OnDestroy {
   }
 }
 
-// Read here rather than through MediaQueryService: the overlay is in the initial bundle, and importing that service
-// from it moves the service into a shared initial chunk, which takes one of the build's 10 modulepreload slots and
-// pushes the Angular core chunk out of them (BUILD-23; seen in slice 4.8a)
+// Read here rather than through a helper shared with a lazy component: the overlay is in the initial bundle, and such
+// a shared import moves the helper into a shared initial chunk, which takes one of the build's 10 modulepreload slots
+// and pushes the Angular core chunk out of them (BUILD-23; seen in slice 4.8a)
 function reducedMotionSignal(destroyRef: DestroyRef): Signal<boolean> {
   const query = window.matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = signal(query.matches);

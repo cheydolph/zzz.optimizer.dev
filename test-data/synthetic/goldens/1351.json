@@ -40,11 +40,11 @@
   "cases": {
     "mindscape-0": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3181,
+        "atk": 2395,
         "atkpercent": 69,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -439,7 +439,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -448,7 +448,7 @@
             },
             {
               "stat": "atk",
-              "current": 3181,
+              "current": 2395,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -457,7 +457,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -493,7 +493,7 @@
         }
       },
       "compositeScore": {
-        "score": 72.4,
+        "score": 71.4,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -508,7 +508,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -517,7 +517,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3299.75,
+                "current": 2513.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -526,7 +526,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -561,12 +561,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 89.4,
-          "damageScore": 66.6,
+          "statEfficiencyScore": 84.6,
+          "damageScore": 61.9,
           "damageEstimate": {
-            "directDamage": 9988,
+            "directDamage": 7153,
             "dazeContribution": 42.55,
-            "totalDamage": 9988,
+            "totalDamage": 7153,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -610,11 +610,11 @@
     },
     "mindscape-1": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3181,
+        "atk": 2395,
         "atkpercent": 69,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -1009,7 +1009,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -1018,7 +1018,7 @@
             },
             {
               "stat": "atk",
-              "current": 3181,
+              "current": 2395,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -1027,7 +1027,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -1063,7 +1063,7 @@
         }
       },
       "compositeScore": {
-        "score": 73,
+        "score": 72,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -1078,7 +1078,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -1087,7 +1087,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3299.75,
+                "current": 2513.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -1096,7 +1096,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -1131,12 +1131,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 92.9,
-          "damageScore": 67.9,
+          "statEfficiencyScore": 88.1,
+          "damageScore": 62.8,
           "damageEstimate": {
-            "directDamage": 10721,
+            "directDamage": 7679,
             "dazeContribution": 42.55,
-            "totalDamage": 10721,
+            "totalDamage": 7679,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -1182,11 +1182,11 @@
     },
     "mindscape-2": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3523,
+        "atk": 2566,
         "atkpercent": 84,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -1581,7 +1581,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -1590,7 +1590,7 @@
             },
             {
               "stat": "atk",
-              "current": 3523,
+              "current": 2566,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -1599,7 +1599,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -1635,12 +1635,12 @@
         }
       },
       "compositeScore": {
-        "score": 73.4,
+        "score": 72.2,
         "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
           "breakpointScore": 0,
@@ -1650,7 +1650,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -1659,7 +1659,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3641.75,
+                "current": 2684.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -1668,7 +1668,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -1703,12 +1703,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 95,
-          "damageScore": 70.1,
+          "statEfficiencyScore": 89.2,
+          "damageScore": 63.9,
           "damageEstimate": {
-            "directDamage": 12064,
+            "directDamage": 8334,
             "dazeContribution": 42.55,
-            "totalDamage": 12064,
+            "totalDamage": 8334,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -1755,11 +1755,11 @@
     },
     "mindscape-3": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3523,
+        "atk": 2566,
         "atkpercent": 84,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -2154,7 +2154,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -2163,7 +2163,7 @@
             },
             {
               "stat": "atk",
-              "current": 3523,
+              "current": 2566,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -2172,7 +2172,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -2208,12 +2208,12 @@
         }
       },
       "compositeScore": {
-        "score": 73.4,
+        "score": 72.2,
         "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
           "breakpointScore": 0,
@@ -2223,7 +2223,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -2232,7 +2232,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3641.75,
+                "current": 2684.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -2241,7 +2241,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -2276,12 +2276,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 95,
-          "damageScore": 70.1,
+          "statEfficiencyScore": 89.2,
+          "damageScore": 63.9,
           "damageEstimate": {
-            "directDamage": 12064,
+            "directDamage": 8334,
             "dazeContribution": 42.55,
-            "totalDamage": 12064,
+            "totalDamage": 8334,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -2328,11 +2328,11 @@
     },
     "mindscape-4": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3523,
+        "atk": 2566,
         "atkpercent": 84,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -2727,7 +2727,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -2736,7 +2736,7 @@
             },
             {
               "stat": "atk",
-              "current": 3523,
+              "current": 2566,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -2745,7 +2745,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -2781,12 +2781,12 @@
         }
       },
       "compositeScore": {
-        "score": 73.4,
+        "score": 72.2,
         "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
           "breakpointScore": 0,
@@ -2796,7 +2796,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -2805,7 +2805,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3641.75,
+                "current": 2684.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -2814,7 +2814,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -2849,12 +2849,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 95,
-          "damageScore": 70.1,
+          "statEfficiencyScore": 89.2,
+          "damageScore": 63.9,
           "damageEstimate": {
-            "directDamage": 12064,
+            "directDamage": 8334,
             "dazeContribution": 42.55,
-            "totalDamage": 12064,
+            "totalDamage": 8334,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -2901,11 +2901,11 @@
     },
     "mindscape-5": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3523,
+        "atk": 2566,
         "atkpercent": 84,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -3300,7 +3300,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -3309,7 +3309,7 @@
             },
             {
               "stat": "atk",
-              "current": 3523,
+              "current": 2566,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -3318,7 +3318,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -3354,12 +3354,12 @@
         }
       },
       "compositeScore": {
-        "score": 73.4,
+        "score": 72.2,
         "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
           "breakpointScore": 0,
@@ -3369,7 +3369,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -3378,7 +3378,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3641.75,
+                "current": 2684.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -3387,7 +3387,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -3422,12 +3422,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 95,
-          "damageScore": 70.1,
+          "statEfficiencyScore": 89.2,
+          "damageScore": 63.9,
           "damageEstimate": {
-            "directDamage": 12064,
+            "directDamage": 8334,
             "dazeContribution": 42.55,
-            "totalDamage": 12064,
+            "totalDamage": 8334,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -3474,11 +3474,11 @@
     },
     "mindscape-6": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3523,
+        "atk": 2566,
         "atkpercent": 84,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -3873,7 +3873,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -3882,7 +3882,7 @@
             },
             {
               "stat": "atk",
-              "current": 3523,
+              "current": 2566,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -3891,7 +3891,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -3927,12 +3927,12 @@
         }
       },
       "compositeScore": {
-        "score": 73.4,
+        "score": 72.2,
         "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
           "breakpointScore": 0,
@@ -3942,7 +3942,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -3951,7 +3951,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3641.75,
+                "current": 2684.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -3960,7 +3960,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -3995,12 +3995,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 95,
-          "damageScore": 70.1,
+          "statEfficiencyScore": 89.2,
+          "damageScore": 63.9,
           "damageEstimate": {
-            "directDamage": 12064,
+            "directDamage": 8334,
             "dazeContribution": 42.55,
-            "totalDamage": 12064,
+            "totalDamage": 8334,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -4047,11 +4047,11 @@
     },
     "pin-CRIT": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3181,
+        "atk": 2395,
         "atkpercent": 69,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -4446,7 +4446,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -4455,7 +4455,7 @@
             },
             {
               "stat": "atk",
-              "current": 3181,
+              "current": 2395,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -4464,7 +4464,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -4500,7 +4500,7 @@
         }
       },
       "compositeScore": {
-        "score": 72.4,
+        "score": 71.4,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -4515,7 +4515,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -4524,7 +4524,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3299.75,
+                "current": 2513.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -4533,7 +4533,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -4568,12 +4568,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 89.4,
-          "damageScore": 66.6,
+          "statEfficiencyScore": 84.6,
+          "damageScore": 61.9,
           "damageEstimate": {
-            "directDamage": 9988,
+            "directDamage": 7153,
             "dazeContribution": 42.55,
-            "totalDamage": 9988,
+            "totalDamage": 7153,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -4617,11 +4617,11 @@
     },
     "pin-stale": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3181,
+        "atk": 2395,
         "atkpercent": 69,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -5016,7 +5016,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -5025,7 +5025,7 @@
             },
             {
               "stat": "atk",
-              "current": 3181,
+              "current": 2395,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -5034,7 +5034,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -5070,7 +5070,7 @@
         }
       },
       "compositeScore": {
-        "score": 72.4,
+        "score": 71.4,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -5085,7 +5085,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -5094,7 +5094,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3299.75,
+                "current": 2513.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -5103,7 +5103,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -5138,12 +5138,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 89.4,
-          "damageScore": 66.6,
+          "statEfficiencyScore": 84.6,
+          "damageScore": 61.9,
           "damageEstimate": {
-            "directDamage": 9988,
+            "directDamage": 7153,
             "dazeContribution": 42.55,
-            "totalDamage": 9988,
+            "totalDamage": 7153,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -5187,11 +5187,11 @@
     },
     "all-on": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3523,
+        "atk": 2566,
         "atkpercent": 84,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -5586,7 +5586,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -5595,7 +5595,7 @@
             },
             {
               "stat": "atk",
-              "current": 3523,
+              "current": 2566,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -5604,7 +5604,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -5640,12 +5640,12 @@
         }
       },
       "compositeScore": {
-        "score": 73.4,
+        "score": 72.2,
         "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
           "breakpointScore": 0,
@@ -5655,7 +5655,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -5664,7 +5664,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3641.75,
+                "current": 2684.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -5673,7 +5673,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -5708,12 +5708,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 95,
-          "damageScore": 70.1,
+          "statEfficiencyScore": 89.2,
+          "damageScore": 63.9,
           "damageEstimate": {
-            "directDamage": 12064,
+            "directDamage": 8334,
             "dazeContribution": 42.55,
-            "totalDamage": 12064,
+            "totalDamage": 8334,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -5760,11 +5760,11 @@
     },
     "off-wengine-bonuses": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3523,
+        "atk": 2566,
         "atkpercent": 84,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -6159,7 +6159,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -6168,7 +6168,7 @@
             },
             {
               "stat": "atk",
-              "current": 3523,
+              "current": 2566,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -6177,7 +6177,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -6213,12 +6213,12 @@
         }
       },
       "compositeScore": {
-        "score": 73.4,
+        "score": 72.2,
         "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
           "breakpointScore": 0,
@@ -6228,7 +6228,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -6237,7 +6237,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3641.75,
+                "current": 2684.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -6246,7 +6246,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -6281,12 +6281,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 95,
-          "damageScore": 70.1,
+          "statEfficiencyScore": 89.2,
+          "damageScore": 63.9,
           "damageEstimate": {
-            "directDamage": 12064,
+            "directDamage": 8334,
             "dazeContribution": 42.55,
-            "totalDamage": 12064,
+            "totalDamage": 8334,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -6333,11 +6333,11 @@
     },
     "off-mindscape-bonuses": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3181,
+        "atk": 2395,
         "atkpercent": 69,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -6732,7 +6732,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -6741,7 +6741,7 @@
             },
             {
               "stat": "atk",
-              "current": 3181,
+              "current": 2395,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -6750,7 +6750,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -6786,7 +6786,7 @@
         }
       },
       "compositeScore": {
-        "score": 72.5,
+        "score": 71.6,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -6801,7 +6801,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -6810,7 +6810,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3299.75,
+                "current": 2513.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -6819,7 +6819,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -6854,12 +6854,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 90.5,
-          "damageScore": 66.9,
+          "statEfficiencyScore": 85.7,
+          "damageScore": 62.1,
           "damageEstimate": {
-            "directDamage": 10135,
+            "directDamage": 7258,
             "dazeContribution": 42.55,
-            "totalDamage": 10135,
+            "totalDamage": 7258,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -7479,11 +7479,11 @@
     },
     "off-set-bonuses": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 2885,
+        "atk": 2246,
         "atkpercent": 56,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -7878,7 +7878,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -7887,7 +7887,7 @@
             },
             {
               "stat": "atk",
-              "current": 2885,
+              "current": 2246,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -7896,7 +7896,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -7932,7 +7932,7 @@
         }
       },
       "compositeScore": {
-        "score": 72.6,
+        "score": 71.8,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -7947,7 +7947,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -7956,7 +7956,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3003.75,
+                "current": 2364.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -7965,7 +7965,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -8000,12 +8000,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 91.1,
-          "damageScore": 65.9,
+          "statEfficiencyScore": 87.2,
+          "damageScore": 61.9,
           "damageEstimate": {
-            "directDamage": 9568,
+            "directDamage": 7111,
             "dazeContribution": 42.55,
-            "totalDamage": 9568,
+            "totalDamage": 7111,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -8052,11 +8052,11 @@
     },
     "off-4pc-bonuses": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 2885,
+        "atk": 2246,
         "atkpercent": 56,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -8451,7 +8451,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -8460,7 +8460,7 @@
             },
             {
               "stat": "atk",
-              "current": 2885,
+              "current": 2246,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -8469,7 +8469,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -8505,7 +8505,7 @@
         }
       },
       "compositeScore": {
-        "score": 72.6,
+        "score": 71.8,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -8520,7 +8520,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -8529,7 +8529,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3003.75,
+                "current": 2364.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -8538,7 +8538,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -8573,12 +8573,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 91.1,
-          "damageScore": 65.9,
+          "statEfficiencyScore": 87.2,
+          "damageScore": 61.9,
           "damageEstimate": {
-            "directDamage": 9568,
+            "directDamage": 7111,
             "dazeContribution": 42.55,
-            "totalDamage": 9568,
+            "totalDamage": 7111,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -8625,11 +8625,11 @@
     },
     "disabled-disc": {
       "stats": {
-        "hp": 10381,
+        "hp": 10152,
         "hppercent": 3,
-        "atk": 2759,
+        "atk": 2155,
         "atkpercent": 53,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -9024,7 +9024,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10381,
+              "current": 10152,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -9033,7 +9033,7 @@
             },
             {
               "stat": "atk",
-              "current": 2759,
+              "current": 2155,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -9042,7 +9042,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -9082,7 +9082,7 @@
         }
       },
       "compositeScore": {
-        "score": 71.3,
+        "score": 70.6,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -9097,7 +9097,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10381,
+                "current": 10152,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -9106,7 +9106,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2877.75,
+                "current": 2273.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -9115,7 +9115,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -9154,12 +9154,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 83.6,
-          "damageScore": 63.1,
+          "statEfficiencyScore": 80,
+          "damageScore": 59.7,
           "damageEstimate": {
-            "directDamage": 7849,
+            "directDamage": 5844,
             "dazeContribution": 42.55,
-            "totalDamage": 7849,
+            "totalDamage": 5844,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -9214,11 +9214,11 @@
     },
     "no-wengine": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 1785,
+        "atk": 1459,
         "atkpercent": 49,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -9609,11 +9609,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.8999999999999995,
+          "metBreakpoints": 4.769679054054054,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -9622,16 +9622,16 @@
             },
             {
               "stat": "atk",
-              "current": 1785,
+              "current": 1459,
               "min": 1480,
               "optimal": 1650,
-              "metMin": true,
-              "metOptimal": true,
+              "metMin": false,
+              "metOptimal": false,
               "isPriority": true
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -9660,6 +9660,10 @@
           "penaltyMultiplier": 0,
           "penalties": [
             {
+              "stat": "atk",
+              "penalty": 30.000000000000004
+            },
+            {
               "stat": "critDmg",
               "penalty": 100
             }
@@ -9667,7 +9671,7 @@
         }
       },
       "compositeScore": {
-        "score": 70.3,
+        "score": 69.5,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -9678,11 +9682,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.8999999999999995,
+            "metBreakpoints": 4.769679054054054,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -9691,16 +9695,16 @@
               },
               {
                 "stat": "atk",
-                "current": 1785,
+                "current": 1459,
                 "min": 1480,
                 "optimal": 1650,
-                "metMin": true,
-                "metOptimal": true,
+                "metMin": false,
+                "metOptimal": false,
                 "isPriority": true
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -9729,18 +9733,22 @@
             "penaltyMultiplier": 0,
             "penalties": [
               {
+                "stat": "atk",
+                "penalty": 30.000000000000004
+              },
+              {
                 "stat": "critDmg",
                 "penalty": 100
               }
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 78.8,
-          "damageScore": 57.7,
+          "statEfficiencyScore": 74.2,
+          "damageScore": 55.9,
           "damageEstimate": {
-            "directDamage": 4608,
+            "directDamage": 3515,
             "dazeContribution": 42.55,
-            "totalDamage": 4608,
+            "totalDamage": 3515,
             "damageType": "daze"
           },
           "wEngineContribution": {},
@@ -9760,6 +9768,14 @@
           "message": "Equip a W-Engine to boost your stats"
         },
         {
+          "priority": "high",
+          "category": "stat",
+          "message": "ATK is 1459 (need 1480) - 21 below minimum",
+          "stat": "atk",
+          "currentValue": 1459,
+          "targetValue": 1480
+        },
+        {
           "priority": "medium",
           "category": "disc",
           "message": "Upgrade Drive 6 (rated C) - Substat Suggestion: CRIT DMG"
@@ -9776,21 +9792,16 @@
           "stat": "critDmg",
           "currentValue": 83.6,
           "targetValue": 90
-        },
-        {
-          "priority": "low",
-          "category": "disc",
-          "message": "Drive 2 needs improvement (rated B) - Substat Suggestion: CRIT DMG"
         }
       ]
     },
     "mismatched-wengine": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3196,
+        "atk": 2521,
         "atkpercent": 49,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -10185,7 +10196,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -10194,7 +10205,7 @@
             },
             {
               "stat": "atk",
-              "current": 3196,
+              "current": 2521,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -10203,7 +10214,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -10239,12 +10250,12 @@
         }
       },
       "compositeScore": {
-        "score": 73.7,
+        "score": 72.9,
         "rating": {
-          "grade": "S",
-          "breakpointsMetPercentage": 73,
-          "color": "#FFD93D",
-          "description": "Very Good - Strong build with pretty good discs"
+          "grade": "A",
+          "breakpointsMetPercentage": 65,
+          "color": "#6BCF7F",
+          "description": "Good - Solid build with decent discs"
         },
         "breakdown": {
           "breakpointScore": 0,
@@ -10254,7 +10265,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -10263,7 +10274,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3374.25,
+                "current": 2699.25,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -10272,7 +10283,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -10307,12 +10318,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 97.2,
-          "damageScore": 70.1,
+          "statEfficiencyScore": 93.1,
+          "damageScore": 65.3,
           "damageEstimate": {
-            "directDamage": 12068,
+            "directDamage": 9194,
             "dazeContribution": 42.55,
-            "totalDamage": 12068,
+            "totalDamage": 9194,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -10361,16 +10372,16 @@
     },
     "main-stats-0": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3181,
+        "atk": 2395,
         "atkpercent": 69,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 136,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 147,
+        "anomalyMastery": 120,
         "anomalyMasteryPercent": 30,
         "critRate": 50.6,
         "critDmg": 83.6,
@@ -10760,7 +10771,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -10769,7 +10780,7 @@
             },
             {
               "stat": "atk",
-              "current": 3181,
+              "current": 2395,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -10778,7 +10789,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -10814,7 +10825,7 @@
         }
       },
       "compositeScore": {
-        "score": 69.8,
+        "score": 68.9,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -10829,7 +10840,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -10838,7 +10849,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3299.75,
+                "current": 2513.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -10847,7 +10858,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -10882,12 +10893,12 @@
             ]
           },
           "discQualityScore": 70.8,
-          "statEfficiencyScore": 88.8,
-          "damageScore": 66.6,
+          "statEfficiencyScore": 84.5,
+          "damageScore": 61.9,
           "damageEstimate": {
-            "directDamage": 9988,
+            "directDamage": 7153,
             "dazeContribution": 41.67,
-            "totalDamage": 9988,
+            "totalDamage": 7153,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -10926,11 +10937,11 @@
     },
     "main-stats-3": {
       "stats": {
-        "hp": 20187,
+        "hp": 15392,
         "hppercent": 63,
-        "atk": 3592,
+        "atk": 2600,
         "atkpercent": 87,
-        "def": 1070,
+        "def": 982,
         "defpercent": 14.4,
         "impact": 136,
         "impactpercent": 0,
@@ -11319,7 +11330,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 20187,
+              "current": 15392,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -11328,7 +11339,7 @@
             },
             {
               "stat": "atk",
-              "current": 3592,
+              "current": 2600,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -11337,7 +11348,7 @@
             },
             {
               "stat": "def",
-              "current": 1070,
+              "current": 982,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -11377,7 +11388,7 @@
         }
       },
       "compositeScore": {
-        "score": 62.7,
+        "score": 61.6,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -11392,7 +11403,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 20187,
+                "current": 15392,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -11401,7 +11412,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3710.75,
+                "current": 2718.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -11410,7 +11421,7 @@
               },
               {
                 "stat": "def",
-                "current": 1070,
+                "current": 982,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -11449,12 +11460,12 @@
             ]
           },
           "discQualityScore": 61.7,
-          "statEfficiencyScore": 88.8,
-          "damageScore": 62.7,
+          "statEfficiencyScore": 82.8,
+          "damageScore": 58.7,
           "damageEstimate": {
-            "directDamage": 7593,
+            "directDamage": 5211,
             "dazeContribution": 41.67,
-            "totalDamage": 7593,
+            "totalDamage": 5211,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -11506,11 +11517,11 @@
     },
     "five-discs": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3094,
+        "atk": 2341,
         "atkpercent": 66,
-        "def": 906,
+        "def": 848,
         "defpercent": 9.6,
         "impact": 136,
         "impactpercent": 0,
@@ -11846,7 +11857,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -11855,7 +11866,7 @@
             },
             {
               "stat": "atk",
-              "current": 3094,
+              "current": 2341,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -11864,7 +11875,7 @@
             },
             {
               "stat": "def",
-              "current": 906,
+              "current": 848,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -11939,11 +11950,11 @@
     },
     "duplicate-substats": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3250,
+        "atk": 2429,
         "atkpercent": 72,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -12338,7 +12349,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -12347,7 +12358,7 @@
             },
             {
               "stat": "atk",
-              "current": 3250,
+              "current": 2429,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -12356,7 +12367,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -12433,9 +12444,9 @@
       "stats": {
         "hp": 10260,
         "hppercent": 0,
-        "atk": 3143,
+        "atk": 2357,
         "atkpercent": 69,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -12833,7 +12844,7 @@
             },
             {
               "stat": "atk",
-              "current": 3143,
+              "current": 2357,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -12842,7 +12853,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -12912,11 +12923,11 @@
     },
     "plan": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3181,
+        "atk": 2395,
         "atkpercent": 69,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -13329,7 +13340,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -13338,7 +13349,7 @@
             },
             {
               "stat": "atk",
-              "current": 3181,
+              "current": 2395,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -13347,7 +13358,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -13383,7 +13394,7 @@
         }
       },
       "compositeScore": {
-        "score": 78.7,
+        "score": 77.8,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -13398,7 +13409,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -13407,7 +13418,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3299.75,
+                "current": 2513.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -13416,7 +13427,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -13451,12 +13462,12 @@
             ]
           },
           "discQualityScore": 83.3,
-          "statEfficiencyScore": 85.9,
-          "damageScore": 66.6,
+          "statEfficiencyScore": 81.1,
+          "damageScore": 61.9,
           "damageEstimate": {
-            "directDamage": 9988,
+            "directDamage": 7153,
             "dazeContribution": 42.55,
-            "totalDamage": 9988,
+            "totalDamage": 7153,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -13495,11 +13506,11 @@
     },
     "plan-impossible-cells": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 3181,
+        "atk": 2395,
         "atkpercent": 69,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -13918,7 +13929,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -13927,7 +13938,7 @@
             },
             {
               "stat": "atk",
-              "current": 3181,
+              "current": 2395,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -13936,7 +13947,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -13972,7 +13983,7 @@
         }
       },
       "compositeScore": {
-        "score": 78.6,
+        "score": 77.7,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -13987,7 +13998,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -13996,7 +14007,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3299.75,
+                "current": 2513.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -14005,7 +14016,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -14040,12 +14051,12 @@
             ]
           },
           "discQualityScore": 82.5,
-          "statEfficiencyScore": 89.4,
-          "damageScore": 66.6,
+          "statEfficiencyScore": 84.6,
+          "damageScore": 61.9,
           "damageEstimate": {
-            "directDamage": 9988,
+            "directDamage": 7153,
             "dazeContribution": 42.55,
-            "totalDamage": 9988,
+            "totalDamage": 7153,
             "damageType": "daze"
           },
           "wEngineContribution": {
@@ -14084,11 +14095,11 @@
     },
     "set-2pc-chaos-jazz": {
       "stats": {
-        "hp": 10717,
+        "hp": 10488,
         "hppercent": 3,
-        "atk": 2543,
+        "atk": 2075,
         "atkpercent": 41,
-        "def": 1055,
+        "def": 967,
         "defpercent": 14.4,
         "impact": 160,
         "impactpercent": 18,
@@ -14481,7 +14492,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 10717,
+              "current": 10488,
               "min": 8250,
               "optimal": 8250,
               "metMin": true,
@@ -14490,7 +14501,7 @@
             },
             {
               "stat": "atk",
-              "current": 2543,
+              "current": 2075,
               "min": 1480,
               "optimal": 1650,
               "metMin": true,
@@ -14499,7 +14510,7 @@
             },
             {
               "stat": "def",
-              "current": 1055,
+              "current": 967,
               "min": 700,
               "optimal": 700,
               "metMin": true,
@@ -14535,7 +14546,7 @@
         }
       },
       "compositeScore": {
-        "score": 71.5,
+        "score": 70.9,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -14550,7 +14561,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 10717,
+                "current": 10488,
                 "min": 8250,
                 "optimal": 8250,
                 "metMin": true,
@@ -14559,7 +14570,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2661.75,
+                "current": 2193.75,
                 "min": 1480,
                 "optimal": 1650,
                 "metMin": true,
@@ -14568,7 +14579,7 @@
               },
               {
                 "stat": "def",
-                "current": 1055,
+                "current": 967,
                 "min": 700,
                 "optimal": 700,
                 "metMin": true,
@@ -14603,12 +14614,12 @@
             ]
           },
           "discQualityScore": 74.2,
-          "statEfficiencyScore": 85,
-          "damageScore": 62.8,
+          "statEfficiencyScore": 82.2,
+          "damageScore": 60,
           "damageEstimate": {
-            "directDamage": 7682,
+            "directDamage": 6022,
             "dazeContribution": 42.55,
-            "totalDamage": 7682,
+            "totalDamage": 6022,
             "damageType": "daze"
           },
           "wEngineContribution": {

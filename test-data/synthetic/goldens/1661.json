@@ -46,11 +46,11 @@
   "cases": {
     "mindscape-0": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -71,7 +71,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -441,11 +441,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -454,7 +454,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -463,7 +463,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -499,7 +499,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -510,11 +510,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -523,7 +523,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -532,7 +532,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -567,11 +567,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -611,20 +611,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "mindscape-1": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -645,7 +645,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -1015,11 +1015,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -1028,7 +1028,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -1037,7 +1037,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -1073,7 +1073,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -1084,11 +1084,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -1097,7 +1097,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -1106,7 +1106,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -1141,11 +1141,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -1185,20 +1185,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "mindscape-2": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -1219,7 +1219,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -1589,11 +1589,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -1602,7 +1602,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -1611,7 +1611,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -1647,7 +1647,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -1658,11 +1658,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -1671,7 +1671,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -1680,7 +1680,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -1715,11 +1715,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -1759,20 +1759,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "mindscape-3": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -1793,7 +1793,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -2163,11 +2163,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -2176,7 +2176,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -2185,7 +2185,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -2221,7 +2221,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -2232,11 +2232,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -2245,7 +2245,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -2254,7 +2254,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -2289,11 +2289,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -2333,20 +2333,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "mindscape-4": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -2367,7 +2367,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -2737,11 +2737,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -2750,7 +2750,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -2759,7 +2759,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -2795,7 +2795,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -2806,11 +2806,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -2819,7 +2819,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -2828,7 +2828,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -2863,11 +2863,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -2907,20 +2907,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "mindscape-5": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -2941,7 +2941,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -3311,11 +3311,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -3324,7 +3324,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -3333,7 +3333,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -3369,7 +3369,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -3380,11 +3380,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -3393,7 +3393,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -3402,7 +3402,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -3437,11 +3437,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -3481,20 +3481,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "mindscape-6": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -3515,7 +3515,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -3885,11 +3885,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -3898,7 +3898,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -3907,7 +3907,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -3943,7 +3943,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -3954,11 +3954,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -3967,7 +3967,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -3976,7 +3976,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -4011,11 +4011,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -4055,20 +4055,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "pin-CRIT": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -4089,7 +4089,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -4459,11 +4459,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -4472,7 +4472,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -4481,7 +4481,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -4517,7 +4517,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -4528,11 +4528,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -4541,7 +4541,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -4550,7 +4550,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -4585,11 +4585,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -4629,20 +4629,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "pin-stale": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -4663,7 +4663,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -5033,11 +5033,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -5046,7 +5046,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -5055,7 +5055,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -5091,7 +5091,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -5102,11 +5102,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -5115,7 +5115,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -5124,7 +5124,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -5159,11 +5159,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -5203,20 +5203,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "all-on": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -5237,7 +5237,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -5607,11 +5607,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -5620,7 +5620,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -5629,7 +5629,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -5665,7 +5665,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -5676,11 +5676,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -5689,7 +5689,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -5698,7 +5698,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -5733,11 +5733,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -5777,20 +5777,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "off-wengine-bonuses": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -5811,7 +5811,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -6181,11 +6181,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -6194,7 +6194,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -6203,7 +6203,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -6239,7 +6239,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -6250,11 +6250,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -6263,7 +6263,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -6272,7 +6272,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -6307,11 +6307,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -6351,20 +6351,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "off-mindscape-bonuses": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -6385,7 +6385,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -6755,11 +6755,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -6768,7 +6768,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -6777,7 +6777,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -6813,7 +6813,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.4,
+        "score": 43.7,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -6824,11 +6824,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -6837,7 +6837,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -6846,7 +6846,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -6881,11 +6881,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -6925,9 +6925,9 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
@@ -6959,7 +6959,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -7508,11 +7508,11 @@
     },
     "off-set-bonuses": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3548,
+        "def": 2294,
         "defpercent": 177.6,
         "impact": 90,
         "impactpercent": 0,
@@ -7533,7 +7533,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -7903,11 +7903,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -7916,7 +7916,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -7925,7 +7925,7 @@
             },
             {
               "stat": "def",
-              "current": 3548,
+              "current": 2294,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -7961,7 +7961,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.3,
+        "score": 43.6,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -7972,11 +7972,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -7985,7 +7985,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -7994,7 +7994,7 @@
               },
               {
                 "stat": "def",
-                "current": 3548,
+                "current": 2294,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -8029,11 +8029,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.8,
-          "damageScore": 33.6,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 30,
           "damageEstimate": {
-            "directDamage": 6729,
-            "totalDamage": 6729,
+            "directDamage": 5995,
+            "totalDamage": 5995,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -8073,20 +8073,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "off-4pc-bonuses": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -8107,7 +8107,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -8477,11 +8477,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -8490,7 +8490,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -8499,7 +8499,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -8535,7 +8535,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.3,
+        "score": 43.6,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -8546,11 +8546,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -8559,7 +8559,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -8568,7 +8568,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -8603,11 +8603,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 34.2,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 30.5,
           "damageEstimate": {
-            "directDamage": 6842,
-            "totalDamage": 6842,
+            "directDamage": 6104,
+            "totalDamage": 6104,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -8647,20 +8647,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "disabled-disc": {
       "stats": {
-        "hp": 19169,
+        "hp": 15229,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3036,
+        "def": 2008,
         "defpercent": 145.6,
         "impact": 90,
         "impactpercent": 0,
@@ -8681,7 +8681,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -9051,11 +9051,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.266241935483871,
+          "metBreakpoints": 5.075596774193548,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19169,
+              "current": 15229,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -9064,7 +9064,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -9073,7 +9073,7 @@
             },
             {
               "stat": "def",
-              "current": 3036,
+              "current": 2008,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -9109,7 +9109,7 @@
         }
       },
       "compositeScore": {
-        "score": 44.2,
+        "score": 43.6,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -9120,11 +9120,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.266241935483871,
+            "metBreakpoints": 5.075596774193548,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19169,
+                "current": 15229,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -9133,7 +9133,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -9142,7 +9142,7 @@
               },
               {
                 "stat": "def",
-                "current": 3036,
+                "current": 2008,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -9177,11 +9177,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.6,
-          "damageScore": 33,
+          "statEfficiencyScore": 72.3,
+          "damageScore": 29.4,
           "damageEstimate": {
-            "directDamage": 6593,
-            "totalDamage": 6593,
+            "directDamage": 5881,
+            "totalDamage": 5881,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -9221,20 +9221,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19169 (optimal: 24000) - 4831 to go",
+          "message": "HP is 15229 (optimal: 24000) - 8771 to go",
           "stat": "hp",
-          "currentValue": 19169,
+          "currentValue": 15229,
           "targetValue": 24000
         }
       ]
     },
     "no-wengine": {
       "stats": {
-        "hp": 14140,
+        "hp": 12827,
         "hppercent": 15,
-        "atk": 2181,
+        "atk": 2024,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -9255,7 +9255,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -9625,11 +9625,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.022903225806452,
+          "metBreakpoints": 4.959370967741935,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 14140,
+              "current": 12827,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -9638,7 +9638,7 @@
             },
             {
               "stat": "atk",
-              "current": 2181,
+              "current": 2024,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -9647,7 +9647,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -9683,22 +9683,22 @@
         }
       },
       "compositeScore": {
-        "score": 43,
+        "score": 42.8,
         "rating": {
-          "grade": "C",
-          "breakpointsMetPercentage": 43,
-          "color": "#1920E6",
-          "description": "Below Average - Missing key stats"
+          "grade": "D",
+          "breakpointsMetPercentage": 30,
+          "color": "#9C00DE",
+          "description": "Poor - Major gaps in stats"
         },
         "breakdown": {
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.022903225806452,
+            "metBreakpoints": 4.959370967741935,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 14140,
+                "current": 12827,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -9707,7 +9707,7 @@
               },
               {
                 "stat": "atk",
-                "current": 2181,
+                "current": 2024,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -9716,7 +9716,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -9751,11 +9751,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 71.4,
-          "damageScore": 21.4,
+          "statEfficiencyScore": 70.3,
+          "damageScore": 19.5,
           "damageEstimate": {
-            "directDamage": 4288,
-            "totalDamage": 4288,
+            "directDamage": 3899,
+            "totalDamage": 3899,
             "damageType": "direct"
           },
           "wEngineContribution": {},
@@ -9798,11 +9798,11 @@
     },
     "mismatched-wengine": {
       "stats": {
-        "hp": 14140,
+        "hp": 12827,
         "hppercent": 15,
-        "atk": 3024,
+        "atk": 2742,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -9823,7 +9823,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -10193,11 +10193,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.022903225806452,
+          "metBreakpoints": 4.959370967741935,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 14140,
+              "current": 12827,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -10206,7 +10206,7 @@
             },
             {
               "stat": "atk",
-              "current": 3024,
+              "current": 2742,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -10215,7 +10215,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -10251,7 +10251,7 @@
         }
       },
       "compositeScore": {
-        "score": 43.7,
+        "score": 43.4,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -10262,11 +10262,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.022903225806452,
+            "metBreakpoints": 4.959370967741935,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 14140,
+                "current": 12827,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -10275,7 +10275,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3172.5,
+                "current": 2890.5,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -10284,7 +10284,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -10319,11 +10319,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 71.3,
-          "damageScore": 36,
+          "statEfficiencyScore": 70.2,
+          "damageScore": 32.3,
           "damageEstimate": {
-            "directDamage": 7194,
-            "totalDamage": 7194,
+            "directDamage": 6459,
+            "totalDamage": 6459,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -10369,16 +10369,16 @@
     },
     "main-stats-0": {
       "stats": {
-        "hp": 19582,
+        "hp": 15380,
         "hppercent": 48,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 2102,
+        "def": 1549,
         "defpercent": 78.4,
         "impact": 90,
         "impactpercent": 0,
         "flatImpact": 0,
-        "anomalyMastery": 154,
+        "anomalyMastery": 125,
         "anomalyMasteryPercent": 30,
         "critRate": 53,
         "critDmg": 69.2,
@@ -10393,9 +10393,7 @@
         "Thorned Rose (2pc): DEF +16%",
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
-      "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +12%"
-      ],
+      "fourPcBonuses": [],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
       "discScores": {
@@ -10764,11 +10762,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.286225806451613,
+          "metBreakpoints": 5.082903225806452,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19582,
+              "current": 15380,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -10777,7 +10775,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -10786,7 +10784,7 @@
             },
             {
               "stat": "def",
-              "current": 2102,
+              "current": 1549,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -10822,7 +10820,7 @@
         }
       },
       "compositeScore": {
-        "score": 45.1,
+        "score": 44.3,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -10833,11 +10831,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.286225806451613,
+            "metBreakpoints": 5.082903225806452,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19582,
+                "current": 15380,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -10846,7 +10844,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -10855,7 +10853,7 @@
               },
               {
                 "stat": "def",
-                "current": 2102,
+                "current": 1549,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -10890,11 +10888,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 75.8,
-          "damageScore": 49.9,
+          "statEfficiencyScore": 72.4,
+          "damageScore": 44.5,
           "damageEstimate": {
-            "directDamage": 9987,
-            "totalDamage": 9987,
+            "directDamage": 8909,
+            "totalDamage": 8909,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -10934,20 +10932,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19582 (optimal: 24000) - 4418 to go",
+          "message": "HP is 15380 (optimal: 24000) - 8620 to go",
           "stat": "hp",
-          "currentValue": 19582,
+          "currentValue": 15380,
           "targetValue": 24000
         }
       ]
     },
     "main-stats-3": {
       "stats": {
-        "hp": 28623,
+        "hp": 19956,
         "hppercent": 99,
-        "atk": 3983,
+        "atk": 3281,
         "atkpercent": 48,
-        "def": 2170,
+        "def": 1582,
         "defpercent": 83.2,
         "impact": 90,
         "impactpercent": 0,
@@ -10967,9 +10965,7 @@
         "Thorned Rose (2pc): DEF +16%",
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
-      "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +12%"
-      ],
+      "fourPcBonuses": [],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
       "discScores": {
@@ -11335,29 +11331,29 @@
         }
       },
       "buildScore": {
-        "score": 110,
+        "score": 0,
         "rating": {
-          "grade": "VOID HUNTER",
-          "breakpointsMetPercentage": 91,
-          "color": "linear-gradient(135deg, #E0BBE4 0%, #957DAD 25%, #D291BC 50%, #FEC8D8 75%, #FFDFD3 100%)",
-          "description": "Void Hunter - Perfect build with absolute best-in-slot discs"
+          "grade": "F",
+          "breakpointsMetPercentage": 0,
+          "color": "#6B1F00",
+          "description": "Unoptimized - Needs complete rework"
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.5,
+          "metBreakpoints": 5.304322580645161,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 28623,
+              "current": 19956,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
-              "metOptimal": true,
+              "metOptimal": false,
               "isPriority": true
             },
             {
               "stat": "atk",
-              "current": 3983,
+              "current": 3281,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -11366,7 +11362,7 @@
             },
             {
               "stat": "def",
-              "current": 2170,
+              "current": 1582,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -11392,36 +11388,41 @@
               "isPriority": false
             }
           ],
-          "penaltyMultiplier": 1,
-          "penalties": []
+          "penaltyMultiplier": 0,
+          "penalties": [
+            {
+              "stat": "hp",
+              "penalty": 100
+            }
+          ]
         }
       },
       "compositeScore": {
-        "score": 60.4,
+        "score": 53.2,
         "rating": {
-          "grade": "B",
-          "breakpointsMetPercentage": 55,
-          "color": "#4D96FF",
-          "description": "Decent - Room for improvement"
+          "grade": "C",
+          "breakpointsMetPercentage": 43,
+          "color": "#1920E6",
+          "description": "Below Average - Missing key stats"
         },
         "breakdown": {
-          "breakpointScore": 110,
+          "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.5,
+            "metBreakpoints": 5.304322580645161,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 28623,
+                "current": 19956,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
-                "metOptimal": true,
+                "metOptimal": false,
                 "isPriority": true
               },
               {
                 "stat": "atk",
-                "current": 4161.25,
+                "current": 3459.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -11430,7 +11431,7 @@
               },
               {
                 "stat": "def",
-                "current": 2170,
+                "current": 1582,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -11456,15 +11457,20 @@
                 "isPriority": false
               }
             ],
-            "penaltyMultiplier": 1,
-            "penalties": []
+            "penaltyMultiplier": 0,
+            "penalties": [
+              {
+                "stat": "hp",
+                "penalty": 100
+              }
+            ]
           },
           "discQualityScore": 53.3,
-          "statEfficiencyScore": 84.4,
-          "damageScore": 44.4,
+          "statEfficiencyScore": 76.2,
+          "damageScore": 35.8,
           "damageEstimate": {
-            "directDamage": 8879,
-            "totalDamage": 8879,
+            "directDamage": 7151,
+            "totalDamage": 7151,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -11492,6 +11498,14 @@
           "message": "Replace Drive 1 disc (rated D) - Poor substats overall"
         },
         {
+          "priority": "medium",
+          "category": "stat",
+          "message": "HP is 19956 (optimal: 24000) - 4044 to go",
+          "stat": "hp",
+          "currentValue": 19956,
+          "targetValue": 24000
+        },
+        {
           "priority": "low",
           "category": "disc",
           "message": "Drive 2 needs improvement (rated B) - Substat Suggestion: HP"
@@ -11505,11 +11519,11 @@
     },
     "five-discs": {
       "stats": {
-        "hp": 18006,
+        "hp": 14592,
         "hppercent": 39,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3066,
+        "def": 2038,
         "defpercent": 145.6,
         "impact": 90,
         "impactpercent": 0,
@@ -11841,11 +11855,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.209967741935484,
+          "metBreakpoints": 5.044774193548387,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 18006,
+              "current": 14592,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -11854,7 +11868,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -11863,7 +11877,7 @@
             },
             {
               "stat": "def",
-              "current": 3066,
+              "current": 2038,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -11934,20 +11948,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 18006 (optimal: 24000) - 5994 to go",
+          "message": "HP is 14592 (optimal: 24000) - 9408 to go",
           "stat": "hp",
-          "currentValue": 18006,
+          "currentValue": 14592,
           "targetValue": 24000
         }
       ]
     },
     "duplicate-substats": {
       "stats": {
-        "hp": 19918,
+        "hp": 15716,
         "hppercent": 48,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -11968,7 +11982,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -12332,11 +12346,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.302483870967742,
+          "metBreakpoints": 5.099161290322581,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19918,
+              "current": 15716,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -12345,7 +12359,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -12354,7 +12368,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -12425,20 +12439,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19918 (optimal: 24000) - 4082 to go",
+          "message": "HP is 15716 (optimal: 24000) - 8284 to go",
           "stat": "hp",
-          "currentValue": 19918,
+          "currentValue": 15716,
           "targetValue": 24000
         }
       ]
     },
     "blank-substats": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3503,
+        "def": 2271,
         "defpercent": 174.4,
         "impact": 90,
         "impactpercent": 0,
@@ -12459,7 +12473,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -12817,11 +12831,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -12830,7 +12844,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -12839,7 +12853,7 @@
             },
             {
               "stat": "def",
-              "current": 3503,
+              "current": 2271,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -12916,11 +12930,11 @@
     },
     "plan": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -12941,7 +12955,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -13323,11 +13337,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -13336,7 +13350,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -13345,7 +13359,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -13381,7 +13395,7 @@
         }
       },
       "compositeScore": {
-        "score": 82.2,
+        "score": 81.6,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -13392,11 +13406,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -13405,7 +13419,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -13414,7 +13428,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -13449,11 +13463,11 @@
             ]
           },
           "discQualityScore": 92.5,
-          "statEfficiencyScore": 73.1,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 70.4,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -13473,20 +13487,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         }
       ]
     },
     "plan-impossible-cells": {
       "stats": {
-        "hp": 19393,
+        "hp": 15453,
         "hppercent": 45,
-        "atk": 3193,
+        "atk": 2886,
         "atkpercent": 21,
-        "def": 3774,
+        "def": 2407,
         "defpercent": 193.6,
         "impact": 90,
         "impactpercent": 0,
@@ -13507,7 +13521,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -13901,11 +13915,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.27708064516129,
+          "metBreakpoints": 5.086435483870968,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19393,
+              "current": 15453,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -13914,7 +13928,7 @@
             },
             {
               "stat": "atk",
-              "current": 3193,
+              "current": 2886,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -13923,7 +13937,7 @@
             },
             {
               "stat": "def",
-              "current": 3774,
+              "current": 2407,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -13959,7 +13973,7 @@
         }
       },
       "compositeScore": {
-        "score": 81.3,
+        "score": 80.6,
         "rating": {
           "grade": "SS",
           "breakpointsMetPercentage": 79,
@@ -13970,11 +13984,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.27708064516129,
+            "metBreakpoints": 5.086435483870968,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19393,
+                "current": 15453,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -13983,7 +13997,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3371.25,
+                "current": 3064.25,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -13992,7 +14006,7 @@
               },
               {
                 "stat": "def",
-                "current": 3774,
+                "current": 2407,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -14027,11 +14041,11 @@
             ]
           },
           "discQualityScore": 90.8,
-          "statEfficiencyScore": 75.7,
-          "damageScore": 36.5,
+          "statEfficiencyScore": 72.5,
+          "damageScore": 32.6,
           "damageEstimate": {
-            "directDamage": 7309,
-            "totalDamage": 7309,
+            "directDamage": 6520,
+            "totalDamage": 6520,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -14051,9 +14065,9 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 19393 (optimal: 24000) - 4607 to go",
+          "message": "HP is 15453 (optimal: 24000) - 8547 to go",
           "stat": "hp",
-          "currentValue": 19393,
+          "currentValue": 15453,
           "targetValue": 24000
         },
         {
@@ -14065,11 +14079,11 @@
     },
     "wengine-13112-r1": {
       "stats": {
-        "hp": 14140,
+        "hp": 12827,
         "hppercent": 15,
-        "atk": 3067,
+        "atk": 2779,
         "atkpercent": 21,
-        "def": 4338,
+        "def": 2689,
         "defpercent": 233.6,
         "impact": 90,
         "impactpercent": 0,
@@ -14090,7 +14104,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -14460,11 +14474,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.022903225806452,
+          "metBreakpoints": 4.959370967741935,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 14140,
+              "current": 12827,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -14473,7 +14487,7 @@
             },
             {
               "stat": "atk",
-              "current": 3067,
+              "current": 2779,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -14482,7 +14496,7 @@
             },
             {
               "stat": "def",
-              "current": 4338,
+              "current": 2689,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -14518,7 +14532,7 @@
         }
       },
       "compositeScore": {
-        "score": 43.7,
+        "score": 43.3,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -14529,11 +14543,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.022903225806452,
+            "metBreakpoints": 4.959370967741935,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 14140,
+                "current": 12827,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -14542,7 +14556,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3223,
+                "current": 2935,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -14551,7 +14565,7 @@
               },
               {
                 "stat": "def",
-                "current": 4338,
+                "current": 2689,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -14586,11 +14600,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 71.4,
-          "damageScore": 34.6,
+          "statEfficiencyScore": 70.3,
+          "damageScore": 31,
           "damageEstimate": {
-            "directDamage": 6928,
-            "totalDamage": 6928,
+            "directDamage": 6190,
+            "totalDamage": 6190,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -14630,20 +14644,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 14140 (optimal: 24000) - 9860 to go",
+          "message": "HP is 12827 (optimal: 24000) - 11173 to go",
           "stat": "hp",
-          "currentValue": 14140,
+          "currentValue": 12827,
           "targetValue": 24000
         }
       ]
     },
     "wengine-13112-r2": {
       "stats": {
-        "hp": 14140,
+        "hp": 12827,
         "hppercent": 15,
-        "atk": 3067,
+        "atk": 2779,
         "atkpercent": 21,
-        "def": 4338,
+        "def": 2689,
         "defpercent": 233.6,
         "impact": 90,
         "impactpercent": 0,
@@ -14664,7 +14678,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -15034,11 +15048,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.022903225806452,
+          "metBreakpoints": 4.959370967741935,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 14140,
+              "current": 12827,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -15047,7 +15061,7 @@
             },
             {
               "stat": "atk",
-              "current": 3067,
+              "current": 2779,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -15056,7 +15070,7 @@
             },
             {
               "stat": "def",
-              "current": 4338,
+              "current": 2689,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -15092,7 +15106,7 @@
         }
       },
       "compositeScore": {
-        "score": 43.7,
+        "score": 43.3,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -15103,11 +15117,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.022903225806452,
+            "metBreakpoints": 4.959370967741935,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 14140,
+                "current": 12827,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -15116,7 +15130,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3223,
+                "current": 2935,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -15125,7 +15139,7 @@
               },
               {
                 "stat": "def",
-                "current": 4338,
+                "current": 2689,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -15160,11 +15174,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 71.4,
-          "damageScore": 34.6,
+          "statEfficiencyScore": 70.3,
+          "damageScore": 31,
           "damageEstimate": {
-            "directDamage": 6928,
-            "totalDamage": 6928,
+            "directDamage": 6190,
+            "totalDamage": 6190,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -15204,20 +15218,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 14140 (optimal: 24000) - 9860 to go",
+          "message": "HP is 12827 (optimal: 24000) - 11173 to go",
           "stat": "hp",
-          "currentValue": 14140,
+          "currentValue": 12827,
           "targetValue": 24000
         }
       ]
     },
     "wengine-13112-r3": {
       "stats": {
-        "hp": 14140,
+        "hp": 12827,
         "hppercent": 15,
-        "atk": 3067,
+        "atk": 2779,
         "atkpercent": 21,
-        "def": 4338,
+        "def": 2689,
         "defpercent": 233.6,
         "impact": 90,
         "impactpercent": 0,
@@ -15238,7 +15252,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -15608,11 +15622,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.022903225806452,
+          "metBreakpoints": 4.959370967741935,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 14140,
+              "current": 12827,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -15621,7 +15635,7 @@
             },
             {
               "stat": "atk",
-              "current": 3067,
+              "current": 2779,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -15630,7 +15644,7 @@
             },
             {
               "stat": "def",
-              "current": 4338,
+              "current": 2689,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -15666,7 +15680,7 @@
         }
       },
       "compositeScore": {
-        "score": 43.7,
+        "score": 43.3,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -15677,11 +15691,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.022903225806452,
+            "metBreakpoints": 4.959370967741935,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 14140,
+                "current": 12827,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -15690,7 +15704,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3223,
+                "current": 2935,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -15699,7 +15713,7 @@
               },
               {
                 "stat": "def",
-                "current": 4338,
+                "current": 2689,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -15734,11 +15748,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 71.4,
-          "damageScore": 34.6,
+          "statEfficiencyScore": 70.3,
+          "damageScore": 31,
           "damageEstimate": {
-            "directDamage": 6928,
-            "totalDamage": 6928,
+            "directDamage": 6190,
+            "totalDamage": 6190,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -15778,20 +15792,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 14140 (optimal: 24000) - 9860 to go",
+          "message": "HP is 12827 (optimal: 24000) - 11173 to go",
           "stat": "hp",
-          "currentValue": 14140,
+          "currentValue": 12827,
           "targetValue": 24000
         }
       ]
     },
     "wengine-13112-r4": {
       "stats": {
-        "hp": 14140,
+        "hp": 12827,
         "hppercent": 15,
-        "atk": 3067,
+        "atk": 2779,
         "atkpercent": 21,
-        "def": 4338,
+        "def": 2689,
         "defpercent": 233.6,
         "impact": 90,
         "impactpercent": 0,
@@ -15812,7 +15826,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -16182,11 +16196,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.022903225806452,
+          "metBreakpoints": 4.959370967741935,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 14140,
+              "current": 12827,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -16195,7 +16209,7 @@
             },
             {
               "stat": "atk",
-              "current": 3067,
+              "current": 2779,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -16204,7 +16218,7 @@
             },
             {
               "stat": "def",
-              "current": 4338,
+              "current": 2689,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -16240,7 +16254,7 @@
         }
       },
       "compositeScore": {
-        "score": 43.7,
+        "score": 43.3,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -16251,11 +16265,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.022903225806452,
+            "metBreakpoints": 4.959370967741935,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 14140,
+                "current": 12827,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -16264,7 +16278,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3223,
+                "current": 2935,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -16273,7 +16287,7 @@
               },
               {
                 "stat": "def",
-                "current": 4338,
+                "current": 2689,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -16308,11 +16322,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 71.4,
-          "damageScore": 34.6,
+          "statEfficiencyScore": 70.3,
+          "damageScore": 31,
           "damageEstimate": {
-            "directDamage": 6928,
-            "totalDamage": 6928,
+            "directDamage": 6190,
+            "totalDamage": 6190,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -16352,20 +16366,20 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 14140 (optimal: 24000) - 9860 to go",
+          "message": "HP is 12827 (optimal: 24000) - 11173 to go",
           "stat": "hp",
-          "currentValue": 14140,
+          "currentValue": 12827,
           "targetValue": 24000
         }
       ]
     },
     "wengine-13112-r5": {
       "stats": {
-        "hp": 14140,
+        "hp": 12827,
         "hppercent": 15,
-        "atk": 3067,
+        "atk": 2779,
         "atkpercent": 21,
-        "def": 4338,
+        "def": 2689,
         "defpercent": 233.6,
         "impact": 90,
         "impactpercent": 0,
@@ -16386,7 +16400,7 @@
         "Puffer Electro (2pc): PEN Ratio +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -16756,11 +16770,11 @@
         },
         "breakdown": {
           "totalBreakpoints": 5,
-          "metBreakpoints": 5.022903225806452,
+          "metBreakpoints": 4.959370967741935,
           "statDetails": [
             {
               "stat": "hp",
-              "current": 14140,
+              "current": 12827,
               "min": 8500,
               "optimal": 24000,
               "metMin": true,
@@ -16769,7 +16783,7 @@
             },
             {
               "stat": "atk",
-              "current": 3067,
+              "current": 2779,
               "min": 1600,
               "optimal": 1800,
               "metMin": true,
@@ -16778,7 +16792,7 @@
             },
             {
               "stat": "def",
-              "current": 4338,
+              "current": 2689,
               "min": 800,
               "optimal": 900,
               "metMin": true,
@@ -16814,7 +16828,7 @@
         }
       },
       "compositeScore": {
-        "score": 43.7,
+        "score": 43.3,
         "rating": {
           "grade": "C",
           "breakpointsMetPercentage": 43,
@@ -16825,11 +16839,11 @@
           "breakpointScore": 0,
           "breakpointDetails": {
             "totalBreakpoints": 5,
-            "metBreakpoints": 5.022903225806452,
+            "metBreakpoints": 4.959370967741935,
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 14140,
+                "current": 12827,
                 "min": 8500,
                 "optimal": 24000,
                 "metMin": true,
@@ -16838,7 +16852,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3223,
+                "current": 2935,
                 "min": 1600,
                 "optimal": 1800,
                 "metMin": true,
@@ -16847,7 +16861,7 @@
               },
               {
                 "stat": "def",
-                "current": 4338,
+                "current": 2689,
                 "min": 800,
                 "optimal": 900,
                 "metMin": true,
@@ -16882,11 +16896,11 @@
             ]
           },
           "discQualityScore": 41.7,
-          "statEfficiencyScore": 71.4,
-          "damageScore": 34.6,
+          "statEfficiencyScore": 70.3,
+          "damageScore": 31,
           "damageEstimate": {
-            "directDamage": 6928,
-            "totalDamage": 6928,
+            "directDamage": 6190,
+            "totalDamage": 6190,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -16926,9 +16940,9 @@
         {
           "priority": "medium",
           "category": "stat",
-          "message": "HP is 14140 (optimal: 24000) - 9860 to go",
+          "message": "HP is 12827 (optimal: 24000) - 11173 to go",
           "stat": "hp",
-          "currentValue": 14140,
+          "currentValue": 12827,
           "targetValue": 24000
         }
       ]

@@ -56,11 +56,11 @@
   "cases": {
     "mindscape-0": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -81,7 +81,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -449,7 +449,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -458,7 +458,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -467,7 +467,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -503,7 +503,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -518,7 +518,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -527,7 +527,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -536,7 +536,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -572,10 +572,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -614,11 +614,11 @@
     },
     "mindscape-1": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -639,7 +639,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -1007,7 +1007,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -1016,7 +1016,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -1025,7 +1025,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -1061,7 +1061,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -1076,7 +1076,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -1085,7 +1085,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -1094,7 +1094,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -1130,10 +1130,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -1172,11 +1172,11 @@
     },
     "mindscape-2": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -1197,7 +1197,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -1565,7 +1565,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -1574,7 +1574,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -1583,7 +1583,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -1619,7 +1619,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -1634,7 +1634,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -1643,7 +1643,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -1652,7 +1652,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -1688,10 +1688,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -1730,11 +1730,11 @@
     },
     "mindscape-3": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -1755,7 +1755,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -2123,7 +2123,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -2132,7 +2132,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -2141,7 +2141,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -2177,7 +2177,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -2192,7 +2192,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -2201,7 +2201,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -2210,7 +2210,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -2246,10 +2246,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -2288,11 +2288,11 @@
     },
     "mindscape-4": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -2313,7 +2313,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -2681,7 +2681,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -2690,7 +2690,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -2699,7 +2699,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -2735,7 +2735,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -2750,7 +2750,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -2759,7 +2759,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -2768,7 +2768,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -2804,10 +2804,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -2846,11 +2846,11 @@
     },
     "mindscape-5": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -2871,7 +2871,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -3239,7 +3239,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -3248,7 +3248,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -3257,7 +3257,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -3293,7 +3293,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -3308,7 +3308,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -3317,7 +3317,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -3326,7 +3326,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -3362,10 +3362,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -3404,11 +3404,11 @@
     },
     "mindscape-6": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -3429,7 +3429,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -3797,7 +3797,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -3806,7 +3806,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -3815,7 +3815,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -3851,7 +3851,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -3866,7 +3866,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -3875,7 +3875,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -3884,7 +3884,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -3920,10 +3920,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -3962,11 +3962,11 @@
     },
     "pin-CRIT": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -3987,7 +3987,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -4355,7 +4355,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -4364,7 +4364,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -4373,7 +4373,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -4409,7 +4409,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -4424,7 +4424,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -4433,7 +4433,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -4442,7 +4442,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -4478,10 +4478,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -4520,11 +4520,11 @@
     },
     "pin-stale": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -4545,7 +4545,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -4913,7 +4913,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -4922,7 +4922,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -4931,7 +4931,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -4967,7 +4967,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -4982,7 +4982,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -4991,7 +4991,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -5000,7 +5000,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -5036,10 +5036,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -5078,11 +5078,11 @@
     },
     "all-on": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -5103,7 +5103,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -5471,7 +5471,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -5480,7 +5480,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -5489,7 +5489,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -5525,7 +5525,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -5540,7 +5540,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -5549,7 +5549,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -5558,7 +5558,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -5594,10 +5594,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -5636,11 +5636,11 @@
     },
     "off-wengine-bonuses": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -5661,7 +5661,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -6029,7 +6029,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -6038,7 +6038,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -6047,7 +6047,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -6083,7 +6083,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -6098,7 +6098,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -6107,7 +6107,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -6116,7 +6116,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -6152,10 +6152,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -6194,11 +6194,11 @@
     },
     "off-mindscape-bonuses": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -6219,7 +6219,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -6587,7 +6587,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -6596,7 +6596,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -6605,7 +6605,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -6641,7 +6641,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -6656,7 +6656,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -6665,7 +6665,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -6674,7 +6674,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -6710,10 +6710,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -6777,7 +6777,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -7310,11 +7310,11 @@
     },
     "off-set-bonuses": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4216,
+        "atk": 3979,
         "atkpercent": 15,
-        "def": 3570,
+        "def": 2284,
         "defpercent": 177.6,
         "impact": 95,
         "impactpercent": 0,
@@ -7335,7 +7335,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -7703,7 +7703,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -7712,7 +7712,7 @@
             },
             {
               "stat": "atk",
-              "current": 4216,
+              "current": 3979,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -7721,7 +7721,7 @@
             },
             {
               "stat": "def",
-              "current": 3570,
+              "current": 2284,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -7757,7 +7757,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.5,
+        "score": 74.4,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -7772,7 +7772,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -7781,7 +7781,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4394.25,
+                "current": 4157.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -7790,7 +7790,7 @@
               },
               {
                 "stat": "def",
-                "current": 3570,
+                "current": 2284,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -7825,11 +7825,11 @@
             ]
           },
           "discQualityScore": 73.3,
-          "statEfficiencyScore": 100,
-          "damageScore": 37,
+          "statEfficiencyScore": 93.1,
+          "damageScore": 34.7,
           "damageEstimate": {
-            "directDamage": 7396,
-            "totalDamage": 7396,
+            "directDamage": 6934,
+            "totalDamage": 6934,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -7868,11 +7868,11 @@
     },
     "off-4pc-bonuses": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -7893,7 +7893,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -8261,7 +8261,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -8270,7 +8270,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -8279,7 +8279,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -8315,7 +8315,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.7,
+        "score": 75.3,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -8330,7 +8330,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -8339,7 +8339,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -8348,7 +8348,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -8383,11 +8383,11 @@
             ]
           },
           "discQualityScore": 73.3,
-          "statEfficiencyScore": 100,
-          "damageScore": 39.3,
+          "statEfficiencyScore": 98.3,
+          "damageScore": 36.9,
           "damageEstimate": {
-            "directDamage": 7859,
-            "totalDamage": 7859,
+            "directDamage": 7379,
+            "totalDamage": 7379,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -8426,11 +8426,11 @@
     },
     "disabled-disc": {
       "stats": {
-        "hp": 20264,
+        "hp": 15633,
         "hppercent": 54,
-        "atk": 4019,
+        "atk": 3782,
         "atkpercent": 15,
-        "def": 3091,
+        "def": 2037,
         "defpercent": 145.6,
         "impact": 95,
         "impactpercent": 0,
@@ -8451,7 +8451,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -8819,7 +8819,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 20264,
+              "current": 15633,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -8828,7 +8828,7 @@
             },
             {
               "stat": "atk",
-              "current": 4019,
+              "current": 3782,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -8837,7 +8837,7 @@
             },
             {
               "stat": "def",
-              "current": 3091,
+              "current": 2037,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -8877,7 +8877,7 @@
         }
       },
       "compositeScore": {
-        "score": 71.7,
+        "score": 69.8,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -8892,7 +8892,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 20264,
+                "current": 15633,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -8901,7 +8901,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4197.25,
+                "current": 3960.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -8910,7 +8910,7 @@
               },
               {
                 "stat": "def",
-                "current": 3091,
+                "current": 2037,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -8949,11 +8949,11 @@
             ]
           },
           "discQualityScore": 73.3,
-          "statEfficiencyScore": 100,
-          "damageScore": 34.4,
+          "statEfficiencyScore": 88.2,
+          "damageScore": 32.1,
           "damageEstimate": {
-            "directDamage": 6881,
-            "totalDamage": 6881,
+            "directDamage": 6429,
+            "totalDamage": 6429,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -9000,11 +9000,11 @@
     },
     "no-wengine": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 3382,
+        "atk": 3252,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -9025,7 +9025,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -9393,7 +9393,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -9402,7 +9402,7 @@
             },
             {
               "stat": "atk",
-              "current": 3382,
+              "current": 3252,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -9411,7 +9411,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -9447,7 +9447,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.2,
+        "score": 75.1,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -9462,7 +9462,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -9471,7 +9471,7 @@
               },
               {
                 "stat": "atk",
-                "current": 3382,
+                "current": 3252,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -9480,7 +9480,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -9516,10 +9516,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 29.7,
+          "damageScore": 28.3,
           "damageEstimate": {
-            "directDamage": 5937,
-            "totalDamage": 5937,
+            "directDamage": 5664,
+            "totalDamage": 5664,
             "damageType": "direct"
           },
           "wEngineContribution": {},
@@ -9560,11 +9560,11 @@
     },
     "mismatched-wengine": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4193,
+        "atk": 3969,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -9585,7 +9585,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -9953,7 +9953,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -9962,7 +9962,7 @@
             },
             {
               "stat": "atk",
-              "current": 4193,
+              "current": 3969,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -9971,7 +9971,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -10007,7 +10007,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.7,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -10022,7 +10022,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -10031,7 +10031,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4349,
+                "current": 4125,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -10040,7 +10040,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -10076,10 +10076,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 39.9,
+          "damageScore": 37.5,
           "damageEstimate": {
-            "directDamage": 7987,
-            "totalDamage": 7987,
+            "directDamage": 7509,
+            "totalDamage": 7509,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -10123,11 +10123,11 @@
     },
     "main-stats-0": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4525,
+        "atk": 3814,
         "atkpercent": 45,
-        "def": 1925,
+        "def": 1461,
         "defpercent": 64,
         "impact": 95,
         "impactpercent": 0,
@@ -10514,7 +10514,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -10523,7 +10523,7 @@
             },
             {
               "stat": "atk",
-              "current": 4525,
+              "current": 3814,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -10532,7 +10532,7 @@
             },
             {
               "stat": "def",
-              "current": 1925,
+              "current": 1461,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -10568,7 +10568,7 @@
         }
       },
       "compositeScore": {
-        "score": 61.4,
+        "score": 60.1,
         "rating": {
           "grade": "B",
           "breakpointsMetPercentage": 55,
@@ -10583,7 +10583,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -10592,7 +10592,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4703.25,
+                "current": 3992.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -10601,7 +10601,7 @@
               },
               {
                 "stat": "def",
-                "current": 1925,
+                "current": 1461,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -10636,11 +10636,11 @@
             ]
           },
           "discQualityScore": 56.7,
-          "statEfficiencyScore": 87.6,
-          "damageScore": 40.6,
+          "statEfficiencyScore": 81.4,
+          "damageScore": 33.6,
           "damageEstimate": {
-            "directDamage": 8119,
-            "totalDamage": 8119,
+            "directDamage": 6711,
+            "totalDamage": 6711,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -10689,11 +10689,11 @@
     },
     "main-stats-3": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4133,
+        "atk": 3896,
         "atkpercent": 15,
-        "def": 3315,
+        "def": 2156,
         "defpercent": 160,
         "impact": 95,
         "impactpercent": 0,
@@ -10714,7 +10714,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -11082,7 +11082,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -11091,7 +11091,7 @@
             },
             {
               "stat": "atk",
-              "current": 4133,
+              "current": 3896,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -11100,7 +11100,7 @@
             },
             {
               "stat": "def",
-              "current": 3315,
+              "current": 2156,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -11136,7 +11136,7 @@
         }
       },
       "compositeScore": {
-        "score": 70.7,
+        "score": 70.1,
         "rating": {
           "grade": "A",
           "breakpointsMetPercentage": 65,
@@ -11151,7 +11151,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -11160,7 +11160,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4311.25,
+                "current": 4074.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -11169,7 +11169,7 @@
               },
               {
                 "stat": "def",
-                "current": 3315,
+                "current": 2156,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -11204,11 +11204,11 @@
             ]
           },
           "discQualityScore": 66.7,
-          "statEfficiencyScore": 100,
-          "damageScore": 40.4,
+          "statEfficiencyScore": 96.5,
+          "damageScore": 37.9,
           "damageEstimate": {
-            "directDamage": 8073,
-            "totalDamage": 8073,
+            "directDamage": 7573,
+            "totalDamage": 7573,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -11252,11 +11252,11 @@
     },
     "five-discs": {
       "stats": {
-        "hp": 20488,
+        "hp": 15857,
         "hppercent": 54,
-        "atk": 3995,
+        "atk": 3758,
         "atkpercent": 15,
-        "def": 3061,
+        "def": 2007,
         "defpercent": 145.6,
         "impact": 95,
         "impactpercent": 0,
@@ -11586,7 +11586,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 20488,
+              "current": 15857,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -11595,7 +11595,7 @@
             },
             {
               "stat": "atk",
-              "current": 3995,
+              "current": 3758,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -11604,7 +11604,7 @@
             },
             {
               "stat": "def",
-              "current": 3061,
+              "current": 2007,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -11674,11 +11674,11 @@
     },
     "duplicate-substats": {
       "stats": {
-        "hp": 22032,
+        "hp": 16629,
         "hppercent": 63,
-        "atk": 4225,
+        "atk": 3988,
         "atkpercent": 15,
-        "def": 3593,
+        "def": 2295,
         "defpercent": 179.2,
         "impact": 95,
         "impactpercent": 0,
@@ -11699,7 +11699,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -12061,7 +12061,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 22032,
+              "current": 16629,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -12070,7 +12070,7 @@
             },
             {
               "stat": "atk",
-              "current": 4225,
+              "current": 3988,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -12079,7 +12079,7 @@
             },
             {
               "stat": "def",
-              "current": 3593,
+              "current": 2295,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -12149,11 +12149,11 @@
     },
     "blank-substats": {
       "stats": {
-        "hp": 20779,
+        "hp": 15890,
         "hppercent": 57,
-        "atk": 4008,
+        "atk": 3866,
         "atkpercent": 9,
-        "def": 3523,
+        "def": 2261,
         "defpercent": 174.4,
         "impact": 95,
         "impactpercent": 0,
@@ -12174,7 +12174,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -12536,7 +12536,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 20779,
+              "current": 15890,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -12545,7 +12545,7 @@
             },
             {
               "stat": "atk",
-              "current": 4008,
+              "current": 3866,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -12554,7 +12554,7 @@
             },
             {
               "stat": "def",
-              "current": 3523,
+              "current": 2261,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -12629,11 +12629,11 @@
     },
     "plan": {
       "stats": {
-        "hp": 21003,
+        "hp": 16114,
         "hppercent": 57,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -12654,7 +12654,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -13040,7 +13040,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 21003,
+              "current": 16114,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -13049,7 +13049,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -13058,7 +13058,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -13094,7 +13094,7 @@
         }
       },
       "compositeScore": {
-        "score": 89.5,
+        "score": 89.2,
         "rating": {
           "grade": "PHAETHON",
           "breakpointsMetPercentage": 88,
@@ -13109,7 +13109,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 21003,
+                "current": 16114,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -13118,7 +13118,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -13127,7 +13127,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -13162,11 +13162,11 @@
             ]
           },
           "discQualityScore": 91.7,
-          "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "statEfficiencyScore": 98.6,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -13195,11 +13195,11 @@
     },
     "wengine-13142-r1": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4939,
+        "atk": 4342,
         "atkpercent": 40,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -13220,7 +13220,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -13588,7 +13588,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -13597,7 +13597,7 @@
             },
             {
               "stat": "atk",
-              "current": 4939,
+              "current": 4342,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -13606,7 +13606,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -13642,7 +13642,7 @@
         }
       },
       "compositeScore": {
-        "score": 76.1,
+        "score": 75.8,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -13657,7 +13657,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -13666,7 +13666,7 @@
               },
               {
                 "stat": "atk",
-                "current": 5095,
+                "current": 4498,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -13675,7 +13675,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -13711,10 +13711,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 47.9,
+          "damageScore": 41.5,
           "damageEstimate": {
-            "directDamage": 9583,
-            "totalDamage": 9583,
+            "directDamage": 8305,
+            "totalDamage": 8305,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -13753,11 +13753,11 @@
     },
     "wengine-13142-r2": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4939,
+        "atk": 4342,
         "atkpercent": 40,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -13778,7 +13778,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -14146,7 +14146,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -14155,7 +14155,7 @@
             },
             {
               "stat": "atk",
-              "current": 4939,
+              "current": 4342,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -14164,7 +14164,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -14200,7 +14200,7 @@
         }
       },
       "compositeScore": {
-        "score": 76.1,
+        "score": 75.8,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -14215,7 +14215,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -14224,7 +14224,7 @@
               },
               {
                 "stat": "atk",
-                "current": 5095,
+                "current": 4498,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -14233,7 +14233,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -14269,10 +14269,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 47.9,
+          "damageScore": 41.5,
           "damageEstimate": {
-            "directDamage": 9583,
-            "totalDamage": 9583,
+            "directDamage": 8305,
+            "totalDamage": 8305,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -14311,11 +14311,11 @@
     },
     "wengine-13142-r3": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4939,
+        "atk": 4342,
         "atkpercent": 40,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -14336,7 +14336,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -14704,7 +14704,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -14713,7 +14713,7 @@
             },
             {
               "stat": "atk",
-              "current": 4939,
+              "current": 4342,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -14722,7 +14722,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -14758,7 +14758,7 @@
         }
       },
       "compositeScore": {
-        "score": 76.1,
+        "score": 75.8,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -14773,7 +14773,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -14782,7 +14782,7 @@
               },
               {
                 "stat": "atk",
-                "current": 5095,
+                "current": 4498,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -14791,7 +14791,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -14827,10 +14827,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 47.9,
+          "damageScore": 41.5,
           "damageEstimate": {
-            "directDamage": 9583,
-            "totalDamage": 9583,
+            "directDamage": 8305,
+            "totalDamage": 8305,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -14869,11 +14869,11 @@
     },
     "wengine-13142-r4": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4939,
+        "atk": 4342,
         "atkpercent": 40,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -14894,7 +14894,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -15262,7 +15262,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -15271,7 +15271,7 @@
             },
             {
               "stat": "atk",
-              "current": 4939,
+              "current": 4342,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -15280,7 +15280,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -15316,7 +15316,7 @@
         }
       },
       "compositeScore": {
-        "score": 76.1,
+        "score": 75.8,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -15331,7 +15331,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -15340,7 +15340,7 @@
               },
               {
                 "stat": "atk",
-                "current": 5095,
+                "current": 4498,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -15349,7 +15349,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -15385,10 +15385,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 47.9,
+          "damageScore": 41.5,
           "damageEstimate": {
-            "directDamage": 9583,
-            "totalDamage": 9583,
+            "directDamage": 8305,
+            "totalDamage": 8305,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -15427,11 +15427,11 @@
     },
     "wengine-13142-r5": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4939,
+        "atk": 4342,
         "atkpercent": 40,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 95,
         "impactpercent": 0,
@@ -15452,7 +15452,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -15820,7 +15820,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -15829,7 +15829,7 @@
             },
             {
               "stat": "atk",
-              "current": 4939,
+              "current": 4342,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -15838,7 +15838,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -15874,7 +15874,7 @@
         }
       },
       "compositeScore": {
-        "score": 76.1,
+        "score": 75.8,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -15889,7 +15889,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -15898,7 +15898,7 @@
               },
               {
                 "stat": "atk",
-                "current": 5095,
+                "current": 4498,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -15907,7 +15907,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -15943,10 +15943,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 47.9,
+          "damageScore": 41.5,
           "damageEstimate": {
-            "directDamage": 9583,
-            "totalDamage": 9583,
+            "directDamage": 8305,
+            "totalDamage": 8305,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -15985,11 +15985,11 @@
     },
     "wengine-14107-r1": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 112,
         "impactpercent": 18,
@@ -16010,7 +16010,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -16378,7 +16378,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -16387,7 +16387,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -16396,7 +16396,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -16432,7 +16432,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -16447,7 +16447,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -16456,7 +16456,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -16465,7 +16465,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -16501,10 +16501,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -16543,11 +16543,11 @@
     },
     "wengine-14107-r2": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 112,
         "impactpercent": 18,
@@ -16568,7 +16568,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -16936,7 +16936,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -16945,7 +16945,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -16954,7 +16954,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -16990,7 +16990,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -17005,7 +17005,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -17014,7 +17014,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -17023,7 +17023,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -17059,10 +17059,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -17101,11 +17101,11 @@
     },
     "wengine-14107-r3": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 112,
         "impactpercent": 18,
@@ -17126,7 +17126,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -17494,7 +17494,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -17503,7 +17503,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -17512,7 +17512,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -17548,7 +17548,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -17563,7 +17563,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -17572,7 +17572,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -17581,7 +17581,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -17617,10 +17617,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -17659,11 +17659,11 @@
     },
     "wengine-14107-r4": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 112,
         "impactpercent": 18,
@@ -17684,7 +17684,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -18052,7 +18052,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -18061,7 +18061,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -18070,7 +18070,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -18106,7 +18106,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -18121,7 +18121,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -18130,7 +18130,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -18139,7 +18139,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -18175,10 +18175,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -18217,11 +18217,11 @@
     },
     "wengine-14107-r5": {
       "stats": {
-        "hp": 15857,
+        "hp": 13541,
         "hppercent": 27,
-        "atk": 4309,
+        "atk": 4072,
         "atkpercent": 15,
-        "def": 3801,
+        "def": 2400,
         "defpercent": 193.6,
         "impact": 112,
         "impactpercent": 18,
@@ -18242,7 +18242,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -18610,7 +18610,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 15857,
+              "current": 13541,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -18619,7 +18619,7 @@
             },
             {
               "stat": "atk",
-              "current": 4309,
+              "current": 4072,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -18628,7 +18628,7 @@
             },
             {
               "stat": "def",
-              "current": 3801,
+              "current": 2400,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -18664,7 +18664,7 @@
         }
       },
       "compositeScore": {
-        "score": 75.8,
+        "score": 75.6,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -18679,7 +18679,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 15857,
+                "current": 13541,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -18688,7 +18688,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4487.25,
+                "current": 4250.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -18697,7 +18697,7 @@
               },
               {
                 "stat": "def",
-                "current": 3801,
+                "current": 2400,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -18733,10 +18733,10 @@
           },
           "discQualityScore": 73.3,
           "statEfficiencyScore": 100,
-          "damageScore": 41.4,
+          "damageScore": 38.9,
           "damageEstimate": {
-            "directDamage": 8282,
-            "totalDamage": 8282,
+            "directDamage": 7776,
+            "totalDamage": 7776,
             "damageType": "direct"
           },
           "wEngineContribution": {
@@ -18775,11 +18775,11 @@
     },
     "cond-thorned-rose-defense-max-def": {
       "stats": {
-        "hp": 19011,
+        "hp": 14894,
         "hppercent": 48,
-        "atk": 4669,
+        "atk": 4479,
         "atkpercent": 12,
-        "def": 4776,
+        "def": 2992,
         "defpercent": 246.4,
         "impact": 95,
         "impactpercent": 0,
@@ -18800,7 +18800,7 @@
         "Woodpecker Electro (2pc): CRIT Rate +8%"
       ],
       "fourPcBonuses": [
-        "Thorned Rose (4pc): CRIT RATE: +32%"
+        "Thorned Rose (4pc): CRIT RATE: +12%"
       ],
       "detectedBuildType": "CRIT",
       "resolvedBuildType": "CRIT",
@@ -19168,7 +19168,7 @@
           "statDetails": [
             {
               "stat": "hp",
-              "current": 19011,
+              "current": 14894,
               "min": 9490,
               "optimal": 9490,
               "metMin": true,
@@ -19177,7 +19177,7 @@
             },
             {
               "stat": "atk",
-              "current": 4669,
+              "current": 4479,
               "min": 1900,
               "optimal": 2200,
               "metMin": true,
@@ -19186,7 +19186,7 @@
             },
             {
               "stat": "def",
-              "current": 4776,
+              "current": 2992,
               "min": 680,
               "optimal": 750,
               "metMin": true,
@@ -19222,7 +19222,7 @@
         }
       },
       "compositeScore": {
-        "score": 78.8,
+        "score": 78.7,
         "rating": {
           "grade": "S",
           "breakpointsMetPercentage": 73,
@@ -19237,7 +19237,7 @@
             "statDetails": [
               {
                 "stat": "hp",
-                "current": 19011,
+                "current": 14894,
                 "min": 9490,
                 "optimal": 9490,
                 "metMin": true,
@@ -19246,7 +19246,7 @@
               },
               {
                 "stat": "atk",
-                "current": 4847.25,
+                "current": 4657.25,
                 "min": 1900,
                 "optimal": 2200,
                 "metMin": true,
@@ -19255,7 +19255,7 @@
               },
               {
                 "stat": "def",
-                "current": 4776,
+                "current": 2992,
                 "min": 680,
                 "optimal": 750,
                 "metMin": true,
@@ -19291,10 +19291,10 @@
           },
           "discQualityScore": 77.5,
           "statEfficiencyScore": 100,
-          "damageScore": 41,
+          "damageScore": 39.1,
           "damageEstimate": {
-            "directDamage": 8194,
-            "totalDamage": 8194,
+            "directDamage": 7825,
+            "totalDamage": 7825,
             "damageType": "direct"
           },
           "wEngineContribution": {

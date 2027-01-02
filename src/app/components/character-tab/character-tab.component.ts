@@ -46,7 +46,6 @@ import { ScoringService } from '../../services/scoring.service';
 import { ImagePreloaderService } from '../../services/image-preloader.service';
 import { DataMappingService } from '../../services/data-mapping.service';
 import { DataFileService } from '../../services/data-file.service';
-import { MediaQueryService } from '../../services/media-query.service';
 import { DiscRating, BuildRating, FeedbackItem } from '../../constants/disc-scoring';
 import { OptimizerComponent } from '../optimizer/optimizer.component';
 // Type-only: the Enka import stack is reachable only from the import modal, so its
@@ -167,7 +166,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   private readonly dataFiles = inject(DataFileService);
   private readonly dbService = inject(DbService);
   private readonly injector = inject(Injector);
-  private readonly mediaQueries = inject(MediaQueryService);
 
   // NG-05 (slice 4.6b): the state that displayed values are derived from is held in signals. The accessors keep
   // every existing read and write (and TypeScript's narrowing) as they were; a template or computed() that reads
@@ -315,9 +313,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
   set inGameStatsMode(value: boolean) {
     this.inGameStatsModeState.set(value);
   }
-
-  // Track failed video loads to prevent infinite error loops
-  private failedVideoLoads = new Set<string>();
 
   // Disc slots
   discSlots: DiscSlot[] = ['Drive1', 'Drive2', 'Drive3', 'Drive4', 'Drive5', 'Drive6'];
@@ -1417,11 +1412,6 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
       return; // Don't preload if no W-Engines yet
     }
 
-    // Preload static W-Engine icons only
-    // MP4 videos are NOT preloaded because:
-    // 1. Image preloader doesn't support video formats (causes console warnings)
-    // 2. Videos use lazy loading which is more efficient
-    // 3. Videos load on-demand when displayed
     // filter drops the missing icons; TS does not narrow on a truthiness filter
     const staticImageUrls = wEngines.map((engine) => engine.icon).filter((icon) => icon) as string[];
 
@@ -2200,58 +2190,5 @@ export class CharacterTabComponent implements OnInit, OnDestroy {
 
   getDiscSetByName(name: string): DiscSet | undefined {
     return this.discSetsByName().get(name);
-  }
-
-  getWEngineIconPath(wengine: any): string {
-    // Check if desktop using multiple signals
-    // Only show MP4s on true desktop devices, not mobile/tablet
-    const isDesktop = this.mediaQueries.isDesktopDevice();
-
-    if (isDesktop && wengine.icon) {
-      // Try animated version first
-      // Extract base filename from icon path
-      // e.g., "assets/data/images/wengines/Weapon_S_1051.webp" -> "Weapon_S_1051"
-      const iconPath = wengine.icon;
-      const fileName =
-        iconPath
-          .split('/')
-          .pop()
-          ?.replace(/\.(webp|png)$/, '') || '';
-
-      if (fileName) {
-        // Add ngsw-bypass query parameter to prevent service worker from caching MP4s
-        return `assets/data/images/wengine-gifs/${fileName}.mp4?ngsw-bypass=true`;
-      }
-    }
-
-    // Fallback to static icon
-    return wengine.icon || '';
-  }
-
-  isWEngineAnimated(wengine: any): boolean {
-    if (!wengine?.icon) {
-      return false;
-    }
-
-    // Don't try to animate if the video previously failed to load
-    const videoKey = this.getWEngineIconPath(wengine);
-    if (this.failedVideoLoads.has(videoKey)) {
-      return false;
-    }
-
-    // Under reduced motion the static icon replaces the looping video (slice 4.4 decision)
-    return this.mediaQueries.isDesktopDevice() && !this.mediaQueries.prefersReducedMotion();
-  }
-
-  onWEngineVideoError(event: any, wengine: any): void {
-    // If animated video fails to load, mark it as failed and hide the video element
-    // The template will automatically show the static image instead
-    const videoKey = this.getWEngineIconPath(wengine);
-    this.failedVideoLoads.add(videoKey);
-
-    // Hide the video element that failed
-    event.target.style.display = 'none';
-
-    console.warn(`Failed to load W-Engine video: ${videoKey}, falling back to static image`);
   }
 }

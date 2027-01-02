@@ -567,24 +567,8 @@
                 @if (selectedBuild.equippedWEngine) {
                   <div class="wengine-details">
                     <div class="wengine-header">
-                      <!-- Container for W-Engine icon (video or image) -->
                       <div class="wengine-icon-container">
-                        <!-- Animated MP4 for desktop -->
-                        @if (isWEngineAnimated(selectedBuild.equippedWEngine)) {
-                          <video
-                            [src]="getWEngineIconPath(selectedBuild.equippedWEngine)"
-                            [title]="selectedBuild.equippedWEngine.name"
-                            class="wengine-icon animated"
-                            autoplay
-                            loop
-                            muted
-                            playsinline
-                            (error)="onWEngineVideoError($event, selectedBuild.equippedWEngine)"
-                            loading="lazy"
-                          ></video>
-                        }
-                        <!-- Static image for mobile or as fallback when video fails -->
-                        @if (!isWEngineAnimated(selectedBuild.equippedWEngine) && selectedBuild.equippedWEngine.icon) {
+                        @if (selectedBuild.equippedWEngine.icon) {
                           <img
                             [src]="selectedBuild.equippedWEngine.icon"
                             [alt]="selectedBuild.equippedWEngine.name"
